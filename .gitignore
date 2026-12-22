@@ -18,6 +18,17 @@ capturar.mjs
 DESIGN.md
 SISTEMA_ANTO_CONTEXTO-v2.md
 
+# Variables de entorno, claves privadas, bases locales y respaldos (seguridad)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+
 # Archivos temporales del sistema operativo
 .DS_Store
 Thumbs.db
