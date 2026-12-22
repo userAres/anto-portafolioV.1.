@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Clínica Dental Veralba — Odontología de Especialidad en Puebla (Demo ANTO Studio)</title>
+  <meta name="description" content="Prototipo demostrativo de ANTO Studio para clínica dental de especialidad en zona Angelópolis, Puebla. Diagnóstico claro, cédula visible y citas directas por WhatsApp.">
+  <meta name="robots" content="noindex, follow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       SISTEMA VISUAL — CLÍNICA DENTAL VERALBA (60 / 30 / 10 · WCAG 2.2)
+       60% Lienzo: #F6F8F7 | 30% Superficie: #FFFFFF / #EAF0EE | 10% Acento: #0F6B5B
+       ========================================================================== */
+    :root {
+      --bg-canvas: #F6F8F7;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #EAF0EE;
+
+      --text-primary: #142220;
+      --text-secondary: #3E524E;
+      --text-muted: #4C605C;
+
+      --border-subtle: #D8E2DF;
+      --border-strong: #B8C9C4;
+
+      --accent: #0F6B5B;
+      --accent-hover: #0B5246;
+      --accent-ink: #0C5A4C;
+      --accent-soft: #E3F1EE;
+      --on-accent: #FFFFFF;
+
+      --header-bg: rgba(246, 248, 247, 0.92);
+      --shadow-card: 0 10px 28px -12px rgba(20, 34, 32, 0.08);
+      --shadow-cta: 0 8px 20px -6px rgba(15, 107, 91, 0.34);
+
+      --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 16px;
+      --space-4: 24px;
+      --space-5: 32px;
+      --space-6: 48px;
+      --space-7: 64px;
+      --space-8: 88px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+      font-size: 16px;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    a, button, summary {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: calc(100% - 32px);
+      max-width: 1140px;
+      margin-inline: auto;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        width: calc(100% - 48px);
+      }
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: fixed;
+      top: -120px;
+      left: 16px;
+      z-index: 300;
+      min-height: 44px;
+      padding: 10px 18px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent);
+      color: var(--on-accent);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.875rem;
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus-visible {
+      top: 16px;
+    }
+
+    /* Cinta discreta de prototipo ANTO Studio */
+    .demo-ribbon {
+      background-color: var(--text-primary);
+      color: #ECF2F0;
+      font-size: 0.8125rem;
+      padding-block: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .demo-ribbon-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .demo-ribbon-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #D7E4E0;
+    }
+
+    .demo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #4AD2B4;
+      flex-shrink: 0;
+    }
+
+    .demo-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+    }
+
+    .demo-back-link:focus-visible,
+    .btn-on-dark:focus-visible {
+      outline: 3px solid #4AD2B4;
+      outline-offset: 3px;
+    }
+
+    .demo-back-link:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Iconos SVG */
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Header Sticky */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background-color: var(--accent);
+      color: var(--on-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .desktop-nav a {
+      min-height: 44px;
+      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .desktop-nav a:hover {
+      background-color: var(--bg-surface-soft);
+      color: var(--text-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--on-accent);
+      box-shadow: var(--shadow-cta);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-surface-soft);
+      border-color: var(--accent);
+    }
+
+    .header-cta {
+      min-height: 44px;
+      padding: 10px 16px;
+      font-size: 0.875rem;
+    }
+
+    .mobile-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+    }
+
+    .mobile-menu {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 16px 20px;
+    }
+
+    .mobile-menu[hidden] {
+      display: none;
+    }
+
+    .mobile-menu ul {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+    }
+
+    .mobile-menu a {
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .mobile-menu a:hover {
+      background-color: var(--bg-surface-soft);
+      color: var(--accent-ink);
+    }
+
+    @media (min-width: 860px) {
+      .desktop-nav {
+        display: flex;
+      }
+      .mobile-toggle,
+      .mobile-menu {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .header-cta span {
+        display: none;
+      }
+      .header-cta {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 10px 12px;
+      }
+    }
+
+    /* Secciones */
+    .section {
+      padding-block: var(--space-6);
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding-block: var(--space-8);
+      }
+    }
+
+    .section--tinted {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+      margin-bottom: 12px;
+    }
+
+    .section-header {
+      max-width: 40rem;
+      margin-bottom: var(--space-5);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      margin-bottom: 12px;
+    }
+
+    .section-lead {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    /* 1. HERO */
+    .hero {
+      padding-block: var(--space-5) var(--space-6);
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        padding-block: var(--space-7) var(--space-8);
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+      align-items: center;
+    }
+
+    @media (min-width: 920px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: var(--space-6);
+      }
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+      margin-bottom: 16px;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.4vw, 1.125rem);
+      color: var(--text-secondary);
+      max-width: 52ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 540px) {
+      .hero-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-media {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .hero-media-caption {
+      padding: 14px 18px;
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-media-caption strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* 2. SERVICIOS (Máx. 5 tarjetas seleccionables para WhatsApp) */
+    .services-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .service-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .service-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-card);
+    }
+
+    .service-num {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-ink);
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      color: var(--text-secondary);
+      font-size: 0.925rem;
+    }
+
+    .service-select-btn {
+      align-self: flex-start;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-canvas);
+      color: var(--accent-ink);
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .service-select-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .service-select-btn[aria-pressed="true"] {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .service-card--cta {
+      background-color: var(--bg-surface-soft);
+      border-style: dashed;
+      border-color: var(--border-strong);
+      justify-content: center;
+    }
+
+    /* 3. CONFIANZA Y CÉDULA */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .trust-grid {
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: var(--space-6);
+      }
+    }
+
+    .doctor-card {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .doctor-card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .doctor-meta {
+      padding: 20px;
+    }
+
+    .doctor-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .doctor-role {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .cedula-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      display: grid;
+      gap: 4px;
+    }
+
+    .trust-details {
+      display: grid;
+      gap: 20px;
+    }
+
+    .hygiene-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    @media (min-width: 600px) {
+      .hygiene-card {
+        grid-template-columns: 220px minmax(0, 1fr);
+        align-items: center;
+      }
+    }
+
+    .hygiene-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 180px;
+      object-fit: cover;
+    }
+
+    .hygiene-copy {
+      padding: 18px 20px;
+    }
+
+    .hygiene-copy h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .hygiene-copy p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .facts-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .facts-list li {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .fact-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--accent-soft);
+      color: var(--accent-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .facts-list strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      margin-bottom: 2px;
+    }
+
+    .facts-list span {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* 4. UBICACIÓN Y HORARIOS */
+    .location-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    @media (min-width: 820px) {
+      .location-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    .info-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .info-panel h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .schedule-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .schedule-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.95rem;
+    }
+
+    .schedule-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .schedule-list span:last-child {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .map-placeholder {
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface-soft);
+      border: 1px solid var(--border-subtle);
+      padding: 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    /* 5. FAQ */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 48rem;
+    }
+
+    details.faq-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    details.faq-item[open] {
+      border-color: var(--accent);
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      min-height: 56px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary:hover {
+      background-color: var(--bg-surface-soft);
+      color: var(--accent-ink);
+    }
+
+    details.faq-item summary:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: -3px;
+      border-radius: var(--radius-md);
+    }
+
+    .faq-plus {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--accent-soft);
+      color: var(--accent-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    details.faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      padding: 14px 20px 18px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* 6. CIERRE WHATSAPP + FOOTER */
+    .closing-box {
+      background-color: var(--text-primary);
+      color: #F6F8F7;
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      display: grid;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .closing-box {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+        padding: 44px 40px;
+      }
+    }
+
+    .closing-box h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .closing-box p {
+      color: #CFE0DC;
+      font-size: 0.98rem;
+      max-width: 48ch;
+    }
+
+    .closing-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .closing-selected {
+      font-size: 0.84rem;
+      color: #A7DDD1;
+    }
+
+    .btn-on-dark {
+      background-color: #20A38B;
+      color: #08231E;
+      font-weight: 800;
+      box-shadow: none;
+    }
+
+    .btn-on-dark:hover {
+      background-color: #2DBB9F;
+      transform: translateY(-1px);
+    }
+
+    .site-footer {
+      padding-block: 32px 48px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      align-items: center;
+    }
+
+    .footer-link-btn {
+      min-height: 44px;
+      padding: 6px 4px;
+      color: var(--accent-ink);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Dialog nativo Aviso de Privacidad */
+    dialog.privacy-dialog {
+      margin: auto;
+      width: min(92vw, 560px);
+      max-height: 85dvh;
+      overflow-y: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(20, 34, 32, 0.22);
+    }
+
+    dialog.privacy-dialog::backdrop {
+      background-color: rgba(20, 34, 32, 0.56);
+      backdrop-filter: blur(4px);
+    }
+
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .dialog-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .dialog-close {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dialog-close:hover {
+      background-color: var(--bg-surface-soft);
+    }
+
+    .dialog-body {
+      display: grid;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Cinta de referencia de portafolio ANTO Studio -->
+  <div class="demo-ribbon" role="note" aria-label="Aviso de prototipo demostrativo">
+    <div class="container demo-ribbon-inner">
+      <span class="demo-ribbon-note">
+        <span class="demo-dot" aria-hidden="true"></span>
+        <span><strong>Demo 01 · ANTO Studio</strong> — Clínica 100 % ficticia creada para mostrar arquitectura clínica.</span>
+      </span>
+      <a href="../servicios.html" class="demo-back-link">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>
+        <span>Volver a Servicios</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- HEADER STICKY -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#contenido" class="brand" aria-label="Clínica Dental Veralba — Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M7 5c2.2-1.4 4.2-.4 5 .5.8-.9 2.8-1.9 5-.5 2.4 1.5 2.4 5.2 1.2 8.2-.9 2.3-1.4 5.8-2.9 5.8-1.2 0-1.6-2.7-3.3-2.7s-2.1 2.7-3.3 2.7c-1.5 0-2-3.5-2.9-5.8C4.6 10.2 4.6 6.5 7 5Z"></path></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Veralba Dental</span>
+          <span class="brand-sub">Especialidad · Puebla</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegación de la clínica">
+        <a href="#especialidades">Especialidades</a>
+        <a href="#especialista">Especialista y Cédula</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="https://wa.me/522212120621?text=Hola%2C%20estoy%20probando%20la%20Demo%2001%20(Cl%C3%ADnica%20Dental%20Veralba)%20y%20me%20gustar%C3%ADa%20agendar%20una%20valoraci%C3%B3n%20inicial."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary header-cta"
+          aria-label="Agendar cita por WhatsApp"
+          data-wa-cta
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"></path></svg>
+          <span>Agendar cita</span>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-toggle"
+          id="mobileToggle"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+          aria-label="Abrir menú de navegación"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" hidden aria-label="Menú móvil">
+      <ul>
+        <li><a href="#especialidades">Especialidades</a></li>
+        <li><a href="#especialista">Especialista y Cédula</a></li>
+        <li><a href="#ubicacion">Ubicación y Horarios</a></li>
+        <li><a href="#preguntas">Preguntas frecuentes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- 1. HERO -->
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-pill">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <span>Odontología de Especialidad · Angelópolis, Puebla</span>
+          </span>
+
+          <h1 class="hero-title" id="heroHeading">
+            Atención dental precisa, sin prisas y con diagnóstico claro desde su primera valoración.
+          </h1>
+
+          <p class="hero-lead">
+            Endodoncia, implantología y rehabilitación oral con citas puntuales y presupuesto explicado por escrito antes de iniciar cualquier procedimiento.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              href="https://wa.me/522212120621?text=Hola%2C%20estoy%20probando%20la%20Demo%2001%20(Cl%C3%ADnica%20Dental%20Veralba)%20y%20me%20gustar%C3%ADa%20agendar%20una%20valoraci%C3%B3n%20inicial."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              data-wa-cta
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"></path></svg>
+              <span>Agendar valoración por WhatsApp</span>
+            </a>
+            <a href="#especialidades" class="btn btn-secondary">
+              <span>Ver especialidades</span>
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span class="hero-meta-item">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path></svg>
+              <span>Céd. Prof. 00000000 (Ejemplo Demo)</span>
+            </span>
+            <span class="hero-meta-item">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+              <span>Respuesta habitual en menos de 30 min</span>
+            </span>
+          </div>
+        </div>
+
+        <figure class="hero-media">
+          <img
+            src="assets/veralba-hero.jpg"
+            alt="Consultorio dental minimalista de Clínica Dental Veralba con sillón blanco mate e iluminación natural"
+            width="1344"
+            height="756"
+            fetchpriority="high"
+            decoding="async"
+          >
+          <figcaption class="hero-media-caption">
+            <span><strong>Unidad clínica privada</strong> · Sala individual sin salas de espera saturadas</span>
+            <span>Reserva Territorial Atlixcáyotl</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. ESPECIALIDADES (Máx. 5 servicios) -->
+    <section id="especialidades" class="section section--tinted" aria-labelledby="servicesHeading">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow">01 · Especialidades clínicas</span>
+          <h2 class="section-title" id="servicesHeading">Tratamientos conservadores enfocados en preservar su salud dental.</h2>
+          <p class="section-lead">
+            Seleccione el motivo de su consulta para preparar automáticamente su mensaje de WhatsApp con el tema indicado.
+          </p>
+        </header>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div>
+              <span class="service-num">01 · DIAGNÓSTICO</span>
+              <h3>Valoración y diagnóstico integral</h3>
+              <p>Revisión clínica detallada, explicación clara del estado actual de sus piezas y plan de tratamiento por etapas con presupuesto escrito.</p>
+            </div>
+            <button type="button" class="service-select-btn" data-reason="Valoración y diagnóstico integral" aria-pressed="true">
+              <span>Seleccionado para cita</span>
+            </button>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <span class="service-num">02 · DOLOR DENTAL</span>
+              <h3>Endodoncia de especialidad</h3>
+              <p>Tratamiento de conductos con enfoque conservador para aliviar sensibilidad o infección y evitar extracciones innecesarias.</p>
+            </div>
+            <button type="button" class="service-select-btn" data-reason="Endodoncia / dolor dental" aria-pressed="false">
+              <span>Consultar por este servicio</span>
+            </button>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <span class="service-num">03 · RESTAURACIÓN</span>
+              <h3>Implantología y rehabilitación oral</h3>
+              <p>Reposición funcional de piezas ausentes, coronas libres de metal y ajustes oclusales planeados según su anatomía.</p>
+            </div>
+            <button type="button" class="service-select-btn" data-reason="Implantología y rehabilitación oral" aria-pressed="false">
+              <span>Consultar por este servicio</span>
+            </button>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <span class="service-num">04 · PREVENCIÓN</span>
+              <h3>Periodoncia y limpieza profunda</h3>
+              <p>Cuidado de encías, control de sangrado o inflamación y mantenimientos periódicos adaptados a su historial clínico.</p>
+            </div>
+            <button type="button" class="service-select-btn" data-reason="Periodoncia y limpieza profunda" aria-pressed="false">
+              <span>Consultar por este servicio</span>
+            </button>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <span class="service-num">05 · ESTÉTICA CONSERVADORA</span>
+              <h3>Resinas de alta precisión y carillas</h3>
+              <p>Mejoras estéticas sobrias que respetan la estructura natural del diente, previa evaluación de salud gingival y mordida.</p>
+            </div>
+            <button type="button" class="service-select-btn" data-reason="Estética dental conservadora" aria-pressed="false">
+              <span>Consultar por este servicio</span>
+            </button>
+          </article>
+
+          <aside class="service-card service-card--cta" aria-label="Consulta personalizada">
+            <div>
+              <span class="service-num">¿NO ESTÁ SEGURO DEL TRATAMIENTO?</span>
+              <h3>Coméntenos brevemente qué molestia presenta</h3>
+              <p>Le orientamos por WhatsApp sobre el tipo de cita adecuada y los horarios disponibles esta semana.</p>
+            </div>
+            <a
+              href="https://wa.me/522212120621?text=Hola%2C%20estoy%20probando%20la%20Demo%2001%20(Cl%C3%ADnica%20Dental%20Veralba)%20y%20me%20gustar%C3%ADa%20agendar%20una%20valoraci%C3%B3n%20inicial."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              data-wa-cta
+            >
+              <span>Escribir por WhatsApp</span>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ESPECIALISTA, CÉDULA Y PROTOCOLO -->
+    <section id="especialista" class="section" aria-labelledby="trustHeading">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow">02 · Respaldo clínico y transparencia</span>
+          <h2 class="section-title" id="trustHeading">Atención directa por especialista titulada, sin rotaciones de personal.</h2>
+          <p class="section-lead">
+            Desde la valoración inicial hasta su seguimiento, le atiende la misma profesional con credenciales verificables.
+          </p>
+        </header>
+
+        <div class="trust-grid">
+          <article class="doctor-card">
+            <img
+              src="assets/veralba-doctora.jpg"
+              alt="Retrato profesional de la Dra. Valeria Mendoza, especialista ficticia titular de Clínica Dental Veralba"
+              width="864"
+              height="1152"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="doctor-meta">
+              <h3 class="doctor-name">Dra. Valeria Mendoza R.</h3>
+              <p class="doctor-role">Cirujana Dentista · Especialista en Rehabilitación Oral (Perfil ficticio de demostración)</p>
+              <div class="cedula-box">
+                <span><strong>Céd. Prof. Licenciatura:</strong> 00000000 (Ejemplo Demo)</span>
+                <span><strong>Céd. Especialidad:</strong> 00000000 (Ejemplo Demo)</span>
+                <span><strong>Permiso de publicidad:</strong> En trámite / Demo ilustrativo</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="trust-details">
+            <div class="hygiene-card">
+              <img
+                src="assets/veralba-higiene.jpg"
+                alt="Instrumental dental sellado en bolsas de esterilización sobre superficie clínica limpia"
+                width="1152"
+                height="864"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="hygiene-copy">
+                <h3>Esterilización individual visible en cada cita</h3>
+                <p>Todo el instrumental se procesa en autoclave clase B y se abre en bolsas selladas con testigo químico frente a usted al iniciar la consulta.</p>
+              </div>
+            </div>
+
+            <ul class="facts-list">
+              <li>
+                <span class="fact-check" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>
+                </span>
+                <div>
+                  <strong>Presupuesto claro antes de empezar</strong>
+                  <span>Recibe por escrito las opciones clínicas, número estimado de citas y costos exactos antes de autorizar cualquier tratamiento.</span>
+                </div>
+              </li>
+              <li>
+                <span class="fact-check" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>
+                </span>
+                <div>
+                  <strong>Citas programadas con tiempo suficiente</strong>
+                  <span>Reservamos bloques individuales para resolver sus dudas con calma y respetar su puntualidad.</span>
+                </div>
+              </li>
+              <li>
+                <span class="fact-check" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>
+                </span>
+                <div>
+                  <strong>Pago con tarjeta y facturación CFDI</strong>
+                  <span>Aceptamos tarjetas de débito, crédito y transferencia, con emisión de factura de honorarios médicos el mismo día.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. UBICACIÓN Y HORARIOS -->
+    <section id="ubicacion" class="section section--tinted" aria-labelledby="locationHeading">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow">03 · Ubicación y horarios</span>
+          <h2 class="section-title" id="locationHeading">Fácil acceso en zona Angelópolis, Puebla.</h2>
+          <p class="section-lead">
+            Consultorio en torre médica con elevador y estacionamiento techado para pacientes (dirección ilustrativa de demostración).
+          </p>
+        </header>
+
+        <div class="location-grid">
+          <div class="info-panel">
+            <div>
+              <h3>Horarios de consulta</h3>
+              <ul class="schedule-list">
+                <li><span>Lunes a Viernes</span><span>9:00 a 19:00 h</span></li>
+                <li><span>Sábados</span><span>9:00 a 14:00 h</span></li>
+                <li><span>Domingos</span><span>Cerrado</span></li>
+              </ul>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">
+              Atendemos únicamente con cita previa para garantizar puntualidad y sanitización completa entre cada paciente.
+            </p>
+          </div>
+
+          <div class="info-panel">
+            <div class="map-placeholder">
+              <h3>Torre Médica Atlixcáyotl · Consultorio 408 (Demo)</h3>
+              <p style="font-size: 0.94rem; color: var(--text-secondary);">
+                Vía Atlixcáyotl, Reserva Territorial Atlixcáyotl, Puebla, Pue. · Estacionamiento en planta baja y acceso con elevador.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a
+                href="https://maps.google.com/?q=Via+Atlixcayotl+Puebla+Puebla"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span>Abrir zona en Google Maps</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PREGUNTAS FRECUENTES -->
+    <section id="preguntas" class="section" aria-labelledby="faqHeading">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow">04 · Preguntas frecuentes</span>
+          <h2 class="section-title" id="faqHeading">Dudas habituales antes de su primera cita.</h2>
+        </header>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>¿Qué incluye la consulta de valoración inicial?</span>
+              <span class="faq-plus" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              Incluye historia clínica completa, revisión periodontal y dental pieza por pieza, revisión de radiografías previas si ya cuenta con ellas y un plan escrito con opciones y costos claros antes de realizar cualquier procedimiento.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Atienden urgencias por dolor dental el mismo día?</span>
+              <span class="faq-plus" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              Reservamos espacios diarios para valoraciones prioritarias por dolor agudo o fractura. Escríbanos por WhatsApp indicando que presenta molestia actual para confirmar el espacio más cercano disponible.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Aceptan pago con tarjeta y emiten factura de honorarios médicos?</span>
+              <span class="faq-plus" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              Sí. Aceptamos tarjetas de débito, crédito y transferencia bancaria, y emitimos factura fiscal (CFDI) deducible de impuestos con su constancia de situación fiscal.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿El consultorio cuenta con estacionamiento para pacientes?</span>
+              <span class="faq-plus" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              Sí, el edificio dispone de estacionamiento techado en planta baja y elevador directo al piso de consultorios.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CIERRE WHATSAPP -->
+    <section class="section" style="padding-top: 0;" aria-labelledby="closingHeading">
+      <div class="container">
+        <div class="closing-box">
+          <div>
+            <h2 id="closingHeading">Resuelva sus dudas y reserve su valoración directamente por WhatsApp.</h2>
+            <p>
+              Sin formularios largos ni esperas telefónicas. Indíquenos su horario preferido y le confirmamos disponibilidad en Puebla.
+            </p>
+          </div>
+          <div class="closing-actions">
+            <span class="closing-selected" id="selectedReasonText" aria-live="polite">
+              Motivo preparado: Valoración y diagnóstico integral
+            </span>
+            <a
+              href="https://wa.me/522212120621?text=Hola%2C%20estoy%20probando%20la%20Demo%2001%20(Cl%C3%ADnica%20Dental%20Veralba)%20y%20me%20gustar%C3%ADa%20agendar%20una%20valoraci%C3%B3n%20inicial."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-on-dark"
+              data-wa-cta
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"></path></svg>
+              <span>Agendar valoración por WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Clínica Dental Veralba</strong> · Prototipo demostrativo diseñado por <a href="../servicios.html" style="text-decoration: underline; color: var(--accent-ink);">ANTO Studio</a>. Los resultados de todo tratamiento dependen de la valoración clínica individual.
+      </div>
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" id="openPrivacyBtn">Aviso de Privacidad (LFPDPPP)</button>
+        <a href="../servicios.html" class="footer-link-btn">Cotizar una página así</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal nativo accesible: Aviso de Privacidad -->
+  <dialog class="privacy-dialog" id="privacyDialog" aria-labelledby="privacyTitle">
+    <div class="dialog-head">
+      <h2 id="privacyTitle">Aviso de Privacidad Integral (Demo)</h2>
+      <button type="button" class="dialog-close" id="closePrivacyBtn" aria-label="Cerrar aviso de privacidad">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p>
+        <strong>Nota demostrativa:</strong> Clínica Dental Veralba es una marca ficticia creada por ANTO Studio para ilustrar el cumplimiento básico requerido en sitios web del sector salud en México conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP).
+      </p>
+      <p>
+        En una implementación real para su consultorio, este aviso integra el nombre del titular responsable, domicilio fiscal en Puebla, finalidades del expediente clínico, derechos ARCO y correo de contacto del consultorio.
+      </p>
+      <p>
+        Este prototipo no almacena datos personales ni utiliza formularios de captura en servidor.
+      </p>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Menú móvil accesible con retorno de foco en Escape
+      const mobileToggle = document.getElementById('mobileToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      function closeMobileMenu(restoreFocus) {
+        if (!mobileToggle || !mobileMenu) return;
+        mobileMenu.hidden = true;
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        mobileToggle.setAttribute('aria-label', 'Abrir menú de navegación');
+        if (restoreFocus) mobileToggle.focus();
+      }
+
+      mobileToggle?.addEventListener('click', () => {
+        const willOpen = mobileMenu.hidden;
+        mobileMenu.hidden = !willOpen;
+        mobileToggle.setAttribute('aria-expanded', String(willOpen));
+        mobileToggle.setAttribute('aria-label', willOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+        if (willOpen) {
+          const firstLink = mobileMenu.querySelector('a');
+          if (firstLink) firstLink.focus();
+        }
+      });
+
+      mobileMenu?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => closeMobileMenu(false));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileMenu && !mobileMenu.hidden) {
+          closeMobileMenu(true);
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (
+          mobileMenu &&
+          !mobileMenu.hidden &&
+          !mobileMenu.contains(e.target) &&
+          !mobileToggle.contains(e.target)
+        ) {
+          closeMobileMenu(false);
+        }
+      });
+
+      // 2. Selector ligero de motivo de consulta -> actualiza enlaces WhatsApp
+      const reasonButtons = document.querySelectorAll('.service-select-btn');
+      const waLinks = document.querySelectorAll('[data-wa-cta]');
+      const selectedReasonText = document.getElementById('selectedReasonText');
+      let currentReason = 'Valoración y diagnóstico integral';
+
+      function updateWhatsAppLinks(reason) {
+        const message = [
+          'Hola, estoy probando la Demo 01 (Clínica Dental Veralba · ANTO Studio).',
+          `Motivo seleccionado: ${reason}.`,
+          'Me gustaría consultar disponibilidad de valoración o cotizar una página similar para mi consultorio.'
+        ].join('\n');
+        const url = `https://wa.me/522212120621?text=${encodeURIComponent(message)}`;
+        waLinks.forEach((link) => {
+          link.href = url;
+        });
+        if (selectedReasonText) {
+          selectedReasonText.textContent = `Motivo preparado: ${reason}`;
+        }
+      }
+
+      reasonButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const reason = btn.dataset.reason || 'Valoración y diagnóstico integral';
+          currentReason = reason;
+          reasonButtons.forEach((item) => {
+            const active = item === btn;
+            item.setAttribute('aria-pressed', String(active));
+            const label = item.querySelector('span');
+            if (label) {
+              label.textContent = active ? 'Seleccionado para cita' : 'Consultar por este servicio';
+            }
+          });
+          updateWhatsAppLinks(currentReason);
+        });
+      });
+
+      updateWhatsAppLinks(currentReason);
+
+      // 3. Dialog nativo de Aviso de Privacidad (light-dismiss + retorno de foco)
+      const privacyDialog = document.getElementById('privacyDialog');
+      const openPrivacyBtn = document.getElementById('openPrivacyBtn');
+      const closePrivacyBtn = document.getElementById('closePrivacyBtn');
+
+      openPrivacyBtn?.addEventListener('click', () => {
+        if (privacyDialog && typeof privacyDialog.showModal === 'function') {
+          privacyDialog.showModal();
+        }
+      });
+
+      closePrivacyBtn?.addEventListener('click', () => {
+        privacyDialog?.close();
+      });
+
+      privacyDialog?.addEventListener('click', (e) => {
+        if (e.target === privacyDialog) {
+          privacyDialog.close();
+        }
+      });
+
+      privacyDialog?.addEventListener('close', () => {
+        openPrivacyBtn?.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
