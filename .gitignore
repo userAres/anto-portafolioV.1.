@@ -1,0 +1,19 @@
+# Herramientas y skills locales de agentes IA (no necesarios en producción)
+.agents/
+.claude/
+.github/
+.impeccable/
+.playwright-mcp/
+.taste-skill/
+skills-lock.json
+
+# Configuración local del editor y documentación interna
+.vscode/
+DESIGN.md
+SISTEMA_ANTO_CONTEXTO-v2.md
+
+# Archivos temporales del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

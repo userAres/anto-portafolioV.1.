@@ -1,0 +1,5201 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="mineral" data-type="service">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="page-type" content="service">
+  <meta name="site-kind" content="portfolio">
+  <meta name="description" content="Antonio Toxqui (ANTO). Diseño UX/UI, identidad visual y fotografía comercial con métricas y resultados reales para productos digitales y equipos.">
+  <meta property="og:title" content="ANTO — Antonio Toxqui | Portafolio UX/UI y Web">
+  <meta property="og:description" content="Diseño de sistemas de marca, prototipado UX/UI y fotografía comercial con enfoque en resultados medibles.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:image" content="assets/uvm_identidades_cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Portafolio ANTO — Antonio Toxqui: Sistemas de Marca, UX/UI y Fotografía Comercial">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ANTO — Antonio Toxqui | Portafolio UX/UI y Web">
+  <meta name="twitter:description" content="Diseño de sistemas de marca, prototipado UX/UI y fotografía comercial con enfoque en resultados medibles.">
+  <meta name="twitter:image" content="assets/uvm_identidades_cover.png">
+  <meta name="theme-color" content="#F5F5F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('anto-theme');
+        document.documentElement.dataset.theme = (saved === 'dark' || saved === 'mineral')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'mineral');
+      } catch {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = prefersDark ? 'dark' : 'mineral';
+      }
+    })();
+  </script>
+
+  <title>ANTO — Antonio Toxqui | Portafolio UX/UI y Web</title>
+  <link rel="icon" type="image/png" href="Apoyowhite.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    @property --canvas-start {
+      syntax: "<color>";
+      inherits: true;
+      initial-value: #F5F5F5;
+    }
+
+    @property --canvas-end {
+      syntax: "<color>";
+      inherits: true;
+      initial-value: #EAEAEA;
+    }
+
+    @property --aura-color {
+      syntax: "<color>";
+      inherits: true;
+      initial-value: rgba(37, 99, 235, 0.08);
+    }
+
+    /* ==========================================================================
+       1. SISTEMA DE DISEÑO ANTO (Canvas 60% · Superficies 30% · Acento Cobalto 10%)
+       WCAG 2.2 AAA Contrast Ratios (> 7:1) & Ergonomía Táctil (≥ 44px)
+       ========================================================================== */
+    :root {
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Lexend', monospace;
+
+      /* Escala tipográfica fluida */
+      --text-xs: 0.75rem;     /* 12px */
+      --text-sm: 0.875rem;    /* 14px */
+      --text-base: 1rem;      /* 16px */
+      --text-lg: 1.125rem;    /* 18px */
+      --text-xl: clamp(1.25rem, 2vw, 1.5rem);
+      --text-2xl: clamp(1.75rem, 3.2vw, 2.5rem);
+      --text-hero: clamp(2.25rem, 5.5vw, 4.25rem);
+
+      /* Retícula espacial estricta de 8pt / 4pt */
+      --space-1: 0.25rem;  /* 4px */
+      --space-2: 0.5rem;   /* 8px */
+      --space-3: 1rem;     /* 16px */
+      --space-4: 1.5rem;   /* 24px = p-6 */
+      --space-5: 2rem;     /* 32px */
+      --space-6: 3rem;     /* 48px */
+      --space-8: 4rem;     /* 64px = py-16 */
+      --space-10: 6rem;    /* 96px = md:py-24 */
+
+      --radius-sm: 8px;
+      --radius-control: 12px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 9999px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+      /* ÚNICO ACENTO INTERACTIVO: Azul Cobalto */
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --on-accent: #FFFFFF;
+      --accent-glow: rgba(37, 99, 235, 0.20);
+
+      /* Transición universal unificada */
+      --btn-transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+    }
+
+    /* MODO DÍA MINERAL (Predeterminado) - WCAG 2.2 AAA */
+    [data-theme="mineral"] {
+      --bg-canvas: #F5F5F5;
+      --bg-surface: #FFFFFF;
+      --bg-surface-elevated: #EFEFEF;
+      --text-primary: #151515;       /* 15.6:1 contrast ratio vs #F5F5F5 */
+      --text-secondary: #2E2E2E;     /* 10.8:1 contrast ratio vs #F5F5F5 */
+      --text-muted: #4A4A4A;         /* 7.5:1 contrast ratio vs #F5F5F5 */
+      --border-subtle: #E0E0E0;
+      --border-strong: #CFCFCF;
+      --accent-soft: #DBEAFE;
+      --accent-soft-ink: #1E40AF;
+      --header-bg: rgba(245, 245, 245, 0.88);
+      --diagram-bg: #F7F7F7;
+      --diagram-card: #FFFFFF;
+      --canvas-start: #F5F5F5;
+      --canvas-end: #EAEAEA;
+      --aura-color: rgba(37, 99, 235, 0.08);
+      --card-hover-shadow: 0 12px 28px -8px rgba(21, 21, 21, 0.14);
+      --cursor-ring: rgba(21, 21, 21, 0.28);
+      --verified-ink: #047857;
+      --verified-bg: rgba(4, 120, 87, 0.10);
+      --verified-border: rgba(4, 120, 87, 0.30);
+      --logo-filter: brightness(0) saturate(100%) invert(7%) sepia(6%) saturate(465%) hue-rotate(110deg) brightness(95%) contrast(95%);
+    }
+
+    /* MODO OSCURO OLED - WCAG 2.2 AAA */
+    [data-theme="dark"] {
+      --bg-canvas: #151515;
+      --bg-surface: #1E1E1E;
+      --bg-surface-elevated: #262626;
+      --text-primary: #F5F5F5;       /* 15.6:1 contrast ratio vs #151515 */
+      --text-secondary: #D4D4D4;     /* 9.8:1 contrast ratio vs #151515 */
+      --text-muted: #B0B0B0;         /* 7.2:1 contrast ratio vs #151515 */
+      --border-subtle: #333333;
+      --border-strong: #404040;
+      --accent-soft: rgba(37, 99, 235, 0.20);
+      --accent-soft-ink: #93C5FD;
+      --header-bg: rgba(21, 21, 21, 0.88);
+      --diagram-bg: #1A1A1A;
+      --diagram-card: #242424;
+      --canvas-start: #151515;
+      --canvas-end: #0D0D0D;
+      --aura-color: rgba(37, 99, 235, 0.14);
+      --card-hover-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+      --cursor-ring: rgba(245, 245, 245, 0.30);
+      --verified-ink: #34D399;
+      --verified-bg: rgba(16, 185, 129, 0.14);
+      --verified-border: rgba(16, 185, 129, 0.35);
+      --logo-filter: none;
+    }
+
+    /* ==========================================================================
+       2. RESET & FUNDAMENTOS SEMÁNTICOS
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: clip;
+      color-scheme: light;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+    }
+
+    body {
+      position: relative;
+      isolation: isolate;
+      font-family: var(--font-body);
+      background-color: var(--bg-canvas);
+      background-image: linear-gradient(180deg, var(--canvas-start), var(--canvas-end));
+      color: var(--text-primary);
+      line-height: 1.5;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       3. REGLA ESTRICTA DE ACCESIBILIDAD Y FOCO (:focus-visible)
+       ========================================================================== */
+    :focus-visible {
+      outline: 3px solid #2563EB;
+      outline-offset: 3px;
+    }
+
+    ::selection {
+      background-color: var(--accent-soft);
+      color: var(--accent-soft-ink);
+    }
+
+    .container {
+      width: calc(100% - var(--space-5));
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: 0;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        width: calc(100% - var(--space-6));
+      }
+    }
+
+    .skip-link {
+      position: fixed;
+      top: var(--space-2);
+      left: var(--space-2);
+      z-index: 1000;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 12px 24px;
+      border-radius: var(--radius-control);
+      background-color: var(--accent);
+      color: var(--on-accent);
+      font-family: var(--font-display);
+      font-weight: 700;
+      box-shadow: 0 4px 14px var(--accent-glow);
+      transform: translateY(-160%);
+      transition: var(--btn-transition);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .icon {
+      flex-shrink: 0;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      overflow: visible;
+    }
+
+    .icon-xs { width: 16px; height: 16px; }
+    .icon-sm { width: 18px; height: 18px; }
+    .icon-md { width: 20px; height: 20px; }
+
+    .icon-accent {
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       3B. MORPHING ICONS (Estilo @kobra/morphing-icons en SVG puro + GPU)
+       ========================================================================== */
+    :root {
+      --morph-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* MenuIcon: 3 barras <-> X (activado por aria-expanded="true") */
+    .morph-menu line {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.28s var(--morph-spring), opacity 0.2s ease;
+    }
+
+    .mobile-menu-toggle[aria-expanded="true"] .morph-menu .bar-top {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .mobile-menu-toggle[aria-expanded="true"] .morph-menu .bar-mid {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .mobile-menu-toggle[aria-expanded="true"] .morph-menu .bar-bot {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* CopyIcon: Copy <-> Check (activado por .cta-copy.is-copied) */
+    .morph-copy .copy-body {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.26s var(--morph-spring), opacity 0.18s ease;
+    }
+
+    .morph-copy .copy-check {
+      stroke: var(--accent);
+      stroke-dasharray: 22;
+      stroke-dashoffset: 22;
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0.7);
+      transition: stroke-dashoffset 0.32s var(--ease-out), transform 0.3s var(--morph-spring), opacity 0.2s ease;
+    }
+
+    .cta-copy.is-copied .morph-copy .copy-body {
+      opacity: 0;
+      transform: scale(0.65);
+    }
+
+    .cta-copy.is-copied .morph-copy .copy-check {
+      stroke-dashoffset: 0;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* DownloadIcon: flecha animada en hover + morph a check en .is-done */
+    .morph-download .dl-arrow {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.28s var(--morph-spring), opacity 0.18s ease;
+    }
+
+    .morph-download .dl-check {
+      stroke: var(--accent);
+      stroke-dasharray: 20;
+      stroke-dashoffset: 20;
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: stroke-dashoffset 0.3s var(--ease-out), opacity 0.2s ease;
+    }
+
+    .cta-cv:hover .morph-download .dl-arrow,
+    .cta-cv:focus-visible .morph-download .dl-arrow {
+      transform: translateY(2px);
+    }
+
+    .cta-cv.is-done .morph-download .dl-arrow {
+      opacity: 0;
+      transform: translateY(4px) scale(0.7);
+    }
+
+    .cta-cv.is-done .morph-download .dl-check {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+
+    /* MessageIcon: typing dots morph en hover */
+    .morph-message .msg-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.28s var(--morph-spring);
+    }
+
+    a:hover .morph-message .msg-dot-1,
+    a:focus-visible .morph-message .msg-dot-1 {
+      transform: translateY(-2px);
+    }
+
+    a:hover .morph-message .msg-dot-2,
+    a:focus-visible .morph-message .msg-dot-2 {
+      transform: translateY(-2.5px);
+      transition-delay: 0.05s;
+    }
+
+    a:hover .morph-message .msg-dot-3,
+    a:focus-visible .morph-message .msg-dot-3 {
+      transform: translateY(-2px);
+      transition-delay: 0.1s;
+    }
+
+    /* Micro-cinética en flechas y portafolio */
+    .morph-arrow-down path,
+    .morph-arrow-up-right path,
+    .morph-arrow-up path,
+    .morph-briefcase .bf-handle {
+      transition: transform 0.26s var(--morph-spring);
+    }
+
+    a:hover .morph-arrow-down .arrow-head,
+    a:focus-visible .morph-arrow-down .arrow-head {
+      transform: translateY(2.5px);
+    }
+
+    a:hover .morph-arrow-up-right .arrow-head,
+    a:focus-visible .morph-arrow-up-right .arrow-head {
+      transform: translate(2px, -2px);
+    }
+
+    a:hover .morph-arrow-up .arrow-head,
+    a:focus-visible .morph-arrow-up .arrow-head {
+      transform: translateY(-2.5px);
+    }
+
+    a:hover .morph-briefcase .bf-handle,
+    a:focus-visible .morph-briefcase .bf-handle {
+      transform: translateY(-1.5px);
+    }
+
+
+    /* ==========================================================================
+       3C. COMPACT BADGE SYSTEM (Estilo @kobra/badge · WCAG 2.2 AAA)
+       Unifica etiquetas de estado y categoría en Mineral y OLED
+       ========================================================================== */
+    .anto-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      max-width: 100%;
+      min-height: 26px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface-elevated);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.25;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .anto-badge--outline {
+      background-color: var(--bg-surface);
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 5px 12px;
+      min-height: 30px;
+    }
+
+    .anto-badge--neutral {
+      background-color: var(--bg-surface-elevated);
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .anto-badge--accent {
+      background-color: var(--accent-soft);
+      border-color: rgba(37, 99, 235, 0.28);
+      color: var(--accent-soft-ink);
+    }
+
+    .anto-badge--success {
+      background-color: var(--verified-bg);
+      border-color: var(--verified-border);
+      color: var(--verified-ink);
+    }
+
+    .anto-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.22);
+    }
+
+    .anto-badge-dot--live {
+      background-color: #10B981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
+      animation: pulse-dot-green 2.4s ease-out infinite;
+    }
+
+    .anto-badge svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 479px) {
+      .anto-badge {
+        white-space: normal;
+        border-radius: var(--radius-control);
+        line-height: 1.4;
+      }
+
+      .anto-badge--outline .anto-badge-dot--live {
+        margin-top: 4px;
+      }
+    }
+
+    /* ==========================================================================
+       4. JERARQUÍA DEL SISTEMA DE BOTONES (3 NIVELES CLAROS) & ERGONOMÍA (FITTS)
+       ========================================================================== */
+
+    /* A. BOTONES PRIMARIOS (CTAs de Conversión Principal: .header-cta, .hero-btn-primary, .cta-whatsapp) */
+    .header-cta,
+    .hero-btn-primary,
+    .btn-hero-primary,
+    .cta-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      min-width: 44px;
+      padding: 12px 24px;
+      gap: 10px;
+      border-radius: var(--radius-control);
+      background-color: #2563EB;
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid transparent;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.20);
+      transition: var(--btn-transition);
+    }
+
+    .header-cta:hover,
+    .hero-btn-primary:hover,
+    .btn-hero-primary:hover,
+    .cta-whatsapp:hover {
+      background-color: #1D4ED8;
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.28);
+    }
+
+    .header-cta:active,
+    .hero-btn-primary:active,
+    .btn-hero-primary:active,
+    .cta-whatsapp:active {
+      transform: translateY(1px);
+    }
+
+    /* B. BOTONES SECUNDARIOS (Acciones Complementarias: .hero-btn-secondary, .btn-secondary, .cta-cv, .cta-copy, .btn-case-cta) */
+    .hero-btn-secondary,
+    .btn-hero-secondary,
+    .btn-secondary,
+    .btn-case-cta,
+    .cta-cv,
+    .cta-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 12px 20px;
+      border-radius: var(--radius-control);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--btn-transition);
+    }
+
+    .cta-cv {
+      padding: 12px 16px;
+      font-size: var(--text-xs);
+      text-align: center;
+    }
+
+    .cta-copy {
+      width: 100%;
+      min-height: 48px;
+      justify-content: space-between;
+      background-color: var(--bg-surface-elevated);
+    }
+
+    .hero-btn-secondary:hover,
+    .btn-hero-secondary:hover,
+    .btn-secondary:hover,
+    .btn-case-cta:hover,
+    .cta-cv:hover,
+    .cta-copy:hover {
+      border-color: #2563EB;
+      color: var(--accent-soft-ink);
+      background-color: var(--bg-surface-elevated);
+    }
+
+    .hero-btn-secondary:active,
+    .btn-hero-secondary:active,
+    .btn-secondary:active,
+    .btn-case-cta:active,
+    .cta-cv:active,
+    .cta-copy:active {
+      transform: translateY(1px);
+    }
+
+    /* C. BOTONES DE FILTRO Y PASTILLAS (.filter-pill) */
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      line-height: 1;
+      transition: var(--btn-transition);
+    }
+
+    /* Estado Inactivo (aria-pressed="false") */
+    .filter-pill[aria-pressed="false"] {
+      background-color: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    [data-theme="dark"] .filter-pill[aria-pressed="false"] {
+      border-color: #333333;
+      color: #A3A3A3;
+      background-color: transparent;
+    }
+
+    .filter-pill[aria-pressed="false"]:hover {
+      border-color: #2563EB;
+      color: var(--text-primary);
+    }
+
+    [data-theme="dark"] .filter-pill[aria-pressed="false"]:hover {
+      border-color: #2563EB;
+      color: #FFFFFF;
+    }
+
+    /* Estado Activo (aria-pressed="true") */
+    .filter-pill[aria-pressed="true"] {
+      background-color: #2563EB;
+      border: 1px solid #2563EB;
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.20);
+    }
+
+    .filter-pill[aria-pressed="true"]:hover {
+      background-color: #1D4ED8;
+      border-color: #1D4ED8;
+      color: #FFFFFF;
+    }
+
+    .filter-pill:active {
+      transform: translateY(1px);
+    }
+
+    /* ==========================================================================
+       5. BOTONES DE SOLO ÍCONO (DIMENSIONES EXACTAS 44 × 44 PX)
+       ========================================================================== */
+    .mobile-menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-control);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: var(--btn-transition);
+    }
+
+    .mobile-menu-toggle:hover,
+    .mobile-menu-toggle:focus-visible {
+      border-color: #2563EB;
+      color: #2563EB;
+    }
+
+    .mobile-menu-toggle:active {
+      transform: translateY(1px);
+    }
+
+    /* From Uiverse.io by Madflows - https://uiverse.io/Madflows/fresh-fireant-15
+       MIT License, Copyright (c) Madflows (Folarin Lawal)
+       Adapted for ANTO theme switch with fixed positioning, CSS variables, and dark/mineral sync */
+    .theme-float {
+      position: fixed;
+      right: var(--space-4);
+      bottom: var(--space-4);
+      z-index: 90;
+      display: inline-block;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .anto-toggle-switch {
+      position: relative;
+      width: 90px;
+      height: 46px;
+      --light: #F5F5F5;
+      --dark: #1E1E1E;
+    }
+
+    .anto-switch-label {
+      position: absolute;
+      width: 100%;
+      height: 46px;
+      background-color: var(--dark);
+      border-radius: 23px;
+      cursor: pointer;
+      border: 2px solid var(--border-strong);
+      display: block;
+      transition: border-color 0.3s ease;
+    }
+
+    .anto-switch-label:hover {
+      border-color: #2563EB;
+    }
+
+    .anto-checkbox {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      margin: 0;
+      pointer-events: none;
+    }
+
+    .anto-checkbox:focus-visible ~ .anto-slider {
+      outline: 3px solid #2563EB;
+      outline-offset: 4px;
+    }
+
+    .anto-slider {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 23px;
+      transition: background-color 0.3s ease;
+    }
+
+    .anto-checkbox:checked ~ .anto-slider {
+      background-color: var(--light);
+    }
+
+    .anto-slider::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      box-shadow: inset 10px -3px 0px 0px var(--light);
+      background-color: var(--dark);
+      transition: transform 0.3s var(--ease-out), background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .anto-checkbox:checked ~ .anto-slider::before {
+      transform: translateX(44px);
+      background-color: #2563EB;
+      box-shadow: none;
+    }
+
+    .lightbox-close,
+    .lightbox-nav {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 1px solid #404040;
+      border-radius: 50%;
+      background: rgba(21, 21, 21, 0.92);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: var(--btn-transition);
+    }
+
+    .lightbox-close:hover,
+    .lightbox-nav:hover {
+      border-color: #2563EB;
+      background-color: #2563EB;
+      color: #FFFFFF;
+    }
+
+    .lightbox-close:active {
+      transform: translateY(1px);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -12px;
+      right: 0;
+      z-index: 2;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+
+    .lightbox-nav:active {
+      transform: translateY(calc(-50% + 1px));
+    }
+
+    .lightbox-prev {
+      left: var(--space-2);
+    }
+
+    .lightbox-next {
+      right: var(--space-2);
+    }
+
+    @media (max-width: 639px) {
+      .lightbox-nav {
+        display: none;
+      }
+      .lightbox-close {
+        top: 0;
+      }
+    }
+
+    .gallery-dot {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: var(--btn-transition);
+    }
+
+    .gallery-dot::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--border-strong);
+      opacity: 0.55;
+      transform: scale(0.8);
+      transition: transform 0.2s var(--ease-out), opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    .gallery-dot[aria-current="true"]::before {
+      background-color: #2563EB;
+      opacity: 1;
+      transform: scale(1.2);
+    }
+
+    /* ==========================================================================
+       6. NAV BAR (HEADER) · STICKY CON BACKDROP-BLUR, 44PX Y MICRO-ACENTO COBALTO
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: var(--space-4);
+    }
+
+    /* Brand mark (44px min touch target) */
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+      min-width: 44px;
+      padding-block: var(--space-1);
+    }
+
+    .brand-wordmark-img {
+      height: 20px;
+      width: auto;
+      object-fit: contain;
+      filter: var(--logo-filter);
+      transition: filter 0.3s var(--ease-out);
+    }
+
+    .brand-divider {
+      display: none;
+      width: 1px;
+      height: 16px;
+      background-color: var(--border-strong);
+    }
+
+    .brand-sub {
+      display: none;
+      font-size: var(--text-xs);
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    @media (min-width: 640px) {
+      .brand-divider { display: inline-block; }
+      .brand-sub { display: inline; }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    /* Navegación semántica desktop estilo @kobra/tabs (píldora deslizante + pista en capas) */
+    .nav-links {
+      position: relative;
+      display: none;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+      margin: 0;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 860px) {
+      .nav-links {
+        display: inline-flex;
+      }
+    }
+
+    .nav-tab-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      z-index: 0;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-surface);
+      border: 1px solid rgba(37, 99, 235, 0.30);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, width, opacity;
+      transition: transform 0.34s var(--morph-spring), width 0.34s var(--morph-spring), opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    [data-theme="dark"] .nav-tab-indicator {
+      border-color: rgba(59, 130, 246, 0.42);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.40);
+    }
+
+    .nav-tab-indicator.is-ready {
+      opacity: 1;
+    }
+
+    .nav-links li:not(.nav-tab-indicator) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-links a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding-inline: 16px;
+      border-radius: var(--radius-pill);
+      font-size: var(--text-sm);
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible,
+    .nav-links a[aria-current="page"] {
+      color: var(--accent-soft-ink);
+    }
+
+    .nav-links a[aria-current="page"] {
+      color: var(--text-primary);
+    }
+
+    .mobile-nav-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: var(--space-3);
+      right: var(--space-3);
+      z-index: 110;
+      list-style: none;
+      padding: var(--space-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+    }
+
+    .mobile-nav-menu[hidden] {
+      display: none;
+    }
+
+    .mobile-nav-menu a {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding-inline: var(--space-4);
+      border-radius: var(--radius-control);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      transition: var(--btn-transition);
+    }
+
+    .mobile-nav-menu a:hover,
+    .mobile-nav-menu a:focus-visible {
+      background-color: var(--accent-soft);
+      color: var(--accent-soft-ink);
+    }
+
+    .mobile-nav-menu li:last-child a {
+      justify-content: center;
+      margin-top: var(--space-2);
+      background-color: #2563EB;
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.20);
+    }
+
+    .mobile-nav-menu li:last-child a:hover {
+      background-color: #1D4ED8;
+    }
+
+    .mobile-nav-menu a:active {
+      transform: translateY(1px);
+    }
+
+    @media (min-width: 860px) {
+      .mobile-menu-toggle,
+      .mobile-nav-menu {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       7. SEPARACIÓN VERTICAL ESTANDARIZADA (8pt RHYTHM: py-16 md:py-24 EXACTOS)
+       ========================================================================== */
+    .section {
+      padding-block: var(--space-8); /* Exact py-16 (64px) */
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding-block: var(--space-10); /* Exact md:py-24 (96px) */
+      }
+    }
+
+    .section-header {
+      margin-bottom: var(--space-5);
+    }
+
+    @media (min-width: 768px) {
+      .section-header {
+        margin-bottom: var(--space-6);
+      }
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      text-wrap: balance;
+      max-width: 48ch;
+    }
+
+    /* ==========================================================================
+       8. HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: calc(100svh - 68px);
+      display: flex;
+      align-items: center;
+      padding-top: var(--space-6);
+      padding-bottom: var(--space-8);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding-top: var(--space-8);
+        padding-bottom: var(--space-8);
+      }
+    }
+
+    .hero-aura {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      z-index: 0;
+      width: min(96vw, 1180px);
+      height: 660px;
+      transform: translate3d(-50%, -50%, 0);
+      background: radial-gradient(ellipse at top, var(--aura-color) 0%, transparent 70%);
+      filter: blur(72px);
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: aura-drift 16s ease-in-out infinite alternate;
+      transition: --aura-color 700ms ease;
+    }
+
+    @keyframes aura-drift {
+      0% {
+        transform: translate3d(-52%, -52%, 0) scale(1);
+        opacity: 0.85;
+      }
+      50% {
+        transform: translate3d(-47%, -48%, 0) scale(1.06);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(-51%, -54%, 0) scale(0.98);
+        opacity: 0.9;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-aura {
+        animation: none;
+        will-change: auto;
+      }
+    }
+
+    /* 2. Capa de Luz Spotlight (Ultra-Sutil) */
+    .hero-spotlight {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none; /* No interfiere con clics ni hover de texto */
+      opacity: 0;
+      transition: opacity 500ms ease;
+      background: radial-gradient(
+        480px circle at var(--mouse-x, 50%) var(--mouse-y, 30%),
+        rgba(37, 99, 235, 0.10) 0%,
+        rgba(37, 99, 235, 0.03) 45%,
+        transparent 75%
+      );
+    }
+
+    /* En pantallas móviles (<768px): Luz ambiental fija sutil, sin script */
+    @media (max-width: 767px) {
+      .hero-spotlight {
+        opacity: 1 !important;
+        background: radial-gradient(
+          300px circle at 50% 25%,
+          rgba(37, 99, 235, 0.08) 0%,
+          transparent 70%
+        );
+      }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1; /* El texto y botones siempre quedan POR ENCIMA de la luz */
+    }
+
+    .hero-status-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+      padding-bottom: var(--space-3);
+      margin-bottom: var(--space-5);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 640px) {
+      .hero-status-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .availability-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: 32px;
+      padding: 4px 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background-color: #2563EB;
+      box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+      animation: pulse-dot 2.4s ease-out infinite;
+    }
+
+    .pulse-dot.status-green {
+      background-color: #10B981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
+      animation: pulse-dot-green 2.4s ease-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      70% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+
+    @keyframes pulse-dot-green {
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .hero-status-specialty {
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4.2vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+      max-width: 22ch;
+      margin-bottom: var(--space-4);
+    }
+
+    /* From Uiverse.io by neerajbaniwal - https://uiverse.io/neerajbaniwal/hungry-mule-59
+       MIT License, Copyright (c) neerajbaniwal (Neeraj)
+       Adapted for ANTO Hero key text with Mineral/OLED Cobalt palette & responsive sweep */
+    .hero-rotator {
+      display: inline-grid;
+      align-items: baseline;
+      vertical-align: baseline;
+      overflow: hidden;
+      max-width: 100%;
+    }
+
+    .hero-rotator-item {
+      grid-area: 1 / 1;
+      display: inline-block;
+      white-space: nowrap;
+      line-height: inherit;
+      opacity: 0;
+      transform: translate3d(0, 110%, 0);
+      will-change: transform, opacity;
+      color: var(--accent-soft-ink);
+      background: linear-gradient(110deg, #1E3A8A 0%, #1E40AF 38%, #60A5FA 50%, #1E40AF 62%, #1E3A8A 100%);
+      background-size: 220% 100%;
+      background-position: 120% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: anto-text-shine 3.4s linear infinite;
+    }
+
+    [data-theme="dark"] .hero-rotator-item {
+      color: #60A5FA;
+      background: linear-gradient(110deg, #3B82F6 0%, #60A5FA 38%, #FFFFFF 50%, #60A5FA 62%, #3B82F6 100%);
+      background-size: 220% 100%;
+      background-position: 120% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes anto-text-shine {
+      0% {
+        background-position: 120% 0;
+      }
+      60% {
+        background-position: -120% 0;
+      }
+      100% {
+        background-position: -120% 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-rotator-item {
+        animation: none;
+        background-position: 0 0;
+      }
+    }
+
+    .hero-rotator-item.is-active {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .hero-title-tail {
+      display: block;
+      color: var(--text-primary);
+      font-weight: 700;
+      margin-top: 0.08em;
+    }
+
+    .hero-period {
+      color: var(--accent);
+    }
+
+    @media (max-width: 479px) {
+      .hero-title {
+        font-size: clamp(1.55rem, 6.2vw, 1.9rem);
+        line-height: 1.25;
+      }
+    }
+
+    .hero-lead {
+      max-width: 58ch;
+      color: var(--text-secondary);
+      font-size: clamp(1rem, 1.3vw, 1.125rem);
+      line-height: 1.65;
+      text-wrap: pretty;
+      margin-bottom: var(--space-6);
+    }
+
+    .hero-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+      align-items: center;
+      margin-bottom: var(--space-6);
+    }
+
+    @media (min-width: 1024px) {
+      .hero-top-grid {
+        grid-template-columns: minmax(0, 1.38fr) minmax(280px, 0.62fr);
+        gap: var(--space-5);
+      }
+    }
+
+    .hero-copy-col {
+      min-width: 0;
+    }
+
+    .hero-copy-col .hero-lead {
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       8B. LOGO CLUSTER (Estilo AffectUI · Herramientas del CV alrededor de ANTO)
+       ========================================================================== */
+    .logo-cluster {
+      position: relative;
+      width: min(100%, 332px);
+      height: 248px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @media (min-width: 1024px) {
+      .logo-cluster {
+        width: 344px;
+        height: 280px;
+        margin-inline: 0 0;
+        margin-left: auto;
+      }
+    }
+
+    .cluster-rings {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .cluster-center {
+      position: relative;
+      z-index: 3;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 26%, #FFFFFF 0%, #F1F4FA 78%);
+      border: 1.5px solid rgba(37, 99, 235, 0.34);
+      box-shadow:
+        0 14px 36px rgba(21, 21, 21, 0.12),
+        0 0 0 6px var(--accent-soft),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      will-change: transform, opacity;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    [data-theme="dark"] .cluster-center {
+      background: radial-gradient(circle at 32% 24%, #272B36 0%, #171920 76%);
+      border-color: rgba(59, 130, 246, 0.55);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.55),
+        0 0 34px rgba(37, 99, 235, 0.28),
+        0 0 0 5px rgba(37, 99, 235, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .cluster-center::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      border-top-color: var(--accent);
+      border-right-color: rgba(37, 99, 235, 0.35);
+      opacity: 0.9;
+      pointer-events: none;
+      animation: cluster-orbit-spin 16s linear infinite;
+    }
+
+    @keyframes cluster-orbit-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .cluster-center img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      filter: var(--logo-filter);
+      transition: filter 0.3s ease;
+    }
+
+    .cluster-node {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 2;
+      width: 48px;
+      height: 48px;
+      margin-top: -24px;
+      margin-left: -24px;
+      border-radius: 50%;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+      will-change: transform, opacity;
+    }
+
+    [data-theme="dark"] .cluster-node {
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+    }
+
+    .cluster-node svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    /* Posiciones orbitales equilibradas (6 herramientas clave del CV) */
+    .cluster-node--adobe   { --tx: -112px; --ty: -56px; }
+    .cluster-node--html    { --tx: 108px;  --ty: -62px; }
+    .cluster-node--css     { --tx: -124px; --ty: 34px;  }
+    .cluster-node--js      { --tx: 120px;  --ty: 32px;  }
+    .cluster-node--gemini  { --tx: -26px;  --ty: -104px; }
+    .cluster-node--claude  { --tx: 26px;   --ty: 102px; }
+
+    @media (max-width: 479px) {
+      .logo-cluster {
+        height: 220px;
+      }
+      .cluster-center {
+        width: 88px;
+        height: 88px;
+        padding: 13px;
+      }
+      .cluster-node {
+        width: 44px;
+        height: 44px;
+        margin-top: -22px;
+        margin-left: -22px;
+      }
+      .cluster-node svg {
+        width: 21px;
+        height: 21px;
+      }
+      .cluster-node--adobe   { --tx: -94px;  --ty: -46px; }
+      .cluster-node--html    { --tx: 92px;   --ty: -50px; }
+      .cluster-node--css     { --tx: -102px; --ty: 30px;  }
+      .cluster-node--js      { --tx: 100px;  --ty: 28px;  }
+      .cluster-node--gemini  { --tx: -20px;  --ty: -88px; }
+      .cluster-node--claude  { --tx: 20px;   --ty: 86px;  }
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+
+    @media (min-width: 640px) {
+      .hero-facts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-4);
+      }
+    }
+
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      padding: var(--space-4);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      border-color: #2563EB;
+      box-shadow: var(--card-hover-shadow);
+    }
+
+    .kpi-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-soft-ink);
+      background-color: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: #2563EB;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-1);
+    }
+
+    .kpi-label {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .kpi-context {
+      font-family: var(--font-body);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-4);
+    }
+
+    @media (min-width: 560px) {
+      .hero-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: var(--space-4);
+      }
+    }
+
+    .hero-btn-secondary,
+    .btn-hero-secondary {
+      min-height: 48px;
+      padding: 12px 24px;
+    }
+
+    .hero-action-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+    }
+
+    .cta-microcopy {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      padding-left: 2px;
+    }
+
+    /* ==========================================================================
+       9. SECCIÓN CASOS DE ESTUDIO
+       ========================================================================== */
+    .cases-list {
+      display: grid;
+      gap: var(--space-6);
+    }
+
+    .case-article {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+      transition: border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .case-article:hover,
+    .case-article:focus-within {
+      border-color: #2563EB;
+      box-shadow: var(--card-hover-shadow);
+    }
+
+    @media (min-width: 900px) {
+      .case-article {
+        grid-template-columns: 1.15fr 1fr;
+      }
+    }
+
+    .case-media {
+      background-color: var(--diagram-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      padding: var(--space-3);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 768px) {
+      .case-media {
+        padding: var(--space-4);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .case-media {
+        border-bottom: none;
+        border-right: 1px solid var(--border-subtle);
+        min-height: 100%;
+        padding: var(--space-4);
+      }
+    }
+
+    .case-media img {
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      display: block;
+      transition: transform 0.4s var(--ease-out);
+    }
+
+    .case-article:hover .case-media img {
+      transform: scale(1.025);
+    }
+
+    .case-content {
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-4);
+      background-color: var(--bg-surface);
+    }
+
+    @media (min-width: 768px) {
+      .case-content {
+        padding: var(--space-5);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .case-content {
+        padding: 36px 36px;
+      }
+    }
+
+    .case-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      margin-bottom: var(--space-3);
+    }
+
+    .tag {
+      font-size: var(--text-xs);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-surface-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      font-weight: 600;
+      font-family: var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .metric-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-soft);
+      color: var(--accent-soft-ink);
+      border: 1px solid rgba(37, 99, 235, 0.28);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .case-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 1.85vw, 1.45rem);
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-top: 0;
+      margin-bottom: var(--space-3);
+    }
+
+    .case-copy {
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      line-height: 1.68;
+      max-width: 52ch;
+      margin-top: 0;
+      margin-bottom: var(--space-3);
+    }
+
+    .case-metric-highlight {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background-color: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-3);
+    }
+
+    .case-metric-highlight strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .case-metric-icon {
+      color: #2563EB;
+      flex-shrink: 0;
+      font-weight: 700;
+      font-size: 0.875rem;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .case-action {
+      margin-top: auto;
+      padding-top: var(--space-2);
+      display: flex;
+    }
+
+    .footer-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .cta-guarantee-note {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      text-align: center;
+      padding-top: 2px;
+    }
+
+    /* Diagrama SVG interactivo del Caso 2 (mismo encuadre 16:9 que los covers 1 y 3) */
+    .svg-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       10. GALERÍA DE FOTOGRAFÍA INTERACTIVA (CARRUSEL MÓVIL + GRILLA ASIMÉTRICA + LIGHTBOX)
+       ========================================================================== */
+    .archive-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .gallery-filter-status {
+      color: var(--accent-soft-ink);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* CARRUSEL TÁCTIL HORIZONTAL EN MÓVIL (<768px) CON CSS SCROLL SNAP */
+    @media (max-width: 767px) {
+      .editorial-gallery {
+        display: flex;
+        gap: var(--space-3);
+        margin-inline: calc(var(--space-3) * -1);
+        padding-inline: var(--space-3);
+        padding-bottom: var(--space-3);
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .editorial-gallery::-webkit-scrollbar {
+        display: none;
+      }
+
+      .gallery-item {
+        flex: 0 0 85%;
+        max-width: 85%;
+        min-width: 85%;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
+        height: min(75vw, 420px);
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+      }
+
+      .gallery-pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: var(--space-2);
+        min-height: 44px;
+        margin-top: var(--space-2);
+      }
+    }
+
+    /* GRILLA EDITORIAL ASIMÉTRICA EN ESCRITORIO (≥768px) */
+    @media (min-width: 768px) {
+      .editorial-gallery {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: var(--space-4);
+        overflow: visible;
+        scroll-snap-type: none;
+        align-items: stretch;
+      }
+
+      .gallery-item {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .gallery-item:hover,
+      .gallery-item:focus-within {
+        border-color: #2563EB;
+        box-shadow: 0 8px 24px rgba(37, 99, 235, 0.20);
+      }
+
+      /* Disposición asimétrica editorial por defecto (Todas / sin filtro activo) */
+      .editorial-gallery[data-filter="all"],
+      .editorial-gallery:not([data-filter]) {
+        grid-template-rows: repeat(3, minmax(220px, auto));
+      }
+
+      .editorial-gallery[data-filter="all"] .gallery-item[data-slot="feature"],
+      .editorial-gallery:not([data-filter]) .gallery-item[data-slot="feature"] {
+        grid-column: 1 / span 8;
+        grid-row: 1 / span 2;
+        height: 100%;
+      }
+
+      .editorial-gallery[data-filter="all"] .gallery-item[data-slot="side-1"],
+      .editorial-gallery:not([data-filter]) .gallery-item[data-slot="side-1"] {
+        grid-column: 9 / span 4;
+        grid-row: 1;
+        height: 100%;
+      }
+
+      .editorial-gallery[data-filter="all"] .gallery-item[data-slot="side-2"],
+      .editorial-gallery:not([data-filter]) .gallery-item[data-slot="side-2"] {
+        grid-column: 9 / span 4;
+        grid-row: 2;
+        height: 100%;
+      }
+
+      .editorial-gallery[data-filter="all"] .gallery-item[data-slot="row-1"],
+      .editorial-gallery:not([data-filter]) .gallery-item[data-slot="row-1"] {
+        grid-column: 1 / span 4;
+        grid-row: 3;
+        height: 250px;
+      }
+
+      .editorial-gallery[data-filter="all"] .gallery-item[data-slot="row-2"],
+      .editorial-gallery:not([data-filter]) .gallery-item[data-slot="row-2"] {
+        grid-column: 5 / span 4;
+        grid-row: 3;
+        height: 250px;
+      }
+
+      .editorial-gallery[data-filter="all"] .gallery-item[data-slot="row-3"],
+      .editorial-gallery:not([data-filter]) .gallery-item[data-slot="row-3"] {
+        grid-column: 9 / span 4;
+        grid-row: 3;
+        height: 250px;
+      }
+
+      /* Disposición equilibrada de 2 columnas cuando se filtra por categoría */
+      .editorial-gallery[data-filter]:not([data-filter="all"]) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-4);
+      }
+
+      .editorial-gallery[data-filter]:not([data-filter="all"]) .gallery-item:not(.is-hidden) {
+        grid-column: auto !important;
+        grid-row: auto !important;
+        height: 380px;
+      }
+
+      .gallery-pagination {
+        display: none;
+      }
+    }
+
+    .gallery-item.is-hidden {
+      display: none !important;
+    }
+
+    .gallery-open {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+      text-align: left;
+      overflow: hidden;
+      border-radius: inherit;
+    }
+
+    .gallery-open img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s var(--ease-out);
+    }
+
+    .gallery-open:hover img,
+    .gallery-open:focus-visible img {
+      transform: scale(1.04);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: var(--space-4);
+      color: #FFFFFF;
+      background: linear-gradient(180deg, transparent 30%, rgba(21, 21, 21, 0.5) 65%, rgba(21, 21, 21, 0.95) 100%);
+      opacity: 1;
+      transition: opacity 0.25s ease;
+    }
+
+    @media (min-width: 768px) {
+      .gallery-overlay {
+        opacity: 0;
+      }
+
+      .gallery-open:hover .gallery-overlay,
+      .gallery-open:focus-visible .gallery-overlay {
+        opacity: 1;
+      }
+    }
+
+    .gallery-overlay strong {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .gallery-overlay span {
+      margin-top: var(--space-1);
+      color: #E0E0E0;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      line-height: 1.4;
+    }
+
+    .gallery-more {
+      margin-top: var(--space-4);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+    }
+
+    /* VISOR LIGHTBOX (<dialog>) */
+    .gallery-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: var(--space-4);
+      border: none;
+      background: rgba(21, 21, 21, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: none;
+      place-items: center;
+      color: #FFFFFF;
+    }
+
+    .gallery-lightbox[open] {
+      display: grid;
+    }
+
+    .gallery-lightbox::backdrop {
+      background: rgba(21, 21, 21, 0.94);
+    }
+
+    .lightbox-shell {
+      position: relative;
+      width: min(1080px, 100%);
+      max-height: calc(100vh - 32px);
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .lightbox-image-wrap {
+      min-height: 0;
+      max-height: calc(100vh - 160px);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid #333333;
+      border-radius: var(--radius-md);
+      background: #111111;
+    }
+
+    .lightbox-image-wrap img {
+      width: 100%;
+      max-height: calc(100vh - 160px);
+      object-fit: contain;
+    }
+
+    .lightbox-meta {
+      min-height: 48px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2) var(--space-4);
+      padding: var(--space-3) var(--space-4);
+      border: 1px solid #333333;
+      border-radius: var(--radius-control);
+      background: #1A1A1A;
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+    }
+
+    /* ==========================================================================
+       11. SECCIÓN FORMACIÓN & CREDENCIALES (PADDINGS INTERNOS P-6 = 24PX EXACTOS)
+       ========================================================================== */
+    .education-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .education-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: var(--space-5);
+      }
+    }
+
+    .education-content {
+      display: grid;
+      gap: var(--space-4);
+      min-width: 0;
+    }
+
+    .degree-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-4); /* p-6 exactos (24px) */
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    @media (min-width: 640px) {
+      .degree-card {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--space-4);
+      }
+    }
+
+    .degree-info {
+      min-width: 0;
+    }
+
+    .degree-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-soft);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      color: var(--accent-soft-ink);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      align-self: flex-start;
+      line-height: 1.2;
+    }
+
+    @media (min-width: 640px) {
+      .degree-status-badge {
+        align-self: center;
+      }
+    }
+
+    [data-theme="dark"] .degree-status-badge {
+      background-color: rgba(37, 99, 235, 0.15);
+      border-color: rgba(37, 99, 235, 0.35);
+      color: #93C5FD;
+    }
+
+    [data-theme="mineral"] .degree-status-badge {
+      background-color: #DBEAFE;
+      border-color: #BFDBFE;
+      color: #1E40AF;
+    }
+
+    .degree-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #2563EB;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+
+    .degree-title {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-bottom: var(--space-1);
+    }
+
+    .degree-sub {
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+    }
+
+    .accordion-stack {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    details.cred-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    details.cred-item[open] {
+      border-color: #2563EB;
+    }
+
+    details.cred-item summary {
+      list-style: none;
+      min-height: 56px;
+      padding: var(--space-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: var(--text-base);
+      line-height: 1.35;
+      user-select: none;
+    }
+
+    details.cred-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .acc-plus {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--accent-soft);
+      color: var(--accent-soft-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    details[open] .acc-plus {
+      transform: rotate(45deg);
+    }
+
+    .cred-body {
+      padding: 0 var(--space-4) var(--space-4) var(--space-4);
+    }
+
+    .cred-list {
+      list-style: none;
+      display: grid;
+      gap: var(--space-3);
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .cred-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-1) var(--space-3);
+      font-size: var(--text-sm);
+      line-height: 1.5;
+    }
+
+    @media (min-width: 640px) {
+      .cred-list li {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: baseline;
+      }
+    }
+
+    .cred-list strong {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .verify-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 44px;
+      min-width: 44px;
+      padding-inline: 8px;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--accent-soft-ink);
+      text-decoration: none;
+      gap: 8px;
+      font-family: var(--font-display);
+      cursor: pointer;
+      transition: var(--btn-transition);
+    }
+
+    .verify-link:hover {
+      color: var(--accent);
+    }
+
+    .verify-link:active {
+      transform: translateY(1px);
+    }
+
+    .cred-org {
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      align-self: center;
+    }
+
+    /* Showcase de Certificado y Credencial Verificada */
+    .certificate-showcase {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    @media (min-width: 768px) {
+      .certificate-showcase {
+        padding: var(--space-5);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .certificate-showcase {
+        position: sticky;
+        top: 96px;
+      }
+    }
+
+    .certificate-showcase:hover {
+      border-color: #2563EB;
+      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.10);
+    }
+
+    .certificate-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cert-header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      color: var(--accent-soft-ink);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .cert-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #10B981;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+
+    .cert-header-meta {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+    }
+
+    .certificate-card {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-control);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cert-card-inner {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .cert-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .cert-brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .cert-logo-icon {
+      width: 28px;
+      height: 28px;
+      color: #2563EB;
+      flex-shrink: 0;
+    }
+
+    .cert-issuer {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+    }
+
+    .cert-name {
+      font-family: var(--font-display);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .cert-verified-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background-color: var(--verified-bg);
+      border: 1px solid var(--verified-border);
+      color: var(--verified-ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cert-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      padding-block: var(--space-2);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cert-course-title {
+      font-family: var(--font-display);
+      font-size: var(--text-base);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    .cert-recipient {
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+    }
+
+    .cert-recipient strong {
+      color: var(--text-primary);
+    }
+
+    .cert-description {
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .cert-footer-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    @media (min-width: 520px) {
+      .cert-footer-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .cert-id-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cert-id-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .cert-id-code {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--accent-soft-ink);
+      background: var(--bg-surface);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      width: fit-content;
+    }
+
+    .btn-cert-verify {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 16px;
+      border-radius: var(--radius-control);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--btn-transition);
+      white-space: nowrap;
+    }
+
+    .btn-cert-verify:hover {
+      border-color: #2563EB;
+      color: var(--accent-soft-ink);
+      background-color: var(--bg-surface-elevated);
+    }
+
+    .btn-cert-verify:active {
+      transform: translateY(1px);
+    }
+
+    .cert-bottom-info {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      padding-top: var(--space-1);
+    }
+
+    /* ==========================================================================
+       12. SECCIÓN CIERRE & CONTACTO
+       ========================================================================== */
+    .closing-card {
+      width: 100%;
+      padding: var(--space-5);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-surface);
+    }
+
+    @media (min-width: 768px) {
+      .closing-card {
+        padding: var(--space-6);
+      }
+    }
+
+    .closing-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+      align-items: center;
+    }
+
+    .closing-message {
+      min-width: 0;
+    }
+
+    .action-stack {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+
+    @media (min-width: 900px) {
+      .closing-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+
+      .closing-message {
+        grid-column: span 7;
+      }
+
+      .action-stack {
+        grid-column: span 5;
+      }
+    }
+
+    .footer-logo {
+      display: block;
+      width: auto;
+      height: 38px;
+      margin-bottom: var(--space-4);
+      object-fit: contain;
+      filter: var(--logo-filter);
+      transition: filter 0.3s ease;
+    }
+
+    .closing-headline {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+      margin-bottom: var(--space-3);
+    }
+
+    .closing-lead {
+      max-width: 40rem;
+      color: var(--text-secondary);
+      font-size: var(--text-base);
+      line-height: 1.6;
+      margin-bottom: var(--space-4);
+    }
+
+    /* ==========================================================================
+       12B. SISTEMA DE NOTIFICACIONES TOAST (Estilo @kobra/toast · GPU 60fps)
+       Apilable (máx. 3) · Barra de progreso · Pausa en hover · Swipe-to-dismiss
+       ========================================================================== */
+    .anto-toaster {
+      position: fixed;
+      z-index: 250;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      width: min(calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), 380px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    @media (min-width: 768px) {
+      .anto-toaster {
+        left: calc(var(--space-4) + env(safe-area-inset-left, 0px));
+        bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+        transform: none;
+        width: 360px;
+      }
+    }
+
+    .anto-toast {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 12px 14px 14px;
+      border-radius: 14px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.28);
+      color: var(--text-primary);
+      overflow: hidden;
+      pointer-events: auto;
+      touch-action: pan-y;
+      opacity: 0;
+      transform: translate3d(0, 14px, 0) scale(0.96);
+      transition: transform 0.3s var(--morph-spring), opacity 0.22s ease, border-color 0.2s ease;
+      will-change: transform, opacity;
+    }
+
+    .anto-toast.is-open {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .anto-toast.is-closing {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0) scale(0.96);
+    }
+
+    .anto-toast:hover {
+      border-color: var(--border-strong);
+    }
+
+    .anto-toast-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      background-color: var(--accent-soft);
+      color: var(--accent-soft-ink);
+    }
+
+    .anto-toast[data-variant="success"] .anto-toast-icon {
+      background-color: var(--verified-bg);
+      color: var(--verified-ink);
+    }
+
+    .anto-toast-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .anto-toast-title {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .anto-toast-desc {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      line-height: 1.45;
+      color: var(--text-secondary);
+      overflow-wrap: anywhere;
+    }
+
+    .anto-toast-close {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      min-height: 32px;
+      margin: -2px -2px 0 0;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .anto-toast-close:hover {
+      background-color: var(--bg-surface-elevated);
+      color: var(--text-primary);
+    }
+
+    .anto-toast-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background-color: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(1);
+      animation: anto-toast-timer var(--toast-duration, 3500ms) linear forwards;
+    }
+
+    .anto-toast[data-variant="success"] .anto-toast-progress {
+      background-color: var(--verified-ink);
+    }
+
+    .anto-toast:hover .anto-toast-progress,
+    .anto-toast:focus-within .anto-toast-progress {
+      animation-play-state: paused;
+    }
+
+    @keyframes anto-toast-timer {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    .cta-cv-group {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+
+    .verify-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    .closing-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-5);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.04em;
+    }
+
+    .terminal-back {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      min-width: 44px;
+      padding-inline: 8px;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--btn-transition);
+    }
+
+    .terminal-back:hover {
+      color: var(--accent-soft-ink);
+    }
+
+    .terminal-back:active {
+      transform: translateY(1px);
+    }
+
+    /* ==========================================================================
+       13. ACCESIBILIDAD PREFERS-REDUCED-MOTION
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .pulse-dot {
+        animation: none !important;
+      }
+    }
+
+    /* Cursor Editorial ANTO (Solo escritorio con mouse, conserva el puntero nativo) */
+    @media (hover: hover) and (pointer: fine) {
+      .anto-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 99999;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 9999px;
+        border: 1px solid var(--cursor-ring);
+        background-color: transparent;
+        opacity: 0;
+        pointer-events: none;
+        will-change: transform, opacity;
+        transition:
+          opacity 0.2s ease,
+          width 0.22s var(--ease-out),
+          height 0.22s var(--ease-out),
+          border-color 0.2s ease,
+          background-color 0.2s ease;
+      }
+
+      .anto-cursor-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #FFFFFF;
+        line-height: 1;
+        opacity: 0;
+        transform: scale(0.85);
+        transition: opacity 0.16s ease, transform 0.2s var(--ease-out);
+        user-select: none;
+      }
+
+      .anto-cursor.is-visible {
+        opacity: 1;
+      }
+
+      .anto-cursor.is-hovering {
+        width: 38px;
+        height: 38px;
+        border-color: #2563EB;
+        background-color: rgba(37, 99, 235, 0.12);
+      }
+
+      .anto-cursor.is-gallery {
+        width: 56px;
+        height: 28px;
+        border-color: rgba(37, 99, 235, 0.8);
+        background-color: rgba(21, 21, 21, 0.78);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+
+      .anto-cursor.is-gallery .anto-cursor-label {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .anto-cursor {
+          display: none !important;
+        }
+      }
+    }
+    /* ==========================================================================
+       15. BLINDAJE RESPONSIVE INTEGRAL (320px → Desktop amplio)
+       Safe areas · Cero overflow lateral · Fitts 44/48px · dvh seguro
+       ========================================================================== */
+    html,
+    body {
+      overflow-x: clip;
+    }
+
+    a, button, summary, label, .gallery-open {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    img, svg, video {
+      height: auto;
+    }
+
+    .hero-title, .case-heading, .section-title, .closing-headline,
+    .degree-title, .cred-list strong, .cert-course-title {
+      overflow-wrap: break-word;
+    }
+
+    /* Elementos fijos con zonas seguras (notch, barra home) */
+    .theme-float {
+      right: calc(var(--space-4) + env(safe-area-inset-right, 0px));
+      bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+    }
+
+    .gallery-lightbox {
+      height: 100dvh;
+      padding:
+        calc(var(--space-3) + env(safe-area-inset-top, 0px))
+        calc(var(--space-3) + env(safe-area-inset-right, 0px))
+        calc(var(--space-3) + env(safe-area-inset-bottom, 0px))
+        calc(var(--space-3) + env(safe-area-inset-left, 0px));
+      overscroll-behavior: contain;
+    }
+
+    .lightbox-shell {
+      max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    }
+
+    .lightbox-image-wrap,
+    .lightbox-image-wrap img {
+      max-height: calc(100dvh - 190px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    }
+
+    .lightbox-mobile-controls {
+      display: none;
+    }
+
+    @media (max-width: 639px) {
+      .lightbox-shell {
+        padding-top: 52px;
+      }
+
+      .lightbox-image-wrap,
+      .lightbox-image-wrap img {
+        max-height: calc(100dvh - 250px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      }
+
+      .lightbox-meta {
+        padding: 12px 16px;
+      }
+
+      .lightbox-mobile-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+      }
+
+      .lightbox-mobile-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border: 1px solid #404040;
+        border-radius: 50%;
+        background: rgba(21, 21, 21, 0.92);
+        color: #FFFFFF;
+        transition: var(--btn-transition);
+      }
+
+      .lightbox-mobile-btn:active {
+        border-color: #2563EB;
+        background-color: #2563EB;
+      }
+
+      .lightbox-counter {
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        letter-spacing: 0.1em;
+        color: #D4D4D4;
+        font-variant-numeric: tabular-nums;
+      }
+    }
+
+    /* Landscape móvil: visor compacto para que todo quepa */
+    @media (max-height: 520px) and (orientation: landscape) {
+      .lightbox-shell {
+        padding-top: 0;
+        gap: var(--space-2);
+      }
+
+      .lightbox-image-wrap,
+      .lightbox-image-wrap img {
+        max-height: calc(100dvh - 130px);
+      }
+
+      .lightbox-close {
+        top: 0;
+        right: 0;
+      }
+
+      .mobile-nav-menu {
+        max-height: calc(100dvh - 88px);
+      }
+    }
+
+    /* Header: menú móvil con scroll interno seguro */
+    .mobile-nav-menu {
+      max-height: calc(100dvh - 92px - env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    @media (max-width: 379px) {
+      .header-inner {
+        gap: var(--space-2);
+      }
+
+      .nav-actions {
+        gap: var(--space-2);
+      }
+
+      .brand-wordmark-img {
+        height: 18px;
+      }
+
+      .header-cta {
+        padding: 12px 14px;
+        min-height: 44px;
+      }
+    }
+
+    /* Hero móvil: titular fluido sin desbordes */
+    .hero-title {
+      font-size: clamp(1.75rem, 4.5vw, 3.25rem);
+    }
+
+    @media (max-width: 639px) {
+      .hero {
+        min-height: auto;
+        padding-top: var(--space-5);
+        padding-bottom: var(--space-6);
+      }
+
+      .hero-status-bar {
+        gap: 8px;
+        padding-bottom: 12px;
+        margin-bottom: var(--space-4);
+      }
+
+      .hero-title {
+        line-height: 1.24;
+        max-width: 100%;
+        margin-bottom: 14px;
+      }
+
+      .hero-lead {
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        margin-bottom: 0;
+      }
+
+      .hero-top-grid {
+        gap: var(--space-4);
+        margin-bottom: var(--space-5);
+      }
+
+      .hero-facts {
+        gap: 12px;
+        margin-bottom: var(--space-5);
+      }
+    }
+
+    @media (max-width: 479px) {
+      .kpi-card {
+        padding: 16px 18px;
+        gap: 6px;
+      }
+
+      .logo-cluster {
+        height: 204px;
+      }
+
+      .availability-badge {
+        max-width: 100%;
+        align-items: flex-start;
+        padding: 8px 12px;
+        border-radius: var(--radius-control);
+        line-height: 1.45;
+        letter-spacing: 0.06em;
+      }
+
+      .availability-badge .pulse-dot {
+        margin-top: 5px;
+      }
+    }
+
+    @media (max-width: 559px) {
+      .hero-action-group {
+        align-items: stretch;
+        width: 100%;
+      }
+
+      .hero-btn-primary,
+      .hero-btn-secondary {
+        width: 100%;
+        min-height: 48px;
+      }
+
+      .cta-microcopy {
+        text-align: center;
+        padding-left: 0;
+      }
+    }
+
+    /* Casos de estudio: media 16:9 limpia sin huecos */
+    @media (max-width: 899px) {
+      .case-media {
+        min-height: 0;
+        padding: var(--space-3);
+      }
+    }
+
+    @media (max-width: 479px) {
+      .case-media {
+        padding: var(--space-2);
+      }
+
+      .case-content {
+        padding: var(--space-4) var(--space-3);
+      }
+
+      .tag,
+      .metric-badge {
+        white-space: normal;
+        line-height: 1.4;
+        border-radius: var(--radius-control);
+      }
+
+      .case-action .btn-case-cta,
+      .gallery-more .btn-secondary {
+        width: 100%;
+      }
+
+      .case-metric-highlight {
+        padding: 12px;
+      }
+    }
+
+    /* Galería móvil: carrusel contenido sin desborde de página */
+    @media (max-width: 767px) {
+      .editorial-gallery {
+        scroll-padding-inline: var(--space-3);
+      }
+
+      .filter-row {
+        gap: var(--space-2);
+      }
+
+      .filter-pill {
+        padding: 10px 14px;
+      }
+
+      .archive-toolbar {
+        gap: var(--space-2) var(--space-3);
+      }
+    }
+
+    /* Formación: badges y certificados sin choques */
+    @media (max-width: 479px) {
+      .degree-card,
+      .certificate-showcase {
+        padding: var(--space-3);
+      }
+
+      .degree-status-badge {
+        white-space: normal;
+        border-radius: var(--radius-control);
+        line-height: 1.4;
+      }
+
+      details.cred-item summary {
+        padding: var(--space-3);
+      }
+
+      .cred-body {
+        padding: 0 var(--space-3) var(--space-3);
+      }
+
+      .certificate-card {
+        padding: var(--space-3);
+      }
+
+      .cert-top-row {
+        flex-wrap: wrap;
+      }
+
+      .btn-cert-verify {
+        width: 100%;
+        white-space: normal;
+        text-align: center;
+      }
+
+      .cert-id-code {
+        overflow-wrap: anywhere;
+      }
+    }
+
+    /* Footer / Contacto: CTAs con aire y switch flotante sin tapar nada */
+    @media (max-width: 767px) {
+      footer#contacto {
+        padding-bottom: calc(var(--space-8) + 72px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    @media (max-width: 479px) {
+      .closing-card {
+        padding: var(--space-4) var(--space-3);
+      }
+
+      .cta-cv-group {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cta-whatsapp {
+        width: 100%;
+        white-space: normal;
+        text-align: center;
+      }
+
+      .cta-copy {
+        padding: 12px 16px;
+        gap: 10px;
+      }
+
+      .cta-copy > span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        text-align: left;
+      }
+
+      .closing-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#metodo" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- 1. NAV BAR (HEADER): STICKY CON BACKDROP-BLUR, 44PX Y MICRO-ACENTO COBALTO -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#metodo" class="brand-mark" aria-label="ANTO — Antonio Toxqui, Inicio">
+        <img src="Apoyowhite2.png" alt="ANTO" class="brand-wordmark-img" width="324" height="73" decoding="async">
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-sub">Antonio Toxqui</span>
+      </a>
+
+      <div class="nav-actions">
+        <nav aria-label="Navegación principal">
+          <ul class="nav-links" id="desktopNavLinks">
+            <li><a href="#metodo">Método</a></li>
+            <li><a href="#proyectos">Casos</a></li>
+            <li><a href="#archivo">Fotografía</a></li>
+            <li><a href="#formacion">Formación</a></li>
+          </ul>
+
+          <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileNavMenu" aria-label="Abrir menú de navegación">
+            <svg class="icon icon-md morph-menu" viewBox="0 0 24 24" aria-hidden="true">
+              <line class="bar-top" x1="4" y1="6" x2="20" y2="6"></line>
+              <line class="bar-mid" x1="4" y1="12" x2="20" y2="12"></line>
+              <line class="bar-bot" x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+          </button>
+
+          <ul class="mobile-nav-menu" id="mobileNavMenu" hidden>
+            <li><a href="#metodo">Método y enfoque</a></li>
+            <li><a href="#proyectos">Casos de estudio</a></li>
+            <li><a href="#archivo">Galería fotográfica</a></li>
+            <li><a href="#formacion">Formación y certificados</a></li>
+            <li><a href="#contacto">Contacto y vacantes</a></li>
+          </ul>
+        </nav>
+
+        <a href="#contacto" class="header-cta">Hablemos</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio" tabindex="-1">
+    <!-- HERO SECTION: FOCO NARRATIVO Y RESULTADOS -->
+    <section id="metodo" class="hero" tabindex="-1">
+      <div class="hero-aura" aria-hidden="true"></div>
+      <div class="hero-spotlight" id="heroSpotlight" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-status-bar">
+          <span class="availability-badge anto-badge anto-badge--outline" role="status">
+            <span class="pulse-dot status-green anto-badge-dot anto-badge-dot--live" aria-hidden="true"></span>
+            <span>DISPONIBLE PARA VACANTES &amp; PROYECTOS · PUEBLA / REMOTO</span>
+          </span>
+          <span class="hero-status-specialty">Estandarización &amp; UX/UI Jr.</span>
+        </div>
+
+        <div class="hero-top-grid">
+          <div class="hero-copy-col">
+            <h1 class="hero-title">
+              Diseño
+              <span class="hero-rotator" id="heroRotator" aria-hidden="true">
+                <span class="hero-rotator-item is-active">interfaces intuitivas</span>
+                <span class="hero-rotator-item">identidades de marca</span>
+                <span class="hero-rotator-item">prototipos UX/UI</span>
+              </span>
+              <span class="sr-only">interfaces intuitivas, identidades de marca y prototipos UX/UI</span>
+              <span class="hero-title-tail">que reducen la fricción y lanzan productos<span class="hero-period">.</span></span>
+            </h1>
+
+            <p class="hero-lead">
+              Diseñador Multimedia &amp; UI/UX Jr. Ayudo a startups y equipos a transformar modelos de negocio en experiencias web responsivas en Figma, HTML5 y CSS3.
+            </p>
+          </div>
+
+          <!-- Logo Cluster (estilo AffectUI): marca ANTO al centro + herramientas del CV -->
+          <div class="logo-cluster" id="heroLogoCluster" role="img" aria-label="Ecosistema de herramientas ANTO: Adobe, HTML5, CSS3, JavaScript, Google Gemini y Claude">
+            <svg class="cluster-rings" viewBox="0 0 344 280" fill="none" aria-hidden="true">
+              <circle cx="172" cy="140" r="88" stroke="var(--border-subtle)" stroke-width="1" stroke-dasharray="4 6" opacity="0.85"/>
+              <circle cx="172" cy="140" r="126" stroke="var(--border-subtle)" stroke-width="1" stroke-dasharray="3 7" opacity="0.55"/>
+            </svg>
+
+            <div class="cluster-center" aria-hidden="true">
+              <img src="Principal.png" alt="" width="349" height="213" decoding="async">
+            </div>
+
+            <!-- Adobe -->
+            <div class="cluster-node cluster-node--adobe" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M14.6 3H21v18l-6.4-18zM9.4 3H3v18L9.4 3zM12 9.6L16.1 21h-2.8l-1.2-3.4H9.4L12 9.6z" fill="#EB1000"/>
+              </svg>
+            </div>
+
+            <!-- HTML5 -->
+            <div class="cluster-node cluster-node--html" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 3l1.45 16.2L12 21l6.55-1.8L20 3H4z" fill="#E34F26"/>
+                <path d="M12 4.6v14.8l5.3-1.46L18.5 4.6H12z" fill="#EF652A"/>
+                <path d="M12 10.6H8.9l-.22-2.4H12V6H6.5l.62 6.8H12v-2.2zm0 5.65l-2.4-.65-.16-1.7H7.2l.3 3.4 4.5 1.25v-2.3z" fill="#EBEBEB"/>
+                <path d="M12 10.6v2.2h2.8l-.26 2.8-2.54.65v2.3l4.5-1.25.6-6.7H12zm0-4.6v2.2h5.28l.2-2.2H12z" fill="#FFFFFF"/>
+              </svg>
+            </div>
+
+            <!-- CSS3 -->
+            <div class="cluster-node cluster-node--css" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 3l1.45 16.2L12 21l6.55-1.8L20 3H4z" fill="#2563EB"/>
+                <path d="M12 4.6v14.8l5.3-1.46L18.5 4.6H12z" fill="#3B82F6"/>
+                <path d="M12 10.6H7.2l.2 2.2H12v-2.2zm0-4.6H6.8l.2 2.2H12V6zm0 10.25l-2.4-.65-.15-1.7H7.25l.3 3.4 4.45 1.25v-2.3z" fill="#EBEBEB"/>
+                <path d="M12 10.6v2.2h2.7l-.25 2.8-2.45.65v2.3l4.45-1.25.55-6.7H12zm0-4.6v2.2h5.2l.2-2.2H12z" fill="#FFFFFF"/>
+              </svg>
+            </div>
+
+            <!-- JavaScript -->
+            <div class="cluster-node cluster-node--js" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="18" height="18" rx="3" fill="#F7DF1E"/>
+                <path d="M11.6 15.8c0 1.6-.95 2.4-2.45 2.4-1.1 0-1.9-.55-2.3-1.35l1.35-.8c.24.42.5.75 1 .75.5 0 .82-.2.82-1V10.6h1.58v5.2zm4.85 2.4c-1.45 0-2.4-.7-2.85-1.6l1.35-.78c.35.58.8 1 1.6 1 .68 0 1.1-.34 1.1-.8 0-.56-.44-.76-1.2-1.1l-.4-.18c-1.2-.5-2-1.15-2-2.5 0-1.24.95-2.2 2.42-2.2 1.05 0 1.8.36 2.35 1.32l-1.28.82c-.28-.5-.58-.7-1.07-.7-.48 0-.8.3-.8.7 0 .5.3.7 1.04 1l.42.18c1.4.6 2.2 1.2 2.2 2.58 0 1.48-1.15 2.26-2.88 2.26z" fill="#151515"/>
+              </svg>
+            </div>
+
+            <!-- Google Gemini -->
+            <div class="cluster-node cluster-node--gemini" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <defs>
+                  <linearGradient id="geminiGrad" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#4285F4"/>
+                    <stop offset="55%" stop-color="#2563EB"/>
+                    <stop offset="100%" stop-color="#9B72CB"/>
+                  </linearGradient>
+                </defs>
+                <path d="M12 2.5C12.7 7.8 16.2 11.3 21.5 12C16.2 12.7 12.7 16.2 12 21.5C11.3 16.2 7.8 12.7 2.5 12C7.8 11.3 11.3 7.8 12 2.5Z" fill="url(#geminiGrad)"/>
+              </svg>
+            </div>
+
+            <!-- Claude -->
+            <div class="cluster-node cluster-node--claude" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <g stroke="#D97757" stroke-width="2.1" stroke-linecap="round">
+                  <line x1="12" y1="3.2" x2="12" y2="9.2"/>
+                  <line x1="12" y1="14.8" x2="12" y2="20.8"/>
+                  <line x1="3.2" y1="12" x2="9.2" y2="12"/>
+                  <line x1="14.8" y1="12" x2="20.8" y2="12"/>
+                  <line x1="5.8" y1="5.8" x2="10" y2="10"/>
+                  <line x1="14" y1="14" x2="18.2" y2="18.2"/>
+                  <line x1="18.2" y1="5.8" x2="14" y2="10"/>
+                  <line x1="10" y1="14" x2="5.8" y2="18.2"/>
+                </g>
+                <circle cx="12" cy="12" r="2.2" fill="#D97757"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-facts" role="group" aria-label="Métricas destacadas">
+          <div class="kpi-card">
+            <span class="kpi-badge anto-badge anto-badge--accent">EFICIENCIA</span>
+            <div class="kpi-value">-30%</div>
+            <div class="kpi-label">Rondas de corrección</div>
+            <p class="kpi-context">5 marcas estandarizadas en la Incubadora UVM</p>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-badge anto-badge anto-badge--accent">USABILIDAD</span>
+            <div class="kpi-value">-25%</div>
+            <div class="kpi-label">Pasos en el flujo UX</div>
+            <p class="kpi-context">Prototipos interactivos testeados en Figma</p>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-badge anto-badge anto-badge--accent">PRODUCCIÓN</span>
+            <div class="kpi-value">+150</div>
+            <div class="kpi-label">Activos comerciales</div>
+            <p class="kpi-context">Fotografías de producto y campaña</p>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <div class="hero-action-group">
+            <a href="#proyectos" class="btn-hero-primary hero-btn-primary" aria-describedby="cta-primary-hint">
+              <span>Ver Casos de Estudio</span>
+              <svg class="icon icon-sm morph-arrow-down" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14"></path>
+                <path class="arrow-head" d="M19 12l-7 7-7-7"></path>
+              </svg>
+            </a>
+            <span id="cta-primary-hint" class="cta-microcopy">(3 proyectos con métricas reales)</span>
+          </div>
+
+          <div class="hero-action-group">
+            <a href="https://wa.me/522212120621?text=Hola%20Antonio%2C%20revis%C3%A9%20tu%20portafolio%20ANTO%20y%20me%20gustar%C3%ADa%20conversar." target="_blank" rel="noopener noreferrer" class="btn-hero-secondary hero-btn-secondary" aria-label="Platicar por WhatsApp (abre en una pestaña nueva)" aria-describedby="cta-secondary-hint">
+              <span>Platicar por WhatsApp</span>
+              <svg class="icon icon-sm icon-accent morph-message" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                <circle class="msg-dot msg-dot-1" cx="8.5" cy="12" r="0.8" fill="currentColor"></circle>
+                <circle class="msg-dot msg-dot-2" cx="12" cy="12" r="0.8" fill="currentColor"></circle>
+                <circle class="msg-dot msg-dot-3" cx="15.5" cy="12" r="0.8" fill="currentColor"></circle>
+              </svg>
+            </a>
+            <span id="cta-secondary-hint" class="cta-microcopy">(Respuesta habitual en &lt; 2 hrs)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / CASOS DE ESTUDIO -->
+    <section id="proyectos" class="section" tabindex="-1">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">Tres proyectos con resultados en marca, UX/UI y fotografía.</h2>
+        </header>
+
+        <div class="cases-list">
+          <!-- CASO 1 -->
+          <article class="case-article" data-project="0">
+            <div class="case-media">
+              <img
+                src="assets/uvm_identidades_cover.png"
+                alt="Portada de identidades visuales UVM: cinco emprendimientos con sus sistemas de marca y aplicaciones"
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+
+            <div class="case-content">
+              <div class="case-info">
+                <div class="tag-row">
+                  <span class="tag anto-badge anto-badge--neutral">SISTEMAS DE MARCA</span>
+                  <span class="metric-badge anto-badge anto-badge--accent">-30% RONDAS DE CORRECCIÓN</span>
+                </div>
+                <h3 class="case-heading">
+                  Estandarización de 5 marcas (-30% rondas de corrección)
+                </h3>
+                <p class="case-copy">
+                  Sustitución de identidades inconsistentes por manuales de marca unificados y sistemas vectoriales listos para registro comercial ante el IMPI.
+                </p>
+                <div class="case-metric-highlight">
+                  <span class="case-metric-icon" aria-hidden="true">✓</span>
+                  <span><strong>Impacto comercial:</strong> 5 emprendimientos incubados con manuales de identidad en Illustrator y registro directo sin observaciones.</span>
+                </div>
+              </div>
+              <div class="case-action">
+                <a href="https://www.behance.net/joseantoxqui3" target="_blank" rel="noopener noreferrer" class="btn-case-cta" aria-label="Explorar Sistema Gráfico en Behance (abre en una pestaña nueva)">
+                  <svg class="icon icon-sm icon-accent morph-briefcase" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                    <path class="bf-handle" d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                  </svg>
+                  <span>Explorar Sistema Gráfico</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASO 2 -->
+          <article class="case-article" data-project="1">
+            <div class="case-media">
+              <div class="svg-stage">
+                <svg viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparativa de flujo UX de 4 a 3 pasos en vistas responsivas de escritorio y móvil" style="width: 100%; height: 100%; display: block;">
+                  <defs>
+                    <filter id="mobileShadow" x="-12%" y="-8%" width="124%" height="120%">
+                      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#000000" flood-opacity="0.28"/>
+                    </filter>
+                  </defs>
+
+                  <!-- Lienzo base 16:9 -->
+                  <rect width="1200" height="675" rx="12" fill="var(--diagram-card)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+
+                  <!-- Barra superior: Comparativa visual 4 pasos -> 3 pasos -->
+                  <g transform="translate(56, 36)">
+                    <!-- Antes: 4 pasos -->
+                    <rect x="0" y="0" width="484" height="92" rx="12" fill="var(--diagram-bg)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                    <text x="24" y="32" fill="var(--text-muted)" font-family="Lexend, sans-serif" font-size="15" font-weight="600" letter-spacing="1.2">ANTES · 4 PASOS</text>
+                    <g transform="translate(24, 46)">
+                      <rect x="0" y="0" width="96" height="30" rx="6" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                      <text x="48" y="20" fill="var(--text-secondary)" font-family="Lexend, sans-serif" font-size="15" font-weight="600" text-anchor="middle">1</text>
+
+                      <rect x="110" y="0" width="96" height="30" rx="6" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                      <text x="158" y="20" fill="var(--text-secondary)" font-family="Lexend, sans-serif" font-size="15" font-weight="600" text-anchor="middle">2</text>
+
+                      <rect x="220" y="0" width="96" height="30" rx="6" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.55"/>
+                      <text x="268" y="20" fill="var(--text-muted)" font-family="Lexend, sans-serif" font-size="15" font-weight="600" text-anchor="middle" opacity="0.65">3</text>
+                      <line x1="252" y1="15" x2="284" y2="15" stroke="var(--text-muted)" stroke-width="1.8" opacity="0.8"/>
+
+                      <rect x="330" y="0" width="96" height="30" rx="6" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                      <text x="378" y="20" fill="var(--text-secondary)" font-family="Lexend, sans-serif" font-size="15" font-weight="600" text-anchor="middle">4</text>
+                    </g>
+
+                    <!-- Flecha conectora -->
+                    <circle cx="544" cy="46" r="22" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+                    <path d="M536 46h16M546 39l7 7-7 7" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <!-- Después: 3 pasos optimizados -->
+                    <rect x="604" y="0" width="484" height="92" rx="12" fill="var(--diagram-bg)" stroke="var(--accent)" stroke-width="1.5"/>
+                    <text x="628" y="32" fill="var(--accent-soft-ink)" font-family="Lexend, sans-serif" font-size="15" font-weight="700" letter-spacing="1.2">OPTIMIZADO · 3 PASOS (-25%)</text>
+                    <g transform="translate(628, 46)">
+                      <rect x="0" y="0" width="132" height="30" rx="6" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                      <text x="66" y="20" fill="var(--text-primary)" font-family="Lexend, sans-serif" font-size="15" font-weight="600" text-anchor="middle">01 Datos</text>
+
+                      <rect x="148" y="0" width="132" height="30" rx="6" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                      <text x="214" y="20" fill="var(--text-primary)" font-family="Lexend, sans-serif" font-size="15" font-weight="600" text-anchor="middle">02 Envío</text>
+
+                      <rect x="296" y="0" width="140" height="30" rx="6" fill="var(--accent)"/>
+                      <text x="366" y="20" fill="#FFFFFF" font-family="Lexend, sans-serif" font-size="15" font-weight="700" text-anchor="middle">03 Pago</text>
+                    </g>
+                  </g>
+
+                  <!-- Mockup Escritorio (Base izquierda-centro) -->
+                  <g transform="translate(56, 158)">
+                    <rect width="892" height="476" rx="16" fill="var(--diagram-bg)" stroke="var(--border-strong)" stroke-width="1.5"/>
+                    <!-- Barra del navegador -->
+                    <path d="M0 16C0 7.163 7.163 0 16 0h860c8.837 0 16 7.163 16 16v36H0V16z" fill="var(--bg-surface-elevated)"/>
+                    <line x1="0" y1="52" x2="892" y2="52" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                    <circle cx="28" cy="26" r="6" fill="var(--border-strong)"/>
+                    <circle cx="50" cy="26" r="6" fill="var(--border-strong)"/>
+                    <circle cx="72" cy="26" r="6" fill="var(--border-strong)"/>
+                    <rect x="108" y="14" width="280" height="24" rx="6" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="1"/>
+                    <text x="124" y="31" fill="var(--text-muted)" font-family="Lexend, sans-serif" font-size="14" font-weight="500">desktop · 1200px</text>
+
+                    <!-- Stepper horizontal dentro del mockup -->
+                    <g transform="translate(36, 80)">
+                      <rect x="0" y="0" width="240" height="8" rx="4" fill="var(--accent)"/>
+                      <rect x="256" y="0" width="240" height="8" rx="4" fill="var(--accent)"/>
+                      <rect x="512" y="0" width="240" height="8" rx="4" fill="var(--border-subtle)"/>
+                    </g>
+
+                    <!-- Columna izquierda: Formulario limpio -->
+                    <rect x="36" y="116" width="440" height="324" rx="12" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                    <text x="64" y="158" fill="var(--text-primary)" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800">Datos y envío directo</text>
+                    <rect x="64" y="182" width="160" height="12" rx="4" fill="var(--border-strong)" opacity="0.6"/>
+                    <rect x="64" y="210" width="384" height="52" rx="8" fill="var(--diagram-bg)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                    <rect x="64" y="280" width="160" height="12" rx="4" fill="var(--border-strong)" opacity="0.6"/>
+                    <rect x="64" y="308" width="384" height="52" rx="8" fill="var(--diagram-bg)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                    <rect x="64" y="380" width="220" height="14" rx="4" fill="var(--border-subtle)"/>
+
+                    <!-- Columna derecha: Resumen + CTA único -->
+                    <rect x="500" y="116" width="300" height="324" rx="12" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                    <text x="528" y="158" fill="var(--text-primary)" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="700">Resumen</text>
+                    <rect x="528" y="186" width="244" height="68" rx="8" fill="var(--diagram-bg)" stroke="var(--border-subtle)" stroke-width="1"/>
+                    <rect x="528" y="272" width="244" height="52" rx="8" fill="var(--diagram-bg)" stroke="var(--border-subtle)" stroke-width="1"/>
+                    <rect x="528" y="356" width="244" height="56" rx="10" fill="var(--accent)"/>
+                    <text x="650" y="391" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Confirmar pedido</text>
+                  </g>
+
+                  <!-- Mockup Móvil superpuesto (Derecha) -->
+                  <g transform="translate(836, 198)" filter="url(#mobileShadow)">
+                    <rect width="308" height="446" rx="28" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="2"/>
+                    <!-- Notch superior -->
+                    <rect x="110" y="14" width="88" height="14" rx="7" fill="var(--diagram-bg)" stroke="var(--border-subtle)" stroke-width="1"/>
+                    <!-- Pantalla móvil -->
+                    <rect x="16" y="42" width="276" height="388" rx="16" fill="var(--diagram-bg)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+
+                    <text x="36" y="76" fill="var(--accent-soft-ink)" font-family="Lexend, sans-serif" font-size="14" font-weight="700" letter-spacing="0.8">MOBILE-FIRST · 375PX</text>
+
+                    <!-- Indicador 3 pasos en móvil -->
+                    <g transform="translate(36, 94)">
+                      <rect x="0" y="0" width="72" height="6" rx="3" fill="var(--accent)"/>
+                      <rect x="82" y="0" width="72" height="6" rx="3" fill="var(--accent)"/>
+                      <rect x="164" y="0" width="72" height="6" rx="3" fill="var(--border-strong)"/>
+                    </g>
+
+                    <!-- Bloques móviles -->
+                    <rect x="36" y="122" width="236" height="72" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                    <rect x="54" y="142" width="120" height="12" rx="4" fill="var(--text-primary)" opacity="0.75"/>
+                    <rect x="54" y="164" width="180" height="10" rx="4" fill="var(--border-strong)"/>
+
+                    <rect x="36" y="210" width="236" height="60" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                    <rect x="36" y="284" width="236" height="60" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+
+                    <!-- CTA táctil único en móvil -->
+                    <rect x="36" y="362" width="236" height="50" rx="10" fill="var(--accent)"/>
+                    <text x="154" y="393" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Continuar</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="case-content">
+              <div class="case-info">
+                <div class="tag-row">
+                  <span class="tag anto-badge anto-badge--neutral">DISEÑO UI/UX</span>
+                  <span class="metric-badge anto-badge anto-badge--accent">-25% PASOS DE NAVEGACIÓN</span>
+                </div>
+                <h3 class="case-heading">
+                  Prototipado UX/UI responsivo (-25% pasos de navegación)
+                </h3>
+                <p class="case-copy">
+                  Rediseño integral de la arquitectura de información y prototipado móvil para eliminar fricción y acelerar la tasa de conversión en pantallas pequeñas.
+                </p>
+                <div class="case-metric-highlight">
+                  <span class="case-metric-icon" aria-hidden="true">✓</span>
+                  <span><strong>Impacto comercial:</strong> Reducción de 4 a 3 pantallas críticas con componentes testeados en Figma y código limpio HTML5/CSS3.</span>
+                </div>
+              </div>
+              <div class="case-action">
+                <a href="https://www.behance.net/gallery/260294905/ANTO-UXUI-Architecture-Design-System-Portfolio" target="_blank" rel="noopener noreferrer" class="btn-case-cta" aria-label="Probar Prototipo Interactivo en Behance (abre en una pestaña nueva)">
+                  <svg class="icon icon-sm icon-accent morph-briefcase" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                    <path class="bf-handle" d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                  </svg>
+                  <span>Probar Prototipo Interactivo</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASO 3 -->
+          <article class="case-article" data-project="2">
+            <div class="case-media">
+              <img
+                src="assets/uvm_fotografias_cover.png"
+                alt="Portada de fotografía comercial UVM con fotografía de producto y presentación de emprendimientos"
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+
+            <div class="case-content">
+              <div class="case-info">
+                <div class="tag-row">
+                  <span class="tag anto-badge anto-badge--neutral">DIRECCIÓN VISUAL</span>
+                  <span class="metric-badge anto-badge anto-badge--accent">+150 ACTIVOS · 3.ER LUGAR</span>
+                </div>
+                <h3 class="case-heading">
+                  Banco comercial de +150 fotos (3.er lugar en financiamiento)
+                </h3>
+                <p class="case-copy">
+                  Producción fotográfica de producto con iluminación cinematográfica y retoque digital en Lightroom/Photoshop para campañas comerciales y catálogos.
+                </p>
+                <div class="case-metric-highlight">
+                  <span class="case-metric-icon" aria-hidden="true">✓</span>
+                  <span><strong>Impacto comercial:</strong> Banco de +150 activos que respaldó el 3.er lugar en la convocatoria de financiamiento comercial UVM.</span>
+                </div>
+              </div>
+              <div class="case-action">
+                <a href="#archivo" class="btn-case-cta" aria-label="Ver Galería de Producto">
+                  <svg class="icon icon-sm icon-accent morph-briefcase" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                    <path class="bf-handle" d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                  </svg>
+                  <span>Ver Galería de Producto</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / GALERÍA DE FOTOGRAFÍA INTERACTIVA (RÍTMICA 8PT: py-16 md:py-24 EXACTOS) -->
+    <section id="archivo" class="section" tabindex="-1">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">Fotografía de producto, eventos y presentaciones.</h2>
+        </header>
+
+        <!-- Barra de filtros con Fitts 44px (Todas, Producto, Eventos, Estudio) -->
+        <div class="archive-toolbar">
+          <div class="filter-row" role="group" aria-label="Filtrar fotografías por categoría">
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">Todas (6)</button>
+            <button type="button" class="filter-pill" data-filter="producto" aria-pressed="false">Producto</button>
+            <button type="button" class="filter-pill" data-filter="eventos" aria-pressed="false">Eventos &amp; Campañas</button>
+            <button type="button" class="filter-pill" data-filter="estudio" aria-pressed="false">Estudio / Luz</button>
+          </div>
+          <p class="gallery-filter-status" id="galleryFilterStatus" role="status" aria-live="polite">Mostrando: 6 de 6 destacadas (+150 en archivo)</p>
+        </div>
+
+        <!-- Galería responsive: Carrusel con Scroll Snap en móvil (<768px) y Grilla Asimétrica en desktop (≥768px) -->
+        <div class="editorial-gallery" id="editorialGallery" data-filter="all" data-count="6">
+          <!-- Activo 1: Producto (Feature en desktop) -->
+          <article class="gallery-item" data-category="producto" data-slot="feature">
+            <button type="button" class="gallery-open" data-title="Cámara de Colección" data-exif="Fotografía de producto con iluminación de estudio" aria-label="Abrir fotografía en visor: Cámara de Colección (Producto)">
+              <img
+                src="assets/uvm_fotografias_producto.png"
+                alt="Fotografía de producto: Cámara sobre superficie neutra con iluminación de estudio"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="gallery-overlay">
+                <strong>Producto / Cámara de Colección</strong>
+                <span>Fotografía de producto con iluminación de estudio</span>
+              </span>
+            </button>
+          </article>
+
+          <!-- Activo 2: Eventos (Lateral superior en desktop) -->
+          <article class="gallery-item" data-category="eventos" data-slot="side-1">
+            <button type="button" class="gallery-open" data-title="Equipo &amp; Campaña" data-exif="Registro fotográfico de eventos corporativos e incubación" aria-label="Abrir fotografía en visor: Equipo en reunión durante evento corporativo">
+              <img
+                src="assets/fotografias_evento.png"
+                alt="Equipo reunido durante una sesión y evento de incubación"
+                width="900"
+                height="500"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="gallery-overlay">
+                <strong>Eventos / Campaña &amp; Equipo</strong>
+                <span>Registro fotográfico de eventos corporativos e incubación</span>
+              </span>
+            </button>
+          </article>
+
+          <!-- Activo 3: Estudio (Lateral inferior en desktop) -->
+          <article class="gallery-item" data-category="estudio" data-slot="side-2">
+            <button type="button" class="gallery-open" data-title="Espacio Comercial &amp; Iluminación" data-exif="Dirección visual y espacios comerciales" aria-label="Abrir fotografía en visor: Espacio preparado para presentación comercial">
+              <img
+                src="assets/fotografias_estudio2.png"
+                alt="Espacio de trabajo arquitectónico con iluminación controlada de estudio"
+                width="900"
+                height="500"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="gallery-overlay">
+                <strong>Estudio / Espacio Comercial</strong>
+                <span>Dirección visual y espacios comerciales</span>
+              </span>
+            </button>
+          </article>
+
+          <!-- Activo 4: Producto (Fila inferior, col 1) -->
+          <article class="gallery-item" data-category="producto" data-slot="row-1">
+            <button type="button" class="gallery-open" data-title="Diseño &amp; Acabados" data-exif="Detalle de producto y texturas" aria-label="Abrir fotografía en visor: Auriculares de estudio con detalle de textura y materiales">
+              <img
+                src="assets/uvm_fotografias_producto2.png"
+                alt="Fotografía de producto con iluminación lateral para destacar texturas y acabados"
+                width="900"
+                height="500"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="gallery-overlay">
+                <strong>Producto / Acabados &amp; Texturas</strong>
+                <span>Detalle de producto y texturas</span>
+              </span>
+            </button>
+          </article>
+
+          <!-- Activo 5: Eventos (Fila inferior, col 2) -->
+          <article class="gallery-item" data-category="eventos" data-slot="row-2">
+            <button type="button" class="gallery-open" data-title="Pitch &amp; Conferencia" data-exif="Presentaciones y ponencias ante inversionistas" aria-label="Abrir fotografía en visor: Ponencia y presentación ante inversionistas">
+              <img
+                src="assets/fotografias_evento2.png"
+                alt="Presentación y pitch de proyecto en auditorio corporativo"
+                width="900"
+                height="500"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="gallery-overlay">
+                <strong>Eventos / Pitch &amp; Conferencia</strong>
+                <span>Presentaciones y ponencias ante inversionistas</span>
+              </span>
+            </button>
+          </article>
+
+          <!-- Activo 6: Estudio (Fila inferior, col 3) -->
+          <article class="gallery-item" data-category="estudio" data-slot="row-3">
+            <button type="button" class="gallery-open" data-title="Óptica &amp; Moduladores" data-exif="Producción y configuración de equipo fotográfico" aria-label="Abrir fotografía en visor: Configuración de óptica y luz de estudio profesional">
+              <img
+                src="assets/fotografias_estudio.png"
+                alt="Óptica fotográfica profesional sobre mesa de estudio"
+                width="900"
+                height="500"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="gallery-overlay">
+                <strong>Estudio / Óptica &amp; Moduladores</strong>
+                <span>Producción y configuración de equipo fotográfico</span>
+              </span>
+            </button>
+          </article>
+        </div>
+
+        <!-- Paginación táctil para móvil (<768px) -->
+        <div class="gallery-pagination" id="galleryPagination" aria-label="Paginación de galería móvil"></div>
+
+        <div class="gallery-more">
+          <p>Fotografía comercial en formato RAW con procesado en Lightroom y Photoshop.</p>
+          <a href="https://www.behance.net/joseantoxqui3" target="_blank" rel="noopener noreferrer" class="btn-secondary" aria-label="Ver portafolio extendido en Behance (abre en una pestaña nueva)">
+            <span>Ver más trabajos en Behance</span>
+            <svg class="icon icon-sm morph-arrow-up-right" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path class="arrow-head" d="M7 7h10v10"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / FORMACIÓN & CREDENCIALES (RÍTMICA 8PT: py-16 md:py-24 & PADDINGS INTERNOS P-6 = 24PX EXACTOS) -->
+    <section id="formacion" class="section" tabindex="-1">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">Formación en diseño multimedia, UX y producto digital.</h2>
+        </header>
+
+        <div class="education-grid">
+          <div class="education-content">
+            <!-- Tarjeta de Grado con p-6 (24px) exactos -->
+            <div class="degree-card">
+              <div class="degree-info">
+                <h3 class="degree-title">Licenciatura en Diseño Multimedia</h3>
+                <p class="degree-sub">Universidad del Valle de México (UVM), Campus Puebla</p>
+              </div>
+              <div class="degree-status-badge anto-badge anto-badge--accent">
+                <span class="degree-status-dot anto-badge-dot" aria-hidden="true"></span>
+                <span>2021–2026 · Titulación en trámite</span>
+              </div>
+            </div>
+
+            <!-- Acordeón con p-6 (24px) exactos en summary y contenido para evitar choques con bordes -->
+            <div class="accordion-stack">
+              <details class="cred-item" open>
+                <summary>
+                  <span>UX &amp; Producto Digital</span>
+                  <span class="acc-plus" aria-hidden="true">
+                    <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 12h14"></path>
+                      <path d="M12 5v14"></path>
+                    </svg>
+                  </span>
+                </summary>
+                <div class="cred-body">
+                  <ul class="cred-list">
+                    <li>
+                      <strong>Aspectos básicos del diseño UX</strong>
+                      <a class="verify-link" href="assets/certificados/Certificado_UX%20basico.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir certificado de Aspectos básicos del diseño UX (PDF)">
+                        <span>Abrir certificado</span>
+                        <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M7 17 17 7"></path>
+                          <path d="M7 7h10v10"></path>
+                        </svg>
+                      </a>
+                    </li>
+                    <li>
+                      <strong>Empatizar, definir e idear</strong>
+                      <a class="verify-link" href="assets/certificados/CertificadoUX_EDI.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir certificado de Empatizar, definir e idear (PDF)">
+                        <span>Abrir certificado</span>
+                        <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M7 17 17 7"></path>
+                          <path d="M7 7h10v10"></path>
+                        </svg>
+                      </a>
+                    </li>
+                    <li>
+                      <strong>Esquemas de página y prototipos de baja fidelidad</strong>
+                      <a class="verify-link" href="assets/certificados/Certificado_3%20esquemas%20baja%20fidelidad.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir certificado de esquemas y prototipos de baja fidelidad (PDF)">
+                        <span>Abrir certificado</span>
+                        <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M7 17 17 7"></path>
+                          <path d="M7 7h10v10"></path>
+                        </svg>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </details>
+
+              <details class="cred-item">
+                <summary>
+                  <span>IA y Marca Personal</span>
+                  <span class="acc-plus" aria-hidden="true">
+                    <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 12h14"></path>
+                      <path d="M12 5v14"></path>
+                    </svg>
+                  </span>
+                </summary>
+                <div class="cred-body">
+                  <ul class="cred-list">
+                    <li>
+                      <strong>Fundamentos de ChatGPT y Marca Personal 360°</strong>
+                      <span class="cred-org">Santander Open Academy</span>
+                    </li>
+                    <li>
+                      <strong>Computación en la nube y ciencia de datos</strong>
+                      <span class="cred-org">LearnQuest · UniAndes</span>
+                    </li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Showcase de Certificado y Credencial Verificada -->
+          <aside class="certificate-showcase" aria-label="Credencial destacada y certificado verificado">
+            <div class="certificate-header">
+              <div class="cert-header-badge">
+                <span class="cert-status-dot" aria-hidden="true"></span>
+                <span>CREDENCIAL VERIFICADA</span>
+              </div>
+              <span class="cert-header-meta">Google Career Certificates</span>
+            </div>
+
+            <div class="certificate-card">
+              <div class="cert-card-inner">
+                <div class="cert-top-row">
+                  <div class="cert-brand-group">
+                    <svg class="cert-logo-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div>
+                      <div class="cert-issuer">Google &middot; Coursera</div>
+                      <div class="cert-name">Certificación Profesional UX</div>
+                    </div>
+                  </div>
+                  <span class="cert-verified-pill anto-badge anto-badge--success">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg>
+                    <span>Verificado</span>
+                  </span>
+                </div>
+
+                <div class="cert-body">
+                  <h3 class="cert-course-title">Aspectos básicos del diseño de la experiencia del usuario (UX)</h3>
+                  <p class="cert-recipient">Otorgado a <strong>Jose Antonio Toxqui Oropeza</strong></p>
+                  <p class="cert-description">
+                    Fundamentos de diseño centrado en el usuario, empatía, definición de problemas, ideación y wireframing de baja fidelidad.
+                  </p>
+                </div>
+
+                <div class="cert-footer-row">
+                  <div class="cert-id-group">
+                    <span class="cert-id-label">ID de Credencial</span>
+                    <code class="cert-id-code">X2KSAPR9KJNS</code>
+                  </div>
+                  <a href="https://coursera.org/verify/X2KSAPR9KJNS" target="_blank" rel="noopener noreferrer" class="btn-cert-verify" aria-label="Verificar credencial oficial de Google UX en Coursera (abre en una pestaña nueva)">
+                    <span>Verificar en Coursera</span>
+                    <svg class="icon icon-xs morph-arrow-up-right" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17 17 7"></path>
+                      <path class="arrow-head" d="M7 7h10v10"></path>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="cert-bottom-info">
+              <p>3 certificados completados &middot; Formación continua UVM &amp; Google</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CIERRE TERMINAL Y CONTACTO -->
+  <footer id="contacto" class="section" tabindex="-1">
+    <div class="container">
+      <div class="closing-card">
+        <div class="closing-grid">
+          <div class="closing-message">
+            <img src="Principal.png" alt="ANTO" class="footer-logo" width="349" height="213" loading="lazy" decoding="async">
+            <h2 class="closing-headline">
+              ¿Tienes un proyecto en puerta o buscas sumar un UI/UX Designer a tu equipo?
+            </h2>
+            <p class="closing-lead">
+              Estoy disponible para vacantes de tiempo completo (remoto o presencial en Puebla) y proyectos de maquetación web.
+            </p>
+
+            <div class="verify-links">
+              <a href="https://www.linkedin.com/in/antotoxqui" target="_blank" rel="noopener noreferrer" class="verify-link" aria-label="Perfil de LinkedIn de Antonio Toxqui (abre en una pestaña nueva)">
+                <svg class="icon icon-sm icon-accent" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+                <span>LinkedIn · antotoxqui</span>
+              </a>
+              <a href="https://www.behance.net/joseantoxqui3" target="_blank" rel="noopener noreferrer" class="verify-link" aria-label="Perfil de Behance de Antonio Toxqui (abre en una pestaña nueva)">
+                <svg class="icon icon-sm icon-accent morph-arrow-up-right" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <path d="M7 15h4a2 2 0 0 0 0-4H7v4zm0-4h3.5a1.5 1.5 0 0 0 0-3H7v3z"></path>
+                  <path d="M15 11h4"></path>
+                  <path d="M15 14.5a2 2 0 1 0 3.7-1"></path>
+                </svg>
+                <span>Behance · joseantoxqui3</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="action-stack">
+            <div class="footer-cta-group">
+              <a href="https://wa.me/522212120621?text=Hola%20Antonio%2C%20vi%20tu%20portafolio%20ANTO%20y%20me%20interesa%20conversar." target="_blank" rel="noopener noreferrer" class="cta-whatsapp" aria-label="Iniciar Conversación en WhatsApp (abre en una pestaña nueva)">
+                <svg class="icon icon-md morph-message" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  <circle class="msg-dot msg-dot-1" cx="8.5" cy="12" r="0.8" fill="currentColor"></circle>
+                  <circle class="msg-dot msg-dot-2" cx="12" cy="12" r="0.8" fill="currentColor"></circle>
+                  <circle class="msg-dot msg-dot-3" cx="15.5" cy="12" r="0.8" fill="currentColor"></circle>
+                </svg>
+                <span>Iniciar Conversación en WhatsApp</span>
+              </a>
+              <span class="cta-guarantee-note">Sin compromisos. Hablemos de tu idea.</span>
+            </div>
+
+            <button type="button" class="cta-copy" id="copyEmailBtn" data-email="toxqui.antonio@proton.me" aria-label="Copiar correo electrónico toxqui.antonio@proton.me">
+              <span id="copyStatus" aria-live="polite">toxqui.antonio@proton.me</span>
+              <svg class="icon icon-sm morph-copy" viewBox="0 0 24 24" aria-hidden="true">
+                <g class="copy-body">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </g>
+                <path class="copy-check" d="M5 13l4 4L19 7"></path>
+              </svg>
+            </button>
+
+            <div class="cta-cv-group">
+              <a href="CV Jose Antonio Toxqui Oropeza.pdf" download class="cta-cv" aria-label="Descargar CV en Español (PDF)">
+                <svg class="icon icon-sm morph-download" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <g class="dl-arrow">
+                    <path d="M12 3v12"></path>
+                    <path d="M7 10l5 5 5-5"></path>
+                  </g>
+                  <path class="dl-check" d="M8 11l3 3 5-6"></path>
+                </svg>
+                <span>Descargar CV (Español)</span>
+              </a>
+              <a href="CV Jose Antonio Toxqui Oropeza - ATS English.pdf" download class="cta-cv" aria-label="Download Resume in English (PDF)">
+                <svg class="icon icon-sm morph-download" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <g class="dl-arrow">
+                    <path d="M12 3v12"></path>
+                    <path d="M7 10l5 5 5-5"></path>
+                  </g>
+                  <path class="dl-check" d="M8 11l3 3 5-6"></path>
+                </svg>
+                <span>Download Resume (English)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="closing-bottom">
+          <p>© 2026 Antonio Toxqui · Sistema ANTO · HTML5 · CSS · JavaScript</p>
+          <a href="#metodo" class="terminal-back">
+            <span>Volver al inicio</span>
+            <svg class="icon icon-xs morph-arrow-up" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 19V5"></path>
+              <path class="arrow-head" d="M5 12l7-7 7 7"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- VISOR LIGHTBOX (<dialog>) -->
+  <dialog class="gallery-lightbox" id="galleryLightbox" aria-label="Visor de fotografía en alta resolución">
+    <div class="lightbox-shell">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar visor de fotografía">
+        <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Fotografía anterior">
+        <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+      </button>
+      <div class="lightbox-image-wrap">
+        <img id="lightboxImage" src="" alt="" width="1200" height="800">
+      </div>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Fotografía siguiente">
+        <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 18l6-6-6-6"></path>
+        </svg>
+      </button>
+      <div class="lightbox-meta" id="lightboxMeta"></div>
+      <div class="lightbox-mobile-controls">
+        <button type="button" class="lightbox-mobile-btn" id="lightboxPrevMobile" aria-label="Fotografía anterior">
+          <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+        </button>
+        <span class="lightbox-counter" id="lightboxCounter" aria-hidden="true">1 / 1</span>
+        <button type="button" class="lightbox-mobile-btn" id="lightboxNextMobile" aria-label="Fotografía siguiente">
+          <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- From Uiverse.io by Madflows - https://uiverse.io/Madflows/fresh-fireant-15 -->
+  <!-- MIT License, Copyright (c) Madflows (Folarin Lawal) -->
+  <div class="theme-float">
+    <div class="anto-toggle-switch">
+      <label class="anto-switch-label" title="Cambiar modo oscuro / día">
+        <input type="checkbox" class="anto-checkbox" id="themeCheckbox" aria-label="Cambiar entre modo oscuro y modo día" />
+        <span class="anto-slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Contenedor de Notificaciones Toast (estilo @kobra/toast) -->
+  <div class="anto-toaster" id="antoToaster" role="region" aria-label="Notificaciones" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Selector Modo Oscuro OLED / Modo Día Mineral con persistencia y estados ARIA
+      const htmlEl = document.documentElement;
+      const themeCheckbox = document.getElementById('themeCheckbox');
+      const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+      const mobileNavMenu = document.getElementById('mobileNavMenu');
+
+      function applyTheme(theme, persist = true) {
+        const normalized = (theme === 'dark' || theme === 'mineral') ? theme : 'mineral';
+        htmlEl.setAttribute('data-theme', normalized);
+        if (persist) {
+          try {
+            localStorage.setItem('anto-theme', normalized);
+          } catch {
+            // Fallback silencioso si localStorage está restringido
+          }
+        }
+        const isDark = normalized === 'dark';
+        if (themeCheckbox) {
+          themeCheckbox.checked = isDark;
+          themeCheckbox.setAttribute('aria-label', isDark ? 'Cambiar a modo día mineral' : 'Cambiar a modo oscuro OLED');
+        }
+
+        document.querySelector('meta[name="theme-color"][media*="light"]')?.setAttribute('content', isDark ? '#151515' : '#F5F5F5');
+        document.querySelector('meta[name="theme-color"][media*="dark"]')?.setAttribute('content', isDark ? '#151515' : '#F5F5F5');
+      }
+
+      let initialTheme = htmlEl.dataset.theme;
+      try {
+        const savedTheme = localStorage.getItem('anto-theme');
+        if (savedTheme === 'dark' || savedTheme === 'mineral') {
+          initialTheme = savedTheme;
+        }
+      } catch {
+        // Mantiene el tema resuelto en <head>
+      }
+      applyTheme(initialTheme, false);
+
+      if (themeCheckbox) {
+        themeCheckbox.addEventListener('change', () => {
+          const nextTheme = themeCheckbox.checked ? 'dark' : 'mineral';
+          applyTheme(nextTheme, true);
+          showToast({
+            title: nextTheme === 'dark' ? 'Modo Oscuro OLED' : 'Modo Día Mineral',
+            description: 'Preferencia visual guardada en este navegador.',
+            variant: 'info',
+            duration: 2400
+          });
+        });
+      }
+
+      // 2. Menú de Navegación Móvil y Accesibilidad ARIA
+      function closeMobileMenu() {
+        if (mobileNavMenu && mobileMenuToggle && !mobileNavMenu.hidden) {
+          mobileNavMenu.hidden = true;
+          mobileMenuToggle.setAttribute('aria-expanded', 'false');
+          mobileMenuToggle.setAttribute('aria-label', 'Abrir menú de navegación');
+        }
+      }
+
+      if (mobileMenuToggle && mobileNavMenu) {
+        mobileMenuToggle.addEventListener('click', () => {
+          const isOpen = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+          if (isOpen) {
+            closeMobileMenu();
+          } else {
+            mobileNavMenu.hidden = false;
+            mobileMenuToggle.setAttribute('aria-expanded', 'true');
+            mobileMenuToggle.setAttribute('aria-label', 'Cerrar menú de navegación');
+            mobileNavMenu.querySelector('a')?.focus();
+          }
+        });
+
+        mobileNavMenu.addEventListener('click', (event) => {
+          if (event.target instanceof Element && event.target.closest('a')) closeMobileMenu();
+        });
+
+        document.addEventListener('click', (event) => {
+          if (!mobileNavMenu.hidden && event.target instanceof Element && !event.target.closest('.nav-actions')) {
+            closeMobileMenu();
+          }
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && !mobileNavMenu.hidden) {
+            closeMobileMenu();
+            mobileMenuToggle.focus();
+          }
+        });
+      }
+
+      // 3. Navegación activa estilo @kobra/tabs (píldora deslizante + IntersectionObserver)
+      const desktopNavList = document.getElementById('desktopNavLinks');
+      const navLinks = document.querySelectorAll('#desktopNavLinks a');
+      const observedSections = document.querySelectorAll('section[id], footer[id]');
+      let navIndicator = null;
+
+      if (desktopNavList && navLinks.length) {
+        navIndicator = document.createElement('li');
+        navIndicator.className = 'nav-tab-indicator';
+        navIndicator.setAttribute('aria-hidden', 'true');
+        desktopNavList.prepend(navIndicator);
+      }
+
+      function moveNavIndicator(targetLink) {
+        if (!navIndicator || !desktopNavList || !targetLink) return;
+        const listRect = desktopNavList.getBoundingClientRect();
+        const linkRect = targetLink.getBoundingClientRect();
+        if (!listRect.width || !linkRect.width) return;
+
+        const x = linkRect.left - listRect.left;
+        const w = linkRect.width;
+        navIndicator.style.width = `${w}px`;
+        navIndicator.style.transform = `translate3d(${x}px, 0, 0)`;
+        navIndicator.classList.add('is-ready');
+      }
+
+      function syncActiveNavIndicator() {
+        const activeLink = desktopNavList?.querySelector('a[aria-current="page"]') || navLinks[0];
+        if (activeLink) moveNavIndicator(activeLink);
+      }
+
+      function setActiveNavById(id) {
+        let matched = null;
+        navLinks.forEach((link) => {
+          if (link.getAttribute('href') === `#${id}`) {
+            link.setAttribute('aria-current', 'page');
+            matched = link;
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+        if (matched) moveNavIndicator(matched);
+      }
+
+      if (navLinks.length) {
+        navLinks[0].setAttribute('aria-current', 'page');
+        navLinks.forEach((link) => {
+          link.addEventListener('pointerenter', () => moveNavIndicator(link));
+          link.addEventListener('focus', () => moveNavIndicator(link));
+          link.addEventListener('click', () => {
+            const hashId = link.getAttribute('href')?.replace('#', '');
+            if (hashId) setActiveNavById(hashId);
+          });
+        });
+
+        desktopNavList?.addEventListener('pointerleave', syncActiveNavIndicator);
+        window.addEventListener('resize', syncActiveNavIndicator, { passive: true });
+        if (document.fonts?.ready) {
+          document.fonts.ready.then(syncActiveNavIndicator);
+        }
+        window.requestAnimationFrame(syncActiveNavIndicator);
+      }
+
+      if ('IntersectionObserver' in window && navLinks.length && observedSections.length) {
+        const sectionObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.getAttribute('id');
+            if (id) setActiveNavById(id);
+          });
+        }, { threshold: 0, rootMargin: '-20% 0px -60% 0px' });
+
+        observedSections.forEach((section) => sectionObserver.observe(section));
+      }
+
+      // 4. Galería Interactiva y Filtros con conteo real y dots de paginación en móvil
+      const filterButtons = document.querySelectorAll('.filter-pill');
+      const galleryItems = document.querySelectorAll('.gallery-item');
+      const galleryFilterStatus = document.getElementById('galleryFilterStatus');
+      const editorialGallery = document.getElementById('editorialGallery');
+      const galleryPagination = document.getElementById('galleryPagination');
+      const totalFeatured = galleryItems.length;
+      let dotObserver = null;
+
+      const getVisibleGalleryItems = () => [...galleryItems].filter((item) => !item.classList.contains('is-hidden'));
+
+      function renderGalleryDots() {
+        if (!galleryPagination || !editorialGallery) return;
+        dotObserver?.disconnect();
+        dotObserver = null;
+
+        const visibleItems = getVisibleGalleryItems();
+        galleryPagination.replaceChildren();
+
+        visibleItems.forEach((item, index) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'gallery-dot';
+          dot.setAttribute('aria-label', `Ir a fotografía ${index + 1}`);
+          dot.setAttribute('aria-current', index === 0 ? 'true' : 'false');
+          dot.addEventListener('click', () => {
+            item.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          });
+          galleryPagination.append(dot);
+        });
+
+        if ('IntersectionObserver' in window && window.matchMedia('(max-width: 767px)').matches) {
+          dotObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const activeIndex = visibleItems.indexOf(entry.target);
+                galleryPagination.querySelectorAll('.gallery-dot').forEach((dot, idx) => {
+                  dot.setAttribute('aria-current', idx === activeIndex ? 'true' : 'false');
+                });
+              }
+            });
+          }, { root: editorialGallery, threshold: 0.6 });
+
+          visibleItems.forEach((item) => dotObserver.observe(item));
+        }
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-filter') || 'all';
+
+          filterButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+
+          galleryItems.forEach((item) => {
+            const category = item.getAttribute('data-category');
+            const shouldShow = (selected === 'all' || category === selected);
+            item.classList.toggle('is-hidden', !shouldShow);
+          });
+
+          const visibleCount = getVisibleGalleryItems().length;
+          if (editorialGallery) {
+            editorialGallery.setAttribute('data-filter', selected);
+            editorialGallery.dataset.count = String(visibleCount);
+            editorialGallery.scrollTo({ left: 0, behavior: 'smooth' });
+          }
+          if (galleryFilterStatus) {
+            galleryFilterStatus.textContent = selected === 'all'
+              ? `Mostrando: ${visibleCount} de ${totalFeatured} destacadas (+150 en archivo)`
+              : `Mostrando: ${visibleCount} de ${totalFeatured} destacadas`;
+          }
+
+          renderGalleryDots();
+        });
+      });
+
+      renderGalleryDots();
+
+      // 5. Visor Lightbox (<dialog>) con navegación por teclado y swipe táctil
+      const lightbox = document.getElementById('galleryLightbox');
+      const lightboxImage = document.getElementById('lightboxImage');
+      const lightboxMeta = document.getElementById('lightboxMeta');
+      const lightboxClose = document.getElementById('lightboxClose');
+      const lightboxPrev = document.getElementById('lightboxPrev');
+      const lightboxNext = document.getElementById('lightboxNext');
+      let lightboxIndex = 0;
+      let touchStartX = 0;
+      let lastFocusedElement = null;
+
+      function showLightboxImage(index) {
+        if (!lightboxImage || !lightboxMeta) return;
+        const visibleItems = getVisibleGalleryItems();
+        if (!visibleItems.length) return;
+        lightboxIndex = (index + visibleItems.length) % visibleItems.length;
+
+        const button = visibleItems[lightboxIndex].querySelector('.gallery-open');
+        const img = button?.querySelector('img');
+        if (!button || !img) return;
+
+        lightboxImage.src = img.currentSrc || img.src;
+        lightboxImage.alt = img.alt || 'Fotografía comercial';
+
+        const title = button.dataset.title || '';
+        const exif = button.dataset.exif || '';
+        const currentNum = lightboxIndex + 1;
+        const totalNum = visibleItems.length;
+
+        const strong = document.createElement('strong');
+        strong.textContent = `${title} (${currentNum}/${totalNum})`;
+        const span = document.createElement('span');
+        span.textContent = exif;
+        lightboxMeta.replaceChildren(strong, span);
+
+        const counter = document.getElementById('lightboxCounter');
+        if (counter) counter.textContent = `${currentNum} / ${totalNum}`;
+      }
+
+      if (lightbox && lightboxClose && lightboxPrev && lightboxNext) {
+        document.querySelectorAll('.gallery-open').forEach((button) => {
+          button.addEventListener('click', () => {
+            const visibleItems = getVisibleGalleryItems();
+            lightboxIndex = visibleItems.indexOf(button.closest('.gallery-item'));
+            lastFocusedElement = button;
+            showLightboxImage(lightboxIndex);
+            lightbox.showModal();
+            lightboxClose.focus();
+          });
+        });
+
+        function closeLightbox() {
+          if (lightbox.open) lightbox.close();
+        }
+
+        lightbox.addEventListener('close', () => {
+          lastFocusedElement?.focus();
+        });
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxPrev.addEventListener('click', () => showLightboxImage(lightboxIndex - 1));
+        lightboxNext.addEventListener('click', () => showLightboxImage(lightboxIndex + 1));
+        document.getElementById('lightboxPrevMobile')?.addEventListener('click', () => showLightboxImage(lightboxIndex - 1));
+        document.getElementById('lightboxNextMobile')?.addEventListener('click', () => showLightboxImage(lightboxIndex + 1));
+
+        lightbox.addEventListener('click', (event) => {
+          if (event.target === lightbox) closeLightbox();
+        });
+
+        lightbox.addEventListener('touchstart', (event) => {
+          touchStartX = event.changedTouches[0].clientX;
+        }, { passive: true });
+
+        lightbox.addEventListener('touchend', (event) => {
+          const deltaX = event.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(deltaX) > 44) {
+            showLightboxImage(lightboxIndex + (deltaX < 0 ? 1 : -1));
+          }
+        }, { passive: true });
+
+        document.addEventListener('keydown', (event) => {
+          if (!lightbox.open) return;
+          if (event.key === 'ArrowLeft') showLightboxImage(lightboxIndex - 1);
+          if (event.key === 'ArrowRight') showLightboxImage(lightboxIndex + 1);
+        });
+      }
+
+      // 6. Sistema de Notificaciones Toast Premium (estilo @kobra/toast: apilable, pausa en hover, swipe)
+      const toasterEl = document.getElementById('antoToaster');
+      const MAX_TOASTS = 3;
+
+      function showToast({ title, description = '', variant = 'info', duration = 3500 }) {
+        if (!toasterEl) return;
+
+        while (toasterEl.children.length >= MAX_TOASTS) {
+          toasterEl.firstElementChild?.remove();
+        }
+
+        const toast = document.createElement('div');
+        toast.className = 'anto-toast';
+        toast.dataset.variant = variant;
+        toast.setAttribute('role', 'status');
+        toast.style.setProperty('--toast-duration', `${duration}ms`);
+
+        const iconSvg = variant === 'success'
+          ? '<svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg>'
+          : '<svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg>';
+
+        const iconWrap = document.createElement('span');
+        iconWrap.className = 'anto-toast-icon';
+        iconWrap.innerHTML = iconSvg;
+
+        const body = document.createElement('div');
+        body.className = 'anto-toast-body';
+        const titleEl = document.createElement('span');
+        titleEl.className = 'anto-toast-title';
+        titleEl.textContent = title;
+        body.appendChild(titleEl);
+        if (description) {
+          const descEl = document.createElement('span');
+          descEl.className = 'anto-toast-desc';
+          descEl.textContent = description;
+          body.appendChild(descEl);
+        }
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'anto-toast-close';
+        closeBtn.setAttribute('aria-label', 'Cerrar notificación');
+        closeBtn.innerHTML = '<svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>';
+
+        const progress = document.createElement('span');
+        progress.className = 'anto-toast-progress';
+        progress.setAttribute('aria-hidden', 'true');
+
+        toast.append(iconWrap, body, closeBtn, progress);
+        toasterEl.appendChild(toast);
+
+        window.requestAnimationFrame(() => toast.classList.add('is-open'));
+
+        let remaining = duration;
+        let startedAt = Date.now();
+        let timerId = null;
+        let dismissed = false;
+
+        const dismiss = () => {
+          if (dismissed) return;
+          dismissed = true;
+          window.clearTimeout(timerId);
+          toast.classList.remove('is-open');
+          toast.classList.add('is-closing');
+          window.setTimeout(() => toast.remove(), 240);
+        };
+
+        const startTimer = () => {
+          startedAt = Date.now();
+          timerId = window.setTimeout(dismiss, remaining);
+        };
+
+        const pauseTimer = () => {
+          window.clearTimeout(timerId);
+          remaining = Math.max(400, remaining - (Date.now() - startedAt));
+        };
+
+        startTimer();
+
+        closeBtn.addEventListener('click', dismiss);
+        toast.addEventListener('mouseenter', pauseTimer);
+        toast.addEventListener('mouseleave', startTimer);
+        toast.addEventListener('focusin', pauseTimer);
+        toast.addEventListener('focusout', startTimer);
+
+        // Swipe horizontal para descartar en táctil
+        let swipeStartX = 0;
+        toast.addEventListener('touchstart', (e) => {
+          swipeStartX = e.changedTouches[0].clientX;
+          pauseTimer();
+        }, { passive: true });
+
+        toast.addEventListener('touchend', (e) => {
+          const dx = e.changedTouches[0].clientX - swipeStartX;
+          if (Math.abs(dx) > 56) {
+            toast.style.transform = `translate3d(${dx > 0 ? 120 : -120}px, 0, 0)`;
+            dismiss();
+          } else {
+            startTimer();
+          }
+        }, { passive: true });
+      }
+
+      window.antoToast = showToast;
+
+      // Copiado de Correo con Morphing CopyIcon + Toast
+      const copyBtn = document.getElementById('copyEmailBtn');
+      const copyStatus = document.getElementById('copyStatus');
+      let resetTimer;
+
+      if (copyBtn && copyStatus) {
+        copyBtn.addEventListener('click', async () => {
+          const email = copyBtn.getAttribute('data-email') || 'toxqui.antonio@proton.me';
+          window.clearTimeout(resetTimer);
+
+          try {
+            if (navigator.clipboard?.writeText) {
+              await navigator.clipboard.writeText(email);
+            } else {
+              const temp = document.createElement('textarea');
+              temp.value = email;
+              temp.setAttribute('readonly', '');
+              temp.style.position = 'fixed';
+              temp.style.opacity = '0';
+              document.body.appendChild(temp);
+              temp.select();
+              document.execCommand('copy');
+              document.body.removeChild(temp);
+            }
+            copyBtn.classList.add('is-copied');
+            copyStatus.textContent = '✓ ¡Correo copiado!';
+            showToast({
+              title: 'Correo copiado',
+              description: `${email} listo en tu portapapeles.`,
+              variant: 'success',
+              duration: 3500
+            });
+          } catch {
+            copyStatus.textContent = email;
+            showToast({
+              title: 'Contacto directo',
+              description: `Escribe a ${email}`,
+              variant: 'info',
+              duration: 4000
+            });
+          }
+
+          resetTimer = window.setTimeout(() => {
+            copyBtn.classList.remove('is-copied');
+            copyStatus.textContent = email;
+          }, 3000);
+        });
+      }
+
+      // Micro-estado DownloadIcon (.is-done) + Toast al descargar CV
+      document.querySelectorAll('.cta-cv').forEach((cvLink) => {
+        let dlTimer;
+        cvLink.addEventListener('click', () => {
+          window.clearTimeout(dlTimer);
+          cvLink.classList.add('is-done');
+          const label = cvLink.querySelector('span')?.textContent?.trim() || 'CV (PDF)';
+          showToast({
+            title: 'Descarga iniciada',
+            description: `${label} · formato PDF.`,
+            variant: 'info',
+            duration: 3000
+          });
+          dlTimer = window.setTimeout(() => {
+            cvLink.classList.remove('is-done');
+          }, 1800);
+        });
+      });
+
+      // 7. Capa de Luz Spotlight Interactivo (Entrada/Salida y 60 FPS)
+      (function () {
+        const heroSection = document.getElementById('metodo');
+        const spotlight = document.getElementById('heroSpotlight');
+        if (!heroSection || !spotlight) return;
+
+        const isTouchOrReduced = window.matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)').matches;
+        if (isTouchOrReduced) return;
+
+        let ticking = false;
+
+        heroSection.addEventListener('mousemove', (e) => {
+          if (!ticking) {
+            window.requestAnimationFrame(() => {
+              const rect = heroSection.getBoundingClientRect();
+              spotlight.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+              spotlight.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+              ticking = false;
+            });
+            ticking = true;
+          }
+        }, { passive: true });
+
+        heroSection.addEventListener('mouseenter', () => {
+          spotlight.style.opacity = '1';
+        });
+
+        heroSection.addEventListener('mouseleave', () => {
+          spotlight.style.opacity = '0';
+        });
+      })();
+
+      // 8. Cursor Editorial ANTO (Solo escritorio con mouse, conserva cursor nativo)
+      (function () {
+        const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (!hasFinePointer || !document.body) return;
+
+        document.getElementById('antoCursor')?.remove();
+
+        const cursor = document.createElement('div');
+        cursor.id = 'antoCursor';
+        cursor.className = 'anto-cursor';
+        cursor.setAttribute('aria-hidden', 'true');
+
+        const label = document.createElement('span');
+        label.className = 'anto-cursor-label';
+        label.textContent = 'Ver';
+        cursor.appendChild(label);
+
+        document.body.appendChild(cursor);
+
+        let targetX = -100, targetY = -100;
+        let currentX = -100, currentY = -100;
+        let rafId = null;
+
+        function render() {
+          if (currentX === -100) {
+            currentX = targetX;
+            currentY = targetY;
+          } else {
+            currentX += (targetX - currentX) * 0.22;
+            currentY += (targetY - currentY) * 0.22;
+          }
+
+          cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+
+          if (Math.abs(targetX - currentX) > 0.1 || Math.abs(targetY - currentY) > 0.1) {
+            rafId = window.requestAnimationFrame(render);
+          } else {
+            rafId = null;
+          }
+        }
+
+        function handleMove(e) {
+          if (e.type === 'pointermove' && e.pointerType !== 'mouse') return;
+          targetX = e.clientX;
+          targetY = e.clientY;
+          cursor.classList.add('is-visible');
+          if (!rafId) rafId = window.requestAnimationFrame(render);
+        }
+
+        document.addEventListener('pointermove', handleMove, { passive: true });
+        document.addEventListener('mousemove', handleMove, { passive: true });
+
+        document.addEventListener('mouseleave', () => {
+          cursor.classList.remove('is-visible', 'is-hovering', 'is-gallery');
+        });
+
+        const gallerySelector = '.gallery-open';
+        const interactiveSelector = 'a, button, summary, .anto-switch-label';
+
+        document.addEventListener('pointerover', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const target = e.target instanceof Element ? e.target : null;
+          if (!target) return;
+
+          if (target.closest(gallerySelector)) {
+            cursor.classList.remove('is-hovering');
+            cursor.classList.add('is-gallery');
+          } else if (target.closest(interactiveSelector)) {
+            cursor.classList.remove('is-gallery');
+            cursor.classList.add('is-hovering');
+          } else {
+            cursor.classList.remove('is-gallery', 'is-hovering');
+          }
+        });
+
+        document.addEventListener('pointerout', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const nextTarget = e.relatedTarget instanceof Element ? e.relatedTarget : null;
+
+          if (!nextTarget || !nextTarget.closest(gallerySelector)) {
+            cursor.classList.remove('is-gallery');
+          }
+          if (!nextTarget || !nextTarget.closest(interactiveSelector)) {
+            cursor.classList.remove('is-hovering');
+          }
+        });
+      })();
+
+      // 9. Animaciones GSAP (Solo Nav Bar y Hero, con blindaje reduced-motion y offline)
+      if (typeof gsap !== 'undefined') {
+        const mm = gsap.matchMedia();
+
+        mm.add({
+          reduceMotion: '(prefers-reduced-motion: reduce)',
+          isDesktopFine: '(hover: hover) and (pointer: fine)'
+        }, (context) => {
+          const { reduceMotion, isDesktopFine } = context.conditions;
+          if (reduceMotion) return;
+
+          // A. Entrada inicial calibrada del Nav Bar (.site-header)
+          const headerItems = document.querySelectorAll('.site-header .brand-mark, #desktopNavLinks li:not(.nav-tab-indicator), .site-header .header-cta');
+          if (headerItems.length) {
+            gsap.from(headerItems, {
+              y: -10,
+              opacity: 0,
+              duration: 0.65,
+              ease: 'power3.out',
+              stagger: 0.05,
+              clearProps: 'transform,opacity'
+            });
+          }
+
+          // B. Entrada arquitectónica del Hero en orden narrativo
+          const heroTl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+
+          heroTl
+            .from('.hero-status-bar', {
+              y: -12,
+              opacity: 0,
+              duration: 0.7,
+              clearProps: 'transform,opacity'
+            })
+            .from('.hero-title', {
+              y: 24,
+              opacity: 0,
+              duration: 0.85,
+              clearProps: 'transform,opacity'
+            }, '-=0.45')
+            .from('.hero-lead', {
+              y: 18,
+              opacity: 0,
+              duration: 0.75,
+              clearProps: 'transform,opacity'
+            }, '-=0.5')
+            .from('.kpi-card', {
+              y: 20,
+              scale: 0.98,
+              opacity: 0,
+              duration: 0.7,
+              stagger: 0.08,
+              clearProps: 'transform,opacity'
+            }, '-=0.45')
+            .from('.hero-actions', {
+              y: 14,
+              opacity: 0,
+              duration: 0.7,
+              clearProps: 'transform,opacity'
+            }, '-=0.45');
+
+          // B2. Logo Cluster bounce-out desde el disco central ANTO + flotación suave GPU
+          const clusterCenter = document.querySelector('.cluster-center');
+          const clusterNodes = document.querySelectorAll('.cluster-node');
+          if (clusterCenter && clusterNodes.length) {
+            heroTl.from(clusterCenter, {
+              scale: 0.65,
+              opacity: 0,
+              duration: 0.65,
+              ease: 'back.out(1.7)',
+              clearProps: 'transform,opacity'
+            }, 0.2);
+
+            clusterNodes.forEach((node, idx) => {
+              const cs = window.getComputedStyle(node);
+              const tx = parseFloat(cs.getPropertyValue('--tx')) || 0;
+              const ty = parseFloat(cs.getPropertyValue('--ty')) || 0;
+
+              heroTl.fromTo(
+                node,
+                { x: 0, y: 0, scale: 0.35, opacity: 0 },
+                {
+                  x: tx,
+                  y: ty,
+                  scale: 1,
+                  opacity: 1,
+                  duration: 0.72,
+                  ease: 'back.out(1.6)',
+                  onComplete: () => {
+                    gsap.to(node, {
+                      y: ty + (idx % 2 === 0 ? -5 : 5),
+                      duration: 2.6 + (idx % 3) * 0.55,
+                      ease: 'sine.inOut',
+                      repeat: -1,
+                      yoyo: true
+                    });
+                  }
+                },
+                0.34 + idx * 0.06
+              );
+            });
+          }
+
+          // B3. Rotador editorial de disciplinas en el H1 (60fps GPU, solo yPercent + opacity)
+          const rotatorItems = document.querySelectorAll('#heroRotator .hero-rotator-item');
+          let rotatorTimer = null;
+          if (rotatorItems.length > 1) {
+            let activeIdx = 0;
+            gsap.set(rotatorItems, { yPercent: 110, opacity: 0 });
+            gsap.set(rotatorItems[0], { yPercent: 0, opacity: 1 });
+
+            const rotateNext = () => {
+              const current = rotatorItems[activeIdx];
+              const nextIdx = (activeIdx + 1) % rotatorItems.length;
+              const next = rotatorItems[nextIdx];
+
+              gsap.to(current, {
+                yPercent: -110,
+                opacity: 0,
+                duration: 0.52,
+                ease: 'power3.inOut'
+              });
+
+              gsap.fromTo(
+                next,
+                { yPercent: 110, opacity: 0 },
+                {
+                  yPercent: 0,
+                  opacity: 1,
+                  duration: 0.62,
+                  ease: 'expo.out'
+                }
+              );
+
+              activeIdx = nextIdx;
+            };
+
+            rotatorTimer = window.setInterval(rotateNext, 2600);
+          }
+
+          // C. Interacciones solo para escritorio con puntero fino
+          if (!isDesktopFine) {
+            return () => {
+              if (rotatorTimer) window.clearInterval(rotatorTimer);
+            };
+          }
+
+          // C1. Seguimiento sutil de .hero-aura dentro de .hero (máx. ±24px)
+          const heroSection = document.getElementById('metodo');
+          const heroAura = document.querySelector('.hero-aura');
+          if (heroSection && heroAura) {
+            heroAura.style.animation = 'none';
+            gsap.set(heroAura, { xPercent: -50, yPercent: -50 });
+
+            const auraX = gsap.quickTo(heroAura, 'x', { duration: 0.9, ease: 'power3.out' });
+            const auraY = gsap.quickTo(heroAura, 'y', { duration: 0.9, ease: 'power3.out' });
+            const maxShift = 24;
+
+            const onHeroMove = (e) => {
+              const rect = heroSection.getBoundingClientRect();
+              if (!rect.width || !rect.height) return;
+              const normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+              const normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+              auraX(gsap.utils.clamp(-maxShift, maxShift, normX * maxShift));
+              auraY(gsap.utils.clamp(-maxShift, maxShift, normY * maxShift));
+            };
+
+            const onHeroLeave = () => {
+              auraX(0);
+              auraY(0);
+            };
+
+            heroSection.addEventListener('pointermove', onHeroMove, { passive: true });
+            heroSection.addEventListener('pointerleave', onHeroLeave, { passive: true });
+
+            return () => {
+              if (rotatorTimer) window.clearInterval(rotatorTimer);
+              heroSection.removeEventListener('pointermove', onHeroMove);
+              heroSection.removeEventListener('pointerleave', onHeroLeave);
+            };
+          }
+        });
+
+        // D. Efecto magnético táctil en enlaces y botón del Nav Bar (solo escritorio)
+        mm.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
+          const cleanups = [];
+          const magneticTargets = document.querySelectorAll('#desktopNavLinks a, .site-header .header-cta');
+
+          magneticTargets.forEach((el) => {
+            const isCta = el.classList.contains('header-cta');
+            const maxOffset = isCta ? 6 : 4;
+            el.style.transitionProperty = 'background-color, color, border-color, box-shadow';
+
+            const moveX = gsap.quickTo(el, 'x', { duration: 0.35, ease: 'power3.out' });
+            const moveY = gsap.quickTo(el, 'y', { duration: 0.35, ease: 'power3.out' });
+            const scaleTo = isCta ? gsap.quickTo(el, 'scale', { duration: 0.25, ease: 'power3.out' }) : null;
+
+            const onMove = (e) => {
+              const rect = el.getBoundingClientRect();
+              if (!rect.width || !rect.height) return;
+              const relX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+              const relY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+              moveX(gsap.utils.clamp(-maxOffset, maxOffset, relX * maxOffset));
+              moveY(gsap.utils.clamp(-maxOffset, maxOffset, relY * maxOffset));
+            };
+
+            const onEnter = () => {
+              if (scaleTo) scaleTo(1.03);
+            };
+
+            const onLeave = () => {
+              moveX(0);
+              moveY(0);
+              if (scaleTo) scaleTo(1);
+            };
+
+            const onDown = () => {
+              if (scaleTo) scaleTo(0.97);
+            };
+
+            const onUp = () => {
+              if (scaleTo) scaleTo(1.03);
+            };
+
+            el.addEventListener('pointermove', onMove, { passive: true });
+            el.addEventListener('pointerenter', onEnter);
+            el.addEventListener('pointerleave', onLeave);
+            if (isCta) {
+              el.addEventListener('pointerdown', onDown);
+              el.addEventListener('pointerup', onUp);
+            }
+
+            cleanups.push(() => {
+              el.removeEventListener('pointermove', onMove);
+              el.removeEventListener('pointerenter', onEnter);
+              el.removeEventListener('pointerleave', onLeave);
+              if (isCta) {
+                el.removeEventListener('pointerdown', onDown);
+                el.removeEventListener('pointerup', onUp);
+              }
+            });
+          });
+
+          return () => {
+            cleanups.forEach((fn) => fn());
+          };
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
