@@ -638,6 +638,30 @@
       user-select: none;
     }
 
+    .skip-link {
+      position: fixed;
+      top: -120px;
+      left: 16px;
+      z-index: 200;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus-visible {
+      top: 16px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -648,6 +672,7 @@
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link" data-no-exit>Saltar al contenido principal</a>
   <!-- Atmósfera de sistema de diseño + luz cobalto viva -->
   <div class="atmosphere" aria-hidden="true">
     <div class="atmosphere-grid"></div>
@@ -683,7 +708,7 @@
       </button>
     </header>
 
-    <main class="center-stage">
+    <main class="center-stage" id="main-content">
       <span class="anto-badge error-eyebrow" data-reveal>
         <span class="anto-badge-dot" aria-hidden="true"></span>
         <span>Error 404 · Página no encontrada</span>
@@ -728,9 +753,9 @@
       </nav>
     </main>
 
-    <p class="bottom-prompt" data-reveal>
-      Haz clic en cualquier espacio del lienzo para volver al inicio
-    </p>
+    <footer class="bottom-prompt" data-reveal>
+      <p>Haz clic en cualquier espacio del lienzo para volver al inicio</p>
+    </footer>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>

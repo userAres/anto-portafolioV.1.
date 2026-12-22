@@ -10,6 +10,7 @@ skills-lock.json
 # Configuración local del editor, scripts privados y documentación/contexto interno
 .vscode/
 AGENTS.md
+HANDOFF.md
 brain/
 qa_anto.py
 generar_cotizacion.py

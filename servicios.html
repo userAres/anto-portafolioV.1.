@@ -722,7 +722,7 @@
       font-family: var(--font-mono);
       font-size: var(--text-lg);
       font-weight: 600;
-      color: var(--accent);
+      color: var(--accent-soft-ink);
     }
 
     .proof-label {
@@ -795,7 +795,7 @@
       font-family: var(--font-mono);
       font-size: clamp(1.5rem, 2.8vw, 2rem);
       font-weight: 600;
-      color: var(--accent);
+      color: var(--accent-soft-ink);
       font-variant-numeric: tabular-nums;
     }
 
@@ -1034,7 +1034,7 @@
       font-family: var(--font-mono);
       font-size: clamp(1.75rem, 3.2vw, 2.25rem);
       font-weight: 600;
-      color: var(--accent);
+      color: var(--accent-soft-ink);
       line-height: 1.15;
       font-variant-numeric: tabular-nums;
     }
@@ -1209,7 +1209,7 @@
       font-family: var(--font-mono);
       font-size: var(--text-xs);
       font-weight: 600;
-      color: var(--accent);
+      color: var(--accent-soft-ink);
       letter-spacing: 0.1em;
     }
 
@@ -1612,8 +1612,10 @@
     .anto-toast-desc { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-secondary); }
 
     .anto-toast-close {
-      width: 32px;
-      height: 32px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
       border-radius: 8px;
       display: inline-flex;
       align-items: center;
@@ -1969,7 +1971,7 @@
     <section id="alcance" class="section" aria-labelledby="scopeTitle">
       <div class="container">
         <header class="section-header">
-          <span class="section-eyebrow">02 · Claridad desde el primer día</span>
+          <span class="section-eyebrow">03 · Claridad desde el primer día</span>
           <h2 class="section-title" id="scopeTitle">Qué incluye su proyecto y qué queda fuera de alcance.</h2>
           <p class="section-lead">
             Trabajo con reglas transparentes para garantizarle una entrega puntual, sin costos sorpresa y fácil de mantener.
@@ -2560,22 +2562,7 @@
           giroBtns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
           btn.setAttribute('aria-pressed', 'true');
           state.giro = btn.dataset.value || 'Clínica o Consultorio';
-          document.querySelectorAll('[data-select-plan]').forEach((cardBtn) => {
-        cardBtn.addEventListener('click', () => {
-          const targetKey = cardBtn.dataset.selectPlan;
-          const matchingAlcance = [...alcanceBtns].find((b) => b.dataset.key === targetKey);
-          if (matchingAlcance) matchingAlcance.click();
-          showToast({
-            title: state.alcanceLabel,
-            description: `Preseleccionado en el cotizador (${formatMXN(state.basePrice)} MXN).`,
-            variant: 'success',
-            duration: 2400
-          });
-          document.getElementById('cotizador')?.scrollIntoView({ behavior: 'smooth' });
-        });
-      });
-
-      renderQuote();
+          renderQuote();
         });
       });
 
@@ -2587,22 +2574,7 @@
           state.alcanceLabel = btn.dataset.value || 'Landing Esencial';
           state.basePrice = Number(btn.dataset.price || 5500);
           state.baseDays = btn.dataset.days || '7 a 10 días hábiles';
-          document.querySelectorAll('[data-select-plan]').forEach((cardBtn) => {
-        cardBtn.addEventListener('click', () => {
-          const targetKey = cardBtn.dataset.selectPlan;
-          const matchingAlcance = [...alcanceBtns].find((b) => b.dataset.key === targetKey);
-          if (matchingAlcance) matchingAlcance.click();
-          showToast({
-            title: state.alcanceLabel,
-            description: `Preseleccionado en el cotizador (${formatMXN(state.basePrice)} MXN).`,
-            variant: 'success',
-            duration: 2400
-          });
-          document.getElementById('cotizador')?.scrollIntoView({ behavior: 'smooth' });
-        });
-      });
-
-      renderQuote();
+          renderQuote();
         });
       });
 
@@ -2622,22 +2594,7 @@
               price: Number(btn.dataset.price || 0)
             });
           }
-          document.querySelectorAll('[data-select-plan]').forEach((cardBtn) => {
-        cardBtn.addEventListener('click', () => {
-          const targetKey = cardBtn.dataset.selectPlan;
-          const matchingAlcance = [...alcanceBtns].find((b) => b.dataset.key === targetKey);
-          if (matchingAlcance) matchingAlcance.click();
-          showToast({
-            title: state.alcanceLabel,
-            description: `Preseleccionado en el cotizador (${formatMXN(state.basePrice)} MXN).`,
-            variant: 'success',
-            duration: 2400
-          });
-          document.getElementById('cotizador')?.scrollIntoView({ behavior: 'smooth' });
-        });
-      });
-
-      renderQuote();
+          renderQuote();
         });
       });
 

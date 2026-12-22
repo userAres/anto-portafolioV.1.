@@ -1631,7 +1631,7 @@
       font-family: var(--font-mono);
       font-size: var(--text-2xl);
       font-weight: 700;
-      color: #2563EB;
+      color: var(--accent-soft-ink);
       line-height: 1.05;
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
@@ -2090,6 +2090,11 @@
       transition: transform 0.4s var(--ease-out);
     }
 
+    .gallery-open:focus-visible {
+      outline: 3px solid #2563EB;
+      outline-offset: -3px;
+    }
+
     .gallery-open:hover img,
     .gallery-open:focus-visible img {
       transform: scale(1.04);
@@ -2359,6 +2364,12 @@
 
     details.cred-item summary::-webkit-details-marker {
       display: none;
+    }
+
+    details.cred-item summary:focus-visible {
+      outline: 3px solid #2563EB;
+      outline-offset: -3px;
+      border-radius: var(--radius-md);
     }
 
     .acc-plus {
@@ -2877,11 +2888,11 @@
     }
 
     .anto-toast-close {
-      width: 32px;
-      height: 32px;
-      min-width: 32px;
-      min-height: 32px;
-      margin: -2px -2px 0 0;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      margin: -6px -6px 0 0;
       border-radius: 8px;
       display: inline-flex;
       align-items: center;
