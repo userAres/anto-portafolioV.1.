@@ -3438,6 +3438,7 @@
             <li><a href="#proyectos">Casos</a></li>
             <li><a href="#archivo">Fotografía</a></li>
             <li><a href="#formacion">Formación</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
           </ul>
 
           <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileNavMenu" aria-label="Abrir menú de navegación">
@@ -3453,6 +3454,7 @@
             <li><a href="#proyectos">Casos de estudio</a></li>
             <li><a href="#archivo">Galería fotográfica</a></li>
             <li><a href="#formacion">Formación y certificados</a></li>
+            <li><a href="servicios.html">Servicios para clínicas</a></li>
             <li><a href="#contacto">Contacto y vacantes</a></li>
           </ul>
         </nav>
@@ -4673,13 +4675,34 @@
         toast.setAttribute('role', 'status');
         toast.style.setProperty('--toast-duration', `${duration}ms`);
 
-        const iconSvg = variant === 'success'
-          ? '<svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg>'
-          : '<svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg>';
+        const createSvg = (paths, extraCircle) => {
+          const ns = 'http://www.w3.org/2000/svg';
+          const svg = document.createElementNS(ns, 'svg');
+          svg.setAttribute('class', 'icon icon-xs');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('aria-hidden', 'true');
+          if (extraCircle) {
+            const c = document.createElementNS(ns, 'circle');
+            c.setAttribute('cx', '12');
+            c.setAttribute('cy', '12');
+            c.setAttribute('r', '9');
+            svg.appendChild(c);
+          }
+          paths.forEach((d) => {
+            const p = document.createElementNS(ns, 'path');
+            p.setAttribute('d', d);
+            svg.appendChild(p);
+          });
+          return svg;
+        };
 
         const iconWrap = document.createElement('span');
         iconWrap.className = 'anto-toast-icon';
-        iconWrap.innerHTML = iconSvg;
+        iconWrap.appendChild(
+          variant === 'success'
+            ? createSvg(['M5 13l4 4L19 7'], false)
+            : createSvg(['M12 8v4', 'M12 16h.01'], true)
+        );
 
         const body = document.createElement('div');
         body.className = 'anto-toast-body';
@@ -4698,7 +4721,7 @@
         closeBtn.type = 'button';
         closeBtn.className = 'anto-toast-close';
         closeBtn.setAttribute('aria-label', 'Cerrar notificación');
-        closeBtn.innerHTML = '<svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>';
+        closeBtn.appendChild(createSvg(['M18 6L6 18', 'M6 6l12 12'], false));
 
         const progress = document.createElement('span');
         progress.className = 'anto-toast-progress';

@@ -7,8 +7,13 @@
 .taste-skill/
 skills-lock.json
 
-# Configuración local del editor y documentación interna
+# Configuración local del editor, scripts privados y documentación/contexto interno
 .vscode/
+AGENTS.md
+brain/
+qa_anto.py
+generar_cotizacion.py
+capturar.mjs
 DESIGN.md
 SISTEMA_ANTO_CONTEXTO-v2.md
 
