@@ -146,6 +146,8 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+      scroll-padding-bottom: 84px;
       font-size: 16px;
       overflow-x: clip;
       color-scheme: light;
@@ -1312,6 +1314,12 @@
       background-color: var(--bg-surface-elevated);
     }
 
+    details.faq-item summary:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: -3px;
+      border-radius: var(--radius-md);
+    }
+
     details.faq-item summary::-webkit-details-marker {
       display: none;
     }
@@ -1492,7 +1500,44 @@
       box-shadow: none;
     }
 
+    @media (max-width: 767px), (max-height: 520px) {
+      .theme-float {
+        right: calc(12px + env(safe-area-inset-right, 0px));
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      }
+      .anto-toggle-switch {
+        width: 76px;
+        height: 44px;
+      }
+      .anto-switch-label {
+        height: 44px;
+        border-radius: 22px;
+      }
+      .anto-slider::before {
+        top: 7px;
+        left: 7px;
+        width: 26px;
+        height: 26px;
+      }
+      .anto-checkbox:checked ~ .anto-slider::before {
+        transform: translateX(32px);
+      }
+    }
+
     @media (max-width: 767px) {
+      .hero {
+        padding-top: var(--space-3);
+      }
+      .hero-meta-row {
+        padding-bottom: var(--space-2);
+        margin-bottom: var(--space-3);
+      }
+      .hero-title {
+        margin-bottom: var(--space-2);
+      }
+      .hero-lead {
+        margin-bottom: var(--space-3);
+      }
       footer#contacto {
         padding-bottom: calc(var(--space-8) + 72px + env(safe-area-inset-bottom, 0px));
       }
