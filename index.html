@@ -1334,8 +1334,7 @@
       white-space: nowrap;
       line-height: inherit;
       opacity: 0;
-      transform: translate3d(0, 110%, 0);
-      will-change: transform, opacity;
+      will-change: opacity;
       color: var(--accent-soft-ink);
       background: linear-gradient(110deg, #1E3A8A 0%, #1E40AF 38%, #60A5FA 50%, #1E40AF 62%, #1E3A8A 100%);
       background-size: 220% 100%;
@@ -1343,7 +1342,8 @@
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: anto-text-shine 3.4s linear infinite;
+      animation: anto-text-shine 4.8s linear infinite;
+      animation-play-state: paused;
     }
 
     [data-theme="dark"] .hero-rotator-item {
@@ -1377,7 +1377,7 @@
 
     .hero-rotator-item.is-active {
       opacity: 1;
-      transform: translate3d(0, 0, 0);
+      animation-play-state: running;
     }
 
     .hero-title-tail {
@@ -2998,8 +2998,13 @@
       }
     }
 
-    /* Cursor Editorial ANTO (Solo escritorio con mouse, conserva el puntero nativo) */
+    /* Cursor Editorial ANTO estilo Apple (Solo escritorio con mouse, puntero único sin duplicado) */
     @media (hover: hover) and (pointer: fine) {
+      html.has-anto-cursor,
+      html.has-anto-cursor * {
+        cursor: none !important;
+      }
+
       .anto-cursor {
         position: fixed;
         top: 0;
@@ -3008,20 +3013,40 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 22px;
-        height: 22px;
+        width: 12px;
+        height: 12px;
         border-radius: 9999px;
-        border: 1px solid var(--cursor-ring);
-        background-color: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        background-color: rgba(21, 21, 21, 0.78);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
         opacity: 0;
         pointer-events: none;
         will-change: transform, opacity;
         transition:
-          opacity 0.2s ease,
+          opacity 0.18s ease,
           width 0.22s var(--ease-out),
           height 0.22s var(--ease-out),
           border-color 0.2s ease,
-          background-color 0.2s ease;
+          background-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      [data-theme="dark"] .anto-cursor {
+        border-color: rgba(21, 21, 21, 0.35);
+        background-color: rgba(245, 245, 245, 0.88);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      }
+
+      .anto-cursor::before {
+        content: "";
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        border-radius: 9999px;
+        background-color: #2563EB;
+        opacity: 0;
+        transform: scale(0.5);
+        transition: opacity 0.16s ease, transform 0.2s var(--ease-out);
       }
 
       .anto-cursor-label {
@@ -3043,19 +3068,33 @@
       }
 
       .anto-cursor.is-hovering {
-        width: 38px;
-        height: 38px;
-        border-color: #2563EB;
-        background-color: rgba(37, 99, 235, 0.12);
+        width: 36px;
+        height: 36px;
+        border-width: 1.5px;
+        border-color: rgba(37, 99, 235, 0.72);
+        background-color: rgba(37, 99, 235, 0.14);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.18);
+      }
+
+      .anto-cursor.is-hovering::before {
+        opacity: 1;
+        transform: scale(1);
       }
 
       .anto-cursor.is-gallery {
-        width: 56px;
-        height: 28px;
-        border-color: rgba(37, 99, 235, 0.8);
-        background-color: rgba(21, 21, 21, 0.78);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
+        width: 58px;
+        height: 30px;
+        border-color: rgba(37, 99, 235, 0.78);
+        background-color: rgba(21, 21, 21, 0.82);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      }
+
+      .anto-cursor.is-gallery::before {
+        opacity: 0;
       }
 
       .anto-cursor.is-gallery .anto-cursor-label {
@@ -3064,6 +3103,10 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
+        html.has-anto-cursor,
+        html.has-anto-cursor * {
+          cursor: auto !important;
+        }
         .anto-cursor {
           display: none !important;
         }
@@ -4898,10 +4941,11 @@
         });
       })();
 
-      // 8. Cursor Editorial ANTO (Solo escritorio con mouse, conserva cursor nativo)
+      // 8. Cursor Editorial ANTO estilo Apple (Solo escritorio con mouse, puntero único 60fps)
       (function () {
-        const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-        if (!hasFinePointer || !document.body) return;
+        const finePointerMQ = window.matchMedia('(hover: hover) and (pointer: fine)');
+        const reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (!finePointerMQ.matches || reducedMotionMQ.matches || !document.body) return;
 
         document.getElementById('antoCursor')?.remove();
 
@@ -4919,6 +4963,7 @@
 
         let targetX = -100, targetY = -100;
         let currentX = -100, currentY = -100;
+        let isPressed = false;
         let rafId = null;
 
         function render() {
@@ -4926,11 +4971,12 @@
             currentX = targetX;
             currentY = targetY;
           } else {
-            currentX += (targetX - currentX) * 0.22;
-            currentY += (targetY - currentY) * 0.22;
+            currentX += (targetX - currentX) * 0.34;
+            currentY += (targetY - currentY) * 0.34;
           }
 
-          cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+          const pressScale = isPressed ? 0.84 : 1;
+          cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%) scale(${pressScale})`;
 
           if (Math.abs(targetX - currentX) > 0.1 || Math.abs(targetY - currentY) > 0.1) {
             rafId = window.requestAnimationFrame(render);
@@ -4939,19 +4985,46 @@
           }
         }
 
+        function scheduleRender() {
+          if (!rafId) rafId = window.requestAnimationFrame(render);
+        }
+
         function handleMove(e) {
           if (e.type === 'pointermove' && e.pointerType !== 'mouse') return;
+          if (reducedMotionMQ.matches) return;
           targetX = e.clientX;
           targetY = e.clientY;
+          document.documentElement.classList.add('has-anto-cursor');
           cursor.classList.add('is-visible');
-          if (!rafId) rafId = window.requestAnimationFrame(render);
+          scheduleRender();
         }
 
         document.addEventListener('pointermove', handleMove, { passive: true });
         document.addEventListener('mousemove', handleMove, { passive: true });
 
+        document.addEventListener('pointerdown', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          isPressed = true;
+          scheduleRender();
+        }, { passive: true });
+
+        document.addEventListener('pointerup', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          isPressed = false;
+          scheduleRender();
+        }, { passive: true });
+
         document.addEventListener('mouseleave', () => {
+          isPressed = false;
           cursor.classList.remove('is-visible', 'is-hovering', 'is-gallery');
+          document.documentElement.classList.remove('has-anto-cursor');
+        });
+
+        reducedMotionMQ.addEventListener?.('change', (e) => {
+          if (e.matches) {
+            document.documentElement.classList.remove('has-anto-cursor');
+            cursor.classList.remove('is-visible');
+          }
         });
 
         const gallerySelector = '.gallery-open';
@@ -5089,47 +5162,88 @@
             });
           }
 
-          // B3. Rotador editorial de disciplinas en el H1 (60fps GPU, solo yPercent + opacity)
+          // B3. Transición editorial serena de disciplinas en el H1 (cross-fade limpio, sin salto vertical)
           const rotatorItems = document.querySelectorAll('#heroRotator .hero-rotator-item');
-          let rotatorTimer = null;
+          let rotatorDelay = null;
+          let onVisibilityChange = null;
+          const stopRotator = () => {
+            if (rotatorDelay) {
+              rotatorDelay.kill();
+              rotatorDelay = null;
+            }
+            if (onVisibilityChange) {
+              document.removeEventListener('visibilitychange', onVisibilityChange);
+              onVisibilityChange = null;
+            }
+          };
+
           if (rotatorItems.length > 1) {
             let activeIdx = 0;
-            gsap.set(rotatorItems, { yPercent: 110, opacity: 0 });
-            gsap.set(rotatorItems[0], { yPercent: 0, opacity: 1 });
+            rotatorItems.forEach((item, idx) => {
+              item.classList.toggle('is-active', idx === 0);
+            });
+            gsap.set(rotatorItems, { opacity: 0, clearProps: 'transform' });
+            gsap.set(rotatorItems[0], { opacity: 1 });
+
+            const scheduleNext = () => {
+              if (rotatorDelay) rotatorDelay.kill();
+              if (document.hidden) return;
+              rotatorDelay = gsap.delayedCall(4.4, rotateNext);
+            };
 
             const rotateNext = () => {
+              if (document.hidden) return;
               const current = rotatorItems[activeIdx];
               const nextIdx = (activeIdx + 1) % rotatorItems.length;
               const next = rotatorItems[nextIdx];
 
+              current.classList.remove('is-active');
+              next.classList.add('is-active');
+
               gsap.to(current, {
-                yPercent: -110,
                 opacity: 0,
-                duration: 0.52,
-                ease: 'power3.inOut'
+                duration: 0.5,
+                ease: 'power2.inOut',
+                overwrite: 'auto'
               });
 
               gsap.fromTo(
                 next,
-                { yPercent: 110, opacity: 0 },
+                { opacity: 0 },
                 {
-                  yPercent: 0,
                   opacity: 1,
-                  duration: 0.62,
-                  ease: 'expo.out'
+                  duration: 0.6,
+                  ease: 'power2.out',
+                  overwrite: 'auto'
                 }
               );
 
               activeIdx = nextIdx;
+              scheduleNext();
             };
 
-            rotatorTimer = window.setInterval(rotateNext, 2600);
+            onVisibilityChange = () => {
+              if (document.hidden) {
+                if (rotatorDelay) rotatorDelay.kill();
+              } else {
+                gsap.killTweensOf(rotatorItems);
+                rotatorItems.forEach((item, idx) => {
+                  const isCurrent = idx === activeIdx;
+                  item.classList.toggle('is-active', isCurrent);
+                  gsap.set(item, { opacity: isCurrent ? 1 : 0 });
+                });
+                scheduleNext();
+              }
+            };
+
+            document.addEventListener('visibilitychange', onVisibilityChange);
+            scheduleNext();
           }
 
           // C. Interacciones solo para escritorio con puntero fino
           if (!isDesktopFine) {
             return () => {
-              if (rotatorTimer) window.clearInterval(rotatorTimer);
+              stopRotator();
             };
           }
 
@@ -5162,7 +5276,7 @@
             heroSection.addEventListener('pointerleave', onHeroLeave, { passive: true });
 
             return () => {
-              if (rotatorTimer) window.clearInterval(rotatorTimer);
+              stopRotator();
               heroSection.removeEventListener('pointermove', onHeroMove);
               heroSection.removeEventListener('pointerleave', onHeroLeave);
             };
