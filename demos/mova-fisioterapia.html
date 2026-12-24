@@ -1360,9 +1360,9 @@
         <span class="demo-dot" aria-hidden="true"></span>
         <span><strong>Demo conceptual · ANTO Studio</strong> — Consultorio 100 % ficticio con diseño arquitectónico independiente.</span>
       </span>
-      <a href="../servicios.html" class="demo-back-link">
+      <a href="../servicios.html#demos" class="demo-back-link" id="demoBackLink">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>
-        <span>Volver a Servicios</span>
+        <span id="demoBackLabel">Volver a Servicios</span>
       </a>
     </div>
   </div>
@@ -1928,6 +1928,24 @@
   <script>
     (function () {
       'use strict';
+
+      // 0. Retorno contextual (inmune a redirects clean-URL de serve/Cloudflare)
+      const backLink = document.getElementById('demoBackLink');
+      const backLabel = document.getElementById('demoBackLabel');
+      let demoOrigin = new URLSearchParams(window.location.search).get('from') || '';
+      if (!demoOrigin) {
+        try { demoOrigin = sessionStorage.getItem('anto-demo-origin') || ''; } catch {}
+      }
+      if (!demoOrigin && document.referrer) {
+        try {
+          const refPath = new URL(document.referrer).pathname.toLowerCase();
+          if (refPath === '/' || refPath.endsWith('/index.html')) demoOrigin = 'portafolio';
+        } catch {}
+      }
+      if (backLink && demoOrigin === 'portafolio') {
+        backLink.href = '../index.html#caso-ux';
+        if (backLabel) backLabel.textContent = 'Volver al Portafolio';
+      }
 
       // 1. Menú móvil accesible con retorno de foco en Escape
       const mobileToggle = document.getElementById('mobileToggle');

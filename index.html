@@ -1760,6 +1760,291 @@
       transform: scale(1.025);
     }
 
+    /* Mini-Prototipo Interactivo del Caso 2 (Opción A + B: flujo 3 pasos + cambio de sistema real) */
+    .ux-sandbox {
+      --ux-bg: #F6F8F7;
+      --ux-card: #FFFFFF;
+      --ux-ink: #142220;
+      --ux-muted: #3E524E;
+      --ux-border: #D8E2DF;
+      --ux-accent: #0F6B5B;
+      --ux-accent-ink: #FFFFFF;
+      --ux-soft: #E3F1EE;
+      width: 100%;
+      background-color: var(--ux-bg);
+      color: var(--ux-ink);
+      border: 1px solid var(--ux-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease;
+    }
+
+    .ux-sandbox[data-brand="mova"] {
+      --ux-bg: #10171D;
+      --ux-card: #17212A;
+      --ux-ink: #F4F6F8;
+      --ux-muted: #B6C4CF;
+      --ux-border: rgba(244, 246, 248, 0.16);
+      --ux-accent: #5EEAD4;
+      --ux-accent-ink: #081A1C;
+      --ux-soft: rgba(94, 234, 212, 0.14);
+    }
+
+    .ux-sandbox [hidden] {
+      display: none !important;
+    }
+
+    .ux-sandbox :focus-visible {
+      outline: 3px solid var(--ux-accent);
+      outline-offset: -3px;
+    }
+
+    .ux-sandbox-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ux-brand-switch {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background-color: var(--ux-card);
+      border: 1px solid var(--ux-border);
+    }
+
+    .ux-brand-tab {
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ux-muted);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ux-brand-tab[aria-pressed="true"] {
+      background-color: var(--ux-accent);
+      color: var(--ux-accent-ink);
+    }
+
+    .ux-step-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ux-muted);
+    }
+
+    .ux-progress-bars {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .ux-progress-seg {
+      width: 18px;
+      height: 5px;
+      border-radius: 999px;
+      background-color: var(--ux-border);
+      transition: background-color 0.25s ease;
+    }
+
+    .ux-progress-seg.is-filled {
+      background-color: var(--ux-accent);
+    }
+
+    .ux-preview-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--ux-card);
+      border: 1px solid var(--ux-border);
+    }
+
+    .ux-preview-banner img {
+      width: 68px;
+      height: 46px;
+      object-fit: cover;
+      border-radius: 6px;
+      flex-shrink: 0;
+      transform: none !important;
+    }
+
+    .ux-preview-info {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ux-preview-name {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ux-ink);
+      line-height: 1.2;
+    }
+
+    .ux-preview-sub {
+      font-size: 0.76rem;
+      color: var(--ux-muted);
+      line-height: 1.3;
+    }
+
+    .ux-stage {
+      background-color: var(--ux-card);
+      border: 1px solid var(--ux-border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 248px;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 480px) {
+      .ux-stage {
+        height: 204px;
+        min-height: 204px;
+      }
+    }
+
+    .ux-stage-prompt {
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 700;
+      line-height: 1.3;
+      min-height: 2.6em;
+      display: flex;
+      align-items: center;
+      color: var(--ux-ink);
+    }
+
+    .ux-options-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 480px) {
+      .ux-options-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .ux-opt-btn {
+      height: 52px;
+      min-height: 52px;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--ux-border);
+      background-color: var(--ux-bg);
+      color: var(--ux-ink);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .ux-opt-btn:hover {
+      border-color: var(--ux-accent);
+      background-color: var(--ux-soft);
+      transform: translateY(-1px);
+    }
+
+    .ux-opt-btn:active {
+      transform: scale(0.98);
+    }
+
+    .ux-stage-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 44px;
+      font-size: 0.76rem;
+      color: var(--ux-muted);
+    }
+
+    .ux-text-btn {
+      min-height: 44px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ux-accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ux-text-btn:hover {
+      background-color: var(--ux-soft);
+    }
+
+    .ux-confirm-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--ux-soft);
+      border: 1px solid var(--ux-accent);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ux-confirm-title {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ux-ink);
+    }
+
+    .ux-confirm-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ux-muted);
+    }
+
+    .ux-demo-cta {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--ux-accent);
+      color: var(--ux-accent-ink);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    .ux-demo-cta:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
     .case-content {
       padding: var(--space-4);
       display: flex;
@@ -1876,6 +2161,8 @@
       margin-top: auto;
       padding-top: var(--space-2);
       display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .footer-cta-group {
@@ -3679,6 +3966,21 @@
             </a>
             <span id="cta-secondary-hint" class="cta-microcopy">(Respuesta habitual en &lt; 2 hrs)</span>
           </div>
+
+          <div class="hero-action-group">
+            <a href="CV_Jose_Antonio_Toxqui_Oropeza.pdf" download class="btn-hero-secondary hero-btn-secondary cta-cv" aria-label="Descargar CV en Español (PDF)" aria-describedby="cta-cv-hint">
+              <span>Descargar CV (PDF)</span>
+              <svg class="icon icon-sm icon-accent morph-download" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <g class="dl-arrow">
+                  <path d="M12 3v12"></path>
+                  <path d="M7 10l5 5 5-5"></path>
+                </g>
+                <path class="dl-check" d="M8 11l3 3 5-6"></path>
+              </svg>
+            </a>
+            <span id="cta-cv-hint" class="cta-microcopy">(Español · actualizado 2026)</span>
+          </div>
         </div>
       </div>
     </section>
@@ -3734,125 +4036,56 @@
           </article>
 
           <!-- CASO 2 -->
-          <article class="case-article" data-project="1">
+          <article class="case-article" id="caso-ux" data-project="1">
             <div class="case-media">
-              <div class="svg-stage">
-                <svg viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparativa de flujo UX de 4 a 3 pasos en vistas responsivas de escritorio y móvil" style="width: 100%; height: 100%; display: block;">
-                  <defs>
-                    <filter id="mobileShadow" x="-12%" y="-8%" width="124%" height="120%">
-                      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#000000" flood-opacity="0.28"/>
-                    </filter>
-                  </defs>
+              <div class="ux-sandbox" id="uxSandbox" data-brand="veralba" aria-label="Mini-prototipo interactivo de 3 pasos">
+                <div class="ux-sandbox-top">
+                  <div class="ux-brand-switch" role="group" aria-label="Cambiar sistema visual de ejemplo">
+                    <button type="button" class="ux-brand-tab" data-sandbox-brand="veralba" aria-pressed="true">Veralba Dental</button>
+                    <button type="button" class="ux-brand-tab" data-sandbox-brand="mova" aria-pressed="false">Mova Fisio</button>
+                  </div>
+                  <div class="ux-step-indicator" aria-live="polite">
+                    <span id="uxStepText">Paso 1 / 3</span>
+                    <span class="ux-progress-bars" aria-hidden="true">
+                      <span class="ux-progress-seg is-filled" data-seg="1"></span>
+                      <span class="ux-progress-seg" data-seg="2"></span>
+                      <span class="ux-progress-seg" data-seg="3"></span>
+                    </span>
+                  </div>
+                </div>
 
-                  <!-- Lienzo base 16:9 -->
-                  <rect width="1200" height="675" rx="12" fill="var(--diagram-card)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                <div class="ux-preview-banner">
+                  <img
+                    id="uxBrandImg"
+                    src="demos/assets/veralba-hero.jpg"
+                    alt="Vista previa de Clínica Dental Veralba"
+                    width="1344"
+                    height="756"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <div class="ux-preview-info">
+                    <span class="ux-preview-name" id="uxBrandName">Clínica Dental Veralba</span>
+                    <span class="ux-preview-sub" id="uxBrandSub">Mineral-salvia · Angelópolis, Puebla</span>
+                  </div>
+                </div>
 
-                  <!-- Barra superior: Comparativa visual 4 pasos -> 3 pasos -->
-                  <g transform="translate(56, 36)">
-                    <!-- Antes: 4 pasos -->
-                    <rect x="0" y="0" width="484" height="92" rx="12" fill="var(--diagram-bg)" stroke="var(--border-subtle)" stroke-width="1.5"/>
-                    <text x="24" y="32" fill="var(--text-muted)" font-family="Lexend, sans-serif" font-size="15" font-weight="600" letter-spacing="1.2">ANTES · 4 PASOS</text>
-                    <g transform="translate(24, 46)">
-                      <rect x="0" y="0" width="96" height="30" rx="6" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
-                      <text x="48" y="20" fill="var(--text-secondary)" font-family="Lexend, sans-serif" font-size="15" font-weight="600" text-anchor="middle">1</text>
-
-                      <rect x="110" y="0" width="96" height="30" rx="6" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
-                      <text x="158" y="20" fill="var(--text-secondary)" font-family="Lexend, sans-serif" font-size="15" font-weight="600" text-anchor="middle">2</text>
-
-                      <rect x="220" y="0" width="96" height="30" rx="6" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.55"/>
-                      <text x="268" y="20" fill="var(--text-muted)" font-family="Lexend, sans-serif" font-size="15" font-weight="600" text-anchor="middle" opacity="0.65">3</text>
-                      <line x1="252" y1="15" x2="284" y2="15" stroke="var(--text-muted)" stroke-width="1.8" opacity="0.8"/>
-
-                      <rect x="330" y="0" width="96" height="30" rx="6" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
-                      <text x="378" y="20" fill="var(--text-secondary)" font-family="Lexend, sans-serif" font-size="15" font-weight="600" text-anchor="middle">4</text>
-                    </g>
-
-                    <!-- Flecha conectora -->
-                    <circle cx="544" cy="46" r="22" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
-                    <path d="M536 46h16M546 39l7 7-7 7" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-
-                    <!-- Después: 3 pasos optimizados -->
-                    <rect x="604" y="0" width="484" height="92" rx="12" fill="var(--diagram-bg)" stroke="var(--accent)" stroke-width="1.5"/>
-                    <text x="628" y="32" fill="var(--accent-soft-ink)" font-family="Lexend, sans-serif" font-size="15" font-weight="700" letter-spacing="1.2">PROPUESTA · 3 PASOS</text>
-                    <g transform="translate(628, 46)">
-                      <rect x="0" y="0" width="132" height="30" rx="6" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
-                      <text x="66" y="20" fill="var(--text-primary)" font-family="Lexend, sans-serif" font-size="15" font-weight="600" text-anchor="middle">01 Datos</text>
-
-                      <rect x="148" y="0" width="132" height="30" rx="6" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
-                      <text x="214" y="20" fill="var(--text-primary)" font-family="Lexend, sans-serif" font-size="15" font-weight="600" text-anchor="middle">02 Envío</text>
-
-                      <rect x="296" y="0" width="140" height="30" rx="6" fill="var(--accent)"/>
-                      <text x="366" y="20" fill="#FFFFFF" font-family="Lexend, sans-serif" font-size="15" font-weight="700" text-anchor="middle">03 Pago</text>
-                    </g>
-                  </g>
-
-                  <!-- Mockup Escritorio (Base izquierda-centro) -->
-                  <g transform="translate(56, 158)">
-                    <rect width="892" height="476" rx="16" fill="var(--diagram-bg)" stroke="var(--border-strong)" stroke-width="1.5"/>
-                    <!-- Barra del navegador -->
-                    <path d="M0 16C0 7.163 7.163 0 16 0h860c8.837 0 16 7.163 16 16v36H0V16z" fill="var(--bg-surface-elevated)"/>
-                    <line x1="0" y1="52" x2="892" y2="52" stroke="var(--border-subtle)" stroke-width="1.5"/>
-                    <circle cx="28" cy="26" r="6" fill="var(--border-strong)"/>
-                    <circle cx="50" cy="26" r="6" fill="var(--border-strong)"/>
-                    <circle cx="72" cy="26" r="6" fill="var(--border-strong)"/>
-                    <rect x="108" y="14" width="280" height="24" rx="6" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="1"/>
-                    <text x="124" y="31" fill="var(--text-muted)" font-family="Lexend, sans-serif" font-size="14" font-weight="500">desktop · 1200px</text>
-
-                    <!-- Stepper horizontal dentro del mockup -->
-                    <g transform="translate(36, 80)">
-                      <rect x="0" y="0" width="240" height="8" rx="4" fill="var(--accent)"/>
-                      <rect x="256" y="0" width="240" height="8" rx="4" fill="var(--accent)"/>
-                      <rect x="512" y="0" width="240" height="8" rx="4" fill="var(--border-subtle)"/>
-                    </g>
-
-                    <!-- Columna izquierda: Formulario limpio -->
-                    <rect x="36" y="116" width="440" height="324" rx="12" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="1.5"/>
-                    <text x="64" y="158" fill="var(--text-primary)" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800">Datos y envío directo</text>
-                    <rect x="64" y="182" width="160" height="12" rx="4" fill="var(--border-strong)" opacity="0.6"/>
-                    <rect x="64" y="210" width="384" height="52" rx="8" fill="var(--diagram-bg)" stroke="var(--border-subtle)" stroke-width="1.5"/>
-                    <rect x="64" y="280" width="160" height="12" rx="4" fill="var(--border-strong)" opacity="0.6"/>
-                    <rect x="64" y="308" width="384" height="52" rx="8" fill="var(--diagram-bg)" stroke="var(--border-subtle)" stroke-width="1.5"/>
-                    <rect x="64" y="380" width="220" height="14" rx="4" fill="var(--border-subtle)"/>
-
-                    <!-- Columna derecha: Resumen + CTA único -->
-                    <rect x="500" y="116" width="300" height="324" rx="12" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="1.5"/>
-                    <text x="528" y="158" fill="var(--text-primary)" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="700">Resumen</text>
-                    <rect x="528" y="186" width="244" height="68" rx="8" fill="var(--diagram-bg)" stroke="var(--border-subtle)" stroke-width="1"/>
-                    <rect x="528" y="272" width="244" height="52" rx="8" fill="var(--diagram-bg)" stroke="var(--border-subtle)" stroke-width="1"/>
-                    <rect x="528" y="356" width="244" height="56" rx="10" fill="var(--accent)"/>
-                    <text x="650" y="391" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Confirmar pedido</text>
-                  </g>
-
-                  <!-- Mockup Móvil superpuesto (Derecha) -->
-                  <g transform="translate(836, 198)" filter="url(#mobileShadow)">
-                    <rect width="308" height="446" rx="28" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="2"/>
-                    <!-- Notch superior -->
-                    <rect x="110" y="14" width="88" height="14" rx="7" fill="var(--diagram-bg)" stroke="var(--border-subtle)" stroke-width="1"/>
-                    <!-- Pantalla móvil -->
-                    <rect x="16" y="42" width="276" height="388" rx="16" fill="var(--diagram-bg)" stroke="var(--border-subtle)" stroke-width="1.5"/>
-
-                    <text x="36" y="76" fill="var(--accent-soft-ink)" font-family="Lexend, sans-serif" font-size="14" font-weight="700" letter-spacing="0.8">MOBILE-FIRST · 375PX</text>
-
-                    <!-- Indicador 3 pasos en móvil -->
-                    <g transform="translate(36, 94)">
-                      <rect x="0" y="0" width="72" height="6" rx="3" fill="var(--accent)"/>
-                      <rect x="82" y="0" width="72" height="6" rx="3" fill="var(--accent)"/>
-                      <rect x="164" y="0" width="72" height="6" rx="3" fill="var(--border-strong)"/>
-                    </g>
-
-                    <!-- Bloques móviles -->
-                    <rect x="36" y="122" width="236" height="72" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="1.5"/>
-                    <rect x="54" y="142" width="120" height="12" rx="4" fill="var(--text-primary)" opacity="0.75"/>
-                    <rect x="54" y="164" width="180" height="10" rx="4" fill="var(--border-strong)"/>
-
-                    <rect x="36" y="210" width="236" height="60" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="1.5"/>
-                    <rect x="36" y="284" width="236" height="60" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="1.5"/>
-
-                    <!-- CTA táctil único en móvil -->
-                    <rect x="36" y="362" width="236" height="50" rx="10" fill="var(--accent)"/>
-                    <text x="154" y="393" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Continuar</text>
-                  </g>
-                </svg>
+                <div class="ux-stage" id="uxStage" aria-live="polite">
+                  <div class="ux-stage-prompt" id="uxStagePrompt">1. Toca un motivo de consulta para probar el flujo:</div>
+                  <div class="ux-options-grid" id="uxOptionsGrid">
+                    <button type="button" class="ux-opt-btn" data-opt-idx="0">Valoración</button>
+                    <button type="button" class="ux-opt-btn" data-opt-idx="1">Endodoncia</button>
+                    <button type="button" class="ux-opt-btn" data-opt-idx="2">Limpieza</button>
+                  </div>
+                  <div class="ux-confirm-box" id="uxConfirmBox" hidden>
+                    <span class="ux-confirm-title" id="uxConfirmTitle">✓ Flujo completado en 3 toques</span>
+                    <span class="ux-confirm-meta" id="uxConfirmMeta">Clínica Dental Veralba · Valoración · Mar · 10:00 h</span>
+                  </div>
+                  <div class="ux-stage-foot">
+                    <button type="button" class="ux-text-btn" id="uxBackBtn" hidden>← Cambiar paso</button>
+                    <span id="uxHintText">Prueba real en vivo · 0 formularios largos</span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -3879,7 +4112,13 @@
                     <rect x="2" y="7" width="20" height="14" rx="2"></rect>
                     <path class="bf-handle" d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
                   </svg>
-                  <span>Ver arquitectura en Behance</span>
+                  <span>Ver en Behance</span>
+                </a>
+                <a href="demos/dental-veralba.html?from=portafolio" class="btn-case-cta" id="uxOpenDemoLink" aria-label="Abrir demo en vivo: Clínica Dental Veralba">
+                  <svg class="icon icon-sm icon-accent" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10"></path>
+                  </svg>
+                  <span id="uxOpenDemoLabel">Abrir demo</span>
                 </a>
               </div>
             </div>
@@ -3916,12 +4155,12 @@
                 </div>
               </div>
               <div class="case-action">
-                <a href="#archivo" class="btn-case-cta" aria-label="Ver Galería de Producto">
+                <a href="https://www.behance.net/joseantoxqui3" target="_blank" rel="noopener noreferrer" class="btn-case-cta" aria-label="Ver Galería de Producto en Behance (abre en una pestaña nueva)">
                   <svg class="icon icon-sm icon-accent morph-briefcase" viewBox="0 0 24 24" aria-hidden="true">
                     <rect x="2" y="7" width="20" height="14" rx="2"></rect>
                     <path class="bf-handle" d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
                   </svg>
-                  <span>Ver Galería de Producto</span>
+                  <span>Galería en Behance</span>
                 </a>
               </div>
             </div>
@@ -3934,7 +4173,7 @@
     <section id="archivo" class="section" tabindex="-1">
       <div class="container">
         <header class="section-header">
-          <h2 class="section-title">Fotografía de producto, eventos y presentaciones.</h2>
+          <h2 class="section-title">Fotografía de producto, retratos de fisioterapia y eventos.</h2>
         </header>
 
         <!-- Barra de filtros con Fitts 44px (Todas, Producto, Eventos, Estudio) -->
@@ -3942,8 +4181,8 @@
           <div class="filter-row" role="group" aria-label="Filtrar fotografías por categoría">
             <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">Todas (6)</button>
             <button type="button" class="filter-pill" data-filter="producto" aria-pressed="false">Producto</button>
-            <button type="button" class="filter-pill" data-filter="eventos" aria-pressed="false">Eventos &amp; Campañas</button>
-            <button type="button" class="filter-pill" data-filter="estudio" aria-pressed="false">Estudio / Luz</button>
+            <button type="button" class="filter-pill" data-filter="eventos" aria-pressed="false">Eventos &amp; Ponencias</button>
+            <button type="button" class="filter-pill" data-filter="estudio" aria-pressed="false">Retrato / Estudio</button>
           </div>
           <p class="gallery-filter-status" id="galleryFilterStatus" role="status" aria-live="polite">Mostrando: 6 de 6 destacadas (+150 en archivo)</p>
         </div>
@@ -3952,108 +4191,108 @@
         <div class="editorial-gallery" id="editorialGallery" data-filter="all" data-count="6">
           <!-- Activo 1: Producto (Feature en desktop) -->
           <article class="gallery-item" data-category="producto" data-slot="feature">
-            <button type="button" class="gallery-open" data-title="Cámara de Colección" data-exif="Fotografía de producto con iluminación de estudio" aria-label="Abrir fotografía en visor: Cámara de Colección (Producto)">
+            <button type="button" class="gallery-open" data-title="Empaque y Producto Comercial" data-exif="Fotografía de producto y línea de empaques para catálogo" aria-label="Abrir fotografía en visor: Empaque y Producto Comercial (Producto)">
               <img
                 src="assets/uvm_fotografias_producto.webp"
-                alt="Fotografía de producto: Cámara sobre superficie neutra con iluminación de estudio"
+                alt="Caja comercial con empaques de snacks naturales para mascotas fotografiados con luz difusa sobre fondo neutro"
                 width="1200"
                 height="800"
                 loading="lazy"
                 decoding="async"
               >
               <span class="gallery-overlay">
-                <strong>Producto / Cámara de Colección</strong>
-                <span>Fotografía de producto con iluminación de estudio</span>
+                <strong>Producto / Empaque Comercial</strong>
+                <span>Fotografía de catálogo y línea de empaques</span>
               </span>
             </button>
           </article>
 
           <!-- Activo 2: Eventos (Lateral superior en desktop) -->
           <article class="gallery-item" data-category="eventos" data-slot="side-1">
-            <button type="button" class="gallery-open" data-title="Equipo &amp; Campaña" data-exif="Registro fotográfico de eventos corporativos e incubación" aria-label="Abrir fotografía en visor: Equipo en reunión durante evento corporativo">
+            <button type="button" class="gallery-open" data-title="Cobertura de Evento · Suma T21" data-exif="Fotografía grupal y cobertura en auditorio" aria-label="Abrir fotografía en visor: Cobertura grupal en el escenario del evento Suma T21">
               <img
                 src="assets/fotografias_evento.png"
-                alt="Equipo reunido durante una sesión y evento de incubación"
+                alt="Fotografía grupal de participantes y equipo organizador en el escenario del evento Suma T21"
                 width="900"
                 height="500"
                 loading="lazy"
                 decoding="async"
               >
               <span class="gallery-overlay">
-                <strong>Eventos / Campaña &amp; Equipo</strong>
-                <span>Registro fotográfico de eventos corporativos e incubación</span>
+                <strong>Eventos / Cobertura Suma T21</strong>
+                <span>Registro grupal y cobertura en auditorio</span>
               </span>
             </button>
           </article>
 
           <!-- Activo 3: Estudio (Lateral inferior en desktop) -->
           <article class="gallery-item" data-category="estudio" data-slot="side-2">
-            <button type="button" class="gallery-open" data-title="Espacio Comercial &amp; Iluminación" data-exif="Dirección visual y espacios comerciales" aria-label="Abrir fotografía en visor: Espacio preparado para presentación comercial">
+            <button type="button" class="gallery-open" data-title="Retrato de Fisioterapia en Estudio" data-exif="Retrato profesional para equipo de fisioterapia" aria-label="Abrir fotografía en visor: Retrato en estudio de equipo de fisioterapia">
               <img
                 src="assets/fotografias_estudio2.png"
-                alt="Espacio de trabajo arquitectónico con iluminación controlada de estudio"
+                alt="Retrato en estudio sobre fondo blanco de dos fisioterapeutas con uniforme clínico negro"
                 width="900"
                 height="500"
                 loading="lazy"
                 decoding="async"
               >
               <span class="gallery-overlay">
-                <strong>Estudio / Espacio Comercial</strong>
-                <span>Dirección visual y espacios comerciales</span>
+                <strong>Estudio / Equipo de Fisioterapia</strong>
+                <span>Retrato profesional para consultorios</span>
               </span>
             </button>
           </article>
 
           <!-- Activo 4: Producto (Fila inferior, col 1) -->
           <article class="gallery-item" data-category="producto" data-slot="row-1">
-            <button type="button" class="gallery-open" data-title="Diseño &amp; Acabados" data-exif="Detalle de producto y texturas" aria-label="Abrir fotografía en visor: Auriculares de estudio con detalle de textura y materiales">
+            <button type="button" class="gallery-open" data-title="Joyería Artesanal · Detalle" data-exif="Fotografía de producto en estudio sobre fondo limpio" aria-label="Abrir fotografía en visor: Pulsera y arete artesanal rojo sobre fondo blanco">
               <img
                 src="assets/uvm_fotografias_producto2.png"
-                alt="Fotografía de producto con iluminación lateral para destacar texturas y acabados"
+                alt="Fotografía de estudio de pulsera y arete artesanal rojo sostenidos en mano sobre fondo blanco"
                 width="900"
                 height="500"
                 loading="lazy"
                 decoding="async"
               >
               <span class="gallery-overlay">
-                <strong>Producto / Acabados &amp; Texturas</strong>
-                <span>Detalle de producto y texturas</span>
+                <strong>Producto / Joyería Artesanal</strong>
+                <span>Fotografía de detalle sobre fondo limpio</span>
               </span>
             </button>
           </article>
 
           <!-- Activo 5: Eventos (Fila inferior, col 2) -->
           <article class="gallery-item" data-category="eventos" data-slot="row-2">
-            <button type="button" class="gallery-open" data-title="Pitch &amp; Conferencia" data-exif="Presentaciones y ponencias ante inversionistas" aria-label="Abrir fotografía en visor: Ponencia y presentación ante inversionistas">
+            <button type="button" class="gallery-open" data-title="Ponencia · Incubadora UVM" data-exif="Cobertura fotográfica de conferencia y evento institucional" aria-label="Abrir fotografía en visor: Ponencia en auditorio de la Incubadora de Empresas UVM">
               <img
                 src="assets/fotografias_evento2.png"
-                alt="Presentación y pitch de proyecto en auditorio corporativo"
+                alt="Ponente con micrófono durante conferencia en auditorio de la Incubadora de Empresas UVM"
                 width="900"
                 height="500"
                 loading="lazy"
                 decoding="async"
               >
               <span class="gallery-overlay">
-                <strong>Eventos / Pitch &amp; Conferencia</strong>
-                <span>Presentaciones y ponencias ante inversionistas</span>
+                <strong>Eventos / Ponencia UVM</strong>
+                <span>Cobertura de conferencia en auditorio</span>
               </span>
             </button>
           </article>
 
           <!-- Activo 6: Estudio (Fila inferior, col 3) -->
           <article class="gallery-item" data-category="estudio" data-slot="row-3">
-            <button type="button" class="gallery-open" data-title="Óptica &amp; Moduladores" data-exif="Producción y configuración de equipo fotográfico" aria-label="Abrir fotografía en visor: Configuración de óptica y luz de estudio profesional">
+            <button type="button" class="gallery-open" data-title="Retrato de Fisioterapeutas" data-exif="Sesión en estudio para marca personal y consultorios de fisioterapia" aria-label="Abrir fotografía en visor: Retrato en estudio de fisioterapeutas">
               <img
                 src="assets/fotografias_estudio.png"
-                alt="Óptica fotográfica profesional sobre mesa de estudio"
+                alt="Retrato en estudio sobre fondo blanco de dos fisioterapeutas con uniforme clínico negro"
                 width="900"
                 height="500"
                 loading="lazy"
                 decoding="async"
               >
               <span class="gallery-overlay">
-                <strong>Estudio / Óptica &amp; Moduladores</strong>
-                <span>Producción y configuración de equipo fotográfico</span>
+                <strong>Estudio / Retrato de Fisioterapeutas</strong>
+                <span>Sesión en estudio para consultorios</span>
               </span>
             </button>
           </article>
@@ -5348,6 +5587,158 @@
           };
         });
       }
+
+      // 10. Mini-Prototipo Interactivo del Caso 2 (Opción A + B, cero innerHTML)
+      (function () {
+        const sandbox = document.getElementById('uxSandbox');
+        if (!sandbox) return;
+
+        const BRANDS = {
+          veralba: {
+            name: 'Clínica Dental Veralba',
+            shortName: 'Veralba',
+            sub: 'Mineral-salvia · Angelópolis, Puebla',
+            img: 'demos/assets/veralba-hero.jpg',
+            alt: 'Vista previa de Clínica Dental Veralba',
+            href: 'demos/dental-veralba.html?from=portafolio',
+            services: ['Valoración', 'Endodoncia', 'Limpieza']
+          },
+          mova: {
+            name: 'Mova · Fisioterapia Clínica',
+            shortName: 'Mova',
+            sub: 'Arquitectónico oscuro · Col. La Paz, Puebla',
+            img: 'demos/assets/mova-hero.jpg',
+            alt: 'Vista previa de Mova Fisioterapia Clínica',
+            href: 'demos/mova-fisioterapia.html?from=portafolio',
+            services: ['Espalda / ciática', 'Postoperatorio', 'Lesión deportiva']
+          }
+        };
+
+        const SLOTS = ['Mar · 10:00 h', 'Jue · 16:00 h', 'Sáb · 11:00 h'];
+
+        const brandTabs = sandbox.querySelectorAll('[data-sandbox-brand]');
+        const stepText = document.getElementById('uxStepText');
+        const segs = sandbox.querySelectorAll('[data-seg]');
+        const brandImg = document.getElementById('uxBrandImg');
+        const brandName = document.getElementById('uxBrandName');
+        const brandSub = document.getElementById('uxBrandSub');
+        const stagePrompt = document.getElementById('uxStagePrompt');
+        const optionsGrid = document.getElementById('uxOptionsGrid');
+        const optBtns = sandbox.querySelectorAll('.ux-opt-btn');
+        const confirmBox = document.getElementById('uxConfirmBox');
+        const confirmTitle = document.getElementById('uxConfirmTitle');
+        const confirmMeta = document.getElementById('uxConfirmMeta');
+        const backBtn = document.getElementById('uxBackBtn');
+        const hintText = document.getElementById('uxHintText');
+        const openDemoLink = document.getElementById('uxOpenDemoLink');
+        const openDemoLabel = document.getElementById('uxOpenDemoLabel');
+
+        const state = {
+          brand: 'veralba',
+          step: 1,
+          service: 'Valoración',
+          slot: 'Mar · 10:00 h'
+        };
+
+        function renderSandbox() {
+          const b = BRANDS[state.brand] || BRANDS.veralba;
+          sandbox.dataset.brand = state.brand;
+
+          brandTabs.forEach((tab) => {
+            tab.setAttribute('aria-pressed', String(tab.dataset.sandboxBrand === state.brand));
+          });
+
+          if (brandImg) {
+            brandImg.src = b.img;
+            brandImg.alt = b.alt;
+          }
+          if (brandName) brandName.textContent = b.name;
+          if (brandSub) brandSub.textContent = b.sub;
+          if (openDemoLink) {
+            openDemoLink.href = b.href;
+            openDemoLink.setAttribute('aria-label', `Abrir demo en vivo: ${b.name}`);
+          }
+
+          if (stepText) stepText.textContent = `Paso ${state.step} / 3`;
+          segs.forEach((seg) => {
+            seg.classList.toggle('is-filled', Number(seg.dataset.seg) <= state.step);
+          });
+
+          if (state.step === 1) {
+            if (stagePrompt) stagePrompt.textContent = '1. Toca un motivo de consulta para probar el flujo:';
+            if (optionsGrid) optionsGrid.hidden = false;
+            if (confirmBox) confirmBox.hidden = true;
+            if (backBtn) backBtn.hidden = true;
+            if (hintText) {
+              hintText.hidden = false;
+              hintText.textContent = 'Prueba real en vivo · 0 formularios largos';
+            }
+            optBtns.forEach((btn, i) => {
+              btn.textContent = b.services[i] || '';
+            });
+          } else if (state.step === 2) {
+            if (stagePrompt) stagePrompt.textContent = `2. Elige horario para ${state.service}:`;
+            if (optionsGrid) optionsGrid.hidden = false;
+            if (confirmBox) confirmBox.hidden = true;
+            if (backBtn) {
+              backBtn.hidden = false;
+              backBtn.textContent = '← Cambiar motivo';
+            }
+            if (hintText) hintText.hidden = true;
+            optBtns.forEach((btn, i) => {
+              btn.textContent = SLOTS[i] || '';
+            });
+          } else {
+            if (stagePrompt) stagePrompt.textContent = '3. Cita lista para enviar directo a WhatsApp:';
+            if (optionsGrid) optionsGrid.hidden = true;
+            if (confirmBox) confirmBox.hidden = false;
+            if (confirmTitle) confirmTitle.textContent = '✓ Flujo completado en 3 toques';
+            if (confirmMeta) confirmMeta.textContent = `${b.name} · ${state.service} · ${state.slot}`;
+            if (backBtn) {
+              backBtn.hidden = false;
+              backBtn.textContent = '↻ Probar de nuevo';
+            }
+            if (hintText) hintText.hidden = true;
+          }
+        }
+
+        brandTabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            const nextBrand = tab.dataset.sandboxBrand;
+            if (!nextBrand || !BRANDS[nextBrand]) return;
+            state.brand = nextBrand;
+            state.step = 1;
+            state.service = BRANDS[nextBrand].services[0];
+            renderSandbox();
+          });
+        });
+
+        optBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.optIdx);
+            const b = BRANDS[state.brand] || BRANDS.veralba;
+            if (state.step === 1) {
+              state.service = b.services[idx] || b.services[0];
+              state.step = 2;
+            } else if (state.step === 2) {
+              state.slot = SLOTS[idx] || SLOTS[0];
+              state.step = 3;
+            }
+            renderSandbox();
+          });
+        });
+
+        backBtn?.addEventListener('click', () => {
+          state.step = 1;
+          renderSandbox();
+        });
+
+        openDemoLink?.addEventListener('click', () => {
+          try { sessionStorage.setItem('anto-demo-origin', 'portafolio'); } catch {}
+        });
+
+        renderSandbox();
+      })();
     })();
   </script>
 </body>
