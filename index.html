@@ -2457,6 +2457,13 @@
       display: none;
       place-items: center;
       color: #FFFFFF;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .gallery-lightbox ::selection {
+      background: transparent;
+      color: inherit;
     }
 
     .gallery-lightbox[open] {
@@ -2490,6 +2497,11 @@
       width: 100%;
       max-height: calc(100vh - 160px);
       object-fit: contain;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+      filter: none;
     }
 
     .lightbox-meta {
@@ -3386,6 +3398,65 @@
 
       .anto-cursor.is-gallery .anto-cursor-label {
         opacity: 1;
+        transform: scale(1);
+      }
+
+      /* Estado dentro del Visor Lightbox (Top Layer: contraste dual sobre fotos claras y oscuras) */
+      .anto-cursor.is-lightbox {
+        width: 22px;
+        height: 22px;
+        border: 2px solid #FFFFFF;
+        background-color: rgba(21, 21, 21, 0.42);
+        box-shadow: 0 0 0 1.5px rgba(21, 21, 21, 0.72), 0 4px 16px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+      }
+
+      .anto-cursor.is-lightbox::before {
+        opacity: 1;
+        width: 5px;
+        height: 5px;
+        background-color: #2563EB;
+        box-shadow: 0 0 0 1px #FFFFFF;
+        transform: scale(1);
+      }
+
+      .anto-cursor.is-lightbox.is-lightbox-pill {
+        width: 72px;
+        height: 32px;
+        border: 1.5px solid rgba(37, 99, 235, 0.9);
+        background-color: rgba(21, 21, 21, 0.88);
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22), 0 8px 24px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      .anto-cursor.is-lightbox.is-lightbox-pill::before {
+        opacity: 0;
+      }
+
+      .anto-cursor.is-lightbox.is-lightbox-pill .anto-cursor-label {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .anto-cursor.is-lightbox.is-lightbox-arrow {
+        width: 40px;
+        height: 40px;
+        border: 2px solid #2563EB;
+        background-color: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      }
+
+      .anto-cursor.is-lightbox.is-lightbox-arrow::before {
+        opacity: 0;
+      }
+
+      .anto-cursor.is-lightbox.is-lightbox-arrow .anto-cursor-label {
+        opacity: 1;
+        color: #151515;
+        font-size: 14px;
+        letter-spacing: 0;
         transform: scale(1);
       }
 
@@ -4585,7 +4656,7 @@
         </svg>
       </button>
       <div class="lightbox-image-wrap">
-        <img id="lightboxImage" src="" alt="" width="1200" height="800">
+        <img id="lightboxImage" src="" alt="" width="1200" height="800" draggable="false">
       </div>
       <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Fotografía siguiente">
         <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -4914,6 +4985,12 @@
             lastFocusedElement = button;
             showLightboxImage(lightboxIndex);
             lightbox.showModal();
+            const activeCursor = document.getElementById('antoCursor');
+            if (activeCursor) {
+              lightbox.appendChild(activeCursor);
+              activeCursor.classList.remove('is-gallery', 'is-hovering', 'is-lightbox-pill', 'is-lightbox-arrow');
+              activeCursor.classList.add('is-lightbox', 'is-visible');
+            }
             lightboxClose.focus();
           });
         });
@@ -4923,6 +5000,13 @@
         }
 
         lightbox.addEventListener('close', () => {
+          const activeCursor = document.getElementById('antoCursor');
+          if (activeCursor) {
+            document.body.appendChild(activeCursor);
+            activeCursor.classList.remove('is-lightbox', 'is-lightbox-pill', 'is-lightbox-arrow', 'is-gallery', 'is-hovering');
+            const cursorLbl = activeCursor.querySelector('.anto-cursor-label');
+            if (cursorLbl) cursorLbl.textContent = 'Ver';
+          }
           lastFocusedElement?.focus();
         });
 
@@ -5274,9 +5358,30 @@
           const target = e.target instanceof Element ? e.target : null;
           if (!target) return;
 
+          if (cursor.classList.contains('is-lightbox')) {
+            if (target.closest('#lightboxClose') || target === document.getElementById('galleryLightbox')) {
+              cursor.classList.remove('is-lightbox-arrow', 'is-hovering');
+              cursor.classList.add('is-lightbox-pill');
+              label.textContent = 'Cerrar';
+            } else if (target.closest('#lightboxPrev, #lightboxPrevMobile')) {
+              cursor.classList.remove('is-lightbox-pill', 'is-hovering');
+              cursor.classList.add('is-lightbox-arrow');
+              label.textContent = '←';
+            } else if (target.closest('#lightboxNext, #lightboxNextMobile')) {
+              cursor.classList.remove('is-lightbox-pill', 'is-hovering');
+              cursor.classList.add('is-lightbox-arrow');
+              label.textContent = '→';
+            } else {
+              cursor.classList.remove('is-lightbox-pill', 'is-lightbox-arrow', 'is-hovering');
+              label.textContent = 'Ver';
+            }
+            return;
+          }
+
           if (target.closest(gallerySelector)) {
             cursor.classList.remove('is-hovering');
             cursor.classList.add('is-gallery');
+            label.textContent = 'Ver';
           } else if (target.closest(interactiveSelector)) {
             cursor.classList.remove('is-gallery');
             cursor.classList.add('is-hovering');
