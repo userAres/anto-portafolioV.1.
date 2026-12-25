@@ -637,12 +637,6 @@
             lastFocusedElement = button;
             showLightboxImage(lightboxIndex);
             lightbox.showModal();
-            const activeCursor = document.getElementById('antoCursor');
-            if (activeCursor) {
-              lightbox.appendChild(activeCursor);
-              activeCursor.classList.remove('is-gallery', 'is-hovering', 'is-lightbox-pill', 'is-lightbox-arrow');
-              activeCursor.classList.add('is-lightbox', 'is-visible');
-            }
             lightboxClose.focus();
           });
         });
@@ -652,13 +646,6 @@
         }
 
         lightbox.addEventListener('close', () => {
-          const activeCursor = document.getElementById('antoCursor');
-          if (activeCursor) {
-            document.body.appendChild(activeCursor);
-            activeCursor.classList.remove('is-lightbox', 'is-lightbox-pill', 'is-lightbox-arrow', 'is-gallery', 'is-hovering');
-            const cursorLbl = activeCursor.querySelector('.anto-cursor-label');
-            if (cursorLbl) cursorLbl.textContent = 'Ver';
-          }
           lastFocusedElement?.focus();
         });
 
@@ -897,146 +884,7 @@
         });
       })();
 
-      // 8. Cursor Editorial ANTO estilo Apple (Solo escritorio con mouse, puntero único 60fps)
-      (function () {
-        const finePointerMQ = window.matchMedia('(hover: hover) and (pointer: fine)');
-        const reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
-        if (!finePointerMQ.matches || reducedMotionMQ.matches || !document.body) return;
-
-        document.getElementById('antoCursor')?.remove();
-
-        const cursor = document.createElement('div');
-        cursor.id = 'antoCursor';
-        cursor.className = 'anto-cursor';
-        cursor.setAttribute('aria-hidden', 'true');
-
-        const label = document.createElement('span');
-        label.className = 'anto-cursor-label';
-        label.textContent = 'Ver';
-        cursor.appendChild(label);
-
-        document.body.appendChild(cursor);
-
-        let targetX = -100, targetY = -100;
-        let currentX = -100, currentY = -100;
-        let isPressed = false;
-        let rafId = null;
-
-        function render() {
-          if (currentX === -100) {
-            currentX = targetX;
-            currentY = targetY;
-          } else {
-            currentX += (targetX - currentX) * 0.34;
-            currentY += (targetY - currentY) * 0.34;
-          }
-
-          const pressScale = isPressed ? 0.84 : 1;
-          cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%) scale(${pressScale})`;
-
-          if (Math.abs(targetX - currentX) > 0.1 || Math.abs(targetY - currentY) > 0.1) {
-            rafId = window.requestAnimationFrame(render);
-          } else {
-            rafId = null;
-          }
-        }
-
-        function scheduleRender() {
-          if (!rafId) rafId = window.requestAnimationFrame(render);
-        }
-
-        function handleMove(e) {
-          if (e.type === 'pointermove' && e.pointerType !== 'mouse') return;
-          if (reducedMotionMQ.matches) return;
-          targetX = e.clientX;
-          targetY = e.clientY;
-          document.documentElement.classList.add('has-anto-cursor');
-          cursor.classList.add('is-visible');
-          scheduleRender();
-        }
-
-        document.addEventListener('pointermove', handleMove, { passive: true });
-        document.addEventListener('mousemove', handleMove, { passive: true });
-
-        document.addEventListener('pointerdown', (e) => {
-          if (e.pointerType !== 'mouse') return;
-          isPressed = true;
-          scheduleRender();
-        }, { passive: true });
-
-        document.addEventListener('pointerup', (e) => {
-          if (e.pointerType !== 'mouse') return;
-          isPressed = false;
-          scheduleRender();
-        }, { passive: true });
-
-        document.addEventListener('mouseleave', () => {
-          isPressed = false;
-          cursor.classList.remove('is-visible', 'is-hovering', 'is-gallery');
-          document.documentElement.classList.remove('has-anto-cursor');
-        });
-
-        reducedMotionMQ.addEventListener?.('change', (e) => {
-          if (e.matches) {
-            document.documentElement.classList.remove('has-anto-cursor');
-            cursor.classList.remove('is-visible');
-          }
-        });
-
-        const gallerySelector = '.gallery-open';
-        const interactiveSelector = 'a, button, summary, .anto-switch-label';
-
-        document.addEventListener('pointerover', (e) => {
-          if (e.pointerType !== 'mouse') return;
-          const target = e.target instanceof Element ? e.target : null;
-          if (!target) return;
-
-          if (cursor.classList.contains('is-lightbox')) {
-            if (target.closest('#lightboxClose') || target === document.getElementById('galleryLightbox')) {
-              cursor.classList.remove('is-lightbox-arrow', 'is-hovering');
-              cursor.classList.add('is-lightbox-pill');
-              label.textContent = 'Cerrar';
-            } else if (target.closest('#lightboxPrev, #lightboxPrevMobile')) {
-              cursor.classList.remove('is-lightbox-pill', 'is-hovering');
-              cursor.classList.add('is-lightbox-arrow');
-              label.textContent = '←';
-            } else if (target.closest('#lightboxNext, #lightboxNextMobile')) {
-              cursor.classList.remove('is-lightbox-pill', 'is-hovering');
-              cursor.classList.add('is-lightbox-arrow');
-              label.textContent = '→';
-            } else {
-              cursor.classList.remove('is-lightbox-pill', 'is-lightbox-arrow', 'is-hovering');
-              label.textContent = 'Ver';
-            }
-            return;
-          }
-
-          if (target.closest(gallerySelector)) {
-            cursor.classList.remove('is-hovering');
-            cursor.classList.add('is-gallery');
-            label.textContent = 'Ver';
-          } else if (target.closest(interactiveSelector)) {
-            cursor.classList.remove('is-gallery');
-            cursor.classList.add('is-hovering');
-          } else {
-            cursor.classList.remove('is-gallery', 'is-hovering');
-          }
-        });
-
-        document.addEventListener('pointerout', (e) => {
-          if (e.pointerType !== 'mouse') return;
-          const nextTarget = e.relatedTarget instanceof Element ? e.relatedTarget : null;
-
-          if (!nextTarget || !nextTarget.closest(gallerySelector)) {
-            cursor.classList.remove('is-gallery');
-          }
-          if (!nextTarget || !nextTarget.closest(interactiveSelector)) {
-            cursor.classList.remove('is-hovering');
-          }
-        });
-      })();
-
-      // 9. Micro-interacción GSAP ligera en Hero (render inmediato sin ocultar contenido al cargar)
+      // 8. Micro-interacción GSAP ligera en Hero (render inmediato sin ocultar contenido al cargar)
       if (typeof gsap !== 'undefined') {
         const mm = gsap.matchMedia();
 
