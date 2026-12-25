@@ -3005,21 +3005,33 @@
     }
 
     /* ==========================================================================
-       12. SECCIÓN CIERRE & CONTACTO (ESTILO EDITORIAL APPLE / ANTO · 8PT)
+       12. SECCIÓN CIERRE & CONTACTO (DESIGN SYSTEM ANTO · 8PT)
        ========================================================================== */
     .closing-card {
       width: 100%;
-      padding: clamp(28px, 4.5vw, 48px);
+      padding: 24px;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       background-color: var(--bg-surface);
     }
 
+    @media (min-width: 640px) {
+      .closing-card {
+        padding: var(--space-6);
+      }
+    }
+
     .closing-grid {
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: var(--space-4);
       align-items: flex-start;
+    }
+
+    @media (min-width: 640px) {
+      .closing-grid {
+        gap: var(--space-5);
+      }
     }
 
     .closing-message {
@@ -3036,24 +3048,33 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
       width: 100%;
     }
 
     .closing-cta-row .cta-whatsapp,
     .closing-cta-row .cta-copy {
       width: 100%;
-      min-height: 52px;
-      padding: 14px 28px;
-      border-radius: var(--radius-pill);
+      min-height: 50px;
+      padding: 12px 18px;
+      border-radius: var(--radius-control);
       justify-content: center;
       gap: 10px;
+      font-size: 0.9rem;
+      white-space: nowrap;
     }
 
     @media (min-width: 640px) {
+      .closing-cta-row {
+        gap: 16px;
+      }
+
       .closing-cta-row .cta-whatsapp,
       .closing-cta-row .cta-copy {
         width: auto;
+        min-height: 52px;
+        padding: 13px 24px;
+        font-size: 0.94rem;
       }
     }
 
@@ -3063,7 +3084,6 @@
       color: var(--text-primary);
       font-family: var(--font-body);
       font-weight: 600;
-      font-size: 0.94rem;
     }
 
     .closing-cta-row .cta-copy:hover {
@@ -3106,7 +3126,7 @@
     .editorial-footer {
       position: relative;
       z-index: 2;
-      margin-top: var(--space-7);
+      margin-top: var(--space-8);
       padding-top: var(--space-6);
       border-top: 1px solid var(--border-subtle);
     }
@@ -3121,7 +3141,7 @@
     @media (min-width: 860px) {
       .editorial-footer-top {
         grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.45fr);
-        gap: var(--space-7);
+        gap: var(--space-6);
         align-items: start;
       }
     }
@@ -3249,7 +3269,8 @@
       justify-content: space-between;
       gap: var(--space-3);
       padding-top: var(--space-4);
-      padding-bottom: var(--space-3);
+      padding-bottom: var(--space-4);
+      padding-right: 76px;
       border-top: 1px solid var(--border-subtle);
       font-size: 0.82rem;
       color: var(--text-muted);
@@ -3264,13 +3285,13 @@
 
     @keyframes anto-horizon-drift {
       0% {
-        transform: scale(1.04) translate3d(0, 0%, 0);
+        transform: scale(1.05) translate3d(0, 0%, 0);
       }
       50% {
-        transform: scale(1.08) translate3d(0, -1.4%, 0);
+        transform: scale(1.09) translate3d(0, -1.6%, 0);
       }
       100% {
-        transform: scale(1.05) translate3d(0, -0.6%, 0);
+        transform: scale(1.06) translate3d(0, -0.6%, 0);
       }
     }
 
@@ -3278,12 +3299,28 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      height: clamp(280px, 34vw, 440px);
-      margin-top: clamp(-36px, -3vw, -16px);
+      height: clamp(260px, 32vw, 420px);
+      margin-top: 0;
       margin-bottom: 0;
       overflow: hidden;
       pointer-events: none;
       user-select: none;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.08) 14%,
+        rgba(0, 0, 0, 0.35) 32%,
+        rgba(0, 0, 0, 0.78) 56%,
+        #000 78%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.08) 14%,
+        rgba(0, 0, 0, 0.35) 32%,
+        rgba(0, 0, 0, 0.78) 56%,
+        #000 78%
+      );
     }
 
     .editorial-horizon img {
@@ -3293,22 +3330,8 @@
       object-position: center bottom;
       display: block;
       will-change: transform;
-      transform: scale(1.04) translate3d(0, 0, 0);
+      transform: scale(1.05) translate3d(0, 0, 0);
       animation: anto-horizon-drift 22s ease-in-out infinite alternate;
-      -webkit-mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgba(0, 0, 0, 0.42) 18%,
-        rgba(0, 0, 0, 0.86) 36%,
-        #000 54%
-      );
-      mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgba(0, 0, 0, 0.42) 18%,
-        rgba(0, 0, 0, 0.86) 36%,
-        #000 54%
-      );
       opacity: 1;
     }
 
@@ -4043,7 +4066,7 @@
 
     @media (max-width: 479px) {
       .closing-card {
-        padding: var(--space-4) var(--space-3);
+        padding: 24px;
       }
 
       .cta-cv-group {
@@ -4769,13 +4792,12 @@
 
           <div class="action-stack">
             <div class="closing-cta-row">
-              <a href="#contacto" data-wa-link data-wa-msg="Hola Antonio, vi tu portafolio ANTO y me interesa conversar." target="_blank" rel="noopener noreferrer" class="cta-whatsapp" aria-label="Iniciar Conversación en WhatsApp (abre en una pestaña nueva)">
-                <svg class="icon-solid icon-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.95 9.95 0 0 0-8.6 14.94L2 22l5.2-1.36A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.14.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"></path></svg>
-                <span>Iniciar Conversación en WhatsApp</span>
+              <a href="#contacto" data-wa-link data-wa-msg="Hola Antonio, vi tu portafolio ANTO y me interesa conversar." target="_blank" rel="noopener noreferrer" class="cta-whatsapp" aria-label="Platicar por WhatsApp (abre en una pestaña nueva)">
+                <svg class="icon-solid icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.95 9.95 0 0 0-8.6 14.94L2 22l5.2-1.36A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.14.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"></path></svg>
+                <span>Platicar por WhatsApp</span>
               </a>
 
               <button type="button" class="cta-copy" id="copyEmailBtn" data-email="hola@antoniotoxqui.com" aria-label="Copiar correo electrónico hola@antoniotoxqui.com">
-                <svg class="icon-solid icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2v.4l8 5.1 8-5.1V7H4Zm16 10V9.55l-7.46 4.76a1 1 0 0 1-1.08 0L4 9.55V17h16Z"></path></svg>
                 <span id="copyStatus" aria-live="polite">hola@antoniotoxqui.com</span>
                 <svg class="icon icon-xs morph-copy" viewBox="0 0 24 24" aria-hidden="true">
                   <g class="copy-body">

@@ -1116,12 +1116,28 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      height: clamp(280px, 34vw, 440px);
-      margin-top: clamp(-36px, -3vw, -16px);
+      height: clamp(260px, 32vw, 420px);
+      margin-top: 0;
       overflow: hidden;
       pointer-events: none;
       user-select: none;
       margin-bottom: 0;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.08) 14%,
+        rgba(0, 0, 0, 0.35) 32%,
+        rgba(0, 0, 0, 0.78) 56%,
+        #000 78%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.08) 14%,
+        rgba(0, 0, 0, 0.35) 32%,
+        rgba(0, 0, 0, 0.78) 56%,
+        #000 78%
+      );
     }
 
     .demo-footer-horizon img {
@@ -1131,22 +1147,8 @@
       object-position: center bottom;
       display: block;
       will-change: transform;
-      transform: scale(1.04) translate3d(0, 0, 0);
+      transform: scale(1.05) translate3d(0, 0, 0);
       animation: demo-horizon-drift 22s ease-in-out infinite alternate;
-      -webkit-mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgba(0, 0, 0, 0.42) 18%,
-        rgba(0, 0, 0, 0.86) 36%,
-        #000 54%
-      );
-      mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgba(0, 0, 0, 0.42) 18%,
-        rgba(0, 0, 0, 0.86) 36%,
-        #000 54%
-      );
     }
 
     @media (prefers-reduced-motion: reduce) {
