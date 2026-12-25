@@ -3005,11 +3005,11 @@
     }
 
     /* ==========================================================================
-       12. SECCIÓN CIERRE & CONTACTO (ESTILO EDITORIAL APPLE / ANTO)
+       12. SECCIÓN CIERRE & CONTACTO (ESTILO EDITORIAL APPLE / ANTO · 8PT)
        ========================================================================== */
     .closing-card {
       width: 100%;
-      padding: clamp(28px, 5vw, 52px);
+      padding: clamp(28px, 4.5vw, 48px);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       background-color: var(--bg-surface);
@@ -3018,7 +3018,7 @@
     .closing-grid {
       display: flex;
       flex-direction: column;
-      gap: var(--space-5);
+      gap: 28px;
       align-items: flex-start;
     }
 
@@ -3030,16 +3030,13 @@
     .action-stack {
       min-width: 0;
       width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
     }
 
     .closing-cta-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
       width: 100%;
     }
 
@@ -3047,9 +3044,10 @@
     .closing-cta-row .cta-copy {
       width: 100%;
       min-height: 52px;
-      padding: 12px 24px;
+      padding: 14px 28px;
       border-radius: var(--radius-pill);
       justify-content: center;
+      gap: 10px;
     }
 
     @media (min-width: 640px) {
@@ -3066,18 +3064,12 @@
       font-family: var(--font-body);
       font-weight: 600;
       font-size: 0.94rem;
-      gap: 10px;
     }
 
     .closing-cta-row .cta-copy:hover {
       border-color: var(--accent);
       color: var(--accent);
       background-color: var(--accent-soft);
-    }
-
-    .cta-guarantee-note {
-      font-size: 0.84rem;
-      color: var(--text-muted);
     }
 
     .footer-logo {
@@ -3097,7 +3089,7 @@
       line-height: 1.2;
       letter-spacing: -0.035em;
       text-wrap: balance;
-      margin-bottom: var(--space-3);
+      margin-bottom: 12px;
     }
 
     .closing-lead {
@@ -3105,7 +3097,7 @@
       color: var(--text-secondary);
       font-size: var(--text-base);
       line-height: 1.6;
-      margin-bottom: var(--space-4);
+      margin-bottom: 0;
     }
 
     /* ==========================================================================
@@ -3286,28 +3278,12 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      height: clamp(260px, 34vw, 440px);
-      margin-top: clamp(-110px, -9vw, -56px);
+      height: clamp(280px, 34vw, 440px);
+      margin-top: clamp(-36px, -3vw, -16px);
       margin-bottom: 0;
       overflow: hidden;
       pointer-events: none;
       user-select: none;
-    }
-
-    .editorial-horizon::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 58%;
-      z-index: 2;
-      pointer-events: none;
-      background: linear-gradient(
-        to bottom,
-        var(--bg-canvas) 0%,
-        color-mix(in srgb, var(--bg-canvas) 78%, transparent) 32%,
-        color-mix(in srgb, var(--bg-canvas) 32%, transparent) 66%,
-        transparent 100%
-      );
     }
 
     .editorial-horizon img {
@@ -3322,24 +3298,18 @@
       -webkit-mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        rgba(0, 0, 0, 0.03) 12%,
-        rgba(0, 0, 0, 0.12) 24%,
-        rgba(0, 0, 0, 0.30) 38%,
-        rgba(0, 0, 0, 0.56) 54%,
-        rgba(0, 0, 0, 0.82) 72%,
-        #000 92%
+        rgba(0, 0, 0, 0.42) 18%,
+        rgba(0, 0, 0, 0.86) 36%,
+        #000 54%
       );
       mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        rgba(0, 0, 0, 0.03) 12%,
-        rgba(0, 0, 0, 0.12) 24%,
-        rgba(0, 0, 0, 0.30) 38%,
-        rgba(0, 0, 0, 0.56) 54%,
-        rgba(0, 0, 0, 0.82) 72%,
-        #000 92%
+        rgba(0, 0, 0, 0.42) 18%,
+        rgba(0, 0, 0, 0.86) 36%,
+        #000 54%
       );
-      opacity: 0.96;
+      opacity: 1;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -4816,7 +4786,6 @@
                 </svg>
               </button>
             </div>
-            <span class="cta-guarantee-note">Sin compromisos · Respuesta habitual en menos de 2 hrs.</span>
           </div>
         </div>
       </div>

@@ -1358,28 +1358,12 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      height: clamp(250px, 32vw, 420px);
-      margin-top: clamp(-104px, -8vw, -52px);
+      height: clamp(280px, 34vw, 440px);
+      margin-top: clamp(-36px, -3vw, -16px);
       overflow: hidden;
       pointer-events: none;
       user-select: none;
       margin-bottom: 0;
-    }
-
-    .demo-footer-horizon::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 68%;
-      z-index: 2;
-      pointer-events: none;
-      background: linear-gradient(
-        to bottom,
-        #090E12 0%,
-        rgba(9, 14, 18, 0.86) 28%,
-        rgba(9, 14, 18, 0.48) 58%,
-        transparent 100%
-      );
     }
 
     .demo-footer-horizon img {
@@ -1391,26 +1375,20 @@
       will-change: transform;
       transform: scale(1.04) translate3d(0, 0, 0);
       animation: demo-horizon-drift 22s ease-in-out infinite alternate;
-      filter: brightness(0.62) contrast(1.10) saturate(0.88);
+      filter: brightness(0.78) contrast(1.08) saturate(0.95);
       -webkit-mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        rgba(0, 0, 0, 0.02) 14%,
-        rgba(0, 0, 0, 0.10) 28%,
-        rgba(0, 0, 0, 0.28) 44%,
-        rgba(0, 0, 0, 0.56) 62%,
-        rgba(0, 0, 0, 0.84) 80%,
-        #000 95%
+        rgba(0, 0, 0, 0.42) 18%,
+        rgba(0, 0, 0, 0.86) 36%,
+        #000 54%
       );
       mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        rgba(0, 0, 0, 0.02) 14%,
-        rgba(0, 0, 0, 0.10) 28%,
-        rgba(0, 0, 0, 0.28) 44%,
-        rgba(0, 0, 0, 0.56) 62%,
-        rgba(0, 0, 0, 0.84) 80%,
-        #000 95%
+        rgba(0, 0, 0, 0.42) 18%,
+        rgba(0, 0, 0, 0.86) 36%,
+        #000 54%
       );
     }
 
