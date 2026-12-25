@@ -1140,34 +1140,34 @@
       );
     }
 
-    /* Olas de luz tipo seda / océano (solo transform + opacity · compositor, sin repaint) */
-    .demo-footer-horizon::before,
-    .demo-footer-horizon::after {
-      content: "";
+    /* Bordes finos de olas en las orillas (trazo nítido sin manchas · solo transform GPU) */
+    .demo-wave-edge {
       position: absolute;
-      left: -30%;
-      width: 160%;
-      z-index: 1;
+      left: -4%;
+      width: 108%;
+      height: 52px;
+      z-index: 2;
       pointer-events: none;
-      will-change: transform, opacity;
+      display: block;
     }
 
-    .demo-footer-horizon::before {
-      top: 26%;
-      height: 48%;
-      background:
-        radial-gradient(ellipse 50% 50% at 38% 50%, rgba(255, 255, 255, 0.42), transparent 72%),
-        radial-gradient(ellipse 30% 40% at 78% 40%, rgba(45, 187, 159, 0.16), transparent 74%);
-      animation: demo-swell-a 17s ease-in-out infinite alternate;
+    .demo-wave-edge--top { top: 10px; }
+    .demo-wave-edge--bottom { bottom: 6px; }
+
+    .demo-wave-path {
+      fill: none;
+      stroke: rgba(15, 107, 91, 0.34);
+      stroke-width: 1.25;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+      will-change: transform;
+      animation: demo-wave-line-a 16s ease-in-out infinite alternate;
     }
 
-    .demo-footer-horizon::after {
-      top: 46%;
-      height: 42%;
-      background:
-        radial-gradient(ellipse 46% 50% at 62% 50%, rgba(32, 163, 139, 0.20), transparent 72%),
-        radial-gradient(ellipse 28% 40% at 20% 55%, rgba(255, 255, 255, 0.26), transparent 74%);
-      animation: demo-swell-b 23s ease-in-out infinite alternate;
+    .demo-wave-path--sub {
+      stroke: rgba(15, 107, 91, 0.16);
+      stroke-width: 1;
+      animation: demo-wave-line-b 21s ease-in-out infinite alternate;
     }
 
     @keyframes demo-horizon-breathe {
@@ -1176,23 +1176,21 @@
       100% { transform: scale(1.06) translate3d(0.9%, -0.5%, 0); }
     }
 
-    @keyframes demo-swell-a {
-      0% { transform: translate3d(-14%, 2%, 0) scaleY(1); opacity: 0.55; }
-      50% { opacity: 1; }
-      100% { transform: translate3d(14%, -3%, 0) scaleY(1.12); opacity: 0.6; }
+    @keyframes demo-wave-line-a {
+      0% { transform: translate3d(-2%, 0, 0); }
+      100% { transform: translate3d(2%, -2px, 0); }
     }
 
-    @keyframes demo-swell-b {
-      0% { transform: translate3d(12%, -2%, 0) scaleY(1.08); opacity: 0.9; }
-      50% { opacity: 0.5; }
-      100% { transform: translate3d(-13%, 3%, 0) scaleY(0.94); opacity: 0.85; }
+    @keyframes demo-wave-line-b {
+      0% { transform: translate3d(2%, 1px, 0); }
+      100% { transform: translate3d(-2%, -1px, 0); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .demo-footer-horizon::before,
-      .demo-footer-horizon::after {
+      .demo-wave-path,
+      .demo-wave-path--sub {
         animation: none;
-        opacity: 0.7;
+        transform: none;
       }
     }
 
@@ -1773,7 +1771,14 @@
     </div>
 
     <div class="demo-footer-horizon" aria-hidden="true">
+      <svg class="demo-wave-edge demo-wave-edge--top" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="demo-wave-path" d="M0,34 C240,12 460,48 720,28 C980,8 1200,44 1440,22" />
+        <path class="demo-wave-path demo-wave-path--sub" d="M0,44 C280,26 520,54 780,36 C1040,18 1240,48 1440,32" />
+      </svg>
       <img src="assets/footer-arch-horizon.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+      <svg class="demo-wave-edge demo-wave-edge--bottom" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="demo-wave-path demo-wave-path--sub" d="M0,26 C260,46 500,14 760,34 C1020,54 1220,18 1440,36" />
+      </svg>
     </div>
   </footer>
 

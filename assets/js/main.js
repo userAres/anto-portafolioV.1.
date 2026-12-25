@@ -1,14 +1,16 @@
 (function () {
       'use strict';
 
-      // 1. Selector Modo Oscuro OLED / Modo Día Mineral con persistencia y estados ARIA
+      // 1. Selector Modo Oscuro OLED / Modo Día Mineral integrado en Nav Bar + scroll chrome
       const htmlEl = document.documentElement;
       const themeCheckbox = document.getElementById('themeCheckbox');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const siteHeader = document.querySelector('.site-header');
       const mobileMenuToggle = document.getElementById('mobileMenuToggle');
       const mobileNavMenu = document.getElementById('mobileNavMenu');
 
       function applyTheme(theme, persist = true) {
-        const normalized = (theme === 'dark' || theme === 'mineral') ? theme : 'mineral';
+        const normalized = (theme === 'dark' || theme === 'mineral') ? theme : 'dark';
         htmlEl.setAttribute('data-theme', normalized);
         if (persist) {
           try {
@@ -21,6 +23,11 @@
         if (themeCheckbox) {
           themeCheckbox.checked = isDark;
           themeCheckbox.setAttribute('aria-label', isDark ? 'Cambiar a modo día mineral' : 'Cambiar a modo oscuro OLED');
+        }
+        if (themeToggleBtn) {
+          themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+          themeToggleBtn.setAttribute('aria-label', isDark ? 'Cambiar a modo día mineral' : 'Cambiar a modo oscuro OLED');
+          themeToggleBtn.setAttribute('title', isDark ? 'Cambiar a Modo Día Mineral' : 'Cambiar a Modo Oscuro OLED');
         }
 
         document.querySelector('meta[name="theme-color"][media*="light"]')?.setAttribute('content', isDark ? '#151515' : '#F5F5F5');
@@ -38,18 +45,357 @@
       }
       applyTheme(initialTheme, false);
 
-      if (themeCheckbox) {
-        themeCheckbox.addEventListener('change', () => {
-          const nextTheme = themeCheckbox.checked ? 'dark' : 'mineral';
-          applyTheme(nextTheme, true);
-          showToast({
-            title: nextTheme === 'dark' ? 'Modo Oscuro OLED' : 'Modo Día Mineral',
-            description: 'Preferencia visual guardada en este navegador.',
-            variant: 'info',
-            duration: 2400
-          });
+      function toggleThemeWithToast() {
+        const nextTheme = htmlEl.getAttribute('data-theme') === 'dark' ? 'mineral' : 'dark';
+        applyTheme(nextTheme, true);
+        showToast({
+          title: nextTheme === 'dark' ? 'Modo Oscuro OLED' : 'Modo Día Mineral',
+          description: 'Preferencia visual guardada en este navegador.',
+          variant: 'info',
+          duration: 2400
         });
       }
+
+      themeCheckbox?.addEventListener('change', toggleThemeWithToast);
+      themeToggleBtn?.addEventListener('click', toggleThemeWithToast);
+
+      // Material translúcido con elevación sutil solo al hacer scroll (sin borde duro en reposo)
+      if (siteHeader) {
+        const syncHeaderScroll = () => {
+          siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+        };
+        syncHeaderScroll();
+        window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+      }
+
+      // 1B. ANTO Orb — física de resortes, seguimiento ocular, parpadeo y guiño al clic
+      (function () {
+        const el = document.getElementById('antoOrb');
+        if (!el) return;
+
+        const floatRef = document.getElementById('antoOrbFloat');
+        const turnRef = document.getElementById('antoOrbTurn');
+        const eyesRef = document.getElementById('antoOrbEyes');
+        const leftEye = document.getElementById('antoOrbLeftEye');
+        const rightEye = document.getElementById('antoOrbRightEye');
+        const shineRef = document.getElementById('antoOrbShine');
+        const shadowRef = document.getElementById('antoOrbShadow');
+        const ringBackRef = document.getElementById('antoOrbRingBack');
+        const ringFrontRef = document.getElementById('antoOrbRingFront');
+        const satRef = document.getElementById('antoOrbSat');
+
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const CX = 120;
+        const CY = 120;
+        const BOTTOM = 184;
+        const EYE_Y = 120;
+        const GLANCES = [
+          { x: 0, y: 0 },
+          { x: -0.9, y: 0.05 },
+          { x: 0.9, y: -0.05 },
+          { x: 0, y: 0 },
+          { x: 0.6, y: -0.5 },
+          { x: -0.65, y: 0.35 }
+        ];
+
+        const about = (x, y, t) => `translate(${x} ${y}) ${t} translate(${-x} ${-y})`;
+        const blinkScale = (since, length = 0.16) =>
+          (since < 0 || since > length ? 1 : 1 - 0.9 * Math.sin((since / length) * Math.PI));
+
+        const look = { x: 0, y: 0, vx: 0, vy: 0 };
+        const target = { x: 0, y: 0 };
+        const squish = { p: 0, v: 0 };
+        let pointer = false;
+        let nextGlance = 1.2;
+        let nextBlink = 1.8;
+        let blinkAt = -1;
+        let blinkTwice = false;
+        let winkAt = -1;
+        let frame = 0;
+        let last = 0;
+        let time = 0;
+        let pulseTimer = null;
+
+        const draw = () => {
+          const float = still ? 0 : Math.sin(time * 1.15) * 5;
+          const breathe = still ? 0 : Math.sin(time * 1.15 + Math.PI / 2) * 0.012;
+          const sy = 1 + breathe - squish.p * 0.12;
+          const sx = 1 - breathe + squish.p * 0.1;
+
+          floatRef?.setAttribute(
+            'transform',
+            `translate(0 ${float.toFixed(2)}) ${about(CX, BOTTOM, `scale(${sx.toFixed(4)} ${sy.toFixed(4)})`)}`
+          );
+
+          turnRef?.setAttribute(
+            'transform',
+            `translate(${(look.x * 4).toFixed(2)} ${(look.y * 2.5).toFixed(2)}) ${about(CX, CY, `rotate(${(look.x * 3).toFixed(2)}) scale(${(1 - Math.abs(look.x) * 0.025).toFixed(4)} 1)`)}`
+          );
+
+          eyesRef?.setAttribute(
+            'transform',
+            `translate(${(look.x * 11).toFixed(2)} ${(look.y * 6.5).toFixed(2)})`
+          );
+
+          shineRef?.setAttribute(
+            'transform',
+            `translate(${(-look.x * 7).toFixed(2)} ${(-look.y * 3).toFixed(2)})`
+          );
+
+          const ringTilt = (-18 + look.x * 5.5 + look.y * 2).toFixed(2);
+          ringBackRef?.setAttribute('transform', `rotate(${ringTilt} ${CX} ${CY})`);
+          ringFrontRef?.setAttribute('transform', `rotate(${ringTilt} ${CX} ${CY})`);
+
+          if (satRef && !still) {
+            const angle = (time * 0.55) % Math.PI;
+            const satX = CX + Math.cos(angle) * 92;
+            const satY = CY + Math.sin(angle) * 26;
+            satRef.setAttribute('cx', satX.toFixed(2));
+            satRef.setAttribute('cy', satY.toFixed(2));
+          }
+
+          const both = blinkAt < 0
+            ? 1
+            : Math.min(blinkScale(time - blinkAt), blinkTwice ? blinkScale(time - blinkAt - 0.26) : 1);
+          const wink = blinkScale(time - winkAt, 0.34);
+
+          leftEye?.setAttribute('transform', about(106, EYE_Y, `scale(1 ${both.toFixed(3)})`));
+          rightEye?.setAttribute('transform', about(134, EYE_Y, `scale(1 ${Math.min(both, wink).toFixed(3)})`));
+
+          const lift = (float + 5) / 10;
+          shadowRef?.setAttribute('transform', about(CX, 212, `scale(${(1 - lift * 0.14).toFixed(3)} 1)`));
+          shadowRef?.setAttribute('opacity', (0.36 - lift * 0.1).toFixed(3));
+        };
+
+        const tick = (now) => {
+          const dt = Math.min(0.05, (now - (last || now)) / 1000);
+          last = now;
+          time += dt;
+
+          if (!pointer && time > nextGlance) {
+            const g = GLANCES[Math.floor(Math.random() * GLANCES.length)];
+            target.x = g.x;
+            target.y = g.y;
+            nextGlance = time + 1.5 + Math.random() * 2.2;
+          }
+          if (time > nextBlink) {
+            blinkAt = time;
+            blinkTwice = Math.random() < 0.25;
+            nextBlink = time + 2.4 + Math.random() * 3;
+          }
+
+          look.vx += ((target.x - look.x) * 70 - look.vx * 13) * dt;
+          look.vy += ((target.y - look.y) * 70 - look.vy * 13) * dt;
+          look.x += look.vx * dt;
+          look.y += look.vy * dt;
+          squish.v += (-squish.p * 220 - squish.v * 9) * dt;
+          squish.p += squish.v * dt;
+
+          draw();
+          frame = window.requestAnimationFrame(tick);
+        };
+
+        const start = () => {
+          if (frame || still) return;
+          last = 0;
+          frame = window.requestAnimationFrame(tick);
+        };
+        const stop = () => {
+          if (!frame) return;
+          window.cancelAnimationFrame(frame);
+          frame = 0;
+        };
+
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) start();
+            else stop();
+          });
+          io.observe(el);
+        } else {
+          start();
+        }
+
+        const heroSection = document.getElementById('metodo') || el;
+        heroSection.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const r = el.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          pointer = true;
+          target.x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 1.4));
+          target.y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 1.4));
+        }, { passive: true });
+
+        heroSection.addEventListener('pointerleave', () => {
+          pointer = false;
+          target.x = 0;
+          target.y = 0;
+          nextGlance = time + 1.2;
+        }, { passive: true });
+
+        const triggerBoop = () => {
+          squish.p = 0.9;
+          squish.v = 0;
+          winkAt = time + 0.1;
+          el.classList.add('is-pulsing');
+          window.clearTimeout(pulseTimer);
+          pulseTimer = window.setTimeout(() => el.classList.remove('is-pulsing'), 340);
+          if (still) {
+            start();
+            window.setTimeout(stop, 1200);
+          }
+        };
+
+        el.addEventListener('pointerdown', triggerBoop);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerBoop();
+          }
+        });
+
+        draw();
+      })();
+
+      // 1C. Oversized Typography & Lettering in Motion (solo Hero de index.html · cero innerHTML)
+      (function () {
+        const titleEl = document.getElementById('heroKineticTitle');
+        if (!titleEl) return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (reduced) return;
+
+        const lines = [...titleEl.querySelectorAll('[data-kinetic-line]')];
+        if (!lines.length) return;
+
+        // 1) Desplazamiento cinético horizontal sutil ligado al scroll (en el wrapper .hero-line sin chocar con animation fill-mode)
+        const lineWrappers = [...titleEl.querySelectorAll('.hero-line')];
+        const lineSpeeds = [-16, 14];
+        let scrollRaf = 0;
+        const updateScrollDrift = () => {
+          scrollRaf = 0;
+          const progress = Math.max(0, Math.min(1, window.scrollY / 420));
+          lineWrappers.forEach((wrapper, idx) => {
+            const dx = (lineSpeeds[idx] || 0) * progress;
+            wrapper.style.transform = progress > 0.002 ? `translate3d(${dx.toFixed(2)}px, 0, 0)` : '';
+          });
+        };
+        window.addEventListener('scroll', () => {
+          if (!scrollRaf) scrollRaf = window.requestAnimationFrame(updateScrollDrift);
+        }, { passive: true });
+
+        // 2) Onda cinética por proximidad de cursor en escritorio (solo transform + color)
+        if (!finePointer) return;
+
+        const chars = [];
+        lines.forEach((line) => {
+          const nodes = [...line.childNodes];
+          line.textContent = '';
+
+          nodes.forEach((node) => {
+            if (node.nodeType === Node.TEXT_NODE) {
+              const parts = (node.textContent || '').split(/(\s+)/);
+              parts.forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) {
+                  line.appendChild(document.createTextNode(part));
+                  return;
+                }
+                const wordSpan = document.createElement('span');
+                wordSpan.className = 'hero-word';
+                for (const ch of part) {
+                  const charSpan = document.createElement('span');
+                  charSpan.className = 'hero-char';
+                  charSpan.textContent = ch;
+                  wordSpan.appendChild(charSpan);
+                  chars.push({ el: charSpan, lift: 0, targetLift: 0, cx: 0, cy: 0 });
+                }
+                line.appendChild(wordSpan);
+              });
+            } else if (node.nodeType === Node.ELEMENT_NODE) {
+              line.appendChild(node);
+            }
+          });
+        });
+
+        let pointerActive = false;
+        let px = 0;
+        let py = 0;
+        let waveRaf = 0;
+        const radius = 115;
+
+        const measureChars = () => {
+          chars.forEach((c) => {
+            const r = c.el.getBoundingClientRect();
+            c.cx = r.left + r.width / 2;
+            c.cy = r.top + r.height / 2;
+          });
+        };
+
+        const stepWave = () => {
+          let moving = false;
+          for (let i = 0; i < chars.length; i += 1) {
+            const c = chars[i];
+            if (pointerActive) {
+              const dist = Math.hypot(px - c.cx, py - c.cy);
+              const influence = Math.max(0, 1 - dist / radius);
+              const eased = influence * influence;
+              c.targetLift = eased;
+            } else {
+              c.targetLift = 0;
+            }
+
+            c.lift += (c.targetLift - c.lift) * 0.22;
+            if (Math.abs(c.targetLift - c.lift) > 0.004 || c.lift > 0.004) {
+              moving = true;
+              const y = (-4.5 * c.lift).toFixed(2);
+              const s = (1 + 0.055 * c.lift).toFixed(4);
+              c.el.style.transform = `translate3d(0, ${y}px, 0) scale(${s})`;
+              c.el.classList.toggle('is-lit', c.lift > 0.42);
+            } else {
+              c.lift = 0;
+              c.el.style.transform = '';
+              c.el.classList.remove('is-lit');
+            }
+          }
+
+          if (moving || pointerActive) {
+            waveRaf = window.requestAnimationFrame(stepWave);
+          } else {
+            waveRaf = 0;
+          }
+        };
+
+        const kickWave = () => {
+          if (!waveRaf) waveRaf = window.requestAnimationFrame(stepWave);
+        };
+
+        titleEl.addEventListener('pointerenter', () => {
+          measureChars();
+          pointerActive = true;
+          kickWave();
+        }, { passive: true });
+
+        titleEl.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          px = e.clientX;
+          py = e.clientY;
+          if (!pointerActive) {
+            measureChars();
+            pointerActive = true;
+          }
+          kickWave();
+        }, { passive: true });
+
+        titleEl.addEventListener('pointerleave', () => {
+          pointerActive = false;
+          kickWave();
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+          if (pointerActive) measureChars();
+        }, { passive: true });
+      })();
 
       // 2. Menú de Navegación Móvil y Accesibilidad ARIA
       function closeMobileMenu() {
@@ -690,7 +1036,7 @@
         });
       })();
 
-      // 9. Animaciones GSAP (Solo Nav Bar y Hero, con blindaje reduced-motion y offline)
+      // 9. Micro-interacción GSAP ligera en Hero (render inmediato sin ocultar contenido al cargar)
       if (typeof gsap !== 'undefined') {
         const mm = gsap.matchMedia();
 
@@ -699,186 +1045,9 @@
           isDesktopFine: '(hover: hover) and (pointer: fine)'
         }, (context) => {
           const { reduceMotion, isDesktopFine } = context.conditions;
-          if (reduceMotion) return;
+          if (reduceMotion || !isDesktopFine) return;
 
-          // A. Entrada inicial calibrada del Nav Bar (.site-header)
-          const headerItems = document.querySelectorAll('.site-header .brand-mark, #desktopNavLinks li:not(.nav-tab-indicator), .site-header .header-cta');
-          if (headerItems.length) {
-            gsap.from(headerItems, {
-              y: -10,
-              opacity: 0,
-              duration: 0.65,
-              ease: 'power3.out',
-              stagger: 0.05,
-              clearProps: 'transform,opacity'
-            });
-          }
-
-          // B. Entrada arquitectónica del Hero en orden narrativo
-          const heroTl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-
-          heroTl
-            .from('.hero-status-bar', {
-              y: -12,
-              opacity: 0,
-              duration: 0.7,
-              clearProps: 'transform,opacity'
-            })
-            .from('.hero-title', {
-              y: 24,
-              opacity: 0,
-              duration: 0.85,
-              clearProps: 'transform,opacity'
-            }, '-=0.45')
-            .from('.hero-lead', {
-              y: 18,
-              opacity: 0,
-              duration: 0.75,
-              clearProps: 'transform,opacity'
-            }, '-=0.5')
-            .from('.kpi-card', {
-              y: 20,
-              scale: 0.98,
-              opacity: 0,
-              duration: 0.7,
-              stagger: 0.08,
-              clearProps: 'transform,opacity'
-            }, '-=0.45')
-            .from('.hero-actions', {
-              y: 14,
-              opacity: 0,
-              duration: 0.7,
-              clearProps: 'transform,opacity'
-            }, '-=0.45');
-
-          // B2. Logo Cluster bounce-out desde el disco central ANTO + flotación suave GPU
-          const clusterCenter = document.querySelector('.cluster-center');
-          const clusterNodes = document.querySelectorAll('.cluster-node');
-          if (clusterCenter && clusterNodes.length) {
-            heroTl.from(clusterCenter, {
-              scale: 0.65,
-              opacity: 0,
-              duration: 0.65,
-              ease: 'back.out(1.7)',
-              clearProps: 'transform,opacity'
-            }, 0.2);
-
-            clusterNodes.forEach((node, idx) => {
-              const cs = window.getComputedStyle(node);
-              const tx = parseFloat(cs.getPropertyValue('--tx')) || 0;
-              const ty = parseFloat(cs.getPropertyValue('--ty')) || 0;
-
-              heroTl.fromTo(
-                node,
-                { x: 0, y: 0, scale: 0.35, opacity: 0 },
-                {
-                  x: tx,
-                  y: ty,
-                  scale: 1,
-                  opacity: 1,
-                  duration: 0.72,
-                  ease: 'back.out(1.6)',
-                  onComplete: () => {
-                    gsap.to(node, {
-                      y: ty + (idx % 2 === 0 ? -5 : 5),
-                      duration: 2.6 + (idx % 3) * 0.55,
-                      ease: 'sine.inOut',
-                      repeat: -1,
-                      yoyo: true
-                    });
-                  }
-                },
-                0.34 + idx * 0.06
-              );
-            });
-          }
-
-          // B3. Transición editorial serena de disciplinas en el H1 (cross-fade limpio, sin salto vertical)
-          const rotatorItems = document.querySelectorAll('#heroRotator .hero-rotator-item');
-          let rotatorDelay = null;
-          let onVisibilityChange = null;
-          const stopRotator = () => {
-            if (rotatorDelay) {
-              rotatorDelay.kill();
-              rotatorDelay = null;
-            }
-            if (onVisibilityChange) {
-              document.removeEventListener('visibilitychange', onVisibilityChange);
-              onVisibilityChange = null;
-            }
-          };
-
-          if (rotatorItems.length > 1) {
-            let activeIdx = 0;
-            rotatorItems.forEach((item, idx) => {
-              item.classList.toggle('is-active', idx === 0);
-            });
-            gsap.set(rotatorItems, { opacity: 0, clearProps: 'transform' });
-            gsap.set(rotatorItems[0], { opacity: 1 });
-
-            const scheduleNext = () => {
-              if (rotatorDelay) rotatorDelay.kill();
-              if (document.hidden) return;
-              rotatorDelay = gsap.delayedCall(4.4, rotateNext);
-            };
-
-            const rotateNext = () => {
-              if (document.hidden) return;
-              const current = rotatorItems[activeIdx];
-              const nextIdx = (activeIdx + 1) % rotatorItems.length;
-              const next = rotatorItems[nextIdx];
-
-              current.classList.remove('is-active');
-              next.classList.add('is-active');
-
-              gsap.to(current, {
-                opacity: 0,
-                duration: 0.5,
-                ease: 'power2.inOut',
-                overwrite: 'auto'
-              });
-
-              gsap.fromTo(
-                next,
-                { opacity: 0 },
-                {
-                  opacity: 1,
-                  duration: 0.6,
-                  ease: 'power2.out',
-                  overwrite: 'auto'
-                }
-              );
-
-              activeIdx = nextIdx;
-              scheduleNext();
-            };
-
-            onVisibilityChange = () => {
-              if (document.hidden) {
-                if (rotatorDelay) rotatorDelay.kill();
-              } else {
-                gsap.killTweensOf(rotatorItems);
-                rotatorItems.forEach((item, idx) => {
-                  const isCurrent = idx === activeIdx;
-                  item.classList.toggle('is-active', isCurrent);
-                  gsap.set(item, { opacity: isCurrent ? 1 : 0 });
-                });
-                scheduleNext();
-              }
-            };
-
-            document.addEventListener('visibilitychange', onVisibilityChange);
-            scheduleNext();
-          }
-
-          // C. Interacciones solo para escritorio con puntero fino
-          if (!isDesktopFine) {
-            return () => {
-              stopRotator();
-            };
-          }
-
-          // C1. Seguimiento sutil de .hero-aura dentro de .hero (máx. ±24px)
+          // Seguimiento sutil de .hero-aura dentro de .hero (máx. ±24px)
           const heroSection = document.getElementById('metodo');
           const heroAura = document.querySelector('.hero-aura');
           if (heroSection && heroAura) {
@@ -907,7 +1076,6 @@
             heroSection.addEventListener('pointerleave', onHeroLeave, { passive: true });
 
             return () => {
-              stopRotator();
               heroSection.removeEventListener('pointermove', onHeroMove);
               heroSection.removeEventListener('pointerleave', onHeroLeave);
             };

@@ -7,7 +7,7 @@
       const themeBtnLabel = document.getElementById('themeBtnLabel');
 
       function applyTheme(theme, persist = true) {
-        const normalized = theme === 'dark' ? 'dark' : 'mineral';
+        const normalized = theme === 'mineral' ? 'mineral' : 'dark';
         htmlEl.setAttribute('data-theme', normalized);
         if (persist) {
           try {
