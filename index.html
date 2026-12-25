@@ -2772,8 +2772,8 @@
 
     @media (min-width: 900px) {
       .certificate-showcase {
-        position: sticky;
-        top: 96px;
+        position: static;
+        align-self: start;
       }
     }
 
@@ -3086,6 +3086,7 @@
        ========================================================================== */
     .editorial-footer {
       position: relative;
+      z-index: 2;
       margin-top: var(--space-7);
       padding-top: var(--space-6);
       border-top: 1px solid var(--border-subtle);
@@ -3244,21 +3245,22 @@
 
     @keyframes anto-horizon-drift {
       0% {
-        transform: scale(1.07) translate3d(0%, 0%, 0);
+        transform: scale(1.04) translate3d(0, 0%, 0);
       }
       50% {
-        transform: scale(1.11) translate3d(-1.4%, -1.8%, 0);
+        transform: scale(1.08) translate3d(0, -1.4%, 0);
       }
       100% {
-        transform: scale(1.08) translate3d(1.1%, -0.8%, 0);
+        transform: scale(1.05) translate3d(0, -0.6%, 0);
       }
     }
 
     .editorial-horizon {
       position: relative;
+      z-index: 1;
       width: 100%;
-      height: clamp(190px, 24vw, 320px);
-      margin-top: var(--space-2);
+      height: clamp(250px, 32vw, 420px);
+      margin-top: clamp(-96px, -8vw, -48px);
       margin-bottom: 0;
       overflow: hidden;
       pointer-events: none;
@@ -3269,13 +3271,13 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 62%;
+      object-position: center bottom;
       display: block;
       will-change: transform;
-      transform: scale(1.07) translate3d(0, 0, 0);
+      transform: scale(1.04) translate3d(0, 0, 0);
       animation: anto-horizon-drift 22s ease-in-out infinite alternate;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.48) 26%, #000 66%);
-      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.48) 26%, #000 66%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.16) 24%, rgba(0, 0, 0, 0.72) 56%, #000 86%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.16) 24%, rgba(0, 0, 0, 0.72) 56%, #000 86%);
       opacity: 0.96;
     }
 
@@ -4755,8 +4757,9 @@
             </button>
           </div>
         </div>
+      </div>
 
-        <div class="editorial-footer" aria-label="Navegación de pie de página">
+      <div class="editorial-footer" aria-label="Navegación de pie de página">
           <div class="editorial-footer-top">
             <div class="editorial-brand">
               <a href="#metodo" class="editorial-brand-lockup" aria-label="Volver al inicio — ANTO">
@@ -4834,7 +4837,6 @@
               </a>
             </div>
           </div>
-        </div>
       </div>
     </div>
 
