@@ -50,6 +50,7 @@
       --accent-glow: rgba(37, 99, 235, 0.22);
 
       --btn-transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+      --cursor-apple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 2.5L16.4 13.4L11.3 13.4L13.8 19L11.6 20L9.1 14.4L5.5 17.7Z' fill='%23FFFFFF' stroke='%23FFFFFF' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M5.5 2.5L16.4 13.4L11.3 13.4L13.8 19L11.6 20L9.1 14.4L5.5 17.7Z' fill='%230B0B0D'/%3E%3C/svg%3E") 5 2, default;
     }
 
     /* MODO DÍA MINERAL - WCAG 2.2 AAA */
@@ -72,6 +73,9 @@
       --blob-pointer: rgba(37, 99, 235, 0.22);
       --grid-line: rgba(21, 21, 21, 0.045);
       --logo-filter: brightness(0) saturate(100%) invert(7%) sepia(6%) saturate(465%) hue-rotate(110deg) brightness(95%) contrast(95%);
+      --focus-ring: #2563EB;
+      --selection-bg: rgba(37, 99, 235, 0.20);
+      --selection-ink: #151515;
     }
 
     /* MODO OSCURO OLED - WCAG 2.2 AAA */
@@ -88,6 +92,9 @@
       --accent-soft-ink: #93C5FD;
       --canvas-start: #151515;
       --canvas-end: #0D0D0D;
+      --focus-ring: #60A5FA;
+      --selection-bg: rgba(96, 165, 250, 0.34);
+      --selection-ink: #FFFFFF;
       --numeral-ink: #F5F5F5;
       --blob-primary: rgba(37, 99, 235, 0.42);
       --blob-secondary: rgba(29, 78, 216, 0.32);
@@ -151,8 +158,30 @@
     }
 
     :focus-visible {
-      outline: 3px solid #2563EB;
+      outline: 3px solid var(--focus-ring);
       outline-offset: 3px;
+    }
+
+    ::selection {
+      background-color: var(--selection-bg);
+      color: var(--selection-ink);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      html {
+        cursor: var(--cursor-apple);
+      }
+
+      a,
+      button {
+        cursor: pointer;
+      }
+
+      @media (forced-colors: active) {
+        html {
+          cursor: default;
+        }
+      }
     }
 
     .icon {

@@ -94,6 +94,7 @@
 
       /* Transición universal unificada */
       --btn-transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+      --cursor-apple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 2.5L16.4 13.4L11.3 13.4L13.8 19L11.6 20L9.1 14.4L5.5 17.7Z' fill='%23FFFFFF' stroke='%23FFFFFF' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M5.5 2.5L16.4 13.4L11.3 13.4L13.8 19L11.6 20L9.1 14.4L5.5 17.7Z' fill='%230B0B0D'/%3E%3C/svg%3E") 5 2, default;
     }
 
     /* MODO DÍA MINERAL (Predeterminado) - WCAG 2.2 AAA */
@@ -115,7 +116,9 @@
       --canvas-end: #EAEAEA;
       --aura-color: rgba(37, 99, 235, 0.08);
       --card-hover-shadow: 0 12px 28px -8px rgba(21, 21, 21, 0.14);
-      --cursor-ring: rgba(21, 21, 21, 0.28);
+      --focus-ring: #2563EB;
+      --selection-bg: rgba(37, 99, 235, 0.20);
+      --selection-ink: #151515;
       --verified-ink: #047857;
       --verified-bg: rgba(4, 120, 87, 0.10);
       --verified-border: rgba(4, 120, 87, 0.30);
@@ -141,7 +144,9 @@
       --canvas-end: #0D0D0D;
       --aura-color: rgba(37, 99, 235, 0.14);
       --card-hover-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
-      --cursor-ring: rgba(245, 245, 245, 0.30);
+      --focus-ring: #60A5FA;
+      --selection-bg: rgba(96, 165, 250, 0.34);
+      --selection-ink: #FFFFFF;
       --verified-ink: #34D399;
       --verified-bg: rgba(16, 185, 129, 0.14);
       --verified-border: rgba(16, 185, 129, 0.35);
@@ -208,13 +213,17 @@
        3. REGLA ESTRICTA DE ACCESIBILIDAD Y FOCO (:focus-visible)
        ========================================================================== */
     :focus-visible {
-      outline: 3px solid #2563EB;
+      outline: 3px solid var(--focus-ring);
       outline-offset: 3px;
     }
 
     ::selection {
-      background-color: var(--accent-soft);
-      color: var(--accent-soft-ink);
+      background-color: var(--selection-bg);
+      color: var(--selection-ink);
+    }
+
+    input, textarea {
+      caret-color: var(--focus-ring);
     }
 
     .container {
@@ -759,7 +768,7 @@
     }
 
     .anto-checkbox:focus-visible ~ .anto-slider {
-      outline: 3px solid #2563EB;
+      outline: 3px solid var(--focus-ring);
       outline-offset: 4px;
     }
 
@@ -1493,7 +1502,7 @@
 
     @media (min-width: 980px) {
       .hero-top-grid {
-        grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+        grid-template-columns: minmax(0, 1.26fr) minmax(0, 0.74fr);
         gap: var(--space-5);
       }
     }
@@ -1518,7 +1527,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: 360px;
+        min-height: 416px;
       }
     }
 
@@ -1533,12 +1542,19 @@
       --orb-halo: rgba(37, 99, 235, 0.22);
       --orb-edge: rgba(37, 99, 235, 0.34);
       --orb-ring: #2563EB;
-      --orb-ring-soft: rgba(37, 99, 235, 0.28);
+      --orb-ring-edge: #1E40AF;
+      --orb-ring-peak: #3B82F6;
+      --orb-ring-back-mid: #1D4ED8;
+      --orb-ring-back-op: 0.72;
+      --orb-ring-glow: rgba(37, 99, 235, 0.30);
+      --orb-sat-hi: #93C5FD;
+      --orb-sat-mid: #2563EB;
+      --orb-sat-lo: #1E3A8A;
       --orb-shadow: rgba(21, 35, 75, 0.26);
       position: relative;
       display: grid;
       place-items: center;
-      width: min(100%, 360px);
+      width: min(100%, 420px);
       aspect-ratio: 1;
       cursor: pointer;
       user-select: none;
@@ -1558,7 +1574,14 @@
       --orb-halo: rgba(59, 130, 246, 0.36);
       --orb-edge: rgba(147, 197, 253, 0.42);
       --orb-ring: #60A5FA;
-      --orb-ring-soft: rgba(96, 165, 250, 0.35);
+      --orb-ring-edge: #2563EB;
+      --orb-ring-peak: #DBEAFE;
+      --orb-ring-back-mid: #1D4ED8;
+      --orb-ring-back-op: 0.78;
+      --orb-ring-glow: rgba(96, 165, 250, 0.55);
+      --orb-sat-hi: #EFF6FF;
+      --orb-sat-mid: #60A5FA;
+      --orb-sat-lo: #1D4ED8;
       --orb-shadow: rgba(0, 0, 0, 0.58);
     }
 
@@ -1582,23 +1605,34 @@
     .anto-orb__eye-shade { stroke: var(--orb-eye-shade); }
     .anto-orb__ring-back {
       fill: none;
-      stroke: var(--orb-ring-soft);
-      stroke-width: 2.2;
+      stroke: url(#antoOrbRingBackGrad);
+      stroke-width: 2.4;
       stroke-linecap: round;
     }
     .anto-orb__ring-front {
       fill: none;
-      stroke: var(--orb-ring);
-      stroke-width: 2.6;
+      stroke: url(#antoOrbRingFrontGrad);
+      stroke-width: 3;
       stroke-linecap: round;
+      filter: drop-shadow(0 0 4px var(--orb-ring-glow));
       transition: stroke-width 0.25s ease, filter 0.25s ease;
     }
     .anto-orb.is-pulsing .anto-orb__ring-front {
-      stroke-width: 4;
-      filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.75));
+      stroke-width: 4.2;
+      filter: drop-shadow(0 0 10px var(--orb-ring-glow));
+    }
+    .anto-orb__ring-sheen {
+      fill: none;
+      stroke: url(#antoOrbRingSheenGrad);
+      stroke-width: 1;
+      stroke-linecap: round;
+      opacity: 0.78;
     }
     .anto-orb__sat {
-      fill: var(--orb-ring);
+      fill: url(#antoOrbSatGrad);
+    }
+    .anto-orb__sat--front {
+      filter: drop-shadow(0 0 6px var(--orb-ring-glow));
     }
 
     /* Banda editorial suiza de pruebas verificables (1 sola línea limpia) */
@@ -2433,7 +2467,7 @@
     }
 
     .gallery-open:focus-visible {
-      outline: 3px solid #2563EB;
+      outline: 3px solid var(--focus-ring);
       outline-offset: -3px;
     }
 
@@ -2721,7 +2755,7 @@
     }
 
     details.cred-item summary:focus-visible {
-      outline: 3px solid #2563EB;
+      outline: 3px solid var(--focus-ring);
       outline-offset: -3px;
       border-radius: var(--radius-md);
     }
@@ -3691,176 +3725,36 @@
       }
     }
 
-    /* Cursor Editorial ANTO estilo Apple (Solo escritorio con mouse, puntero único sin duplicado) */
+    /* Cursor nativo Apple (MacBook Pro 2026): hardware CSS puro, sin JS ni retraso.
+       Doble capa (#0B0B0D + halo #FFFFFF) para alto contraste en Mineral, OLED, Cobalto y Lightbox. */
     @media (hover: hover) and (pointer: fine) {
-      html.has-anto-cursor,
-      html.has-anto-cursor * {
-        cursor: none !important;
+      html {
+        cursor: var(--cursor-apple);
       }
 
-      .anto-cursor {
-        position: fixed;
-        top: 0;
-        left: 0;
-        z-index: 99999;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 12px;
-        height: 12px;
-        border-radius: 9999px;
-        border: 1px solid rgba(255, 255, 255, 0.35);
-        background-color: rgba(21, 21, 21, 0.78);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-        opacity: 0;
-        pointer-events: none;
-        will-change: transform, opacity;
-        transition:
-          opacity 0.18s ease,
-          width 0.22s var(--ease-out),
-          height 0.22s var(--ease-out),
-          border-color 0.2s ease,
-          background-color 0.2s ease,
-          box-shadow 0.2s ease;
+      a,
+      button,
+      summary,
+      label[for],
+      .anto-orb,
+      .anto-switch-label {
+        cursor: pointer;
       }
 
-      [data-theme="dark"] .anto-cursor {
-        border-color: rgba(21, 21, 21, 0.35);
-        background-color: rgba(245, 245, 245, 0.88);
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      .gallery-open {
+        cursor: zoom-in;
       }
 
-      .anto-cursor::before {
-        content: "";
-        position: absolute;
-        width: 4px;
-        height: 4px;
-        border-radius: 9999px;
-        background-color: #2563EB;
-        opacity: 0;
-        transform: scale(0.5);
-        transition: opacity 0.16s ease, transform 0.2s var(--ease-out);
+      input[type="text"],
+      input[type="email"],
+      input[type="search"],
+      textarea {
+        cursor: text;
       }
 
-      .anto-cursor-label {
-        font-family: var(--font-mono);
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #FFFFFF;
-        line-height: 1;
-        opacity: 0;
-        transform: scale(0.85);
-        transition: opacity 0.16s ease, transform 0.2s var(--ease-out);
-        user-select: none;
-      }
-
-      .anto-cursor.is-visible {
-        opacity: 1;
-      }
-
-      .anto-cursor.is-hovering {
-        width: 36px;
-        height: 36px;
-        border-width: 1.5px;
-        border-color: rgba(37, 99, 235, 0.72);
-        background-color: rgba(37, 99, 235, 0.14);
-        backdrop-filter: blur(4px);
-        -webkit-backdrop-filter: blur(4px);
-        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.18);
-      }
-
-      .anto-cursor.is-hovering::before {
-        opacity: 1;
-        transform: scale(1);
-      }
-
-      .anto-cursor.is-gallery {
-        width: 58px;
-        height: 30px;
-        border-color: rgba(37, 99, 235, 0.78);
-        background-color: rgba(21, 21, 21, 0.82);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-      }
-
-      .anto-cursor.is-gallery::before {
-        opacity: 0;
-      }
-
-      .anto-cursor.is-gallery .anto-cursor-label {
-        opacity: 1;
-        transform: scale(1);
-      }
-
-      /* Estado dentro del Visor Lightbox (Top Layer: contraste dual sobre fotos claras y oscuras) */
-      .anto-cursor.is-lightbox {
-        width: 22px;
-        height: 22px;
-        border: 2px solid #FFFFFF;
-        background-color: rgba(21, 21, 21, 0.42);
-        box-shadow: 0 0 0 1.5px rgba(21, 21, 21, 0.72), 0 4px 16px rgba(0, 0, 0, 0.45);
-        backdrop-filter: blur(4px);
-        -webkit-backdrop-filter: blur(4px);
-      }
-
-      .anto-cursor.is-lightbox::before {
-        opacity: 1;
-        width: 5px;
-        height: 5px;
-        background-color: #2563EB;
-        box-shadow: 0 0 0 1px #FFFFFF;
-        transform: scale(1);
-      }
-
-      .anto-cursor.is-lightbox.is-lightbox-pill {
-        width: 72px;
-        height: 32px;
-        border: 1.5px solid rgba(37, 99, 235, 0.9);
-        background-color: rgba(21, 21, 21, 0.88);
-        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22), 0 8px 24px rgba(0, 0, 0, 0.5);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-      }
-
-      .anto-cursor.is-lightbox.is-lightbox-pill::before {
-        opacity: 0;
-      }
-
-      .anto-cursor.is-lightbox.is-lightbox-pill .anto-cursor-label {
-        opacity: 1;
-        transform: scale(1);
-      }
-
-      .anto-cursor.is-lightbox.is-lightbox-arrow {
-        width: 40px;
-        height: 40px;
-        border: 2px solid #2563EB;
-        background-color: rgba(255, 255, 255, 0.92);
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-      }
-
-      .anto-cursor.is-lightbox.is-lightbox-arrow::before {
-        opacity: 0;
-      }
-
-      .anto-cursor.is-lightbox.is-lightbox-arrow .anto-cursor-label {
-        opacity: 1;
-        color: #151515;
-        font-size: 14px;
-        letter-spacing: 0;
-        transform: scale(1);
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html.has-anto-cursor,
-        html.has-anto-cursor * {
-          cursor: auto !important;
-        }
-        .anto-cursor {
-          display: none !important;
+      @media (forced-colors: active) {
+        html {
+          cursor: default;
         }
       }
     }
@@ -4338,6 +4232,30 @@
                     <stop offset="0" style="stop-color: var(--orb-eye-1)" />
                     <stop offset="1" style="stop-color: var(--orb-eye-2)" />
                   </linearGradient>
+                  <linearGradient id="antoOrbRingFrontGrad" x1="28" y1="120" x2="212" y2="120" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" style="stop-color: var(--orb-ring-edge)" />
+                    <stop offset="0.28" style="stop-color: var(--orb-ring)" />
+                    <stop offset="0.5" style="stop-color: var(--orb-ring-peak)" />
+                    <stop offset="0.72" style="stop-color: var(--orb-ring)" />
+                    <stop offset="1" style="stop-color: var(--orb-ring-edge)" />
+                  </linearGradient>
+                  <linearGradient id="antoOrbRingSheenGrad" x1="28" y1="120" x2="212" y2="120" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0" />
+                    <stop offset="0.32" stop-color="#FFFFFF" stop-opacity="0.35" />
+                    <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.9" />
+                    <stop offset="0.68" stop-color="#FFFFFF" stop-opacity="0.35" />
+                    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+                  </linearGradient>
+                  <linearGradient id="antoOrbRingBackGrad" x1="28" y1="120" x2="212" y2="120" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" style="stop-color: var(--orb-ring-edge)" stop-opacity="1" />
+                    <stop offset="0.5" style="stop-color: var(--orb-ring-back-mid); stop-opacity: var(--orb-ring-back-op)" />
+                    <stop offset="1" style="stop-color: var(--orb-ring-edge)" stop-opacity="1" />
+                  </linearGradient>
+                  <radialGradient id="antoOrbSatGrad" cx="35%" cy="32%" r="68%">
+                    <stop offset="0" style="stop-color: var(--orb-sat-hi)" />
+                    <stop offset="0.52" style="stop-color: var(--orb-sat-mid)" />
+                    <stop offset="1" style="stop-color: var(--orb-sat-lo)" />
+                  </radialGradient>
                   <clipPath id="antoOrbEyeClipL">
                     <rect x="98" y="106" width="16" height="28" rx="8" />
                   </clipPath>
@@ -4351,6 +4269,7 @@
                 <g id="antoOrbFloat">
                   <g id="antoOrbRingBack" transform="rotate(-18 120 120)">
                     <path class="anto-orb__ring-back" d="M 28 120 A 92 26 0 0 1 212 120" />
+                    <circle id="antoOrbSatBack" class="anto-orb__sat" cx="36" cy="112" r="3.4" opacity="0" />
                   </g>
 
                   <g id="antoOrbTurn">
@@ -4379,7 +4298,8 @@
 
                   <g id="antoOrbRingFront" transform="rotate(-18 120 120)">
                     <path class="anto-orb__ring-front" d="M 212 120 A 92 26 0 0 1 28 120" />
-                    <circle id="antoOrbSat" class="anto-orb__sat" cx="204" cy="128" r="4.2" />
+                    <path class="anto-orb__ring-sheen" d="M 212 120 A 92 26 0 0 1 28 120" />
+                    <circle id="antoOrbSatFront" class="anto-orb__sat anto-orb__sat--front" cx="204" cy="128" r="4.8" />
                   </g>
                 </g>
               </svg>
@@ -5046,6 +4966,6 @@
   <div class="anto-toaster" id="antoToaster" role="region" aria-label="Notificaciones" aria-live="polite"></div>
 
   <script src="assets/js/gsap.min.js?v=3.12.5" defer></script>
-  <script src="assets/js/main.js?v=20261225" defer></script>
+  <script src="assets/js/main.js?v=20261225-3" defer></script>
 </body>
 </html>
