@@ -1429,16 +1429,99 @@
       margin-bottom: 0;
     }
 
-    /* Espacio reservado a la derecha del Hero (oculto en móvil para no dejar hueco vacío) */
+    /* ==========================================================================
+       8B. ANTO ORB — PERSONAJE INTERACTIVO CON FÍSICA DE RESORTES (OPCIÓN A)
+       ========================================================================== */
     .hero-visual-slot {
       display: none;
     }
 
     @media (min-width: 980px) {
       .hero-visual-slot {
-        display: block;
-        min-height: 280px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 290px;
       }
+    }
+
+    .anto-orb {
+      --orb-white: #FFFFFF;
+      --orb-frost: #E7F0FF;
+      --orb-tint: rgba(37, 99, 235, 0.16);
+      --orb-eye-1: #1D4ED8;
+      --orb-eye-2: #3B82F6;
+      --orb-eye-drop: rgba(29, 78, 216, 0.12);
+      --orb-eye-shade: rgba(15, 45, 135, 0.28);
+      --orb-halo: rgba(37, 99, 235, 0.22);
+      --orb-edge: rgba(37, 99, 235, 0.34);
+      --orb-ring: #2563EB;
+      --orb-ring-soft: rgba(37, 99, 235, 0.28);
+      --orb-shadow: rgba(21, 35, 75, 0.26);
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: min(100%, 284px);
+      aspect-ratio: 1;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      border-radius: 50%;
+    }
+
+    [data-theme="dark"] .anto-orb {
+      --orb-white: #F8FAFF;
+      --orb-frost: #DCE8FF;
+      --orb-tint: rgba(59, 130, 246, 0.24);
+      --orb-eye-1: #2563EB;
+      --orb-eye-2: #60A5FA;
+      --orb-eye-drop: rgba(59, 130, 246, 0.18);
+      --orb-eye-shade: rgba(15, 35, 110, 0.34);
+      --orb-halo: rgba(59, 130, 246, 0.36);
+      --orb-edge: rgba(147, 197, 253, 0.42);
+      --orb-ring: #60A5FA;
+      --orb-ring-soft: rgba(96, 165, 250, 0.35);
+      --orb-shadow: rgba(0, 0, 0, 0.58);
+    }
+
+    .anto-orb:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 6px;
+    }
+
+    .anto-orb svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .anto-orb__halo { fill: var(--orb-halo); }
+    .anto-orb__edge { fill: var(--orb-edge); }
+    .anto-orb__shadow { fill: var(--orb-shadow); }
+    .anto-orb__tint { fill: var(--orb-tint); }
+    .anto-orb__eye-drop { fill: var(--orb-eye-drop); }
+    .anto-orb__eye-shade { stroke: var(--orb-eye-shade); }
+    .anto-orb__ring-back {
+      fill: none;
+      stroke: var(--orb-ring-soft);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+    }
+    .anto-orb__ring-front {
+      fill: none;
+      stroke: var(--orb-ring);
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      transition: stroke-width 0.25s ease, filter 0.25s ease;
+    }
+    .anto-orb.is-pulsing .anto-orb__ring-front {
+      stroke-width: 4;
+      filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.75));
+    }
+    .anto-orb__sat {
+      fill: var(--orb-ring);
     }
 
     /* Banda editorial suiza de pruebas verificables (1 sola línea limpia) */
@@ -4128,8 +4211,87 @@
             </div>
           </div>
 
-          <!-- Espacio reservado a la derecha del Hero para futuro elemento visual -->
-          <div class="hero-visual-slot" aria-hidden="true"></div>
+          <!-- ANTO Orb: personaje interactivo esmerilado con anillo orbital y física de resortes -->
+          <div class="hero-visual-slot">
+            <div
+              class="anto-orb"
+              id="antoOrb"
+              role="button"
+              tabindex="0"
+              aria-label="ANTO Orb: esfera esmerilada interactiva con anillo orbital que sigue tu cursor y guiña al hacer clic"
+            >
+              <svg viewBox="0 0 240 240" aria-hidden="true">
+                <defs>
+                  <filter id="antoOrbSoft" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="11" />
+                  </filter>
+                  <filter id="antoOrbHalo" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="12" />
+                  </filter>
+                  <filter id="antoOrbEdge" x="-10%" y="-10%" width="120%" height="120%">
+                    <feGaussianBlur stdDeviation="1.4" />
+                  </filter>
+                  <filter id="antoOrbShade" x="-25%" y="-25%" width="150%" height="150%">
+                    <feGaussianBlur stdDeviation="5" />
+                  </filter>
+                  <mask id="antoOrbMask" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
+                    <circle cx="120" cy="120" r="64" fill="#fff" />
+                  </mask>
+                  <linearGradient id="antoOrbFrost" x1="0" y1="54" x2="0" y2="186" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" style="stop-color: var(--orb-white)" />
+                    <stop offset="1" style="stop-color: var(--orb-frost); stop-opacity: 0.98" />
+                  </linearGradient>
+                  <linearGradient id="antoOrbEyeGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" style="stop-color: var(--orb-eye-1)" />
+                    <stop offset="1" style="stop-color: var(--orb-eye-2)" />
+                  </linearGradient>
+                  <clipPath id="antoOrbEyeClipL">
+                    <rect x="98" y="106" width="16" height="28" rx="8" />
+                  </clipPath>
+                  <clipPath id="antoOrbEyeClipR">
+                    <rect x="126" y="106" width="16" height="28" rx="8" />
+                  </clipPath>
+                </defs>
+
+                <ellipse id="antoOrbShadow" class="anto-orb__shadow" cx="120" cy="212" rx="48" ry="6.5" filter="url(#antoOrbShade)" />
+
+                <g id="antoOrbFloat">
+                  <g id="antoOrbRingBack" transform="rotate(-18 120 120)">
+                    <path class="anto-orb__ring-back" d="M 28 120 A 92 26 0 0 1 212 120" />
+                  </g>
+
+                  <g id="antoOrbTurn">
+                    <circle cx="120" cy="120" r="64" class="anto-orb__halo" filter="url(#antoOrbHalo)" />
+                    <circle cx="120" cy="120" r="64.5" class="anto-orb__edge" filter="url(#antoOrbEdge)" />
+
+                    <g mask="url(#antoOrbMask)">
+                      <rect width="240" height="240" fill="url(#antoOrbFrost)" />
+                      <circle cx="106" cy="144" r="54" class="anto-orb__tint" filter="url(#antoOrbSoft)" />
+                      <ellipse id="antoOrbShine" cx="102" cy="82" rx="30" ry="13" fill="#fff" opacity="0.82" filter="url(#antoOrbShade)" />
+                    </g>
+
+                    <g id="antoOrbEyes">
+                      <g id="antoOrbLeftEye">
+                        <rect x="96.5" y="105" width="19" height="31" rx="9.5" class="anto-orb__eye-drop" filter="url(#antoOrbEdge)" />
+                        <rect x="98" y="106" width="16" height="28" rx="8" fill="url(#antoOrbEyeGrad)" />
+                        <rect x="98" y="108.5" width="16" height="28" rx="8" class="anto-orb__eye-shade" fill="none" stroke-width="4.5" filter="url(#antoOrbEdge)" clip-path="url(#antoOrbEyeClipL)" />
+                      </g>
+                      <g id="antoOrbRightEye">
+                        <rect x="124.5" y="105" width="19" height="31" rx="9.5" class="anto-orb__eye-drop" filter="url(#antoOrbEdge)" />
+                        <rect x="126" y="106" width="16" height="28" rx="8" fill="url(#antoOrbEyeGrad)" />
+                        <rect x="126" y="108.5" width="16" height="28" rx="8" class="anto-orb__eye-shade" fill="none" stroke-width="4.5" filter="url(#antoOrbEdge)" clip-path="url(#antoOrbEyeClipR)" />
+                      </g>
+                    </g>
+                  </g>
+
+                  <g id="antoOrbRingFront" transform="rotate(-18 120 120)">
+                    <path class="anto-orb__ring-front" d="M 212 120 A 92 26 0 0 1 28 120" />
+                    <circle id="antoOrbSat" class="anto-orb__sat" cx="204" cy="128" r="4.2" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
         </div>
 
         <div class="hero-proof-line" aria-label="Resultados verificables">

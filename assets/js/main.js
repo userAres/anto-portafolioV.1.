@@ -68,6 +68,195 @@
         window.addEventListener('scroll', syncHeaderScroll, { passive: true });
       }
 
+      // 1B. ANTO Orb — física de resortes, seguimiento ocular, parpadeo y guiño al clic
+      (function () {
+        const el = document.getElementById('antoOrb');
+        if (!el) return;
+
+        const floatRef = document.getElementById('antoOrbFloat');
+        const turnRef = document.getElementById('antoOrbTurn');
+        const eyesRef = document.getElementById('antoOrbEyes');
+        const leftEye = document.getElementById('antoOrbLeftEye');
+        const rightEye = document.getElementById('antoOrbRightEye');
+        const shineRef = document.getElementById('antoOrbShine');
+        const shadowRef = document.getElementById('antoOrbShadow');
+        const ringBackRef = document.getElementById('antoOrbRingBack');
+        const ringFrontRef = document.getElementById('antoOrbRingFront');
+        const satRef = document.getElementById('antoOrbSat');
+
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const CX = 120;
+        const CY = 120;
+        const BOTTOM = 184;
+        const EYE_Y = 120;
+        const GLANCES = [
+          { x: 0, y: 0 },
+          { x: -0.9, y: 0.05 },
+          { x: 0.9, y: -0.05 },
+          { x: 0, y: 0 },
+          { x: 0.6, y: -0.5 },
+          { x: -0.65, y: 0.35 }
+        ];
+
+        const about = (x, y, t) => `translate(${x} ${y}) ${t} translate(${-x} ${-y})`;
+        const blinkScale = (since, length = 0.16) =>
+          (since < 0 || since > length ? 1 : 1 - 0.9 * Math.sin((since / length) * Math.PI));
+
+        const look = { x: 0, y: 0, vx: 0, vy: 0 };
+        const target = { x: 0, y: 0 };
+        const squish = { p: 0, v: 0 };
+        let pointer = false;
+        let nextGlance = 1.2;
+        let nextBlink = 1.8;
+        let blinkAt = -1;
+        let blinkTwice = false;
+        let winkAt = -1;
+        let frame = 0;
+        let last = 0;
+        let time = 0;
+        let pulseTimer = null;
+
+        const draw = () => {
+          const float = still ? 0 : Math.sin(time * 1.15) * 5;
+          const breathe = still ? 0 : Math.sin(time * 1.15 + Math.PI / 2) * 0.012;
+          const sy = 1 + breathe - squish.p * 0.12;
+          const sx = 1 - breathe + squish.p * 0.1;
+
+          floatRef?.setAttribute(
+            'transform',
+            `translate(0 ${float.toFixed(2)}) ${about(CX, BOTTOM, `scale(${sx.toFixed(4)} ${sy.toFixed(4)})`)}`
+          );
+
+          turnRef?.setAttribute(
+            'transform',
+            `translate(${(look.x * 4).toFixed(2)} ${(look.y * 2.5).toFixed(2)}) ${about(CX, CY, `rotate(${(look.x * 3).toFixed(2)}) scale(${(1 - Math.abs(look.x) * 0.025).toFixed(4)} 1)`)}`
+          );
+
+          eyesRef?.setAttribute(
+            'transform',
+            `translate(${(look.x * 11).toFixed(2)} ${(look.y * 6.5).toFixed(2)})`
+          );
+
+          shineRef?.setAttribute(
+            'transform',
+            `translate(${(-look.x * 7).toFixed(2)} ${(-look.y * 3).toFixed(2)})`
+          );
+
+          const ringTilt = (-18 + look.x * 5.5 + look.y * 2).toFixed(2);
+          ringBackRef?.setAttribute('transform', `rotate(${ringTilt} ${CX} ${CY})`);
+          ringFrontRef?.setAttribute('transform', `rotate(${ringTilt} ${CX} ${CY})`);
+
+          if (satRef && !still) {
+            const angle = (time * 0.55) % Math.PI;
+            const satX = CX + Math.cos(angle) * 92;
+            const satY = CY + Math.sin(angle) * 26;
+            satRef.setAttribute('cx', satX.toFixed(2));
+            satRef.setAttribute('cy', satY.toFixed(2));
+          }
+
+          const both = blinkAt < 0
+            ? 1
+            : Math.min(blinkScale(time - blinkAt), blinkTwice ? blinkScale(time - blinkAt - 0.26) : 1);
+          const wink = blinkScale(time - winkAt, 0.34);
+
+          leftEye?.setAttribute('transform', about(106, EYE_Y, `scale(1 ${both.toFixed(3)})`));
+          rightEye?.setAttribute('transform', about(134, EYE_Y, `scale(1 ${Math.min(both, wink).toFixed(3)})`));
+
+          const lift = (float + 5) / 10;
+          shadowRef?.setAttribute('transform', about(CX, 212, `scale(${(1 - lift * 0.14).toFixed(3)} 1)`));
+          shadowRef?.setAttribute('opacity', (0.36 - lift * 0.1).toFixed(3));
+        };
+
+        const tick = (now) => {
+          const dt = Math.min(0.05, (now - (last || now)) / 1000);
+          last = now;
+          time += dt;
+
+          if (!pointer && time > nextGlance) {
+            const g = GLANCES[Math.floor(Math.random() * GLANCES.length)];
+            target.x = g.x;
+            target.y = g.y;
+            nextGlance = time + 1.5 + Math.random() * 2.2;
+          }
+          if (time > nextBlink) {
+            blinkAt = time;
+            blinkTwice = Math.random() < 0.25;
+            nextBlink = time + 2.4 + Math.random() * 3;
+          }
+
+          look.vx += ((target.x - look.x) * 70 - look.vx * 13) * dt;
+          look.vy += ((target.y - look.y) * 70 - look.vy * 13) * dt;
+          look.x += look.vx * dt;
+          look.y += look.vy * dt;
+          squish.v += (-squish.p * 220 - squish.v * 9) * dt;
+          squish.p += squish.v * dt;
+
+          draw();
+          frame = window.requestAnimationFrame(tick);
+        };
+
+        const start = () => {
+          if (frame || still) return;
+          last = 0;
+          frame = window.requestAnimationFrame(tick);
+        };
+        const stop = () => {
+          if (!frame) return;
+          window.cancelAnimationFrame(frame);
+          frame = 0;
+        };
+
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) start();
+            else stop();
+          });
+          io.observe(el);
+        } else {
+          start();
+        }
+
+        const heroSection = document.getElementById('metodo') || el;
+        heroSection.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const r = el.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          pointer = true;
+          target.x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 1.4));
+          target.y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 1.4));
+        }, { passive: true });
+
+        heroSection.addEventListener('pointerleave', () => {
+          pointer = false;
+          target.x = 0;
+          target.y = 0;
+          nextGlance = time + 1.2;
+        }, { passive: true });
+
+        const triggerBoop = () => {
+          squish.p = 0.9;
+          squish.v = 0;
+          winkAt = time + 0.1;
+          el.classList.add('is-pulsing');
+          window.clearTimeout(pulseTimer);
+          pulseTimer = window.setTimeout(() => el.classList.remove('is-pulsing'), 340);
+          if (still) {
+            start();
+            window.setTimeout(stop, 1200);
+          }
+        };
+
+        el.addEventListener('pointerdown', triggerBoop);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerBoop();
+          }
+        });
+
+        draw();
+      })();
+
       // 2. Menú de Navegación Móvil y Accesibilidad ARIA
       function closeMobileMenu() {
         if (mobileNavMenu && mobileMenuToggle && !mobileNavMenu.hidden) {
