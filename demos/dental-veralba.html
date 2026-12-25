@@ -1140,6 +1140,62 @@
       );
     }
 
+    /* Olas de luz tipo seda / océano (solo transform + opacity · compositor, sin repaint) */
+    .demo-footer-horizon::before,
+    .demo-footer-horizon::after {
+      content: "";
+      position: absolute;
+      left: -30%;
+      width: 160%;
+      z-index: 1;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .demo-footer-horizon::before {
+      top: 26%;
+      height: 48%;
+      background:
+        radial-gradient(ellipse 50% 50% at 38% 50%, rgba(255, 255, 255, 0.42), transparent 72%),
+        radial-gradient(ellipse 30% 40% at 78% 40%, rgba(45, 187, 159, 0.16), transparent 74%);
+      animation: demo-swell-a 17s ease-in-out infinite alternate;
+    }
+
+    .demo-footer-horizon::after {
+      top: 46%;
+      height: 42%;
+      background:
+        radial-gradient(ellipse 46% 50% at 62% 50%, rgba(32, 163, 139, 0.20), transparent 72%),
+        radial-gradient(ellipse 28% 40% at 20% 55%, rgba(255, 255, 255, 0.26), transparent 74%);
+      animation: demo-swell-b 23s ease-in-out infinite alternate;
+    }
+
+    @keyframes demo-horizon-breathe {
+      0% { transform: scale(1.05) translate3d(0, 0, 0); }
+      50% { transform: scale(1.09) translate3d(-0.9%, -1.4%, 0); }
+      100% { transform: scale(1.06) translate3d(0.9%, -0.5%, 0); }
+    }
+
+    @keyframes demo-swell-a {
+      0% { transform: translate3d(-14%, 2%, 0) scaleY(1); opacity: 0.55; }
+      50% { opacity: 1; }
+      100% { transform: translate3d(14%, -3%, 0) scaleY(1.12); opacity: 0.6; }
+    }
+
+    @keyframes demo-swell-b {
+      0% { transform: translate3d(12%, -2%, 0) scaleY(1.08); opacity: 0.9; }
+      50% { opacity: 0.5; }
+      100% { transform: translate3d(-13%, 3%, 0) scaleY(0.94); opacity: 0.85; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .demo-footer-horizon::before,
+      .demo-footer-horizon::after {
+        animation: none;
+        opacity: 0.7;
+      }
+    }
+
     .demo-footer-horizon img {
       width: 100%;
       height: 100%;
@@ -1148,7 +1204,7 @@
       display: block;
       will-change: transform;
       transform: scale(1.05) translate3d(0, 0, 0);
-      animation: demo-horizon-drift 22s ease-in-out infinite alternate;
+      animation: demo-horizon-breathe 26s ease-in-out infinite alternate;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1717,7 +1773,7 @@
     </div>
 
     <div class="demo-footer-horizon" aria-hidden="true">
-      <img src="assets/footer-arch-horizon.jpg" alt="" width="1408" height="768" loading="lazy" decoding="async">
+      <img src="assets/footer-arch-horizon.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
     </div>
   </footer>
 
