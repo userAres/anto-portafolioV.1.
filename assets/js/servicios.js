@@ -1,83 +1,11 @@
 (function () {
   'use strict';
 
-  const toasterEl = document.getElementById('antoToaster');
-
-  function showToast({ title, description = '', variant = 'info', duration = 2400 }) {
-    if (!toasterEl) return;
-    while (toasterEl.children.length >= 3) toasterEl.firstElementChild?.remove();
-
-    const ns = 'http://www.w3.org/2000/svg';
-    const makeSvg = (paths, hasCircle) => {
-      const svg = document.createElementNS(ns, 'svg');
-      svg.setAttribute('class', 'icon icon-xs');
-      svg.setAttribute('viewBox', '0 0 24 24');
-      svg.setAttribute('aria-hidden', 'true');
-      if (hasCircle) {
-        const c = document.createElementNS(ns, 'circle');
-        c.setAttribute('cx', '12');
-        c.setAttribute('cy', '12');
-        c.setAttribute('r', '9');
-        svg.appendChild(c);
-      }
-      paths.forEach((d) => {
-        const p = document.createElementNS(ns, 'path');
-        p.setAttribute('d', d);
-        svg.appendChild(p);
-      });
-      return svg;
-    };
-
-    const toast = document.createElement('div');
-    toast.className = 'anto-toast';
-    toast.dataset.variant = variant;
-    toast.setAttribute('role', 'status');
-
-    const iconWrap = document.createElement('span');
-    iconWrap.className = 'anto-toast-icon';
-    iconWrap.appendChild(variant === 'success' ? makeSvg(['M5 13l4 4L19 7'], false) : makeSvg(['M12 8v4', 'M12 16h.01'], true));
-
-    const body = document.createElement('div');
-    body.className = 'anto-toast-body';
-    const titleEl = document.createElement('span');
-    titleEl.className = 'anto-toast-title';
-    titleEl.textContent = title;
-    body.appendChild(titleEl);
-    if (description) {
-      const descEl = document.createElement('span');
-      descEl.className = 'anto-toast-desc';
-      descEl.textContent = description;
-      body.appendChild(descEl);
-    }
-
-    const closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.className = 'anto-toast-close';
-    closeBtn.setAttribute('aria-label', 'Cerrar notificación');
-    closeBtn.appendChild(makeSvg(['M18 6L6 18', 'M6 6l12 12'], false));
-
-    toast.append(iconWrap, body, closeBtn);
-    toasterEl.appendChild(toast);
-    window.requestAnimationFrame(() => toast.classList.add('is-open'));
-
-    let closed = false;
-    const dismiss = () => {
-      if (closed) return;
-      closed = true;
-      toast.classList.remove('is-open');
-      toast.classList.add('is-closing');
-      window.setTimeout(() => toast.remove(), 220);
-    };
-    const tid = window.setTimeout(dismiss, duration);
-    closeBtn.addEventListener('click', () => {
-      window.clearTimeout(tid);
-      dismiss();
-    });
-  }
+  const ui = window.antoUI;
+  const showToast = (opts) => ui?.showToast(opts);
 
   // 1. Sincronización de tema OLED / Mineral con localStorage ('anto-theme')
   const htmlEl = document.documentElement;
-  const siteHeader = document.getElementById('siteHeader');
   const themeRadios = document.querySelectorAll('input[name="theme"]');
 
   function applyTheme(theme, persist) {
@@ -112,13 +40,7 @@
     });
   });
 
-  if (siteHeader) {
-    const syncHeaderScroll = () => {
-      siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
-    };
-    syncHeaderScroll();
-    window.addEventListener('scroll', syncHeaderScroll, { passive: true });
-  }
+  ui?.initHeaderScroll('#siteHeader');
 
   // 2. Nav Bar deslizante + ScrollSpy
   const desktopNavList = document.getElementById('desktopNavLinks');
@@ -246,7 +168,7 @@
   }
 
   // 4. Cotizador oficial (radios de paquete + select de giro + checkboxes de extras)
-  const waBase = atob('aHR0cHM6Ly93YS5tZS81MjIyMTIxMjA2MjE/dGV4dD0=');
+  const buildWaUrl = (msg) => (ui ? ui.waUrl(msg) : '#contacto');
   const PACKAGES = {
     esencial: {
       label: 'Landing Esencial',
@@ -410,7 +332,7 @@
     if (summaryDeposit) summaryDeposit.textContent = depositText;
 
     const bodyText = messageLines.join('\n');
-    if (whatsappBtn) whatsappBtn.href = waBase + encodeURIComponent(bodyText);
+    if (whatsappBtn) whatsappBtn.href = buildWaUrl(bodyText);
     if (emailBtn) {
       emailBtn.href = `mailto:hola@antoniotoxqui.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
     }
@@ -434,11 +356,8 @@
     });
   });
 
-  // Hidratación anti-scraping de enlaces WhatsApp restantes
-  document.querySelectorAll('[data-wa-link]').forEach((el) => {
-    const msg = el.getAttribute('data-wa-msg') || '';
-    el.setAttribute('href', waBase + encodeURIComponent(msg));
-  });
+  // Hidratación anti-scraping de enlaces WhatsApp restantes (módulo compartido anto-ui.js)
+  ui?.hydrateWhatsApp();
 
   renderQuote();
 })();
