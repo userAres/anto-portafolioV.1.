@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ANTO Studio — Páginas web profesionales para clínicas y consultorios privados en Puebla y México. Entrega en máximo 2 semanas, conectadas directo a su WhatsApp y sin rentas mensuales.">
+  <meta name="description" content="ANTO Studio. Páginas web rápidas para clínicas y consultorios privados en Puebla y México. Entrega en máximo 2 semanas, citas directo a WhatsApp y sin renta mensual.">
   <link rel="canonical" href="https://antoniotoxqui.com/servicios.html">
   <meta property="og:url" content="https://antoniotoxqui.com/servicios.html">
   <meta property="og:title" content="Servicios para Clínicas y Consultorios — ANTO Studio">
-  <meta property="og:description" content="Calcule el presupuesto estimado de su página web en menos de un minuto. Entrega en máximo 2 semanas, anticipo 50 %–60 % y cero rentas mensuales.">
+  <meta property="og:description" content="Calcule el presupuesto estimado de su página web en menos de un minuto. Entrega en máximo 2 semanas, anticipo 50 % a 60 % y sin renta mensual.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
   <meta property="og:image" content="https://antoniotoxqui.com/assets/og-cover.png">
@@ -27,112 +27,91 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     /* ==========================================================================
-       1. SISTEMA DE DISEÑO ANTO (Canvas 60% · Superficies 30% · Cobalto 10%)
-       Heredado exactamente de index.html · WCAG 2.2 AAA (> 7:1) · Fitts >= 44px
+       1. SISTEMA DE DISEÑO ANTO v2 (Editorial DemoLab + Paridad con index.html)
+       Retícula 8pt/4pt · 60/30/10 · 2 familias · 3 tamaños en cuerpo · AAA
        ========================================================================== */
     :root {
       --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'Lexend', monospace;
+      --font-data: 'Lexend', 'Plus Jakarta Sans', sans-serif;
 
-      --text-xs: 0.75rem;
-      --text-sm: 0.875rem;
-      --text-base: 1rem;
-      --text-lg: 1.125rem;
-      --text-xl: clamp(1.25rem, 2vw, 1.5rem);
-      --text-2xl: clamp(1.625rem, 3vw, 2.375rem);
-      --text-hero: clamp(1.85rem, 4.4vw, 3.25rem);
+      /* Disciplina de 3 tamaños en cuerpo (H1 y wordmark exentos) */
+      --text-h2: clamp(1.625rem, 3vw, 2.25rem);
+      --text-body: 1.0625rem;  /* 17px — párrafos, listas y descripciones */
+      --text-sm: 0.875rem;     /* 14px — mínimo global (> 13px) */
 
-      --space-1: 0.25rem;
-      --space-2: 0.5rem;
-      --space-3: 1rem;
-      --space-4: 1.5rem;
-      --space-5: 2rem;
-      --space-6: 3rem;
-      --space-8: 4rem;
-      --space-10: 5.5rem;
+      /* Retícula espacial estricta 8pt / 4pt */
+      --space-1: 0.25rem;  /* 4px */
+      --space-2: 0.5rem;   /* 8px */
+      --space-3: 1rem;     /* 16px */
+      --space-4: 1.5rem;   /* 24px */
+      --space-5: 2rem;     /* 32px */
+      --space-6: 3rem;     /* 48px */
+      --space-8: 4rem;     /* 64px */
+      --space-10: 6rem;    /* 96px */
 
       --radius-sm: 8px;
       --radius-control: 12px;
-      --radius-md: 16px;
-      --radius-lg: 24px;
+      --radius-media: 16px;
       --radius-pill: 9999px;
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --morph-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
+      /* Único acento interactivo: Azul Cobalto */
       --accent: #2563EB;
       --accent-hover: #1D4ED8;
       --on-accent: #FFFFFF;
-      --accent-glow: rgba(37, 99, 235, 0.20);
 
-      --btn-transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
       --cursor-apple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 2.5L16.4 13.4L11.3 13.4L13.8 19L11.6 20L9.1 14.4L5.5 17.7Z' fill='%23FFFFFF' stroke='%23FFFFFF' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M5.5 2.5L16.4 13.4L11.3 13.4L13.8 19L11.6 20L9.1 14.4L5.5 17.7Z' fill='%230B0B0D'/%3E%3C/svg%3E") 5 2, default;
     }
 
-    /* MODO DÍA MINERAL (Predeterminado) */
-    [data-theme="mineral"] {
-      --bg-canvas: #F5F5F5;
-      --bg-surface: #FFFFFF;
-      --bg-surface-elevated: #EFEFEF;
-      --text-primary: #151515;
-      --text-secondary: #2E2E2E;
-      --text-muted: #4A4A4A;
-      --border-subtle: #E0E0E0;
-      --border-strong: #CFCFCF;
-      --accent-soft: #DBEAFE;
-      --accent-soft-ink: #1E40AF;
-      --header-bg: rgba(245, 245, 245, 0.88);
-      --canvas-start: #F5F5F5;
-      --canvas-end: #EAEAEA;
-      --aura-color: rgba(37, 99, 235, 0.08);
-      --card-hover-shadow: 0 12px 28px -8px rgba(21, 21, 21, 0.14);
-      --focus-ring: #2563EB;
-      --selection-bg: rgba(37, 99, 235, 0.20);
-      --selection-ink: #151515;
-      --verified-ink: #047857;
-      --verified-bg: rgba(4, 120, 87, 0.10);
-      --verified-border: rgba(4, 120, 87, 0.30);
-      --danger-ink: #991B1B;
-      --danger-bg: rgba(153, 27, 27, 0.08);
-      --danger-border: rgba(153, 27, 27, 0.22);
-      --logo-filter: brightness(0) saturate(100%) invert(7%) sepia(6%) saturate(465%) hue-rotate(110deg) brightness(95%) contrast(95%);
-    }
-
-    /* MODO OSCURO OLED */
+    /* MODO OSCURO OLED (Predeterminado en primera visita) — WCAG 2.2 AAA */
     [data-theme="dark"] {
       --bg-canvas: #151515;
       --bg-surface: #1E1E1E;
+      --bg-subtle: #1D1D1D;
       --bg-surface-elevated: #262626;
-      --text-primary: #F5F5F5;
-      --text-secondary: #D4D4D4;
-      --text-muted: #B0B0B0;
-      --border-subtle: #333333;
+      --text-primary: #F5F5F5;     /* 16.7:1 vs #151515 */
+      --text-secondary: #D4D4D4;   /* 12.1:1 vs #151515 */
+      --text-muted: #B0B0B0;       /* 8.3:1 vs #151515 */
+      --hairline: #2F2F2F;
       --border-strong: #404040;
       --accent-soft: rgba(37, 99, 235, 0.20);
-      --accent-soft-ink: #93C5FD;
-      --header-bg: rgba(21, 21, 21, 0.88);
-      --canvas-start: #151515;
-      --canvas-end: #0D0D0D;
-      --aura-color: rgba(37, 99, 235, 0.14);
-      --card-hover-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
-      --focus-ring: #60A5FA;
-      --selection-bg: rgba(96, 165, 250, 0.34);
-      --selection-ink: #FFFFFF;
+      --focus-ring: #60A5FA;       /* 7.18:1 vs #151515 */
       --verified-ink: #34D399;
       --verified-bg: rgba(16, 185, 129, 0.14);
-      --verified-border: rgba(16, 185, 129, 0.35);
-      --danger-ink: #FCA5A5;
-      --danger-bg: rgba(239, 68, 68, 0.12);
-      --danger-border: rgba(239, 68, 68, 0.30);
+      --selection-bg: rgba(96, 165, 250, 0.34);
+      --selection-ink: #FFFFFF;
       --logo-filter: none;
+      --hero-wash: radial-gradient(70% 55% at 50% 0%, rgba(37, 99, 235, 0.16), transparent 72%);
+    }
+
+    /* MODO DÍA MINERAL — WCAG 2.2 AAA */
+    [data-theme="mineral"] {
+      --bg-canvas: #F5F5F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EAEAEA;
+      --bg-surface-elevated: #EFEFEF;
+      --text-primary: #151515;     /* 16.7:1 vs #F5F5F5 */
+      --text-secondary: #2E2E2E;   /* 12.3:1 vs #F5F5F5 */
+      --text-muted: #4A4A4A;       /* 8.1:1 vs #F5F5F5 */
+      --hairline: #D4D4D4;
+      --border-strong: #BDBDBD;
+      --accent-soft: #DBEAFE;
+      --focus-ring: #2563EB;       /* 4.74:1 vs #F5F5F5 */
+      --verified-ink: #047857;
+      --verified-bg: rgba(4, 120, 87, 0.10);
+      --selection-bg: rgba(37, 99, 235, 0.20);
+      --selection-ink: #151515;
+      --logo-filter: brightness(0) saturate(100%) invert(7%) sepia(6%) saturate(465%) hue-rotate(110deg) brightness(95%) contrast(95%);
+      --hero-wash: radial-gradient(70% 55% at 50% 0%, rgba(37, 99, 235, 0.10), transparent 72%);
     }
 
     /* ==========================================================================
-       2. RESET, FUNDAMENTOS Y ACCESIBILIDAD
+       2. RESET, FUNDAMENTOS, CURSOR APPLE Y ACCESIBILIDAD
        ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -142,50 +121,32 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 88px;
-      scroll-padding-bottom: 84px;
-      font-size: 16px;
+      scroll-padding-top: 84px;
       overflow-x: clip;
-      color-scheme: light;
-    }
-
-    html[data-theme="dark"] {
       color-scheme: dark;
     }
 
+    html[data-theme="mineral"] {
+      color-scheme: light;
+    }
+
     body {
-      position: relative;
-      isolation: isolate;
-      overflow-x: clip;
-      font-family: var(--font-body);
-      background-color: var(--bg-canvas);
-      background-image: linear-gradient(180deg, var(--canvas-start), var(--canvas-end));
-      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: var(--text-body);
       line-height: 1.55;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
     }
 
-    img, svg {
-      display: block;
-      max-width: 100%;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      background: none;
-      color: inherit;
-    }
-
-    a, button, summary, label {
-      -webkit-tap-highlight-color: transparent;
+    @media (hover: hover) and (pointer: fine) {
+      html { cursor: var(--cursor-apple); }
+      a, button, summary, label[for], select { cursor: pointer; }
+      @media (forced-colors: active) {
+        html { cursor: default; }
+      }
     }
 
     :focus-visible {
@@ -198,76 +159,40 @@
       color: var(--selection-ink);
     }
 
-    input, textarea {
+    input, select, textarea {
+      font-family: inherit;
       caret-color: var(--focus-ring);
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      html {
-        cursor: var(--cursor-apple);
-      }
-
-      a,
-      button,
-      summary,
-      label[for],
-      .anto-switch-label {
-        cursor: pointer;
-      }
-
-      input[type="text"],
-      input[type="email"],
-      input[type="search"],
-      textarea {
-        cursor: text;
-      }
-
-      @media (forced-colors: active) {
-        html {
-          cursor: default;
-        }
-      }
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    .container {
-      width: calc(100% - var(--space-5));
-      max-width: 1200px;
-      margin-inline: auto;
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      color: inherit;
     }
 
-    @media (min-width: 640px) {
-      .container {
-        width: calc(100% - var(--space-6));
-      }
+    a, button, summary, label, select {
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .skip-link {
-      position: fixed;
-      top: var(--space-2);
-      left: var(--space-2);
-      z-index: 1000;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      min-width: 44px;
-      padding: 12px 24px;
-      border-radius: var(--radius-control);
-      background-color: var(--accent);
-      color: var(--on-accent);
-      font-weight: 700;
-      transform: translateY(-160%);
-      transition: var(--btn-transition);
+    img, svg {
+      display: block;
+      max-width: 100%;
     }
 
-    .skip-link:focus {
-      transform: translateY(0);
+    img {
+      height: auto;
     }
 
     .icon {
       flex-shrink: 0;
       stroke: currentColor;
-      stroke-width: 2.2;
+      stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
       fill: none;
@@ -276,133 +201,70 @@
     .icon-solid {
       flex-shrink: 0;
       fill: currentColor;
-      stroke: none;
-      overflow: visible;
-      display: inline-block;
-      vertical-align: middle;
     }
 
     .icon-xs { width: 16px; height: 16px; }
     .icon-sm { width: 18px; height: 18px; }
     .icon-md { width: 20px; height: 20px; }
 
-    /* Badges compactos ANTO */
-    .anto-badge {
+    .skip-link {
+      position: fixed;
+      top: var(--space-2);
+      left: var(--space-2);
+      z-index: 300;
+      min-height: 44px;
+      padding: 10px 20px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      width: fit-content;
-      max-width: 100%;
-      min-height: 28px;
-      padding: 4px 12px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-surface);
-      color: var(--text-secondary);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      line-height: 1.3;
-    }
-
-    .anto-badge--accent {
-      background-color: var(--accent-soft);
-      border-color: rgba(37, 99, 235, 0.28);
-      color: var(--accent-soft-ink);
-    }
-
-    .anto-badge--success {
-      background-color: var(--verified-bg);
-      border-color: var(--verified-border);
-      color: var(--verified-ink);
-    }
-
-    .anto-badge-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: #10B981;
-      flex-shrink: 0;
-    }
-
-    /* Botones primarios y secundarios (min-height 48px) */
-    .btn-primary,
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 48px;
-      min-width: 44px;
-      padding: 12px 24px;
       border-radius: var(--radius-control);
-      font-family: var(--font-display);
-      font-size: var(--text-sm);
-      font-weight: 600;
-      line-height: 1.25;
-      text-align: center;
-      transition: var(--btn-transition);
-    }
-
-    .btn-primary {
       background-color: var(--accent);
       color: var(--on-accent);
-      border: 1px solid transparent;
-      box-shadow: 0 4px 14px var(--accent-glow);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      transform: translateY(-160%);
+      transition: transform 180ms var(--ease-out);
     }
 
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.28);
+    .skip-link:focus {
+      transform: translateY(0);
     }
 
-    .btn-secondary {
-      background-color: var(--bg-surface);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
+    .container {
+      width: min(calc(100% - var(--space-5)), 1160px);
+      margin-inline: auto;
     }
 
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent-soft-ink);
-      background-color: var(--bg-surface-elevated);
-    }
-
-    .btn-primary:active,
-    .btn-secondary:active {
-      transform: scale(0.97);
-      transition: transform 100ms ease-out;
+    @media (max-width: 479px) {
+      .container {
+        width: calc(100% - var(--space-4));
+      }
     }
 
     /* ==========================================================================
-       3. HEADER STICKY · TRANSLUCENT CHROME 2027 (SIN BORDE DURO EN REPOSO)
+       3. HEADER TRANSLÚCIDO (BORDE CERO EN REPOSO · CONGRUENTE CON index.html)
        ========================================================================== */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: color-mix(in srgb, var(--bg-canvas) 72%, transparent);
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      background-color: transparent;
       border-bottom: 1px solid transparent;
-      box-shadow: 0 0 0 transparent;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
     }
 
     .site-header.is-scrolled {
-      background-color: color-mix(in srgb, var(--bg-canvas) 84%, transparent);
-      border-bottom-color: color-mix(in srgb, var(--border-subtle) 65%, transparent);
-      box-shadow: 0 8px 30px rgba(21, 21, 21, 0.06);
+      background-color: color-mix(in srgb, var(--bg-canvas) 86%, transparent);
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      border-bottom-color: var(--hairline);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.10);
     }
 
     [data-theme="dark"] .site-header.is-scrolled {
-      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.36);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.36);
     }
 
     @media (prefers-reduced-transparency: reduce) {
-      .site-header,
       .site-header.is-scrolled {
         background-color: var(--bg-canvas);
         backdrop-filter: none;
@@ -411,1263 +273,1003 @@
     }
 
     @media (prefers-contrast: more) {
-      .site-header {
+      .site-header.is-scrolled {
         background-color: var(--bg-canvas);
-        border-bottom-color: var(--border-strong);
+        border-bottom-color: var(--text-primary);
       }
     }
 
     .header-inner {
+      min-height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 60px;
       gap: var(--space-3);
     }
-
-    .nav-theme-btn {
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: var(--radius-control);
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-surface);
-      color: var(--text-primary);
-      cursor: pointer;
-      transition: transform 100ms ease-out;
-    }
-
-    @media (hover: hover) {
-      .nav-theme-btn:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-        background-color: var(--bg-surface-elevated);
-      }
-    }
-
-    .nav-theme-btn:focus-visible {
-      border-color: var(--accent);
-      color: var(--accent);
-      background-color: var(--bg-surface-elevated);
-    }
-
-    .nav-theme-btn:active {
-      transform: scale(0.95);
-    }
-
-    .nav-theme-btn svg {
-      width: 18px;
-      height: 18px;
-      display: block;
-    }
-
-    .nav-theme-btn .icon-sun { display: none; }
-    .nav-theme-btn .icon-moon { display: block; }
-    [data-theme="dark"] .nav-theme-btn .icon-sun { display: block; }
-    [data-theme="dark"] .nav-theme-btn .icon-moon { display: none; }
 
     .brand-mark {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-height: 44px;
       min-width: 44px;
+      flex-shrink: 0;
     }
 
     .brand-wordmark-img {
-      height: 20px;
+      height: 22px;
       width: auto;
-      object-fit: contain;
+      display: block;
       filter: var(--logo-filter);
-      transition: filter 0.3s ease;
     }
 
     .brand-divider {
-      display: none;
       width: 1px;
       height: 16px;
-      background-color: var(--border-strong);
+      background-color: var(--hairline);
+      display: none;
     }
 
     .brand-sub {
-      display: none;
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
+      font-size: var(--text-sm);
+      font-weight: 500;
       color: var(--text-muted);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      display: none;
+      white-space: nowrap;
     }
 
-    @media (min-width: 640px) {
-      .brand-divider { display: inline-block; }
-      .brand-sub { display: inline; }
+    @media (min-width: 520px) {
+      .brand-divider,
+      .brand-sub {
+        display: inline-block;
+      }
     }
 
     .nav-actions {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: var(--space-3);
-    }
-
-    section[id],
-    div[id],
-    footer[id] {
-      scroll-margin-top: 84px;
+      gap: var(--space-2);
     }
 
     .nav-links {
-      position: relative;
       display: none;
-      align-items: center;
-      gap: 2px;
+      position: relative;
       list-style: none;
-      padding: 4px;
-      border-radius: var(--radius-pill);
-      background-color: var(--bg-surface-elevated);
-      border: 1px solid var(--border-subtle);
+      align-items: center;
+      gap: 4px;
     }
 
-    @media (min-width: 860px) {
-      .nav-links { display: inline-flex; }
+    @media (min-width: 920px) {
+      .nav-links {
+        display: flex;
+      }
     }
 
     .nav-tab-indicator {
       position: absolute;
-      top: 4px;
-      bottom: 4px;
       left: 0;
-      z-index: 0;
+      top: 50%;
+      height: 36px;
       border-radius: var(--radius-pill);
-      background-color: var(--bg-surface);
-      border: 1px solid rgba(37, 99, 235, 0.30);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-      pointer-events: none;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--hairline);
+      transform: translate3d(0, -50%, 0);
       opacity: 0;
-      will-change: transform, width, opacity;
-      transition: transform 0.34s var(--morph-spring), width 0.34s var(--morph-spring), opacity 0.2s ease, border-color 0.2s ease;
-    }
-
-    [data-theme="dark"] .nav-tab-indicator {
-      border-color: rgba(59, 130, 246, 0.42);
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.40);
+      pointer-events: none;
+      transition: transform 240ms var(--morph-spring), width 240ms var(--morph-spring), opacity 160ms ease;
     }
 
     .nav-tab-indicator.is-ready {
       opacity: 1;
     }
 
-    .nav-links li:not(.nav-tab-indicator) {
-      position: relative;
-      z-index: 1;
-    }
-
     .nav-links a {
       position: relative;
+      z-index: 1;
+      min-height: 44px;
+      padding-inline: 14px;
+      display: inline-flex;
+      align-items: center;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: color 160ms var(--ease-out);
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--text-primary);
+    }
+
+    /* Selector segmentado OLED | Mineral (control de selección no-botón) */
+    .theme-switch {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-subtle);
+      flex-shrink: 0;
+    }
+
+    .theme-switch input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .theme-switch label {
+      min-height: 38px;
+      min-width: 58px;
+      padding-inline: 10px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 44px;
-      min-width: 44px;
-      padding-inline: 14px;
       border-radius: var(--radius-pill);
       font-size: var(--text-sm);
       font-weight: 600;
       color: var(--text-secondary);
       white-space: nowrap;
-      transition: color 0.18s ease;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+      user-select: none;
     }
 
-    .nav-links a:hover,
-    .nav-links a:focus-visible {
-      color: var(--accent-soft-ink);
+    @media (pointer: coarse), (max-width: 919px) {
+      .theme-switch label {
+        min-height: 44px;
+        min-width: 58px;
+        padding-inline: 9px;
+      }
     }
 
-    .nav-links a[aria-current="page"] {
+    @media (max-width: 359px) {
+      .brand-wordmark-img { height: 18px; }
+      .theme-switch label { min-width: 50px; padding-inline: 6px; }
+    }
+
+    .theme-switch input:checked + label {
+      background-color: var(--bg-canvas);
       color: var(--text-primary);
     }
 
-    .header-cta {
-      min-height: 44px;
-      padding: 10px 18px;
+    .theme-switch input:focus-visible + label {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
     }
 
+    /* Menú móvil accesible */
     .mobile-menu-toggle {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
-      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-control);
-      background-color: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-subtle);
       color: var(--text-primary);
-      transition: var(--btn-transition);
+      flex-shrink: 0;
     }
 
-    .mobile-menu-toggle:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+    @media (min-width: 920px) {
+      .mobile-menu-toggle {
+        display: none;
+      }
     }
-
-    .morph-menu line {
-      transform-box: fill-box;
-      transform-origin: center;
-      transition: transform 0.28s var(--morph-spring), opacity 0.2s ease;
-    }
-
-    .mobile-menu-toggle[aria-expanded="true"] .bar-top { transform: translateY(6px) rotate(45deg); }
-    .mobile-menu-toggle[aria-expanded="true"] .bar-mid { opacity: 0; transform: scaleX(0); }
-    .mobile-menu-toggle[aria-expanded="true"] .bar-bot { transform: translateY(-6px) rotate(-45deg); }
 
     .mobile-nav-menu {
       position: absolute;
       top: calc(100% + 8px);
-      left: var(--space-3);
-      right: var(--space-3);
-      z-index: 110;
+      right: 0;
+      min-width: 240px;
       list-style: none;
       padding: var(--space-2);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-media);
+      border: 1px solid var(--border-strong);
       background-color: var(--bg-surface);
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
-      max-height: calc(100dvh - 92px - env(safe-area-inset-bottom, 0px));
-      overflow-y: auto;
+      box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.35);
+      z-index: 120;
     }
 
-    .mobile-nav-menu[hidden] { display: none; }
+    [data-theme="dark"] .mobile-nav-menu {
+      background-color: var(--bg-surface-elevated);
+      box-shadow: 0 20px 48px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    .mobile-nav-menu[hidden] {
+      display: none;
+    }
 
     .mobile-nav-menu a {
       display: flex;
       align-items: center;
-      min-height: 48px;
-      padding-inline: var(--space-4);
-      border-radius: var(--radius-control);
-      color: var(--text-primary);
+      min-height: 44px;
+      padding-inline: var(--space-3);
+      border-radius: var(--radius-sm);
       font-size: var(--text-sm);
-      font-weight: 600;
-      transition: var(--btn-transition);
+      font-weight: 500;
+      color: var(--text-primary);
     }
 
-    .mobile-nav-menu a:hover {
-      background-color: var(--accent-soft);
-      color: var(--accent-soft-ink);
+    .mobile-nav-menu a:hover,
+    .mobile-nav-menu a:focus-visible {
+      background-color: var(--bg-subtle);
     }
 
-    @media (min-width: 860px) {
-      .mobile-menu-toggle,
-      .mobile-nav-menu {
-        display: none !important;
-      }
+    .morph-menu .bar-top,
+    .morph-menu .bar-mid,
+    .morph-menu .bar-bot {
+      transform-origin: 12px 12px;
+      transition: transform 220ms var(--ease-out), opacity 160ms ease;
     }
 
-    @media (max-width: 379px) {
-      .brand-wordmark-img { height: 18px; }
-      .header-cta { padding: 10px 12px; font-size: var(--text-xs); }
+    .mobile-menu-toggle[aria-expanded="true"] .bar-top {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .mobile-menu-toggle[aria-expanded="true"] .bar-mid {
+      opacity: 0;
+    }
+
+    .mobile-menu-toggle[aria-expanded="true"] .bar-bot {
+      transform: translateY(-6px) rotate(-45deg);
     }
 
     /* ==========================================================================
-       4. SECCIONES Y BLOQUE 1: HERO DE CONVERSIÓN
+       4. HERO MONUMENTAL (CENTRADO, SANGRA DESDE y = 0, CERO RUIDO)
        ========================================================================== */
-    .section {
-      padding-block: var(--space-8);
-    }
-
-    @media (min-width: 768px) {
-      .section {
-        padding-block: var(--space-10);
-      }
-    }
-
-    .section-header {
-      margin-bottom: var(--space-5);
-      max-width: 44rem;
-    }
-
-    .section-eyebrow {
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent-soft-ink);
-      margin-bottom: var(--space-2);
-      display: block;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: var(--text-2xl);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.22;
-      text-wrap: balance;
-      margin-bottom: var(--space-2);
-    }
-
-    .section-lead {
-      color: var(--text-secondary);
-      font-size: var(--text-base);
-      line-height: 1.65;
-    }
-
     .hero {
       position: relative;
-      overflow: hidden;
-      padding-block: var(--space-6) var(--space-8);
-      border-bottom: 1px solid var(--border-subtle);
+      margin-top: -64px;
+      padding-top: calc(64px + var(--space-10));
+      padding-bottom: var(--space-10);
+      background-image: var(--hero-wash);
     }
 
-    @media (min-width: 768px) {
+    @media (max-width: 719px) {
       .hero {
-        padding-block: var(--space-8) var(--space-10);
+        padding-top: calc(64px + var(--space-8));
+        padding-bottom: var(--space-8);
       }
-    }
-
-    .hero-aura {
-      position: absolute;
-      top: 30%;
-      left: 50%;
-      width: min(94vw, 980px);
-      height: 520px;
-      transform: translate3d(-50%, -50%, 0);
-      background: radial-gradient(ellipse at center, var(--aura-color) 0%, transparent 70%);
-      filter: blur(72px);
-      pointer-events: none;
-      z-index: 0;
     }
 
     .hero-inner {
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-2) var(--space-4);
-      padding-bottom: var(--space-3);
-      margin-bottom: var(--space-4);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .hero-location {
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
-      color: var(--text-muted);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-6);
-      align-items: center;
-      margin-bottom: var(--space-6);
-    }
-
-    @media (min-width: 980px) {
-      .hero-grid {
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-        gap: var(--space-6);
-      }
+      max-width: 980px;
+      margin-inline: auto;
+      text-align: center;
     }
 
     .hero-title {
-      font-family: var(--font-display);
-      font-optical-sizing: auto;
-      font-size: clamp(2rem, 4.2vw, 3.25rem);
+      font-size: clamp(2.25rem, 6vw, 4.9rem);
       font-weight: 800;
-      line-height: 1.07;
-      letter-spacing: -0.036em;
-      max-width: 18ch;
+      line-height: 0.99;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
       text-wrap: balance;
-      margin-bottom: var(--space-3);
-    }
-
-    .hero-title-accent {
-      color: var(--accent-soft-ink);
-    }
-
-    [data-theme="dark"] .hero-title-accent {
-      color: #60A5FA;
+      margin-bottom: var(--space-4);
+      opacity: 1;
     }
 
     .hero-lead {
-      max-width: 50ch;
+      max-width: 48ch;
+      margin-inline: auto;
+      font-size: var(--text-body);
       color: var(--text-secondary);
-      font-optical-sizing: auto;
-      font-size: clamp(1rem, 1.25vw, 1.125rem);
-      line-height: 1.58;
-      letter-spacing: 0;
+      line-height: 1.6;
       margin-bottom: var(--space-5);
+      text-wrap: pretty;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-      margin-bottom: 0;
-    }
-
-    @media (min-width: 540px) {
-      .hero-actions {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-      }
-    }
-
-    .hero-demo-frame {
-      display: flex;
-      flex-direction: column;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: 0 18px 46px rgba(21, 21, 21, 0.08);
-    }
-
-    [data-theme="dark"] .hero-demo-frame {
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48);
-    }
-
-    .hero-demo-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 16px;
-      border-bottom: 1px solid var(--border-subtle);
-      background-color: var(--bg-surface-elevated);
-    }
-
-    .hero-demo-dots {
-      display: inline-flex;
-      gap: 6px;
-    }
-
-    .hero-demo-dots span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: var(--border-strong);
-    }
-
-    .hero-demo-url {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      letter-spacing: 0.02em;
-    }
-
-    .hero-demo-media {
-      aspect-ratio: 16 / 10;
-      width: 100%;
-      overflow: hidden;
-      background-color: var(--bg-surface-elevated);
-    }
-
-    .hero-demo-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hero-demo-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-    }
-
-    .hero-demo-foot a {
+    .btn-primary {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-weight: 700;
-      color: var(--accent-soft-ink);
-      min-height: 36px;
-      padding: 4px 8px;
-      border-radius: 8px;
-    }
-
-    .hero-demo-foot a:hover {
-      background-color: var(--accent-soft);
-    }
-
-    .hero-proof-strip {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-3);
-      padding-top: var(--space-4);
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    @media (min-width: 640px) {
-      .hero-proof-strip {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    .proof-item {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .proof-value {
-      font-family: var(--font-mono);
-      font-size: var(--text-lg);
-      font-weight: 600;
-      color: var(--accent-soft-ink);
-    }
-
-    .proof-label {
-      font-size: var(--text-sm);
-      color: var(--text-secondary);
-    }
-
-    /* ==========================================================================
-       4B. TARJETAS COMPARATIVAS DE PAQUETES (COMPACTAS)
-       ========================================================================== */
-    .packages-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-4);
-      margin-bottom: var(--space-4);
-    }
-
-    @media (min-width: 768px) {
-      .packages-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .package-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: var(--space-4);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: var(--space-4);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .package-card--featured {
-      border-color: rgba(37, 99, 235, 0.45);
-    }
-
-    .package-card:hover {
-      border-color: var(--accent);
-      box-shadow: var(--card-hover-shadow);
-    }
-
-    .package-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: var(--space-2);
-    }
-
-    .package-name {
-      font-size: var(--text-xl);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      margin-bottom: 6px;
-    }
-
-    .package-price-row {
-      display: flex;
-      align-items: baseline;
+      justify-content: center;
       gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: var(--space-3);
+      min-height: 48px;
+      padding-inline: 28px;
+      border-radius: var(--radius-control);
+      background-color: var(--accent);
+      color: var(--on-accent);
+      font-size: var(--text-body);
+      font-weight: 600;
+      transition: background-color 160ms var(--ease-out), transform 140ms var(--ease-out);
     }
 
-    .package-price {
-      font-family: var(--font-mono);
-      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
-      font-weight: 700;
-      color: var(--accent-soft-ink);
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
     }
 
-    .package-days {
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
-      color: var(--text-muted);
+    .btn-primary:active {
+      transform: scale(0.98);
     }
 
-    .intl-banner {
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding-inline: 24px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: var(--text-body);
+      font-weight: 600;
+      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 140ms var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
       background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: var(--space-3) var(--space-4);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .stage-figure {
+      margin-top: var(--space-8);
+      border-radius: var(--radius-media);
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-subtle);
+    }
+
+    .stage-figure img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .stage-caption {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: var(--space-3);
-    }
-
-    .intl-banner p {
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-4);
+      border-top: 1px solid var(--hairline);
       font-size: var(--text-sm);
       color: var(--text-secondary);
     }
 
-    .intl-banner strong {
-      color: var(--text-primary);
+    .text-link {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--focus-ring);
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
     /* ==========================================================================
-       5. BLOQUE 2: COTIZADOR INTERACTIVO EN 3 PASOS (JS VANILLA)
+       5. SECCIONES EDITORIALES CON AIRE Y LÍNEAS DE 1px (CERO CAJAS ANIDADAS)
        ========================================================================== */
-    .quote-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-5);
-      align-items: start;
+    .section {
+      padding-block: var(--space-10);
+      border-top: 1px solid var(--hairline);
     }
 
-    @media (min-width: 960px) {
-      .quote-layout {
-        grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.85fr);
+    @media (max-width: 719px) {
+      .section {
+        padding-block: var(--space-8);
+      }
+    }
+
+    .section-title {
+      font-size: var(--text-h2);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.14;
+      max-width: 24ch;
+      margin-bottom: var(--space-4);
+      text-wrap: balance;
+    }
+
+    .section-copy {
+      max-width: 62ch;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-6);
+    }
+
+    /* Evidencia real en lista tabular limpia */
+    .evidence-list {
+      list-style: none;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .evidence-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2);
+      padding-block: var(--space-4);
+      border-bottom: 1px solid var(--hairline);
+      align-items: baseline;
+    }
+
+    @media (min-width: 720px) {
+      .evidence-row {
+        grid-template-columns: 220px minmax(0, 1fr);
         gap: var(--space-5);
       }
     }
 
-    .quote-steps {
-      display: grid;
-      gap: var(--space-4);
-      min-width: 0;
-    }
-
-    .step-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: var(--space-4);
-    }
-
-    .step-heading {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: var(--space-3);
-    }
-
-    .step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background-color: var(--accent-soft);
-      color: var(--accent-soft-ink);
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
+    .evidence-figure {
+      font-family: var(--font-data);
+      font-size: var(--text-h2);
       font-weight: 600;
-      flex-shrink: 0;
-    }
-
-    .step-title {
-      font-family: var(--font-display);
-      font-size: var(--text-base);
-      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
       color: var(--text-primary);
     }
 
-    .option-grid {
+    .evidence-text {
+      color: var(--text-secondary);
+      max-width: 60ch;
+    }
+
+    .evidence-text strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       6. COTIZADOR OFICIAL (EDITORIAL · CONTROLES NATIVOS · CERO MURO DE BOTONES)
+       ========================================================================== */
+    .package-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 4px;
+      margin-bottom: var(--space-6);
+      border-radius: var(--radius-control);
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-subtle);
+      max-width: 560px;
+    }
+
+    .package-tabs input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .package-tabs label {
+      min-height: 44px;
+      padding-inline: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-align: center;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+      user-select: none;
+    }
+
+    .package-tabs input:checked + label {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+    }
+
+    .package-tabs input:focus-visible + label {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .quote-layout {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--hairline);
+    }
+
+    @media (min-width: 860px) {
+      .quote-layout {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: var(--space-8);
+        align-items: start;
+      }
+    }
+
+    .quote-controls {
+      display: grid;
+      gap: var(--space-5);
+    }
+
+    .field-group {
+      display: grid;
       gap: var(--space-2);
     }
 
-    @media (min-width: 600px) {
-      .option-grid--3 {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-      .option-grid--2 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .option-btn {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 6px;
-      width: 100%;
-      min-height: 56px;
-      padding: 14px 16px;
-      border-radius: var(--radius-control);
-      border: 1.5px solid var(--border-subtle);
-      background-color: var(--bg-surface-elevated);
+    .field-label {
+      font-size: var(--text-sm);
+      font-weight: 600;
       color: var(--text-primary);
-      text-align: left;
-      transition: var(--btn-transition);
     }
 
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--accent);
-      background-color: var(--bg-surface);
+    .field-select {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-control);
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: var(--text-body);
+      appearance: auto;
     }
 
-    .option-btn[aria-pressed="true"] {
-      border-color: var(--accent);
-      background-color: var(--accent-soft);
-      box-shadow: 0 0 0 1px var(--accent);
+    .field-select:focus-visible {
+      border-color: var(--focus-ring);
     }
 
-    .option-btn[aria-pressed="true"] .option-name::before {
-      content: "✓ ";
-      color: var(--accent);
-      font-weight: 800;
+    .package-items {
+      list-style: none;
+      display: grid;
+      gap: var(--space-2);
+      padding-top: var(--space-2);
+      color: var(--text-secondary);
+    }
+
+    .package-items li {
+      position: relative;
+      padding-left: var(--space-4);
+      max-width: 58ch;
+    }
+
+    .package-items li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--focus-ring);
+    }
+
+    /* Extras en lista limpia con checkboxes nativos y filas >= 48px */
+    .extras-list {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .extra-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+      padding-block: var(--space-3);
+      border-bottom: 1px solid var(--hairline);
+      min-height: 48px;
+    }
+
+    .extra-row.is-disabled {
+      opacity: 0.72;
+    }
+
+    .extra-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .extra-row.is-disabled input[type="checkbox"] {
+      cursor: not-allowed;
+    }
+
+    .extra-label-body {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      gap: 2px;
+    }
+
+    .extra-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-2);
+    }
+
+    .extra-name {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .extra-price {
+      font-family: var(--font-data);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .extra-desc {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    /* Resumen de cotización sin caja dentro de caja */
+    .quote-summary {
+      padding-top: var(--space-4);
+      border-top: 2px solid var(--hairline);
+    }
+
+    @media (min-width: 860px) {
+      .quote-summary {
+        position: sticky;
+        top: 88px;
+        padding-top: 0;
+        padding-left: var(--space-6);
+        border-top: none;
+        border-left: 1px solid var(--hairline);
+      }
+    }
+
+    .summary-label {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: var(--space-1);
+    }
+
+    .summary-total {
+      font-family: var(--font-data);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: var(--text-primary);
+      margin-bottom: var(--space-2);
     }
 
     .summary-total.is-updated {
-      animation: total-pop 0.28s var(--morph-spring);
+      animation: total-pop 240ms var(--morph-spring);
     }
 
     @keyframes total-pop {
       0% { transform: scale(1); }
-      45% { transform: scale(1.045); }
+      45% { transform: scale(1.03); }
       100% { transform: scale(1); }
     }
 
-    .option-btn:disabled {
-      cursor: var(--cursor-apple);
-      opacity: 0.85;
-      border-style: dashed;
-      border-color: var(--verified-border);
-      background-color: var(--verified-bg);
-    }
-
-    .option-top {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .option-name {
-      font-family: var(--font-display);
+    .summary-days {
       font-size: var(--text-sm);
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .option-price {
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
-      font-weight: 600;
-      color: var(--accent-soft-ink);
-      white-space: nowrap;
-    }
-
-    .option-btn:disabled .option-price {
-      color: var(--verified-ink);
-    }
-
-    .option-desc {
-      font-size: var(--text-xs);
       color: var(--text-secondary);
-      line-height: 1.45;
-    }
-
-    /* Panel Resumen Sticky */
-    .quote-summary {
-      background-color: var(--bg-surface);
-      border: 1.5px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: var(--space-4);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-4);
-      box-shadow: var(--card-hover-shadow);
-    }
-
-    @media (min-width: 960px) {
-      .quote-summary {
-        position: sticky;
-        top: 92px;
-        padding: var(--space-5);
-      }
-    }
-
-    .summary-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-bottom: var(--space-3);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .summary-label {
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .summary-total-block {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .summary-total {
-      font-family: var(--font-mono);
-      font-size: clamp(1.75rem, 3.2vw, 2.25rem);
-      font-weight: 600;
-      color: var(--accent-soft-ink);
-      line-height: 1.15;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .summary-note {
-      font-size: var(--text-xs);
-      color: var(--text-muted);
+      margin-bottom: var(--space-4);
     }
 
     .summary-list {
       list-style: none;
-      display: grid;
-      gap: 10px;
-      padding-block: var(--space-3);
-      border-top: 1px solid var(--border-subtle);
-      border-bottom: 1px solid var(--border-subtle);
-      font-size: var(--text-sm);
+      border-top: 1px solid var(--hairline);
+      margin-bottom: var(--space-5);
     }
 
     .summary-list li {
       display: flex;
-      align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      align-items: baseline;
+      gap: var(--space-3);
+      padding-block: 12px;
+      border-bottom: 1px solid var(--hairline);
+      font-size: var(--text-sm);
     }
 
     .summary-key {
       color: var(--text-muted);
-      font-size: var(--text-xs);
-      font-family: var(--font-mono);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
     }
 
     .summary-val {
-      font-weight: 600;
       color: var(--text-primary);
+      font-weight: 600;
       text-align: right;
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
+      font-variant-numeric: tabular-nums;
     }
 
     .summary-cta {
       width: 100%;
     }
 
-    .intl-note {
+    .summary-secondary-row {
+      margin-top: var(--space-2);
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
-      padding: 12px 14px;
-      border-radius: var(--radius-control);
-      background-color: var(--bg-surface-elevated);
-      border: 1px solid var(--border-subtle);
-      font-size: var(--text-xs);
-      color: var(--text-secondary);
-      line-height: 1.5;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
     }
 
-    .intl-note a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding-block: 6px;
-      color: var(--accent-soft-ink);
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    .summary-note {
+      margin-top: var(--space-3);
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      line-height: 1.55;
+      max-width: 48ch;
     }
 
     /* ==========================================================================
-       6. BLOQUE 3: ALCANCE CERRADO + PROCESO EN 4 PASOS + 2 DEMOS
+       7. ALCANCE, PROCESO (1–4) Y DEMOS EN VIVO
        ========================================================================== */
     .scope-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-4);
-      margin-bottom: var(--space-6);
+      gap: var(--space-6);
+      margin-bottom: var(--space-8);
     }
 
     @media (min-width: 768px) {
       .scope-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-8);
       }
     }
 
-    .scope-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: var(--space-4);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
+    .scope-col {
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--hairline);
     }
 
-    .scope-card h3 {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: var(--text-lg);
+    .scope-col h3 {
+      font-size: var(--text-body);
       font-weight: 700;
+      margin-bottom: var(--space-3);
+      color: var(--text-primary);
     }
 
-    .scope-pill-yes {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background-color: var(--verified-bg);
-      color: var(--verified-ink);
-      flex-shrink: 0;
-    }
-
-    .scope-pill-no {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background-color: var(--danger-bg);
-      color: var(--danger-ink);
-      flex-shrink: 0;
-    }
-
-    .check-list {
+    .clean-list {
       list-style: none;
       display: grid;
-      gap: 12px;
+      gap: var(--space-3);
+      color: var(--text-secondary);
     }
 
-    .check-list li {
+    .clean-list li {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      font-size: var(--text-sm);
-      color: var(--text-secondary);
-      line-height: 1.5;
+      gap: 12px;
+      max-width: 56ch;
     }
 
-    .check-list svg {
-      margin-top: 3px;
+    .clean-list .icon {
+      margin-top: 4px;
+      color: var(--verified-ink);
     }
 
-    /* Proceso en 4 pasos */
-    .process-grid {
+    .clean-list--no .icon {
+      color: var(--text-muted);
+    }
+
+    .process-list {
+      list-style: none;
+      border-top: 1px solid var(--hairline);
+      margin-bottom: var(--space-8);
+    }
+
+    .process-row {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-3);
-      margin-bottom: var(--space-6);
+      gap: var(--space-2);
+      padding-block: var(--space-4);
+      border-bottom: 1px solid var(--hairline);
     }
 
-    @media (min-width: 640px) {
-      .process-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    @media (min-width: 720px) {
+      .process-row {
+        grid-template-columns: 72px 240px minmax(0, 1fr);
+        gap: var(--space-4);
+        align-items: baseline;
       }
     }
 
-    @media (min-width: 1024px) {
-      .process-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    .process-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: var(--space-4);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .process-step {
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
-      font-weight: 600;
-      color: var(--accent-soft-ink);
-      letter-spacing: 0.1em;
-    }
-
-    .process-card h3 {
-      font-size: var(--text-base);
-      font-weight: 700;
-    }
-
-    .process-card p {
+    .process-num {
+      font-family: var(--font-data);
       font-size: var(--text-sm);
-      color: var(--text-secondary);
-      line-height: 1.55;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--focus-ring);
     }
 
-    /* Espacio para 2 demos en vivo */
+    .process-name {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .process-desc {
+      color: var(--text-secondary);
+      max-width: 60ch;
+    }
+
+    .demos-block {
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--hairline);
+      scroll-margin-top: 84px;
+    }
+
     .demos-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-4);
+      gap: var(--space-6);
     }
 
     @media (min-width: 768px) {
       .demos-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-5);
       }
     }
 
-    .demo-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: var(--space-4);
+    .demo-figure {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: var(--space-3);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .demo-card:hover {
-      border-color: var(--accent);
-      box-shadow: var(--card-hover-shadow);
+    .demo-media {
+      display: block;
+      border-radius: var(--radius-media);
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-subtle);
     }
 
-    .demo-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+    .demo-media img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      transition: transform 280ms var(--ease-out);
     }
 
-    .demo-card h3 {
-      font-size: var(--text-lg);
+    .demo-media:hover img,
+    .demo-media:focus-visible img {
+      transform: scale(1.025);
+    }
+
+    .demo-figure h3 {
+      font-size: var(--text-body);
       font-weight: 700;
+      color: var(--text-primary);
     }
 
-    .demo-card p {
-      font-size: var(--text-sm);
+    .demo-figure p {
       color: var(--text-secondary);
-      line-height: 1.55;
+      max-width: 52ch;
     }
 
     /* ==========================================================================
-       7. BLOQUE 4: FAQ EN ACORDEÓN (<details>) + CIERRE
+       8. FAQ NATIVO (<details>) CON LÍNEAS DE 1px
        ========================================================================== */
     .faq-stack {
-      display: grid;
-      gap: var(--space-3);
-      max-width: 52rem;
+      border-top: 1px solid var(--hairline);
+      max-width: 78ch;
     }
 
     details.faq-item {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      transition: border-color 0.2s ease;
-    }
-
-    details.faq-item[open] {
-      border-color: var(--accent);
+      border-bottom: 1px solid var(--hairline);
     }
 
     details.faq-item summary {
       list-style: none;
-      min-height: 56px;
-      padding: var(--space-4);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-3);
-      cursor: pointer;
-      font-weight: 700;
-      font-size: var(--text-base);
-      line-height: 1.35;
-      transition: color 0.16s ease, background-color 0.16s ease;
-    }
-
-    details.faq-item summary:hover {
-      color: var(--accent-soft-ink);
-      background-color: var(--bg-surface-elevated);
-    }
-
-    details.faq-item summary:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: -3px;
-      border-radius: var(--radius-md);
+      gap: var(--space-4);
+      min-height: 60px;
+      padding-block: var(--space-3);
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--text-primary);
     }
 
     details.faq-item summary::-webkit-details-marker {
       display: none;
     }
 
+    details.faq-item summary:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: -3px;
+    }
+
     .acc-plus {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background-color: var(--accent-soft);
-      color: var(--accent-soft-ink);
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      transition: transform 0.2s ease;
+      color: var(--text-muted);
+      transition: transform 200ms var(--ease-out), color 160ms ease;
     }
 
     details.faq-item[open] .acc-plus {
       transform: rotate(45deg);
+      color: var(--focus-ring);
     }
 
     .faq-body {
-      padding: 0 var(--space-4) var(--space-4);
+      padding-bottom: var(--space-4);
       color: var(--text-secondary);
-      font-size: var(--text-sm);
+      max-width: 65ch;
       line-height: 1.65;
-      border-top: 1px solid var(--border-subtle);
-      padding-top: var(--space-3);
     }
 
-    /* Footer de cierre (Design System ANTO · 8pt) */
-    .closing-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-4);
-      align-items: flex-start;
+    /* ==========================================================================
+       9. CIERRE + FOOTER EDITORIAL Y HORIZONTE 3D (CONGRUENTE CON index.html)
+       ========================================================================== */
+    footer#contacto.section {
+      padding-bottom: 0;
     }
 
-    @media (min-width: 640px) {
-      .closing-card {
-        padding: var(--space-6);
-        gap: var(--space-5);
+    .closing-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+      align-items: end;
+      padding-bottom: var(--space-8);
+    }
+
+    @media (min-width: 860px) {
+      .closing-block {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+        gap: var(--space-6);
       }
     }
 
-    .footer-logo {
-      height: 36px;
-      width: auto;
-      margin-bottom: var(--space-3);
-      filter: var(--logo-filter);
-    }
-
     .closing-title {
-      font-size: var(--text-2xl);
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.03em;
-      margin-bottom: 12px;
-      max-width: 34ch;
+      font-size: var(--text-h2);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.14;
+      max-width: 22ch;
+      margin-bottom: var(--space-3);
+      text-wrap: balance;
     }
 
     .closing-lead {
       color: var(--text-secondary);
-      font-size: var(--text-base);
-      max-width: 52ch;
-      margin-bottom: 0;
+      max-width: 50ch;
     }
 
     .closing-actions {
       display: flex;
       flex-wrap: wrap;
+      gap: var(--space-3);
       align-items: center;
-      gap: 12px;
-      width: 100%;
     }
 
-    .closing-actions .btn-primary,
-    .closing-actions .btn-secondary {
-      width: 100%;
-      min-height: 50px;
-      padding: 12px 18px;
-      border-radius: var(--radius-control);
-      font-size: 0.9rem;
-      white-space: nowrap;
-    }
-
-    @media (min-width: 640px) {
+    @media (min-width: 860px) {
       .closing-actions {
-        gap: 16px;
+        justify-content: flex-end;
       }
+    }
 
+    @media (max-width: 539px) {
       .closing-actions .btn-primary,
       .closing-actions .btn-secondary {
-        width: auto;
-        min-height: 52px;
-        padding: 13px 24px;
-        font-size: 0.94rem;
+        width: 100%;
       }
-    }
-
-    @keyframes anto-horizon-drift {
-      0% {
-        transform: scale(1.04) translate3d(0, 0%, 0);
-      }
-      50% {
-        transform: scale(1.08) translate3d(0, -1.4%, 0);
-      }
-      100% {
-        transform: scale(1.05) translate3d(0, -0.6%, 0);
-      }
-    }
-
-    /* Footer Editorial Canopy-style (ANTO Studio · Concepto B Cobalto) */
-    footer#contacto,
-    footer#contacto.section {
-      padding-bottom: 0 !important;
-      margin-bottom: 0;
     }
 
     .editorial-footer {
       position: relative;
       z-index: 2;
-      margin-top: var(--space-6);
       padding-top: var(--space-6);
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--hairline);
     }
 
     .editorial-footer-top {
@@ -1680,7 +1282,7 @@
     @media (min-width: 860px) {
       .editorial-footer-top {
         grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.45fr);
-        gap: var(--space-7);
+        gap: var(--space-8);
         align-items: start;
       }
     }
@@ -1688,18 +1290,15 @@
     .editorial-brand-lockup {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
       min-height: 44px;
       min-width: 44px;
       padding-block: 5px;
       margin-bottom: var(--space-3);
-      text-decoration: none;
     }
 
     .editorial-brand-lockup img {
       height: 34px;
       width: auto;
-      display: block;
       filter: var(--logo-filter);
     }
 
@@ -1724,14 +1323,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-control);
       color: var(--text-primary);
-      transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+      transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
     }
 
     .editorial-social-link:hover,
     .editorial-social-link:focus-visible {
-      color: var(--accent);
+      color: var(--focus-ring);
       background-color: var(--accent-soft);
       transform: translateY(-2px);
     }
@@ -1739,7 +1338,6 @@
     .editorial-social-link svg {
       width: 20px;
       height: 20px;
-      display: block;
       fill: currentColor;
     }
 
@@ -1757,12 +1355,10 @@
     }
 
     .editorial-col-title {
-      font-family: var(--font-display);
-      font-size: 0.9rem;
+      font-size: var(--text-sm);
       font-weight: 700;
       color: var(--text-primary);
-      margin-bottom: var(--space-3);
-      letter-spacing: -0.01em;
+      margin-bottom: var(--space-2);
     }
 
     .editorial-col-list {
@@ -1776,24 +1372,23 @@
       align-items: center;
       min-height: 44px;
       padding-inline: 2px;
-      font-size: 0.88rem;
+      font-size: var(--text-sm);
       color: var(--text-secondary);
-      text-decoration: none;
-      transition: color 0.18s ease;
+      transition: color 160ms ease;
     }
 
     .editorial-col-link:hover,
     .editorial-col-link:focus-visible {
       color: var(--text-primary);
       text-decoration: underline;
-      text-underline-offset: 3px;
+      text-underline-offset: 4px;
     }
 
     .editorial-col-text {
       display: inline-flex;
       align-items: center;
-      min-height: 38px;
-      font-size: 0.88rem;
+      min-height: 40px;
+      font-size: var(--text-sm);
       color: var(--text-muted);
     }
 
@@ -1803,11 +1398,9 @@
       align-items: center;
       justify-content: space-between;
       gap: var(--space-3);
-      padding-top: var(--space-4);
-      padding-bottom: var(--space-4);
-      padding-right: 76px;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.82rem;
+      padding-block: var(--space-4);
+      border-top: 1px solid var(--hairline);
+      font-size: var(--text-sm);
       color: var(--text-muted);
     }
 
@@ -1818,13 +1411,25 @@
       gap: var(--space-4);
     }
 
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .back-link:hover {
+      color: var(--focus-ring);
+    }
+
     .editorial-horizon {
       position: relative;
       z-index: 1;
       width: 100%;
-      height: clamp(260px, 32vw, 420px);
-      margin-top: 0;
-      margin-bottom: 0;
+      height: clamp(240px, 30vw, 400px);
       overflow: hidden;
       pointer-events: none;
       user-select: none;
@@ -1851,14 +1456,11 @@
       height: 100%;
       object-fit: cover;
       object-position: center bottom;
-      display: block;
-      will-change: transform;
-      transform: scale(1.05) translate3d(0, 0, 0);
+      transform: scale(1.05);
       animation: anto-horizon-breathe 26s ease-in-out infinite alternate;
-      opacity: 1;
+      will-change: transform;
     }
 
-    /* Bordes finos de olas en las orillas (trazo nítido sin manchas · solo transform GPU) */
     .editorial-wave-edge {
       position: absolute;
       left: -4%;
@@ -1866,16 +1468,10 @@
       height: 52px;
       z-index: 2;
       pointer-events: none;
-      display: block;
     }
 
-    .editorial-wave-edge--top {
-      top: 10px;
-    }
-
-    .editorial-wave-edge--bottom {
-      bottom: 6px;
-    }
+    .editorial-wave-edge--top { top: 10px; }
+    .editorial-wave-edge--bottom { bottom: 6px; }
 
     .editorial-wave-path {
       fill: none;
@@ -1883,7 +1479,6 @@
       stroke-width: 1.25;
       stroke-linecap: round;
       vector-effect: non-scaling-stroke;
-      will-change: transform;
       animation: anto-wave-line-a 16s ease-in-out infinite alternate;
     }
 
@@ -1917,180 +1512,14 @@
       100% { transform: translate3d(-2%, -1px, 0); }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .editorial-wave-path,
-      .editorial-wave-path--sub {
-        animation: none;
-        transform: none;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .editorial-horizon img {
-        animation: none;
-        transform: none;
-      }
-    }
-
-    .closing-bottom {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-3);
-      margin-top: var(--space-5);
-      padding-top: var(--space-4);
-      border-top: 1px solid var(--border-subtle);
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
-      color: var(--text-muted);
-    }
-
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 44px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .back-link:hover {
-      color: var(--accent-soft-ink);
-    }
-
-    /* Switch flotante de tema (exactamente igual que index.html) */
-    .theme-float {
-      position: fixed;
-      right: calc(var(--space-4) + env(safe-area-inset-right, 0px));
-      bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
-      z-index: 90;
-    }
-
-    .anto-toggle-switch {
-      position: relative;
-      width: 90px;
-      height: 46px;
-      --light: #F5F5F5;
-      --dark: #1E1E1E;
-    }
-
-    .anto-switch-label {
-      position: absolute;
-      width: 100%;
-      height: 46px;
-      background-color: var(--dark);
-      border-radius: 23px;
-      cursor: pointer;
-      border: 2px solid var(--border-strong);
-      display: block;
-      transition: border-color 0.3s ease;
-    }
-
-    .anto-switch-label:hover {
-      border-color: var(--accent);
-    }
-
-    .anto-checkbox {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .anto-checkbox:focus-visible ~ .anto-slider {
-      outline: 3px solid var(--focus-ring);
-      outline-offset: 4px;
-    }
-
-    .anto-slider {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      border-radius: 23px;
-      pointer-events: none;
-      transition: background-color 0.3s ease;
-    }
-
-    .anto-checkbox:checked ~ .anto-slider {
-      background-color: var(--light);
-    }
-
-    .anto-slider::before {
-      content: "";
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      box-shadow: inset 10px -3px 0px 0px var(--light);
-      background-color: var(--dark);
-      transition: transform 0.3s var(--ease-out), background-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .anto-checkbox:checked ~ .anto-slider::before {
-      transform: translateX(44px);
-      background-color: #2563EB;
-      box-shadow: none;
-    }
-
-    @media (max-width: 767px), (max-height: 520px) {
-      .theme-float {
-        right: calc(12px + env(safe-area-inset-right, 0px));
-        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-      }
-      .anto-toggle-switch {
-        width: 76px;
-        height: 44px;
-      }
-      .anto-switch-label {
-        height: 44px;
-        border-radius: 22px;
-      }
-      .anto-slider::before {
-        top: 7px;
-        left: 7px;
-        width: 26px;
-        height: 26px;
-      }
-      .anto-checkbox:checked ~ .anto-slider::before {
-        transform: translateX(32px);
-      }
-    }
-
-    @media (max-width: 767px) {
-      .hero {
-        padding-top: var(--space-3);
-      }
-      .hero-meta-row {
-        padding-bottom: var(--space-2);
-        margin-bottom: var(--space-3);
-      }
-      .hero-title {
-        margin-bottom: var(--space-2);
-      }
-      .hero-lead {
-        margin-bottom: var(--space-3);
-      }
-      footer#contacto {
-        padding-bottom: 0 !important;
-      }
-      .closing-card {
-        padding: var(--space-4);
-      }
-    }
-
-    /* Sistema Toast congruente con index.html */
+    /* Sistema de notificaciones Toast (bajo header, superficie opaca AAA) */
     .anto-toaster {
       position: fixed;
       z-index: 250;
       top: calc(72px + env(safe-area-inset-top, 0px));
       left: 50%;
-      bottom: auto;
       transform: translateX(-50%);
-      width: min(calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), 380px);
+      width: min(calc(100vw - 24px), 380px);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -2102,33 +1531,29 @@
         top: calc(76px + env(safe-area-inset-top, 0px));
         right: calc(var(--space-4) + env(safe-area-inset-right, 0px));
         left: auto;
-        bottom: auto;
         transform: none;
         width: 360px;
       }
     }
 
     .anto-toast {
-      position: relative;
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      padding: 12px 12px 14px 14px;
-      border-radius: 14px;
+      padding: 12px 12px 12px 14px;
+      border-radius: var(--radius-control);
       background-color: var(--bg-surface);
       border: 1px solid var(--border-strong);
       box-shadow: 0 18px 42px -10px rgba(21, 21, 21, 0.24);
       color: var(--text-primary);
-      overflow: hidden;
       pointer-events: auto;
       opacity: 0;
       transform: translate3d(0, -12px, 0) scale(0.96);
-      transition: transform 0.28s var(--morph-spring), opacity 0.2s ease;
+      transition: transform 260ms var(--morph-spring), opacity 180ms ease;
     }
 
     [data-theme="dark"] .anto-toast {
       background-color: var(--bg-surface-elevated);
-      border-color: var(--border-strong);
       box-shadow: 0 18px 44px -10px rgba(0, 0, 0, 0.68);
     }
 
@@ -2138,13 +1563,13 @@
     .anto-toast-icon {
       width: 28px;
       height: 28px;
-      border-radius: 9999px;
+      border-radius: var(--radius-pill);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       background-color: var(--accent-soft);
-      color: var(--accent-soft-ink);
+      color: var(--focus-ring);
     }
 
     .anto-toast[data-variant="success"] .anto-toast-icon {
@@ -2152,16 +1577,30 @@
       color: var(--verified-ink);
     }
 
-    .anto-toast-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-    .anto-toast-title { font-family: var(--font-display); font-size: var(--text-sm); font-weight: 700; }
-    .anto-toast-desc { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-secondary); }
+    .anto-toast-body {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      gap: 2px;
+    }
+
+    .anto-toast-title {
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+
+    .anto-toast-desc {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
 
     .anto-toast-close {
       width: 44px;
       height: 44px;
       min-width: 44px;
       min-height: 44px;
-      border-radius: 8px;
+      margin: -6px -6px -6px 0;
+      border-radius: var(--radius-sm);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -2169,21 +1608,22 @@
       flex-shrink: 0;
     }
 
-    .anto-toast-close:hover { background-color: var(--bg-surface-elevated); color: var(--text-primary); }
-
-    @media (max-width: 539px) {
-      .hero-actions .btn-primary,
-      .hero-actions .btn-secondary,
-      .intl-banner .btn-secondary {
-        width: 100%;
-      }
+    .anto-toast-close:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
     }
 
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
+      }
+      .editorial-horizon img,
+      .editorial-wave-path,
+      .editorial-wave-path--sub {
+        animation: none;
+        transform: none;
       }
     }
   </style>
@@ -2191,8 +1631,7 @@
 <body>
   <a href="#cotizador" class="skip-link">Ir directo al cotizador</a>
 
-  <!-- HEADER STICKY -->
-  <header class="site-header">
+  <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="index.html" class="brand-mark" aria-label="ANTO — Volver al portafolio principal">
         <img src="Apoyowhite2.png" alt="ANTO" class="brand-wordmark-img" width="324" height="73" decoding="async">
@@ -2204,290 +1643,181 @@
         <nav aria-label="Navegación de servicios">
           <ul class="nav-links" id="desktopNavLinks">
             <li><a href="index.html">Portafolio</a></li>
+            <li><a href="#resultados">Resultados</a></li>
+            <li><a href="#cotizador" aria-current="page">Cotizador</a></li>
             <li><a href="#demos">Demos</a></li>
-            <li><a href="#paquetes" aria-current="page">Paquetes</a></li>
             <li><a href="#faq">Preguntas</a></li>
-          </ul>
-
-          <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileNavMenu" aria-label="Abrir menú de navegación">
-            <svg class="icon icon-md morph-menu" viewBox="0 0 24 24" aria-hidden="true">
-              <line class="bar-top" x1="4" y1="6" x2="20" y2="6"></line>
-              <line class="bar-mid" x1="4" y1="12" x2="20" y2="12"></line>
-              <line class="bar-bot" x1="4" y1="18" x2="20" y2="18"></line>
-            </svg>
-          </button>
-
-          <ul class="mobile-nav-menu" id="mobileNavMenu" hidden>
-            <li><a href="index.html">Volver al portafolio</a></li>
-            <li><a href="#demos">Demos en vivo</a></li>
-            <li><a href="#paquetes">Paquetes y tarifas</a></li>
-            <li><a href="#cotizador">Cotizador interactivo</a></li>
-            <li><a href="#faq">Preguntas frecuentes</a></li>
           </ul>
         </nav>
 
-        <button type="button" class="nav-theme-btn" id="themeToggleBtn" aria-label="Cambiar entre modo día mineral y modo oscuro OLED" aria-pressed="false" title="Cambiar tema">
-          <svg class="icon-solid icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm0-16a1 1 0 0 1 1 1v1.5a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 16.5a1 1 0 0 1 1 1V21a1 1 0 1 1-2 0v-1.5a1 1 0 0 1 1-1ZM4.22 5.64a1 1 0 0 1 1.42-1.42l1.06 1.06a1 1 0 1 1-1.42 1.42L4.22 5.64Zm13.08 13.08a1 1 0 0 1 1.42-1.42l1.06 1.06a1 1 0 1 1-1.42 1.42l-1.06-1.06ZM2 12a1 1 0 0 1 1-1h1.5a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm16.5 0a1 1 0 0 1 1-1H21a1 1 0 1 1 0 2h-1.5a1 1 0 0 1-1-1ZM5.64 19.78a1 1 0 0 1-1.42-1.42l1.06-1.06a1 1 0 1 1 1.42 1.42l-1.06 1.06ZM18.72 6.7a1 1 0 0 1-1.42-1.42l1.06-1.06a1 1 0 1 1 1.42 1.42L18.72 6.7Z"></path></svg>
-          <svg class="icon-solid icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.74 13.05a1 1 0 0 0-1.2-.22 7.5 7.5 0 0 1-8.37-8.37 1 1 0 0 0-1.15-1.15A9.5 9.5 0 1 0 20.96 14.2a1 1 0 0 0-.22-1.15Z"></path></svg>
+        <fieldset class="theme-switch" aria-label="Seleccionar tema visual">
+          <input type="radio" name="theme" id="themeDark" value="dark" checked>
+          <label for="themeDark">OLED</label>
+          <input type="radio" name="theme" id="themeMineral" value="mineral">
+          <label for="themeMineral">Mineral</label>
+        </fieldset>
+
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileNavMenu" aria-label="Abrir menú de navegación">
+          <svg class="icon icon-md morph-menu" viewBox="0 0 24 24" aria-hidden="true">
+            <line class="bar-top" x1="4" y1="6" x2="20" y2="6"></line>
+            <line class="bar-mid" x1="4" y1="12" x2="20" y2="12"></line>
+            <line class="bar-bot" x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
         </button>
 
-        <a href="#cotizador" class="btn-primary header-cta">Cotizar</a>
+        <ul class="mobile-nav-menu" id="mobileNavMenu" hidden>
+          <li><a href="index.html">Volver al portafolio</a></li>
+          <li><a href="#resultados">Resultados reales</a></li>
+          <li><a href="#cotizador">Cotizador y paquetes</a></li>
+          <li><a href="#alcance">Alcance y proceso</a></li>
+          <li><a href="#demos">Demos en vivo</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+        </ul>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- BLOQUE 1: HERO DE CONVERSIÓN -->
     <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-aura" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <div class="hero-grid">
-          <div>
-            <h1 class="hero-title" id="heroTitle">
-              Páginas web para consultorios que convierten visitas en <span class="hero-title-accent">citas por WhatsApp.</span>
-            </h1>
-
-            <p class="hero-lead">
-              Rápida en celular, con cédula visible y aviso de privacidad. Entrega cerrada en máximo 2 semanas y sin renta mensual.
-            </p>
-
-            <div class="hero-actions">
-              <a href="#cotizador" class="btn-primary">
-                <span>Ver precio y cotizar</span>
-                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 5v14M19 12l-7 7-7-7"></path>
-                </svg>
-              </a>
-              <a href="#contacto" data-wa-link data-wa-msg="Hola Antonio, me interesa una página web para mi consultorio y quisiera agendar una breve llamada." target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                <svg class="icon-solid icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.95 9.95 0 0 0-8.6 14.94L2 22l5.2-1.36A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.14.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"></path></svg>
-                <span>Consultar por WhatsApp</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="hero-demo-frame" aria-label="Vista previa de demo clínica en vivo">
-            <div class="hero-demo-bar">
-              <span class="hero-demo-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span class="hero-demo-url">veralba · demo clínica en vivo</span>
-            </div>
-            <div class="hero-demo-media">
-              <img src="demos/assets/veralba-hero.jpg" alt="Vista previa de Clínica Dental Veralba, ejemplo de página web para consultorio en Puebla" width="1200" height="750" decoding="async" fetchpriority="high">
-            </div>
-            <div class="hero-demo-foot">
-              <span>Ejemplo real para consultorio en Puebla</span>
-              <a href="demos/dental-veralba.html">
-                <span>Probar demo</span>
-                <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-proof-strip" aria-label="Condiciones clave del servicio">
-          <div class="proof-item">
-            <span class="proof-value">7 a 14 días</span>
-            <span class="proof-label">Entrega cerrada (máximo 2 semanas)</span>
-          </div>
-          <div class="proof-item">
-            <span class="proof-value">$0 / mes</span>
-            <span class="proof-label">Sin rentas mensuales de plataforma</span>
-          </div>
-          <div class="proof-item">
-            <span class="proof-value">50 % – 60 %</span>
-            <span class="proof-label">Anticipo al iniciar; resto contra entrega</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAQUETES TRANSPARENTES -->
-    <section id="paquetes" class="section" aria-labelledby="packagesTitle">
       <div class="container">
-        <header class="section-header">
-          <span class="section-eyebrow">01 · Paquetes locales en MXN</span>
-          <h2 class="section-title" id="packagesTitle">Dos paquetes claros, sin rentas mensuales de plataforma.</h2>
-          <p class="section-lead">
-            Usted solo paga su nombre de dominio anual (~$250–$400 MXN/año a su nombre). La publicación en Cloudflare Pages va incluida sin mensualidades.
+        <div class="hero-inner">
+          <h1 class="hero-title" id="heroTitle">
+            Diseño web claro que convierte visitas en citas por WhatsApp.
+          </h1>
+          <p class="hero-lead">
+            Carga rápido en celular, con cédula visible y aviso de privacidad. Entrega en máximo dos semanas y sin renta mensual.
           </p>
-        </header>
-
-        <div class="packages-grid">
-          <article class="package-card">
-            <div>
-              <div class="package-top">
-                <span class="anto-badge">Paquete 01</span>
-                <span class="package-days">7 a 10 días hábiles</span>
-              </div>
-              <div class="package-price-row">
-                <span class="package-price">$5,500 MXN</span>
-                <span class="package-days">Pago único</span>
-              </div>
-              <h3 class="package-name">Landing Esencial</h3>
-              <ul class="check-list">
-                <li>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg>
-                  <span>1 página adaptada a celular y computadora (hasta 5 servicios).</span>
-                </li>
-                <li>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg>
-                  <span>Mapa de ubicación, horarios, cédula profesional y aviso de privacidad.</span>
-                </li>
-                <li>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg>
-                  <span>Botones de cita directa a su WhatsApp y publicación sin renta mensual.</span>
-                </li>
-              </ul>
-            </div>
-            <button type="button" class="btn-secondary" data-select-plan="esencial">
-              <span>Cotizar este paquete</span>
-            </button>
-          </article>
-
-          <article class="package-card package-card--featured">
-            <div>
-              <div class="package-top">
-                <span class="anto-badge anto-badge--accent">Paquete 02 · Más completo</span>
-                <span class="package-days">10 a 14 días (máx. 2 semanas)</span>
-              </div>
-              <div class="package-price-row">
-                <span class="package-price">$8,900 MXN</span>
-                <span class="package-days">Pago único</span>
-              </div>
-              <h3 class="package-name">Landing Completa + Identidad Visual</h3>
-              <ul class="check-list">
-                <li>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg>
-                  <span>Todo lo de Landing Esencial + diseño visual a medida para su clínica.</span>
-                </li>
-                <li>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg>
-                  <span>Sección de reseñas/casos, galería curada de instalaciones y acordeón FAQ.</span>
-                </li>
-                <li>
-                  <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg>
-                  <span>Limpieza y ajuste de logotipo incluidos sin costo adicional.</span>
-                </li>
-              </ul>
-            </div>
-            <button type="button" class="btn-primary" data-select-plan="completa">
-              <span>Cotizar este paquete</span>
-            </button>
-          </article>
+          <a href="#cotizador" class="btn-primary">Ver precio y cotizar</a>
         </div>
 
-        <div class="intl-banner">
-          <p><strong>03 · Plan Remoto / Internacional ($550 – $850 USD):</strong> entrega en 10 a 14 días, diseño en Figma + página bilingüe Español/Inglés.</p>
-          <a href="#contacto" data-wa-link data-wa-msg="Hola Antonio, me interesa el plan Remoto / Internacional ($550–$850 USD)." target="_blank" rel="noopener noreferrer" class="btn-secondary">
-            <span>Consultar en USD</span>
-          </a>
-        </div>
+        <figure class="stage-figure">
+          <img
+            src="demos/assets/veralba-hero.jpg"
+            alt="Vista principal de la demo conceptual Clínica Dental Veralba diseñada por ANTO Studio"
+            width="1280"
+            height="720"
+            fetchpriority="high"
+            decoding="async"
+          >
+          <figcaption class="stage-caption">
+            <span>Demo conceptual para clínica dental: servicios claros, aviso de privacidad y cita directa a WhatsApp.</span>
+            <a href="demos/dental-veralba.html" class="text-link" data-demo-origin="servicios">Abrir demo dental</a>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- BLOQUE 2: COTIZADOR INTERACTIVO (3 PASOS) -->
+    <section id="resultados" class="section" aria-labelledby="resultsTitle">
+      <div class="container">
+        <h2 class="section-title" id="resultsTitle">Trabajo real y verificable en diseño y código.</h2>
+        <p class="section-copy">
+          Jose Antonio Toxqui Oropeza (ANTO), Licenciatura en Diseño Multimedia por la UVM Puebla (2021 a 2026; 100 % de créditos concluidos, titulación en trámite). Español nativo e inglés B2+.
+        </p>
+
+        <ul class="evidence-list">
+          <li class="evidence-row">
+            <span class="evidence-figure">-30 %</span>
+            <p class="evidence-text">
+              <strong>Rondas de corrección en identidad visual.</strong> Estandarización de manuales para 5 emprendimientos de la Incubadora de Negocios UVM Puebla.
+            </p>
+          </li>
+          <li class="evidence-row">
+            <span class="evidence-figure">+150</span>
+            <p class="evidence-text">
+              <strong>Fotografías comerciales y 3.er lugar.</strong> Banco visual propio y reconocimiento en convocatoria comercial y de financiamiento UVM.
+            </p>
+          </li>
+          <li class="evidence-row">
+            <span class="evidence-figure">Figma → Web</span>
+            <p class="evidence-text">
+              <strong>Arquitectura responsiva llevada a código limpio.</strong> Simplificación del flujo de reserva en HTML5 y CSS3 sin dependencias pesadas.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <section id="cotizador" class="section" aria-labelledby="quoteTitle">
       <div class="container">
-        <header class="section-header">
-          <span class="section-eyebrow">02 · Estimador transparente</span>
-          <h2 class="section-title" id="quoteTitle">Vea el costo exacto de su página en menos de un minuto.</h2>
-          <p class="section-lead">
-            Anticipo 50–60 % y el resto contra entrega. Seleccione el giro de su consultorio, el paquete y los extras para enviar el resumen directo a su WhatsApp.
-          </p>
-        </header>
+        <h2 class="section-title" id="quoteTitle">Calcule el costo exacto de su página sin renta mensual.</h2>
+        <p class="section-copy">
+          Anticipo del 50 al 60 % al iniciar y el resto contra entrega. Elija su paquete, el giro de su consultorio y los extras que necesite.
+        </p>
+
+        <fieldset class="package-tabs" aria-label="Elegir paquete">
+          <input type="radio" name="package" id="pkgEsencial" value="esencial" checked>
+          <label for="pkgEsencial">Esencial</label>
+          <input type="radio" name="package" id="pkgCompleta" value="completa">
+          <label for="pkgCompleta">Completa</label>
+          <input type="radio" name="package" id="pkgRemoto" value="remoto">
+          <label for="pkgRemoto">Remoto</label>
+        </fieldset>
 
         <div class="quote-layout">
-          <div class="quote-steps">
-            <!-- Paso 1: Giro -->
-            <div class="step-card" role="group" aria-labelledby="step1Title">
-              <div class="step-heading">
-                <span class="step-num" aria-hidden="true">1</span>
-                <h3 class="step-title" id="step1Title">¿Cuál es el giro de su negocio?</h3>
-              </div>
-              <div class="option-grid option-grid--3">
-                <button type="button" class="option-btn" data-group="giro" data-value="Clínica Dental" aria-pressed="true">
-                  <span class="option-name">Clínica Dental</span>
-                  <span class="option-desc">Odontología, ortodoncia, estética dental e implantes.</span>
-                </button>
-                <button type="button" class="option-btn" data-group="giro" data-value="Fisioterapia / Salud" aria-pressed="false">
-                  <span class="option-name">Fisioterapia / Salud</span>
-                  <span class="option-desc">Fisioterapia, nutrición, medicina estética o consultorios.</span>
-                </button>
-                <button type="button" class="option-btn" data-group="giro" data-value="Marca Local / Servicios" aria-pressed="false">
-                  <span class="option-name">Marca Local / Servicios</span>
-                  <span class="option-desc">Despachos, especialistas locales o marcas de producto.</span>
-                </button>
-              </div>
+          <div class="quote-controls">
+            <div class="field-group">
+              <span class="field-label" id="pkgIncludesLabel">Qué incluye este paquete</span>
+              <ul class="package-items" id="packageItems" aria-labelledby="pkgIncludesLabel">
+                <li>Una página responsiva lista para celular y escritorio.</li>
+                <li>Hasta 5 servicios, mapa, horarios, cédula y aviso de privacidad.</li>
+                <li>Botón directo a su WhatsApp y publicación sin costo mensual de alojamiento.</li>
+              </ul>
             </div>
 
-            <!-- Paso 2: Alcance -->
-            <div class="step-card" role="group" aria-labelledby="step2Title">
-              <div class="step-heading">
-                <span class="step-num" aria-hidden="true">2</span>
-                <h3 class="step-title" id="step2Title">Elija el alcance de su página</h3>
-              </div>
-              <div class="option-grid option-grid--2">
-                <button type="button" class="option-btn" data-group="alcance" data-key="esencial" data-value="Landing Esencial" data-price="5500" data-days="7 a 10 días hábiles" aria-pressed="true">
-                  <div class="option-top">
-                    <span class="option-name">01 · Landing Esencial</span>
-                    <span class="option-price">$5,500 MXN</span>
-                  </div>
-                  <span class="option-desc">Hasta 5 servicios, mapa y horarios, cédula, aviso de privacidad y botón directo a WhatsApp.</span>
-                </button>
-                <button type="button" class="option-btn" data-group="alcance" data-key="completa" data-value="Landing Completa + Identidad Visual" data-price="8900" data-days="10 a 14 días hábiles" aria-pressed="false">
-                  <div class="option-top">
-                    <span class="option-name">02 · Landing Completa</span>
-                    <span class="option-price">$8,900 MXN</span>
-                  </div>
-                  <span class="option-desc">Todo lo esencial + diseño a medida, reseñas, galería curada, preguntas frecuentes y ajuste de logotipo.</span>
-                </button>
-              </div>
+            <div class="field-group">
+              <label for="giroSelect" class="field-label">Giro de su consultorio o negocio</label>
+              <select id="giroSelect" class="field-select">
+                <option value="Clínica Dental">Clínica Dental</option>
+                <option value="Fisioterapia y Rehabilitación">Fisioterapia y Rehabilitación</option>
+                <option value="Estética Médica / Dermatología">Estética Médica / Dermatología</option>
+                <option value="Nutrición / Psicología">Nutrición / Psicología</option>
+                <option value="Otro consultorio o equipo remoto">Otro consultorio o equipo remoto</option>
+              </select>
             </div>
 
-            <!-- Paso 3: Extras opcionales -->
-            <div class="step-card" role="group" aria-labelledby="step3Title">
-              <div class="step-heading">
-                <span class="step-num" aria-hidden="true">3</span>
-                <h3 class="step-title" id="step3Title">Extras opcionales (si los requiere)</h3>
-              </div>
-              <div class="option-grid option-grid--3">
-                <button type="button" class="option-btn" id="extraLogoBtn" data-group="extra" data-key="logo" data-value="Limpieza y ajuste de logotipo" data-price="1800" aria-pressed="false">
-                  <div class="option-top">
-                    <span class="option-name">Ajuste de logotipo</span>
-                    <span class="option-price" id="extraLogoPrice">+$1,800</span>
-                  </div>
-                  <span class="option-desc" id="extraLogoDesc">Limpieza y versión lista para web y papelería.</span>
-                </button>
+            <div class="field-group" id="extrasSection">
+              <span class="field-label">Extras opcionales</span>
+              <div class="extras-list">
+                <label class="extra-row" id="extraLogoRow">
+                  <input type="checkbox" id="extraLogo" data-extra-key="logo" data-label="Limpieza y ajuste de logotipo" data-price="1800">
+                  <span class="extra-label-body">
+                    <span class="extra-head">
+                      <span class="extra-name">Limpieza y ajuste de logotipo</span>
+                      <span class="extra-price" id="extraLogoPrice">+$1,800 MXN</span>
+                    </span>
+                    <span class="extra-desc" id="extraLogoDesc">Versión optimizada para web y uso digital.</span>
+                  </span>
+                </label>
 
-                <button type="button" class="option-btn" data-group="extra" data-key="foto" data-value="Sesión o retoque fotográfico en Puebla" data-price="2200" aria-pressed="false">
-                  <div class="option-top">
-                    <span class="option-name">Fotografía en Puebla</span>
-                    <span class="option-price">+$2,200</span>
-                  </div>
-                  <span class="option-desc">Sesión en su consultorio o retoque profesional de sus fotos.</span>
-                </button>
+                <label class="extra-row">
+                  <input type="checkbox" id="extraFoto" data-extra-key="foto" data-label="Sesión y retoque fotográfico en Puebla" data-price="2200">
+                  <span class="extra-label-body">
+                    <span class="extra-head">
+                      <span class="extra-name">Sesión y retoque fotográfico en Puebla</span>
+                      <span class="extra-price">+$2,200 MXN</span>
+                    </span>
+                    <span class="extra-desc">Tomas reales de su espacio y equipo listas para la página.</span>
+                  </span>
+                </label>
 
-                <button type="button" class="option-btn" data-group="extra" data-key="urgencia" data-value="Entrega prioritaria (7 días)" data-price="1500" aria-pressed="false">
-                  <div class="option-top">
-                    <span class="option-name">Entrega prioritaria</span>
-                    <span class="option-price">+$1,500</span>
-                  </div>
-                  <span class="option-desc">Prioridad en agenda para publicar en 7 días hábiles.</span>
-                </button>
+                <label class="extra-row">
+                  <input type="checkbox" id="extraUrgencia" data-extra-key="urgencia" data-label="Entrega prioritaria (7 días hábiles)" data-price="1500">
+                  <span class="extra-label-body">
+                    <span class="extra-head">
+                      <span class="extra-name">Entrega prioritaria (7 días hábiles)</span>
+                      <span class="extra-price">+$1,500 MXN</span>
+                    </span>
+                    <span class="extra-desc">Agenda preferente para salir publicado en una semana.</span>
+                  </span>
+                </label>
               </div>
             </div>
           </div>
 
-          <!-- Resumen en vivo -->
-          <aside class="quote-summary" aria-label="Resumen de presupuesto estimado">
-            <div class="summary-header">
-              <span class="summary-label">Estimación en tiempo real</span>
-              <span class="anto-badge anto-badge--accent">MXN</span>
-            </div>
-
-            <div class="summary-total-block" aria-live="polite">
-              <div class="summary-total" id="summaryTotal">$5,500 MXN</div>
-              <span class="summary-note">Inversión única · Sin mensualidades de plataforma</span>
-            </div>
+          <aside class="quote-summary" aria-live="polite" aria-label="Resumen de cotización">
+            <p class="summary-label">Total estimado</p>
+            <p class="summary-total" id="summaryTotal">$5,500 MXN</p>
+            <p class="summary-days" id="summaryDays">Entrega en 7 a 10 días hábiles</p>
 
             <ul class="summary-list">
               <li>
@@ -2506,49 +1836,40 @@
                 <span class="summary-key">Anticipo (50 %–60 %)</span>
                 <span class="summary-val" id="summaryDeposit">$2,750 – $3,300 MXN</span>
               </li>
-              <li>
-                <span class="summary-key">Plazo estimado</span>
-                <span class="summary-val" id="summaryDays">7 a 10 días hábiles</span>
-              </li>
             </ul>
 
             <a href="#contacto" target="_blank" rel="noopener noreferrer" class="btn-primary summary-cta" id="quoteWhatsappBtn">
               <svg class="icon-solid icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.95 9.95 0 0 0-8.6 14.94L2 22l5.2-1.36A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.14.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"></path></svg>
-              <span>Enviar esta cotización por WhatsApp</span>
+              <span>Enviar cotización por WhatsApp</span>
             </a>
 
-            <div class="intl-note">
-              <span>¿Su proyecto es remoto o bilingüe (Español / Inglés)? Manejo una tarifa internacional de <strong>$550 – $850 USD</strong> (10 a 14 días).</span>
-              <a href="#contacto" data-wa-link data-wa-msg="Hola Antonio, me interesa cotizar un proyecto remoto bilingüe (USD)." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp →</a>
+            <div class="summary-secondary-row">
+              <a href="mailto:hola@antoniotoxqui.com?subject=Cotizaci%C3%B3n%20Landing%20Esencial" class="text-link" id="quoteEmailBtn">Enviar por correo</a>
+              <span class="summary-key">Dominio anual: $250–$400 MXN</span>
             </div>
+
+            <p class="summary-note">
+              Su página queda publicada sin renta mensual de plataforma. Usted contrata y conserva su dominio anual (.com o .mx) siempre a su nombre.
+            </p>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- BLOQUE 3: ALCANCE CERRADO + PROCESO EN 4 PASOS + 2 DEMOS -->
     <section id="alcance" class="section" aria-labelledby="scopeTitle">
       <div class="container">
-        <header class="section-header">
-          <span class="section-eyebrow">03 · Claridad desde el primer día</span>
-          <h2 class="section-title" id="scopeTitle">Qué incluye su proyecto y qué queda fuera de alcance.</h2>
-          <p class="section-lead">
-            Trabajo con reglas transparentes para garantizarle una entrega puntual, sin costos sorpresa y fácil de mantener.
-          </p>
-        </header>
+        <h2 class="section-title" id="scopeTitle">Qué incluye su proyecto y cómo trabajamos en 4 pasos.</h2>
+        <p class="section-copy">
+          Reglas claras desde el primer día para asegurar una entrega puntual, sin costos ocultos y fácil de mantener.
+        </p>
 
         <div class="scope-grid">
-          <div class="scope-card">
-            <h3>
-              <span class="scope-pill-yes" aria-hidden="true">
-                <svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>
-              </span>
-              <span>Qué SÍ incluye</span>
-            </h3>
-            <ul class="check-list">
+          <div class="scope-col">
+            <h3>Qué sí incluye</h3>
+            <ul class="clean-list">
               <li>
                 <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg>
-                <span>Página hecha a medida (sin plantillas genéricas de IA), accesible y veloz en celular, con propiedad total para usted y $0/mes en Cloudflare Pages.</span>
+                <span>Página diseñada a medida (sin plantillas genéricas), rápida en celular y con propiedad total para usted.</span>
               </li>
               <li>
                 <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg>
@@ -2556,30 +1877,21 @@
               </li>
               <li>
                 <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg>
-                <span>Mapa de ubicación, horarios, lista clara de servicios, cédula profesional y aviso de privacidad.</span>
+                <span>Mapa de ubicación, horarios, servicios claros, cédula profesional y aviso de privacidad.</span>
               </li>
               <li>
                 <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg>
-                <span>Publicación profesional con candado de seguridad HTTPS y cero rentas mensuales de hospedaje.</span>
-              </li>
-              <li>
-                <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg>
-                <span>Dos rondas de ajustes antes de publicar para dejar textos y fotos exactamente como usted desea.</span>
+                <span>Publicación con HTTPS y dos rondas de ajustes antes de salir en vivo.</span>
               </li>
             </ul>
           </div>
 
-          <div class="scope-card">
-            <h3>
-              <span class="scope-pill-no" aria-hidden="true">
-                <svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
-              </span>
-              <span>Qué NO incluye</span>
-            </h3>
-            <ul class="check-list">
+          <div class="scope-col">
+            <h3>Qué queda fuera</h3>
+            <ul class="clean-list clean-list--no">
               <li>
                 <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
-                <span>Tiendas en línea con carrito de compras ni cobros con tarjeta dentro de la página.</span>
+                <span>Tiendas en línea con carrito de compras o cobros con tarjeta dentro de la página.</span>
               </li>
               <li>
                 <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
@@ -2587,95 +1899,85 @@
               </li>
               <li>
                 <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
-                <span>Pago anual del nombre de dominio (.com / .mx, aprox. $250–$400 MXN/año): queda siempre a su nombre y le asesoro paso a paso para conectarlo.</span>
+                <span>Pago anual del dominio (.com / .mx, $250 a $400 MXN al año a su nombre).</span>
               </li>
               <li>
                 <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
-                <span>Administración mensual de redes sociales o campañas pagadas en Google/Meta Ads.</span>
+                <span>Administración mensual de redes sociales o campañas pagadas.</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <header class="section-header">
-          <span class="section-eyebrow">04 · Proceso de trabajo</span>
-          <h2 class="section-title">De la primera conversación a su página publicada en 4 pasos.</h2>
-        </header>
+        <ol class="process-list" aria-label="Proceso en 4 pasos">
+          <li class="process-row">
+            <span class="process-num">1</span>
+            <h3 class="process-name">Diagnóstico y anticipo</h3>
+            <p class="process-desc">Revisamos sus servicios, horarios, fotos y objetivo por WhatsApp o llamada de 15 minutos. Con el anticipo (50 % a 60 %) reservamos fecha de entrega.</p>
+          </li>
+          <li class="process-row">
+            <span class="process-num">2</span>
+            <h3 class="process-name">Propuesta visual</h3>
+            <p class="process-desc">En los primeros días le muestro cómo se verá su página con la identidad de su consultorio para validar jerarquía, textos y botones.</p>
+          </li>
+          <li class="process-row">
+            <span class="process-num">3</span>
+            <h3 class="process-name">Armado y revisión</h3>
+            <p class="process-desc">Construyo la página real, probamos cada botón en celular y computadora, y aplicamos los ajustes acordados.</p>
+          </li>
+          <li class="process-row">
+            <span class="process-num">4</span>
+            <h3 class="process-name">Publicación final</h3>
+            <p class="process-desc">Al liquidar el saldo restante, conectamos su dominio y le entrego su enlace listo para Google Maps, Instagram y WhatsApp.</p>
+          </li>
+        </ol>
 
-        <div class="process-grid">
-          <article class="process-card">
-            <span class="process-step">PASO 01</span>
-            <h3>Diagnóstico y anticipo</h3>
-            <p>Revisamos sus servicios, horarios, fotos y objetivo por WhatsApp o llamada de 15 minutos. Con el anticipo (50 %–60 %) reservamos fecha de entrega.</p>
-          </article>
-          <article class="process-card">
-            <span class="process-step">PASO 02</span>
-            <h3>Propuesta visual</h3>
-            <p>En los primeros días le muestro cómo se verá su página con la identidad de su consultorio para validar jerarquía, textos y botones.</p>
-          </article>
-          <article class="process-card">
-            <span class="process-step">PASO 03</span>
-            <h3>Armado y revisión</h3>
-            <p>Construyo la página real, probamos juntos cada botón en celular y computadora, y aplicamos los ajustes acordados.</p>
-          </article>
-          <article class="process-card">
-            <span class="process-step">PASO 04</span>
-            <h3>Publicación final</h3>
-            <p>Al liquidar el saldo restante, conectamos su dominio y le entrego su enlace listo para compartir en Google Maps, Instagram y WhatsApp.</p>
-          </article>
-        </div>
-
-        <div id="demos">
-          <header class="section-header">
-            <span class="section-eyebrow">05 · Muestras en vivo</span>
-            <h2 class="section-title">Demos preparadas para que vea la experiencia real.</h2>
-            <p class="section-lead">
-              Dos clínicas ficticias en Puebla con identidades y arquitecturas distintas para mostrarle cómo adaptamos cada página al estilo de su consultorio.
-            </p>
-          </header>
+        <div id="demos" class="demos-block">
+          <h2 class="section-title">Dos demos en vivo para probar la experiencia real.</h2>
+          <p class="section-copy">
+            Clínicas ficticias ambientadas en Puebla para mostrar cómo adaptamos diseño, lectura y botones de cita al estilo de cada consultorio.
+          </p>
 
           <div class="demos-grid">
-            <article class="demo-card">
-              <div>
-                <div class="demo-meta">
-                  <span class="anto-badge anto-badge--accent">Demo 01 · Dental</span>
-                  <span class="anto-badge anto-badge--success">Demo en vivo</span>
-                </div>
-                <h3 style="margin-top: 12px;">Clínica Dental Veralba</h3>
-                <p style="margin-top: 8px;">Página de ejemplo para clínica dental: servicios claros, cédula visible, aviso de privacidad y botón de cita a WhatsApp que funciona en celular.</p>
-              </div>
-              <a href="demos/dental-veralba.html" class="btn-secondary">
-                <span>Ver demo en vivo</span>
-                <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+            <article class="demo-figure">
+              <a href="demos/dental-veralba.html" class="demo-media" data-demo-origin="servicios" aria-label="Abrir demo en vivo de Clínica Dental Veralba">
+                <img
+                  src="demos/assets/veralba-hero.jpg"
+                  alt="Clínica Dental Veralba — vista previa de demo en vivo"
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                >
               </a>
+              <h3>Clínica Dental Veralba</h3>
+              <p>Servicios claros, cédula profesional visible, aviso de privacidad y botón de cita a WhatsApp que funciona en celular.</p>
+              <a href="demos/dental-veralba.html" class="text-link" data-demo-origin="servicios">Abrir demo dental →</a>
             </article>
 
-            <article class="demo-card">
-              <div>
-                <div class="demo-meta">
-                  <span class="anto-badge anto-badge--accent">Demo 02 · Fisioterapia</span>
-                  <span class="anto-badge anto-badge--success">Demo en vivo</span>
-                </div>
-                <h3 style="margin-top: 12px;">Mova · Fisioterapia Clínica</h3>
-                <p style="margin-top: 8px;">Página de ejemplo para consultorio de fisioterapia: tratamientos por tipo de lesión, horarios claros, acceso en planta baja y cita directa a WhatsApp.</p>
-              </div>
-              <a href="demos/mova-fisioterapia.html" class="btn-secondary">
-                <span>Ver demo en vivo</span>
-                <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+            <article class="demo-figure">
+              <a href="demos/mova-fisioterapia.html" class="demo-media" data-demo-origin="servicios" aria-label="Abrir demo en vivo de Mova Fisioterapia Clínica">
+                <img
+                  src="demos/assets/mova-hero.jpg"
+                  alt="Mova Fisioterapia Clínica — vista previa de demo en vivo"
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                >
               </a>
+              <h3>Mova · Fisioterapia Clínica</h3>
+              <p>Tratamientos por tipo de lesión, horarios claros, acceso en planta baja y cita directa a WhatsApp.</p>
+              <a href="demos/mova-fisioterapia.html" class="text-link" data-demo-origin="servicios">Abrir demo fisioterapia →</a>
             </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BLOQUE 4: FAQ + CIERRE -->
     <section id="faq" class="section" aria-labelledby="faqTitle">
       <div class="container">
-        <header class="section-header">
-          <span class="section-eyebrow">06 · Preguntas frecuentes</span>
-          <h2 class="section-title" id="faqTitle">Dudas comunes antes de iniciar su página.</h2>
-        </header>
+        <h2 class="section-title" id="faqTitle">Dudas comunes antes de iniciar su página.</h2>
 
         <div class="faq-stack">
           <details class="faq-item" open>
@@ -2732,7 +2034,7 @@
 
   <footer id="contacto" class="section">
     <div class="container">
-      <div class="closing-card">
+      <div class="closing-block">
         <div>
           <h2 class="closing-title">¿Le gustaría ver cómo se vería la página de su consultorio?</h2>
           <p class="closing-lead">
@@ -2746,7 +2048,6 @@
             <span>Escribir por WhatsApp</span>
           </a>
           <a href="mailto:hola@antoniotoxqui.com?subject=Cotizaci%C3%B3n%20p%C3%A1gina%20web%20%E2%80%94%20ANTO%20Studio" class="btn-secondary" aria-label="Enviar correo a hola@antoniotoxqui.com">
-            <svg class="icon-solid icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2v.4l8 5.1 8-5.1V7H4Zm16 10V9.55l-7.46 4.76a1 1 0 0 1-1.08 0L4 9.55V17h16Z"></path></svg>
             <span>hola@antoniotoxqui.com</span>
           </a>
         </div>
@@ -2754,7 +2055,7 @@
 
       <div class="editorial-footer" aria-label="Navegación de pie de página">
         <div class="editorial-footer-top">
-          <div class="editorial-brand">
+          <div>
             <a href="index.html" class="editorial-brand-lockup" aria-label="Ir al portafolio — ANTO Studio">
               <img src="Principal.png" alt="ANTO Studio" width="349" height="213" loading="lazy" decoding="async">
             </a>
@@ -2837,6 +2138,6 @@
 
   <div class="anto-toaster" id="antoToaster" role="region" aria-label="Notificaciones" aria-live="polite"></div>
 
-  <script src="assets/js/servicios.js?v=20261225" defer></script>
+  <script src="assets/js/servicios.js?v=20261225-2" defer></script>
 </body>
 </html>
