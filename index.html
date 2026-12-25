@@ -3005,52 +3005,79 @@
     }
 
     /* ==========================================================================
-       12. SECCIÓN CIERRE & CONTACTO
+       12. SECCIÓN CIERRE & CONTACTO (ESTILO EDITORIAL APPLE / ANTO)
        ========================================================================== */
     .closing-card {
       width: 100%;
-      padding: var(--space-5);
+      padding: clamp(28px, 5vw, 52px);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       background-color: var(--bg-surface);
     }
 
-    @media (min-width: 768px) {
-      .closing-card {
-        padding: var(--space-6);
-      }
-    }
-
     .closing-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
+      display: flex;
+      flex-direction: column;
       gap: var(--space-5);
-      align-items: center;
+      align-items: flex-start;
     }
 
     .closing-message {
       min-width: 0;
+      max-width: 44rem;
     }
 
     .action-stack {
       min-width: 0;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-4);
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    @media (min-width: 900px) {
-      .closing-grid {
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-      }
+    .closing-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
 
-      .closing-message {
-        grid-column: span 7;
-      }
+    .closing-cta-row .cta-whatsapp,
+    .closing-cta-row .cta-copy {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      justify-content: center;
+    }
 
-      .action-stack {
-        grid-column: span 5;
+    @media (min-width: 640px) {
+      .closing-cta-row .cta-whatsapp,
+      .closing-cta-row .cta-copy {
+        width: auto;
       }
+    }
+
+    .closing-cta-row .cta-copy {
+      background-color: var(--bg-surface-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.94rem;
+      gap: 10px;
+    }
+
+    .closing-cta-row .cta-copy:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .cta-guarantee-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
     }
 
     .footer-logo {
@@ -3259,12 +3286,28 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      height: clamp(250px, 32vw, 420px);
-      margin-top: clamp(-96px, -8vw, -48px);
+      height: clamp(260px, 34vw, 440px);
+      margin-top: clamp(-110px, -9vw, -56px);
       margin-bottom: 0;
       overflow: hidden;
       pointer-events: none;
       user-select: none;
+    }
+
+    .editorial-horizon::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 58%;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        var(--bg-canvas) 0%,
+        color-mix(in srgb, var(--bg-canvas) 78%, transparent) 32%,
+        color-mix(in srgb, var(--bg-canvas) 32%, transparent) 66%,
+        transparent 100%
+      );
     }
 
     .editorial-horizon img {
@@ -3276,8 +3319,26 @@
       will-change: transform;
       transform: scale(1.04) translate3d(0, 0, 0);
       animation: anto-horizon-drift 22s ease-in-out infinite alternate;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.16) 24%, rgba(0, 0, 0, 0.72) 56%, #000 86%);
-      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.16) 24%, rgba(0, 0, 0, 0.72) 56%, #000 86%);
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.03) 12%,
+        rgba(0, 0, 0, 0.12) 24%,
+        rgba(0, 0, 0, 0.30) 38%,
+        rgba(0, 0, 0, 0.56) 54%,
+        rgba(0, 0, 0, 0.82) 72%,
+        #000 92%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.03) 12%,
+        rgba(0, 0, 0, 0.12) 24%,
+        rgba(0, 0, 0, 0.30) 38%,
+        rgba(0, 0, 0, 0.56) 54%,
+        rgba(0, 0, 0, 0.82) 72%,
+        #000 92%
+      );
       opacity: 0.96;
     }
 
@@ -4737,24 +4798,25 @@
           </div>
 
           <div class="action-stack">
-            <div class="footer-cta-group">
+            <div class="closing-cta-row">
               <a href="#contacto" data-wa-link data-wa-msg="Hola Antonio, vi tu portafolio ANTO y me interesa conversar." target="_blank" rel="noopener noreferrer" class="cta-whatsapp" aria-label="Iniciar Conversación en WhatsApp (abre en una pestaña nueva)">
                 <svg class="icon-solid icon-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.95 9.95 0 0 0-8.6 14.94L2 22l5.2-1.36A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.14.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"></path></svg>
                 <span>Iniciar Conversación en WhatsApp</span>
               </a>
-              <span class="cta-guarantee-note">Sin compromisos. Hablemos de tu idea.</span>
-            </div>
 
-            <button type="button" class="cta-copy" id="copyEmailBtn" data-email="toxqui.antonio@proton.me" aria-label="Copiar correo electrónico toxqui.antonio@proton.me">
-              <span id="copyStatus" aria-live="polite">toxqui.antonio@proton.me</span>
-              <svg class="icon icon-sm morph-copy" viewBox="0 0 24 24" aria-hidden="true">
-                <g class="copy-body">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </g>
-                <path class="copy-check" d="M5 13l4 4L19 7"></path>
-              </svg>
-            </button>
+              <button type="button" class="cta-copy" id="copyEmailBtn" data-email="hola@antoniotoxqui.com" aria-label="Copiar correo electrónico hola@antoniotoxqui.com">
+                <svg class="icon-solid icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2v.4l8 5.1 8-5.1V7H4Zm16 10V9.55l-7.46 4.76a1 1 0 0 1-1.08 0L4 9.55V17h16Z"></path></svg>
+                <span id="copyStatus" aria-live="polite">hola@antoniotoxqui.com</span>
+                <svg class="icon icon-xs morph-copy" viewBox="0 0 24 24" aria-hidden="true">
+                  <g class="copy-body">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </g>
+                  <path class="copy-check" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </button>
+            </div>
+            <span class="cta-guarantee-note">Sin compromisos · Respuesta habitual en menos de 2 hrs.</span>
           </div>
         </div>
       </div>
@@ -4785,7 +4847,7 @@
                 <a href="https://letterboxd.com/AntherAnton/" target="_blank" rel="noopener noreferrer" class="editorial-social-link" aria-label="Letterboxd (AntherAnton)">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.2" cy="12" r="3.4"></circle><circle cx="12" cy="12" r="3.4" opacity="0.72"></circle><circle cx="17.8" cy="12" r="3.4" opacity="0.45"></circle></svg>
                 </a>
-                <a href="mailto:toxqui.antonio@proton.me" class="editorial-social-link" aria-label="Enviar correo a toxqui.antonio@proton.me">
+                <a href="mailto:hola@antoniotoxqui.com" class="editorial-social-link" aria-label="Enviar correo a hola@antoniotoxqui.com">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2v.4l8 5.1 8-5.1V7H4Zm16 10V9.55l-7.46 4.76a1 1 0 0 1-1.08 0L4 9.55V17h16Z"></path></svg>
                 </a>
                 <a href="#contacto" data-wa-link data-wa-msg="Hola Antonio, revisé tu portafolio y me gustaría platicar contigo." target="_blank" rel="noopener noreferrer" class="editorial-social-link" aria-label="Escribir por WhatsApp">

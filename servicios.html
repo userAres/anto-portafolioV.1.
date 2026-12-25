@@ -1349,23 +1349,16 @@
       padding-top: var(--space-3);
     }
 
-    /* Footer de cierre */
+    /* Footer de cierre (Estilo editorial Apple / ANTO) */
     .closing-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: var(--space-5);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-4);
-      align-items: center;
-    }
-
-    @media (min-width: 860px) {
-      .closing-card {
-        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-        padding: var(--space-6);
-      }
+      padding: clamp(28px, 5vw, 52px);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      align-items: flex-start;
     }
 
     .footer-logo {
@@ -1381,18 +1374,36 @@
       line-height: 1.2;
       letter-spacing: -0.03em;
       margin-bottom: var(--space-2);
+      max-width: 34ch;
     }
 
     .closing-lead {
       color: var(--text-secondary);
       font-size: var(--text-base);
-      max-width: 48ch;
+      max-width: 52ch;
     }
 
     .closing-actions {
       display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .closing-actions .btn-primary,
+    .closing-actions .btn-secondary {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+    }
+
+    @media (min-width: 640px) {
+      .closing-actions .btn-primary,
+      .closing-actions .btn-secondary {
+        width: auto;
+      }
     }
 
     @keyframes anto-horizon-drift {
@@ -1577,12 +1588,28 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      height: clamp(250px, 32vw, 420px);
-      margin-top: clamp(-96px, -8vw, -48px);
+      height: clamp(260px, 34vw, 440px);
+      margin-top: clamp(-110px, -9vw, -56px);
       margin-bottom: 0;
       overflow: hidden;
       pointer-events: none;
       user-select: none;
+    }
+
+    .editorial-horizon::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 58%;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        var(--bg-canvas) 0%,
+        color-mix(in srgb, var(--bg-canvas) 78%, transparent) 32%,
+        color-mix(in srgb, var(--bg-canvas) 32%, transparent) 66%,
+        transparent 100%
+      );
     }
 
     .editorial-horizon img {
@@ -1594,8 +1621,26 @@
       will-change: transform;
       transform: scale(1.04) translate3d(0, 0, 0);
       animation: anto-horizon-drift 22s ease-in-out infinite alternate;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.16) 24%, rgba(0, 0, 0, 0.72) 56%, #000 86%);
-      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.16) 24%, rgba(0, 0, 0, 0.72) 56%, #000 86%);
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.03) 12%,
+        rgba(0, 0, 0, 0.12) 24%,
+        rgba(0, 0, 0, 0.30) 38%,
+        rgba(0, 0, 0, 0.56) 54%,
+        rgba(0, 0, 0, 0.82) 72%,
+        #000 92%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.03) 12%,
+        rgba(0, 0, 0, 0.12) 24%,
+        rgba(0, 0, 0, 0.30) 38%,
+        rgba(0, 0, 0, 0.56) 54%,
+        rgba(0, 0, 0, 0.82) 72%,
+        #000 92%
+      );
       opacity: 0.96;
     }
 

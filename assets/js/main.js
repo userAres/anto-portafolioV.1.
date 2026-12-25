@@ -477,7 +477,7 @@
 
       if (copyBtn && copyStatus) {
         copyBtn.addEventListener('click', async () => {
-          const email = copyBtn.getAttribute('data-email') || 'toxqui.antonio@proton.me';
+          const email = copyBtn.getAttribute('data-email') || 'hola@antoniotoxqui.com';
           window.clearTimeout(resetTimer);
 
           try {

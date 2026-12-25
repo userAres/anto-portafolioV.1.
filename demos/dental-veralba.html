@@ -1116,12 +1116,28 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      height: clamp(240px, 30vw, 400px);
-      margin-top: clamp(-88px, -7vw, -44px);
+      height: clamp(250px, 32vw, 420px);
+      margin-top: clamp(-104px, -8vw, -52px);
       overflow: hidden;
       pointer-events: none;
       user-select: none;
       margin-bottom: 0;
+    }
+
+    .demo-footer-horizon::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 60%;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        var(--bg-canvas) 0%,
+        rgba(247, 249, 248, 0.80) 32%,
+        rgba(247, 249, 248, 0.34) 66%,
+        transparent 100%
+      );
     }
 
     .demo-footer-horizon img {
@@ -1133,8 +1149,26 @@
       will-change: transform;
       transform: scale(1.04) translate3d(0, 0, 0);
       animation: demo-horizon-drift 22s ease-in-out infinite alternate;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.16) 24%, rgba(0, 0, 0, 0.72) 56%, #000 86%);
-      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.16) 24%, rgba(0, 0, 0, 0.72) 56%, #000 86%);
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.03) 12%,
+        rgba(0, 0, 0, 0.12) 24%,
+        rgba(0, 0, 0, 0.30) 38%,
+        rgba(0, 0, 0, 0.56) 54%,
+        rgba(0, 0, 0, 0.82) 72%,
+        #000 92%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.03) 12%,
+        rgba(0, 0, 0, 0.12) 24%,
+        rgba(0, 0, 0, 0.30) 38%,
+        rgba(0, 0, 0, 0.56) 54%,
+        rgba(0, 0, 0, 0.82) 72%,
+        #000 92%
+      );
     }
 
     @media (prefers-reduced-motion: reduce) {
