@@ -519,34 +519,6 @@
         });
       }
 
-      // Hidratación anti-bots para solicitud privada de CV (cero PDF público en el repo)
-      const cvMailBase = atob('bWFpbHRvOnRveHF1aS5hbnRvbmlvQHByb3Rvbi5tZQ==');
-      document.querySelectorAll('[data-cv-request]').forEach((cvLink) => {
-        const lang = cvLink.getAttribute('data-cv-request');
-        const subject = lang === 'en'
-          ? 'Resume Request — Antonio Toxqui'
-          : 'Solicitud de CV — Antonio Toxqui';
-        cvLink.setAttribute('href', `${cvMailBase}?subject=${encodeURIComponent(subject)}`);
-
-        let dlTimer;
-        cvLink.addEventListener('click', () => {
-          window.clearTimeout(dlTimer);
-          cvLink.classList.add('is-done');
-          const label = cvLink.querySelector('span')?.textContent?.trim() || 'CV';
-          showToast({
-            title: lang === 'en' ? 'Resume request ready' : 'Solicitud de CV lista',
-            description: lang === 'en'
-              ? `${label} · opens your email client.`
-              : `${label} · se abre tu correo para enviártelo en privado.`,
-            variant: 'info',
-            duration: 3200
-          });
-          dlTimer = window.setTimeout(() => {
-            cvLink.classList.remove('is-done');
-          }, 1800);
-        });
-      });
-
       // 7. Capa de Luz Spotlight Interactivo (Entrada/Salida y 60 FPS)
       (function () {
         const heroSection = document.getElementById('metodo');
