@@ -335,29 +335,96 @@
 
     .btn-primary:active,
     .btn-secondary:active {
-      transform: translateY(1px);
+      transform: scale(0.97);
+      transition: transform 100ms ease-out;
     }
 
     /* ==========================================================================
-       3. HEADER STICKY (CONGRUENTE CON index.html)
+       3. HEADER STICKY · TRANSLUCENT CHROME 2027 (SIN BORDE DURO EN REPOSO)
        ========================================================================== */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: var(--header-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
+      background-color: color-mix(in srgb, var(--bg-canvas) 72%, transparent);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border-bottom: 1px solid transparent;
+      box-shadow: 0 0 0 transparent;
+      transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .site-header.is-scrolled {
+      background-color: color-mix(in srgb, var(--bg-canvas) 84%, transparent);
+      border-bottom-color: color-mix(in srgb, var(--border-subtle) 65%, transparent);
+      box-shadow: 0 8px 30px rgba(21, 21, 21, 0.06);
+    }
+
+    [data-theme="dark"] .site-header.is-scrolled {
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.36);
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .site-header,
+      .site-header.is-scrolled {
+        background-color: var(--bg-canvas);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      .site-header {
+        background-color: var(--bg-canvas);
+        border-bottom-color: var(--border-strong);
+      }
     }
 
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 68px;
+      min-height: 60px;
       gap: var(--space-3);
     }
+
+    .nav-theme-btn {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 100ms ease-out;
+    }
+
+    .nav-theme-btn:hover,
+    .nav-theme-btn:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--bg-surface-elevated);
+    }
+
+    .nav-theme-btn:active {
+      transform: scale(0.95);
+    }
+
+    .nav-theme-btn svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .nav-theme-btn .icon-sun { display: none; }
+    .nav-theme-btn .icon-moon { display: block; }
+    [data-theme="dark"] .nav-theme-btn .icon-sun { display: block; }
+    [data-theme="dark"] .nav-theme-btn .icon-moon { display: none; }
 
     .brand-mark {
       display: inline-flex;
@@ -654,13 +721,29 @@
       text-transform: uppercase;
     }
 
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+      align-items: center;
+      margin-bottom: var(--space-6);
+    }
+
+    @media (min-width: 980px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: var(--space-6);
+      }
+    }
+
     .hero-title {
       font-family: var(--font-display);
-      font-size: var(--text-hero);
+      font-optical-sizing: auto;
+      font-size: clamp(2rem, 4.2vw, 3.25rem);
       font-weight: 800;
-      line-height: 1.18;
-      letter-spacing: -0.035em;
-      max-width: 24ch;
+      line-height: 1.07;
+      letter-spacing: -0.036em;
+      max-width: 18ch;
       text-wrap: balance;
       margin-bottom: var(--space-3);
     }
@@ -674,10 +757,12 @@
     }
 
     .hero-lead {
-      max-width: 58ch;
+      max-width: 50ch;
       color: var(--text-secondary);
-      font-size: clamp(1rem, 1.3vw, 1.125rem);
-      line-height: 1.65;
+      font-optical-sizing: auto;
+      font-size: clamp(1rem, 1.25vw, 1.125rem);
+      line-height: 1.58;
+      letter-spacing: 0;
       margin-bottom: var(--space-5);
     }
 
@@ -685,7 +770,7 @@
       display: flex;
       flex-direction: column;
       gap: var(--space-3);
-      margin-bottom: var(--space-5);
+      margin-bottom: 0;
     }
 
     @media (min-width: 540px) {
@@ -694,6 +779,89 @@
         flex-wrap: wrap;
         align-items: center;
       }
+    }
+
+    .hero-demo-frame {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 18px 46px rgba(21, 21, 21, 0.08);
+    }
+
+    [data-theme="dark"] .hero-demo-frame {
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48);
+    }
+
+    .hero-demo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface-elevated);
+    }
+
+    .hero-demo-dots {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .hero-demo-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--border-strong);
+    }
+
+    .hero-demo-url {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-demo-media {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-surface-elevated);
+    }
+
+    .hero-demo-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-demo-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-demo-foot a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--accent-soft-ink);
+      min-height: 36px;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .hero-demo-foot a:hover {
+      background-color: var(--accent-soft);
     }
 
     .hero-proof-strip {
@@ -1950,19 +2118,18 @@
   <!-- HEADER STICKY -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand-mark" aria-label="ANTO Studio — Volver al portafolio principal">
+      <a href="index.html" class="brand-mark" aria-label="ANTO — Volver al portafolio principal">
         <img src="Apoyowhite2.png" alt="ANTO" class="brand-wordmark-img" width="324" height="73" decoding="async">
         <span class="brand-divider" aria-hidden="true"></span>
-        <span class="brand-sub">ANTO Studio</span>
+        <span class="brand-sub">Servicios Web</span>
       </a>
 
       <div class="nav-actions">
         <nav aria-label="Navegación de servicios">
           <ul class="nav-links" id="desktopNavLinks">
             <li><a href="index.html">Portafolio</a></li>
+            <li><a href="#demos">Demos</a></li>
             <li><a href="#paquetes" aria-current="page">Paquetes</a></li>
-            <li><a href="#cotizador">Cotizador</a></li>
-            <li><a href="#alcance">Alcance</a></li>
             <li><a href="#faq">Preguntas</a></li>
           </ul>
 
@@ -1976,14 +2143,19 @@
 
           <ul class="mobile-nav-menu" id="mobileNavMenu" hidden>
             <li><a href="index.html">Volver al portafolio</a></li>
+            <li><a href="#demos">Demos en vivo</a></li>
             <li><a href="#paquetes">Paquetes y tarifas</a></li>
             <li><a href="#cotizador">Cotizador interactivo</a></li>
-            <li><a href="#alcance">Qué incluye y proceso</a></li>
             <li><a href="#faq">Preguntas frecuentes</a></li>
           </ul>
         </nav>
 
-        <a href="#cotizador" class="btn-primary header-cta">Cotizar ahora</a>
+        <button type="button" class="nav-theme-btn" id="themeToggleBtn" aria-label="Cambiar entre modo día mineral y modo oscuro OLED" aria-pressed="false" title="Cambiar tema">
+          <svg class="icon-solid icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm0-16a1 1 0 0 1 1 1v1.5a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 16.5a1 1 0 0 1 1 1V21a1 1 0 1 1-2 0v-1.5a1 1 0 0 1 1-1ZM4.22 5.64a1 1 0 0 1 1.42-1.42l1.06 1.06a1 1 0 1 1-1.42 1.42L4.22 5.64Zm13.08 13.08a1 1 0 0 1 1.42-1.42l1.06 1.06a1 1 0 1 1-1.42 1.42l-1.06-1.06ZM2 12a1 1 0 0 1 1-1h1.5a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm16.5 0a1 1 0 0 1 1-1H21a1 1 0 1 1 0 2h-1.5a1 1 0 0 1-1-1ZM5.64 19.78a1 1 0 0 1-1.42-1.42l1.06-1.06a1 1 0 1 1 1.42 1.42l-1.06 1.06ZM18.72 6.7a1 1 0 0 1-1.42-1.42l1.06-1.06a1 1 0 1 1 1.42 1.42L18.72 6.7Z"></path></svg>
+          <svg class="icon-solid icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.74 13.05a1 1 0 0 0-1.2-.22 7.5 7.5 0 0 1-8.37-8.37 1 1 0 0 0-1.15-1.15A9.5 9.5 0 1 0 20.96 14.2a1 1 0 0 0-.22-1.15Z"></path></svg>
+        </button>
+
+        <a href="#cotizador" class="btn-primary header-cta">Cotizar</a>
       </div>
     </div>
   </header>
@@ -1993,34 +2165,47 @@
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-aura" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <div class="hero-meta-row">
-          <span class="anto-badge" role="status">
-            <span class="anto-badge-dot" aria-hidden="true"></span>
-            <span>ANTO STUDIO · AGENDA ABIERTA PARA CLÍNICAS Y CONSULTORIOS</span>
-          </span>
-          <span class="hero-location">Puebla / México · Entrega máx. 2 semanas</span>
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-title" id="heroTitle">
+              Páginas web para consultorios que convierten visitas en <span class="hero-title-accent">citas por WhatsApp</span>.
+            </h1>
+
+            <p class="hero-lead">
+              Rápida en celular, con cédula visible y aviso de privacidad. Entrega cerrada en máximo 2 semanas y sin renta mensual.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#cotizador" class="btn-primary">
+                <span>Ver precio y cotizar</span>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14M19 12l-7 7-7-7"></path>
+                </svg>
+              </a>
+              <a href="#contacto" data-wa-link data-wa-msg="Hola Antonio, me interesa una página web para mi consultorio y quisiera agendar una breve llamada." target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                <svg class="icon-solid icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.95 9.95 0 0 0-8.6 14.94L2 22l5.2-1.36A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.14.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"></path></svg>
+                <span>Consultar por WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-demo-frame" aria-label="Vista previa de demo clínica en vivo">
+            <div class="hero-demo-bar">
+              <span class="hero-demo-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="hero-demo-url">veralba · demo clínica en vivo</span>
+            </div>
+            <div class="hero-demo-media">
+              <img src="demos/assets/veralba-hero.jpg" alt="Vista previa de Clínica Dental Veralba, ejemplo de página web para consultorio en Puebla" width="1200" height="750" decoding="async" fetchpriority="high">
+            </div>
+            <div class="hero-demo-foot">
+              <span>Ejemplo real para consultorio en Puebla</span>
+              <a href="demos/dental-veralba.html">
+                <span>Probar demo</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+              </a>
+            </div>
+          </div>
         </div>
-
-        <h1 class="hero-title" id="heroTitle">
-          Su página web lista en <span class="hero-title-accent">máximo 2 semanas</span>, pensada para convertir visitas en citas por WhatsApp.
-        </h1>
-
-        <div class="hero-actions">
-          <a href="#cotizador" class="btn-primary">
-            <span>Ver precio y escribir por WhatsApp</span>
-            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 5v14M19 12l-7 7-7-7"></path>
-            </svg>
-          </a>
-          <a href="#contacto" data-wa-link data-wa-msg="Hola Antonio, me interesa una página web para mi consultorio y quisiera agendar una breve llamada." target="_blank" rel="noopener noreferrer" class="btn-secondary">
-            <svg class="icon-solid icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.95 9.95 0 0 0-8.6 14.94L2 22l5.2-1.36A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.14.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"></path></svg>
-            <span>Consultar directo por WhatsApp</span>
-          </a>
-        </div>
-
-        <p class="hero-lead">
-          Su consultorio necesita una página que cargue rápido en el celular y envíe las citas directo a su WhatsApp. La entrego en máximo 2 semanas y sin renta mensual.
-        </p>
 
         <div class="hero-proof-strip" aria-label="Condiciones clave del servicio">
           <div class="proof-item">
@@ -2565,16 +2750,6 @@
       <img src="assets/footer-grid-cobalt.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
     </div>
   </footer>
-
-  <!-- Switch flotante de tema Mineral / OLED -->
-  <div class="theme-float">
-    <div class="anto-toggle-switch">
-      <label class="anto-switch-label" for="themeCheckbox" title="Cambiar modo oscuro / día">
-        <input type="checkbox" class="anto-checkbox" id="themeCheckbox" aria-label="Cambiar entre modo oscuro y modo día">
-        <span class="anto-slider"></span>
-      </label>
-    </div>
-  </div>
 
   <div class="anto-toaster" id="antoToaster" role="region" aria-label="Notificaciones" aria-live="polite"></div>
 

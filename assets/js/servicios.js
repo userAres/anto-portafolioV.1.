@@ -76,9 +76,11 @@
         });
       }
 
-      // 1. Sincronización de tema Mineral / OLED con localStorage ('anto-theme')
+      // 1. Sincronización de tema Mineral / OLED integrado en Nav Bar + scroll chrome
       const htmlEl = document.documentElement;
       const themeCheckbox = document.getElementById('themeCheckbox');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const siteHeader = document.querySelector('.site-header');
 
       function applyTheme(theme, persist = true) {
         const normalized = (theme === 'dark' || theme === 'mineral') ? theme : 'mineral';
@@ -95,14 +97,19 @@
           themeCheckbox.checked = isDark;
           themeCheckbox.setAttribute('aria-label', isDark ? 'Cambiar a modo día mineral' : 'Cambiar a modo oscuro OLED');
         }
+        if (themeToggleBtn) {
+          themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+          themeToggleBtn.setAttribute('aria-label', isDark ? 'Cambiar a modo día mineral' : 'Cambiar a modo oscuro OLED');
+          themeToggleBtn.setAttribute('title', isDark ? 'Cambiar a Modo Día Mineral' : 'Cambiar a Modo Oscuro OLED');
+        }
         document.querySelector('meta[name="theme-color"][media*="light"]')?.setAttribute('content', isDark ? '#151515' : '#F5F5F5');
         document.querySelector('meta[name="theme-color"][media*="dark"]')?.setAttribute('content', isDark ? '#151515' : '#F5F5F5');
       }
 
       applyTheme(htmlEl.dataset.theme, false);
 
-      themeCheckbox?.addEventListener('change', () => {
-        const nextTheme = themeCheckbox.checked ? 'dark' : 'mineral';
+      function toggleThemeWithToast() {
+        const nextTheme = htmlEl.getAttribute('data-theme') === 'dark' ? 'mineral' : 'dark';
         applyTheme(nextTheme, true);
         showToast({
           title: nextTheme === 'dark' ? 'Modo Oscuro OLED' : 'Modo Día Mineral',
@@ -110,7 +117,18 @@
           variant: 'info',
           duration: 2200
         });
-      });
+      }
+
+      themeCheckbox?.addEventListener('change', toggleThemeWithToast);
+      themeToggleBtn?.addEventListener('click', toggleThemeWithToast);
+
+      if (siteHeader) {
+        const syncHeaderScroll = () => {
+          siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+        };
+        syncHeaderScroll();
+        window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+      }
 
       // 1B. Nav Bar con píldora deslizante (@kobra/tabs) + seguimiento de scroll (ScrollSpy)
       const desktopNavList = document.getElementById('desktopNavLinks');

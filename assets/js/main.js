@@ -1,9 +1,11 @@
 (function () {
       'use strict';
 
-      // 1. Selector Modo Oscuro OLED / Modo Día Mineral con persistencia y estados ARIA
+      // 1. Selector Modo Oscuro OLED / Modo Día Mineral integrado en Nav Bar + scroll chrome
       const htmlEl = document.documentElement;
       const themeCheckbox = document.getElementById('themeCheckbox');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const siteHeader = document.querySelector('.site-header');
       const mobileMenuToggle = document.getElementById('mobileMenuToggle');
       const mobileNavMenu = document.getElementById('mobileNavMenu');
 
@@ -22,6 +24,11 @@
           themeCheckbox.checked = isDark;
           themeCheckbox.setAttribute('aria-label', isDark ? 'Cambiar a modo día mineral' : 'Cambiar a modo oscuro OLED');
         }
+        if (themeToggleBtn) {
+          themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+          themeToggleBtn.setAttribute('aria-label', isDark ? 'Cambiar a modo día mineral' : 'Cambiar a modo oscuro OLED');
+          themeToggleBtn.setAttribute('title', isDark ? 'Cambiar a Modo Día Mineral' : 'Cambiar a Modo Oscuro OLED');
+        }
 
         document.querySelector('meta[name="theme-color"][media*="light"]')?.setAttribute('content', isDark ? '#151515' : '#F5F5F5');
         document.querySelector('meta[name="theme-color"][media*="dark"]')?.setAttribute('content', isDark ? '#151515' : '#F5F5F5');
@@ -38,18 +45,82 @@
       }
       applyTheme(initialTheme, false);
 
-      if (themeCheckbox) {
-        themeCheckbox.addEventListener('change', () => {
-          const nextTheme = themeCheckbox.checked ? 'dark' : 'mineral';
-          applyTheme(nextTheme, true);
-          showToast({
-            title: nextTheme === 'dark' ? 'Modo Oscuro OLED' : 'Modo Día Mineral',
-            description: 'Preferencia visual guardada en este navegador.',
-            variant: 'info',
-            duration: 2400
-          });
+      function toggleThemeWithToast() {
+        const nextTheme = htmlEl.getAttribute('data-theme') === 'dark' ? 'mineral' : 'dark';
+        applyTheme(nextTheme, true);
+        showToast({
+          title: nextTheme === 'dark' ? 'Modo Oscuro OLED' : 'Modo Día Mineral',
+          description: 'Preferencia visual guardada en este navegador.',
+          variant: 'info',
+          duration: 2400
         });
       }
+
+      themeCheckbox?.addEventListener('change', toggleThemeWithToast);
+      themeToggleBtn?.addEventListener('click', toggleThemeWithToast);
+
+      // Material translúcido con elevación sutil solo al hacer scroll (sin borde duro en reposo)
+      if (siteHeader) {
+        const syncHeaderScroll = () => {
+          siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+        };
+        syncHeaderScroll();
+        window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+      }
+
+      // 1B. Selector interactivo del artefacto vivo en Hero (cero innerHTML)
+      (function () {
+        const imgEl = document.getElementById('heroArtifactImg');
+        const capEl = document.getElementById('heroArtifactCaption');
+        const linkEl = document.getElementById('heroArtifactLink');
+        const linkTextEl = document.getElementById('heroArtifactLinkText');
+        const tabs = document.querySelectorAll('[data-hero-slide]');
+        if (!imgEl || !tabs.length) return;
+
+        const slides = [
+          {
+            src: 'assets/uvm_identidades_cover.png',
+            alt: 'Sistemas de identidad visual para cinco emprendimientos de la Incubadora UVM Puebla',
+            caption: 'Identidad Visual · 5 marcas UVM (-30 % rondas)',
+            href: '#proyectos',
+            linkText: 'Ver caso'
+          },
+          {
+            src: 'demos/assets/veralba-hero.jpg',
+            alt: 'Demo interactiva en producción de Clínica Dental Veralba en Puebla',
+            caption: 'Web Clínica · Demo en vivo (HTML5 / CSS3 / JS)',
+            href: 'demos/dental-veralba.html?from=portafolio',
+            linkText: 'Abrir demo'
+          },
+          {
+            src: 'assets/uvm_fotografias_cover.webp',
+            alt: 'Banco comercial de más de 150 fotografías de producto y estudio',
+            caption: 'Fotografía Comercial · +150 activos · 3.er lugar UVM',
+            href: '#archivo',
+            linkText: 'Ver galería'
+          }
+        ];
+
+        let switchTimer = null;
+        tabs.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-hero-slide'));
+            const slide = slides[idx];
+            if (!slide) return;
+            tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === btn)));
+            window.clearTimeout(switchTimer);
+            imgEl.classList.add('is-switching');
+            switchTimer = window.setTimeout(() => {
+              imgEl.src = slide.src;
+              imgEl.alt = slide.alt;
+              if (capEl) capEl.textContent = slide.caption;
+              if (linkEl) linkEl.setAttribute('href', slide.href);
+              if (linkTextEl) linkTextEl.textContent = slide.linkText;
+              imgEl.classList.remove('is-switching');
+            }, 130);
+          });
+        });
+      })();
 
       // 2. Menú de Navegación Móvil y Accesibilidad ARIA
       function closeMobileMenu() {
@@ -690,7 +761,7 @@
         });
       })();
 
-      // 9. Animaciones GSAP (Solo Nav Bar y Hero, con blindaje reduced-motion y offline)
+      // 9. Micro-interacción GSAP ligera en Hero (render inmediato sin ocultar contenido al cargar)
       if (typeof gsap !== 'undefined') {
         const mm = gsap.matchMedia();
 
@@ -699,186 +770,9 @@
           isDesktopFine: '(hover: hover) and (pointer: fine)'
         }, (context) => {
           const { reduceMotion, isDesktopFine } = context.conditions;
-          if (reduceMotion) return;
+          if (reduceMotion || !isDesktopFine) return;
 
-          // A. Entrada inicial calibrada del Nav Bar (.site-header)
-          const headerItems = document.querySelectorAll('.site-header .brand-mark, #desktopNavLinks li:not(.nav-tab-indicator), .site-header .header-cta');
-          if (headerItems.length) {
-            gsap.from(headerItems, {
-              y: -10,
-              opacity: 0,
-              duration: 0.65,
-              ease: 'power3.out',
-              stagger: 0.05,
-              clearProps: 'transform,opacity'
-            });
-          }
-
-          // B. Entrada arquitectónica del Hero en orden narrativo
-          const heroTl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-
-          heroTl
-            .from('.hero-status-bar', {
-              y: -12,
-              opacity: 0,
-              duration: 0.7,
-              clearProps: 'transform,opacity'
-            })
-            .from('.hero-title', {
-              y: 24,
-              opacity: 0,
-              duration: 0.85,
-              clearProps: 'transform,opacity'
-            }, '-=0.45')
-            .from('.hero-lead', {
-              y: 18,
-              opacity: 0,
-              duration: 0.75,
-              clearProps: 'transform,opacity'
-            }, '-=0.5')
-            .from('.kpi-card', {
-              y: 20,
-              scale: 0.98,
-              opacity: 0,
-              duration: 0.7,
-              stagger: 0.08,
-              clearProps: 'transform,opacity'
-            }, '-=0.45')
-            .from('.hero-actions', {
-              y: 14,
-              opacity: 0,
-              duration: 0.7,
-              clearProps: 'transform,opacity'
-            }, '-=0.45');
-
-          // B2. Logo Cluster bounce-out desde el disco central ANTO + flotación suave GPU
-          const clusterCenter = document.querySelector('.cluster-center');
-          const clusterNodes = document.querySelectorAll('.cluster-node');
-          if (clusterCenter && clusterNodes.length) {
-            heroTl.from(clusterCenter, {
-              scale: 0.65,
-              opacity: 0,
-              duration: 0.65,
-              ease: 'back.out(1.7)',
-              clearProps: 'transform,opacity'
-            }, 0.2);
-
-            clusterNodes.forEach((node, idx) => {
-              const cs = window.getComputedStyle(node);
-              const tx = parseFloat(cs.getPropertyValue('--tx')) || 0;
-              const ty = parseFloat(cs.getPropertyValue('--ty')) || 0;
-
-              heroTl.fromTo(
-                node,
-                { x: 0, y: 0, scale: 0.35, opacity: 0 },
-                {
-                  x: tx,
-                  y: ty,
-                  scale: 1,
-                  opacity: 1,
-                  duration: 0.72,
-                  ease: 'back.out(1.6)',
-                  onComplete: () => {
-                    gsap.to(node, {
-                      y: ty + (idx % 2 === 0 ? -5 : 5),
-                      duration: 2.6 + (idx % 3) * 0.55,
-                      ease: 'sine.inOut',
-                      repeat: -1,
-                      yoyo: true
-                    });
-                  }
-                },
-                0.34 + idx * 0.06
-              );
-            });
-          }
-
-          // B3. Transición editorial serena de disciplinas en el H1 (cross-fade limpio, sin salto vertical)
-          const rotatorItems = document.querySelectorAll('#heroRotator .hero-rotator-item');
-          let rotatorDelay = null;
-          let onVisibilityChange = null;
-          const stopRotator = () => {
-            if (rotatorDelay) {
-              rotatorDelay.kill();
-              rotatorDelay = null;
-            }
-            if (onVisibilityChange) {
-              document.removeEventListener('visibilitychange', onVisibilityChange);
-              onVisibilityChange = null;
-            }
-          };
-
-          if (rotatorItems.length > 1) {
-            let activeIdx = 0;
-            rotatorItems.forEach((item, idx) => {
-              item.classList.toggle('is-active', idx === 0);
-            });
-            gsap.set(rotatorItems, { opacity: 0, clearProps: 'transform' });
-            gsap.set(rotatorItems[0], { opacity: 1 });
-
-            const scheduleNext = () => {
-              if (rotatorDelay) rotatorDelay.kill();
-              if (document.hidden) return;
-              rotatorDelay = gsap.delayedCall(4.4, rotateNext);
-            };
-
-            const rotateNext = () => {
-              if (document.hidden) return;
-              const current = rotatorItems[activeIdx];
-              const nextIdx = (activeIdx + 1) % rotatorItems.length;
-              const next = rotatorItems[nextIdx];
-
-              current.classList.remove('is-active');
-              next.classList.add('is-active');
-
-              gsap.to(current, {
-                opacity: 0,
-                duration: 0.5,
-                ease: 'power2.inOut',
-                overwrite: 'auto'
-              });
-
-              gsap.fromTo(
-                next,
-                { opacity: 0 },
-                {
-                  opacity: 1,
-                  duration: 0.6,
-                  ease: 'power2.out',
-                  overwrite: 'auto'
-                }
-              );
-
-              activeIdx = nextIdx;
-              scheduleNext();
-            };
-
-            onVisibilityChange = () => {
-              if (document.hidden) {
-                if (rotatorDelay) rotatorDelay.kill();
-              } else {
-                gsap.killTweensOf(rotatorItems);
-                rotatorItems.forEach((item, idx) => {
-                  const isCurrent = idx === activeIdx;
-                  item.classList.toggle('is-active', isCurrent);
-                  gsap.set(item, { opacity: isCurrent ? 1 : 0 });
-                });
-                scheduleNext();
-              }
-            };
-
-            document.addEventListener('visibilitychange', onVisibilityChange);
-            scheduleNext();
-          }
-
-          // C. Interacciones solo para escritorio con puntero fino
-          if (!isDesktopFine) {
-            return () => {
-              stopRotator();
-            };
-          }
-
-          // C1. Seguimiento sutil de .hero-aura dentro de .hero (máx. ±24px)
+          // Seguimiento sutil de .hero-aura dentro de .hero (máx. ±24px)
           const heroSection = document.getElementById('metodo');
           const heroAura = document.querySelector('.hero-aura');
           if (heroSection && heroAura) {
@@ -907,7 +801,6 @@
             heroSection.addEventListener('pointerleave', onHeroLeave, { passive: true });
 
             return () => {
-              stopRotator();
               heroSection.removeEventListener('pointermove', onHeroMove);
               heroSection.removeEventListener('pointerleave', onHeroLeave);
             };

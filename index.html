@@ -554,7 +554,8 @@
     .hero-btn-primary:active,
     .btn-hero-primary:active,
     .cta-whatsapp:active {
-      transform: translateY(1px);
+      transform: scale(0.97);
+      transition: transform 100ms ease-out;
     }
 
     /* B. BOTONES SECUNDARIOS (Acciones Complementarias: .hero-btn-secondary, .btn-secondary, .cta-cv, .cta-copy, .btn-case-cta) */
@@ -614,7 +615,8 @@
     .btn-case-cta:active,
     .cta-cv:active,
     .cta-copy:active {
-      transform: translateY(1px);
+      transform: scale(0.97);
+      transition: transform 100ms ease-out;
     }
 
     /* C. BOTONES DE FILTRO Y PASTILLAS (.filter-pill) */
@@ -891,26 +893,91 @@
     }
 
     /* ==========================================================================
-       6. NAV BAR (HEADER) · STICKY CON BACKDROP-BLUR, 44PX Y MICRO-ACENTO COBALTO
+       6. NAV BAR (HEADER) · TRANSLUCENT CHROME 2027 (APPLE-INSPIRED · SIN BORDE DURO)
        ========================================================================== */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: var(--header-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
-      transition: background-color 0.3s ease, border-color 0.3s ease;
+      background-color: color-mix(in srgb, var(--bg-canvas) 72%, transparent);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border-bottom: 1px solid transparent;
+      box-shadow: 0 0 0 transparent;
+      transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .site-header.is-scrolled {
+      background-color: color-mix(in srgb, var(--bg-canvas) 84%, transparent);
+      border-bottom-color: color-mix(in srgb, var(--border-subtle) 65%, transparent);
+      box-shadow: 0 8px 30px rgba(21, 21, 21, 0.06);
+    }
+
+    [data-theme="dark"] .site-header.is-scrolled {
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.36);
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .site-header,
+      .site-header.is-scrolled {
+        background-color: var(--bg-canvas);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      .site-header {
+        background-color: var(--bg-canvas);
+        border-bottom-color: var(--border-strong);
+      }
     }
 
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 68px;
-      gap: var(--space-4);
+      min-height: 60px;
+      gap: var(--space-3);
     }
+
+    .nav-theme-btn {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 100ms ease-out;
+    }
+
+    .nav-theme-btn:hover,
+    .nav-theme-btn:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--bg-surface-elevated);
+    }
+
+    .nav-theme-btn:active {
+      transform: scale(0.95);
+    }
+
+    .nav-theme-btn svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .nav-theme-btn .icon-sun { display: none; }
+    .nav-theme-btn .icon-moon { display: block; }
+    [data-theme="dark"] .nav-theme-btn .icon-sun { display: block; }
+    [data-theme="dark"] .nav-theme-btn .icon-moon { display: none; }
 
     /* Brand mark (44px min touch target) */
     .brand-mark {
@@ -1305,83 +1372,15 @@
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(1.75rem, 4.2vw, 3.25rem);
+      font-optical-sizing: auto;
+      font-size: clamp(2.1rem, 4.5vw, 3.55rem);
       font-weight: 800;
-      line-height: 1.22;
-      letter-spacing: -0.035em;
+      line-height: 1.07;
+      letter-spacing: -0.038em;
       text-wrap: balance;
-      max-width: 22ch;
+      max-width: 17ch;
       margin-bottom: var(--space-4);
-    }
-
-    /* From Uiverse.io by neerajbaniwal - https://uiverse.io/neerajbaniwal/hungry-mule-59
-       MIT License, Copyright (c) neerajbaniwal (Neeraj)
-       Adapted for ANTO Hero key text with Mineral/OLED Cobalt palette & responsive sweep */
-    .hero-rotator {
-      display: inline-grid;
-      align-items: baseline;
-      vertical-align: baseline;
-      overflow: hidden;
-      max-width: 100%;
-    }
-
-    .hero-rotator-item {
-      grid-area: 1 / 1;
-      display: inline-block;
-      white-space: nowrap;
-      line-height: inherit;
-      opacity: 0;
-      will-change: opacity;
-      color: var(--accent-soft-ink);
-      background: linear-gradient(110deg, #1E3A8A 0%, #1E40AF 38%, #60A5FA 50%, #1E40AF 62%, #1E3A8A 100%);
-      background-size: 220% 100%;
-      background-position: 120% 0;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: anto-text-shine 4.8s linear infinite;
-      animation-play-state: paused;
-    }
-
-    [data-theme="dark"] .hero-rotator-item {
-      color: #60A5FA;
-      background: linear-gradient(110deg, #3B82F6 0%, #60A5FA 38%, #FFFFFF 50%, #60A5FA 62%, #3B82F6 100%);
-      background-size: 220% 100%;
-      background-position: 120% 0;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    @keyframes anto-text-shine {
-      0% {
-        background-position: 120% 0;
-      }
-      60% {
-        background-position: -120% 0;
-      }
-      100% {
-        background-position: -120% 0;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hero-rotator-item {
-        animation: none;
-        background-position: 0 0;
-      }
-    }
-
-    .hero-rotator-item.is-active {
-      opacity: 1;
-      animation-play-state: running;
-    }
-
-    .hero-title-tail {
-      display: block;
       color: var(--text-primary);
-      font-weight: 700;
-      margin-top: 0.08em;
     }
 
     .hero-period {
@@ -1390,32 +1389,35 @@
 
     @media (max-width: 479px) {
       .hero-title {
-        font-size: clamp(1.55rem, 6.2vw, 1.9rem);
-        line-height: 1.25;
+        font-size: clamp(1.85rem, 7.6vw, 2.3rem);
+        line-height: 1.1;
       }
     }
 
     .hero-lead {
-      max-width: 58ch;
+      max-width: 50ch;
       color: var(--text-secondary);
-      font-size: clamp(1rem, 1.3vw, 1.125rem);
-      line-height: 1.65;
+      font-optical-sizing: auto;
+      font-size: clamp(1rem, 1.25vw, 1.125rem);
+      line-height: 1.58;
+      letter-spacing: 0;
       text-wrap: pretty;
-      margin-bottom: var(--space-6);
+      margin-bottom: var(--space-5);
     }
 
     .hero-top-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-4);
+      gap: var(--space-6);
       align-items: center;
+      padding-top: var(--space-2);
       margin-bottom: var(--space-6);
     }
 
-    @media (min-width: 1024px) {
+    @media (min-width: 980px) {
       .hero-top-grid {
-        grid-template-columns: minmax(0, 1.38fr) minmax(280px, 0.62fr);
-        gap: var(--space-5);
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: var(--space-6);
       }
     }
 
@@ -1423,160 +1425,185 @@
       min-width: 0;
     }
 
-    .hero-copy-col .hero-lead {
+    .hero-copy-col .hero-actions {
       margin-bottom: 0;
     }
 
     /* ==========================================================================
-       8B. LOGO CLUSTER (Estilo AffectUI · Herramientas del CV alrededor de ANTO)
+       8B. ARTEFACTO VIVO EN HERO (ONE DOMINANT SUBJECT · ANTO V2)
        ========================================================================== */
-    .logo-cluster {
+    .hero-artifact {
       position: relative;
-      width: min(100%, 332px);
-      height: 248px;
-      margin-inline: auto;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      user-select: none;
-      pointer-events: none;
-    }
-
-    @media (min-width: 1024px) {
-      .logo-cluster {
-        width: 344px;
-        height: 280px;
-        margin-inline: 0 0;
-        margin-left: auto;
-      }
-    }
-
-    .cluster-rings {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
-
-    .cluster-center {
-      position: relative;
-      z-index: 3;
-      width: 104px;
-      height: 104px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 32% 26%, #FFFFFF 0%, #F1F4FA 78%);
-      border: 1.5px solid rgba(37, 99, 235, 0.34);
-      box-shadow:
-        0 14px 36px rgba(21, 21, 21, 0.12),
-        0 0 0 6px var(--accent-soft),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 15px;
-      will-change: transform, opacity;
-      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    [data-theme="dark"] .cluster-center {
-      background: radial-gradient(circle at 32% 24%, #272B36 0%, #171920 76%);
-      border-color: rgba(59, 130, 246, 0.55);
-      box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.55),
-        0 0 34px rgba(37, 99, 235, 0.28),
-        0 0 0 5px rgba(37, 99, 235, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    }
-
-    .cluster-center::before {
-      content: "";
-      position: absolute;
-      inset: -8px;
-      border-radius: 50%;
-      border: 1.5px solid transparent;
-      border-top-color: var(--accent);
-      border-right-color: rgba(37, 99, 235, 0.35);
-      opacity: 0.9;
-      pointer-events: none;
-      animation: cluster-orbit-spin 16s linear infinite;
-    }
-
-    @keyframes cluster-orbit-spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .cluster-center img {
-      width: 100%;
-      height: auto;
-      object-fit: contain;
-      filter: var(--logo-filter);
-      transition: filter 0.3s ease;
-    }
-
-    .cluster-node {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      z-index: 2;
-      width: 48px;
-      height: 48px;
-      margin-top: -24px;
-      margin-left: -24px;
-      border-radius: 50%;
+      flex-direction: column;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 18px 46px rgba(21, 21, 21, 0.08);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    [data-theme="dark"] .hero-artifact {
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48);
+    }
+
+    .hero-artifact-bar {
       display: flex;
       align-items: center;
-      justify-content: center;
-      transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
-      will-change: transform, opacity;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface-elevated);
     }
 
-    [data-theme="dark"] .cluster-node {
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+    .hero-artifact-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .cluster-node svg {
-      width: 24px;
-      height: 24px;
-      flex-shrink: 0;
+    .hero-artifact-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--border-strong);
     }
 
-    /* Posiciones orbitales equilibradas (6 herramientas clave del CV) */
-    .cluster-node--adobe   { --tx: -112px; --ty: -56px; }
-    .cluster-node--html    { --tx: 108px;  --ty: -62px; }
-    .cluster-node--css     { --tx: -124px; --ty: 34px;  }
-    .cluster-node--js      { --tx: 120px;  --ty: 32px;  }
-    .cluster-node--gemini  { --tx: -26px;  --ty: -104px; }
-    .cluster-node--claude  { --tx: 26px;   --ty: 102px; }
+    .hero-artifact-caption {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-    @media (max-width: 479px) {
-      .logo-cluster {
-        height: 220px;
+    .hero-artifact-stage {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-surface-elevated);
+    }
+
+    .hero-artifact-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.2s ease, transform 0.35s var(--ease-out);
+    }
+
+    .hero-artifact-stage img.is-switching {
+      opacity: 0.25;
+      transform: scale(1.015);
+    }
+
+    .hero-artifact-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+    }
+
+    .hero-artifact-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .hero-artifact-tab {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 100ms ease-out;
+    }
+
+    .hero-artifact-tab:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-surface-elevated);
+    }
+
+    .hero-artifact-tab:active {
+      transform: scale(0.97);
+    }
+
+    .hero-artifact-tab[aria-pressed="true"] {
+      background-color: var(--accent-soft);
+      color: var(--accent-soft-ink);
+      border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+    }
+
+    .hero-artifact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-soft-ink);
+      text-decoration: none;
+      transition: background-color 0.16s ease, transform 100ms ease-out;
+    }
+
+    .hero-artifact-link:hover {
+      background-color: var(--accent-soft);
+    }
+
+    .hero-artifact-link:active {
+      transform: scale(0.97);
+    }
+
+    /* Banda editorial suiza de pruebas verificables (1 sola línea limpia) */
+    .hero-proof-line {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 640px) {
+      .hero-proof-line {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-4);
       }
-      .cluster-center {
-        width: 88px;
-        height: 88px;
-        padding: 13px;
-      }
-      .cluster-node {
-        width: 44px;
-        height: 44px;
-        margin-top: -22px;
-        margin-left: -22px;
-      }
-      .cluster-node svg {
-        width: 21px;
-        height: 21px;
-      }
-      .cluster-node--adobe   { --tx: -94px;  --ty: -46px; }
-      .cluster-node--html    { --tx: 92px;   --ty: -50px; }
-      .cluster-node--css     { --tx: -102px; --ty: 30px;  }
-      .cluster-node--js      { --tx: 100px;  --ty: 28px;  }
-      .cluster-node--gemini  { --tx: -20px;  --ty: -88px; }
-      .cluster-node--claude  { --tx: 20px;   --ty: 86px;  }
+    }
+
+    .hero-proof-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-proof-metric {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-proof-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
     }
 
     .hero-facts {
@@ -4161,7 +4188,6 @@
       <div class="nav-actions">
         <nav aria-label="Navegación principal">
           <ul class="nav-links" id="desktopNavLinks">
-            <li><a href="#metodo">Método</a></li>
             <li><a href="#proyectos">Casos</a></li>
             <li><a href="#archivo">Fotografía</a></li>
             <li><a href="#formacion">Formación</a></li>
@@ -4177,14 +4203,18 @@
           </button>
 
           <ul class="mobile-nav-menu" id="mobileNavMenu" hidden>
-            <li><a href="#metodo">Método y enfoque</a></li>
             <li><a href="#proyectos">Casos de estudio</a></li>
-            <li><a href="#archivo">Galería fotográfica</a></li>
+            <li><a href="#archivo">Fotografía comercial</a></li>
             <li><a href="#formacion">Formación y certificados</a></li>
             <li><a href="servicios.html">Servicios para clínicas</a></li>
-            <li><a href="#contacto">Contacto y vacantes</a></li>
+            <li><a href="#contacto">Contacto</a></li>
           </ul>
         </nav>
+
+        <button type="button" class="nav-theme-btn" id="themeToggleBtn" aria-label="Cambiar entre modo día mineral y modo oscuro OLED" aria-pressed="false" title="Cambiar tema">
+          <svg class="icon-solid icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm0-16a1 1 0 0 1 1 1v1.5a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 16.5a1 1 0 0 1 1 1V21a1 1 0 1 1-2 0v-1.5a1 1 0 0 1 1-1ZM4.22 5.64a1 1 0 0 1 1.42-1.42l1.06 1.06a1 1 0 1 1-1.42 1.42L4.22 5.64Zm13.08 13.08a1 1 0 0 1 1.42-1.42l1.06 1.06a1 1 0 1 1-1.42 1.42l-1.06-1.06ZM2 12a1 1 0 0 1 1-1h1.5a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm16.5 0a1 1 0 0 1 1-1H21a1 1 0 1 1 0 2h-1.5a1 1 0 0 1-1-1ZM5.64 19.78a1 1 0 0 1-1.42-1.42l1.06-1.06a1 1 0 1 1 1.42 1.42l-1.06 1.06ZM18.72 6.7a1 1 0 0 1-1.42-1.42l1.06-1.06a1 1 0 1 1 1.42 1.42L18.72 6.7Z"></path></svg>
+          <svg class="icon-solid icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.74 13.05a1 1 0 0 0-1.2-.22 7.5 7.5 0 0 1-8.37-8.37 1 1 0 0 0-1.15-1.15A9.5 9.5 0 1 0 20.96 14.2a1 1 0 0 0-.22-1.15Z"></path></svg>
+        </button>
 
         <a href="#contacto" class="header-cta">Hablemos</a>
       </div>
@@ -4197,152 +4227,71 @@
       <div class="hero-aura" aria-hidden="true"></div>
       <div class="hero-spotlight" id="heroSpotlight" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <div class="hero-status-bar">
-          <span class="availability-badge anto-badge anto-badge--outline" role="status">
-            <span class="pulse-dot status-green anto-badge-dot anto-badge-dot--live" aria-hidden="true"></span>
-            <span>DISPONIBLE PARA VACANTES &amp; PROYECTOS · PUEBLA / REMOTO</span>
-          </span>
-          <span class="hero-status-specialty">UX/UI, Producto Digital &amp; Frontend</span>
-        </div>
-
         <div class="hero-top-grid">
           <div class="hero-copy-col">
             <h1 class="hero-title">
-              Diseño
-              <span class="hero-rotator" id="heroRotator" aria-hidden="true">
-                <span class="hero-rotator-item is-active">interfaces intuitivas</span>
-                <span class="hero-rotator-item">identidades de marca</span>
-                <span class="hero-rotator-item">prototipos UX/UI</span>
-              </span>
-              <span class="sr-only">interfaces intuitivas, identidades de marca y prototipos UX/UI</span>
-              <span class="hero-title-tail">que reducen la fricción y lanzan productos<span class="hero-period">.</span></span>
+              Diseño interfaces claras que reducen la fricción y lanzan productos<span class="hero-period">.</span>
             </h1>
 
             <p class="hero-lead">
-              Diseñador Multimedia orientado a Producto Digital (UX/UI) y Frontend. Transformo modelos de negocio en interfaces claras, accesibles (WCAG) y listas para producción en Figma, HTML5, CSS3 y JavaScript, apoyado en flujos estructurados con IA.
+              Producto Digital (UX/UI), Identidad Visual y Frontend en código limpio. De Figma a producción en HTML5, CSS3 y JavaScript desde Puebla.
             </p>
+
+            <div class="hero-actions">
+              <div class="hero-action-group">
+                <a href="#proyectos" class="btn-hero-primary hero-btn-primary">
+                  <span>Ver Casos de Estudio</span>
+                  <svg class="icon icon-sm morph-arrow-down" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14"></path>
+                    <path class="arrow-head" d="M19 12l-7 7-7-7"></path>
+                  </svg>
+                </a>
+              </div>
+
+              <div class="hero-action-group">
+                <a href="#contacto" data-wa-link data-wa-msg="Hola Antonio, revisé tu portafolio ANTO y me gustaría conversar." target="_blank" rel="noopener noreferrer" class="btn-hero-secondary hero-btn-secondary" aria-label="Platicar por WhatsApp (abre en una pestaña nueva)">
+                  <span>Platicar por WhatsApp</span>
+                  <svg class="icon-solid icon-sm icon-accent" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.95 9.95 0 0 0-8.6 14.94L2 22l5.2-1.36A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.14.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"></path></svg>
+                </a>
+              </div>
+            </div>
           </div>
 
-          <!-- Logo Cluster (estilo AffectUI): marca ANTO al centro + herramientas del CV -->
-          <div class="logo-cluster" id="heroLogoCluster" role="img" aria-label="Ecosistema de herramientas ANTO: Adobe, HTML5, CSS3, JavaScript, Google Gemini y Claude">
-            <svg class="cluster-rings" viewBox="0 0 344 280" fill="none" aria-hidden="true">
-              <circle cx="172" cy="140" r="88" stroke="var(--border-subtle)" stroke-width="1" stroke-dasharray="4 6" opacity="0.85"/>
-              <circle cx="172" cy="140" r="126" stroke="var(--border-subtle)" stroke-width="1" stroke-dasharray="3 7" opacity="0.55"/>
-            </svg>
-
-            <div class="cluster-center" aria-hidden="true">
-              <img src="Principal.png" alt="" width="349" height="213" decoding="async">
+          <!-- Artefacto real interactivo: una sola pieza dominante -->
+          <div class="hero-artifact" id="heroArtifact" aria-label="Vista previa de trabajo seleccionado">
+            <div class="hero-artifact-bar">
+              <span class="hero-artifact-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="hero-artifact-caption" id="heroArtifactCaption">Identidad Visual · 5 marcas UVM</span>
             </div>
-
-            <!-- Adobe -->
-            <div class="cluster-node cluster-node--adobe" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M14.6 3H21v18l-6.4-18zM9.4 3H3v18L9.4 3zM12 9.6L16.1 21h-2.8l-1.2-3.4H9.4L12 9.6z" fill="#EB1000"/>
-              </svg>
+            <div class="hero-artifact-stage">
+              <img id="heroArtifactImg" src="assets/uvm_identidades_cover.png" alt="Sistemas de identidad visual para cinco emprendimientos de la Incubadora UVM Puebla" width="1200" height="750" decoding="async" fetchpriority="high">
             </div>
-
-            <!-- HTML5 -->
-            <div class="cluster-node cluster-node--html" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M4 3l1.45 16.2L12 21l6.55-1.8L20 3H4z" fill="#E34F26"/>
-                <path d="M12 4.6v14.8l5.3-1.46L18.5 4.6H12z" fill="#EF652A"/>
-                <path d="M12 10.6H8.9l-.22-2.4H12V6H6.5l.62 6.8H12v-2.2zm0 5.65l-2.4-.65-.16-1.7H7.2l.3 3.4 4.5 1.25v-2.3z" fill="#EBEBEB"/>
-                <path d="M12 10.6v2.2h2.8l-.26 2.8-2.54.65v2.3l4.5-1.25.6-6.7H12zm0-4.6v2.2h5.28l.2-2.2H12z" fill="#FFFFFF"/>
-              </svg>
-            </div>
-
-            <!-- CSS3 -->
-            <div class="cluster-node cluster-node--css" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M4 3l1.45 16.2L12 21l6.55-1.8L20 3H4z" fill="#2563EB"/>
-                <path d="M12 4.6v14.8l5.3-1.46L18.5 4.6H12z" fill="#3B82F6"/>
-                <path d="M12 10.6H7.2l.2 2.2H12v-2.2zm0-4.6H6.8l.2 2.2H12V6zm0 10.25l-2.4-.65-.15-1.7H7.25l.3 3.4 4.45 1.25v-2.3z" fill="#EBEBEB"/>
-                <path d="M12 10.6v2.2h2.7l-.25 2.8-2.45.65v2.3l4.45-1.25.55-6.7H12zm0-4.6v2.2h5.2l.2-2.2H12z" fill="#FFFFFF"/>
-              </svg>
-            </div>
-
-            <!-- JavaScript -->
-            <div class="cluster-node cluster-node--js" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <rect x="3" y="3" width="18" height="18" rx="3" fill="#F7DF1E"/>
-                <path d="M11.6 15.8c0 1.6-.95 2.4-2.45 2.4-1.1 0-1.9-.55-2.3-1.35l1.35-.8c.24.42.5.75 1 .75.5 0 .82-.2.82-1V10.6h1.58v5.2zm4.85 2.4c-1.45 0-2.4-.7-2.85-1.6l1.35-.78c.35.58.8 1 1.6 1 .68 0 1.1-.34 1.1-.8 0-.56-.44-.76-1.2-1.1l-.4-.18c-1.2-.5-2-1.15-2-2.5 0-1.24.95-2.2 2.42-2.2 1.05 0 1.8.36 2.35 1.32l-1.28.82c-.28-.5-.58-.7-1.07-.7-.48 0-.8.3-.8.7 0 .5.3.7 1.04 1l.42.18c1.4.6 2.2 1.2 2.2 2.58 0 1.48-1.15 2.26-2.88 2.26z" fill="#151515"/>
-              </svg>
-            </div>
-
-            <!-- Google Gemini -->
-            <div class="cluster-node cluster-node--gemini" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <defs>
-                  <linearGradient id="geminiGrad" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#4285F4"/>
-                    <stop offset="55%" stop-color="#2563EB"/>
-                    <stop offset="100%" stop-color="#9B72CB"/>
-                  </linearGradient>
-                </defs>
-                <path d="M12 2.5C12.7 7.8 16.2 11.3 21.5 12C16.2 12.7 12.7 16.2 12 21.5C11.3 16.2 7.8 12.7 2.5 12C7.8 11.3 11.3 7.8 12 2.5Z" fill="url(#geminiGrad)"/>
-              </svg>
-            </div>
-
-            <!-- Claude -->
-            <div class="cluster-node cluster-node--claude" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <g stroke="#D97757" stroke-width="2.1" stroke-linecap="round">
-                  <line x1="12" y1="3.2" x2="12" y2="9.2"/>
-                  <line x1="12" y1="14.8" x2="12" y2="20.8"/>
-                  <line x1="3.2" y1="12" x2="9.2" y2="12"/>
-                  <line x1="14.8" y1="12" x2="20.8" y2="12"/>
-                  <line x1="5.8" y1="5.8" x2="10" y2="10"/>
-                  <line x1="14" y1="14" x2="18.2" y2="18.2"/>
-                  <line x1="18.2" y1="5.8" x2="14" y2="10"/>
-                  <line x1="10" y1="14" x2="5.8" y2="18.2"/>
-                </g>
-                <circle cx="12" cy="12" r="2.2" fill="#D97757"/>
-              </svg>
+            <div class="hero-artifact-foot">
+              <div class="hero-artifact-tabs" role="group" aria-label="Cambiar muestra de trabajo">
+                <button type="button" class="hero-artifact-tab" data-hero-slide="0" aria-pressed="true">Identidad</button>
+                <button type="button" class="hero-artifact-tab" data-hero-slide="1" aria-pressed="false">Web Clínica</button>
+                <button type="button" class="hero-artifact-tab" data-hero-slide="2" aria-pressed="false">Fotografía</button>
+              </div>
+              <a href="#proyectos" class="hero-artifact-link" id="heroArtifactLink">
+                <span id="heroArtifactLinkText">Ver caso</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+              </a>
             </div>
           </div>
         </div>
 
-        <div class="hero-facts" role="group" aria-label="Métricas destacadas">
-          <div class="kpi-card">
-            <span class="kpi-badge anto-badge anto-badge--accent">EFICIENCIA</span>
-            <div class="kpi-value">-30%</div>
-            <div class="kpi-label">Rondas de corrección</div>
-            <p class="kpi-context">5 marcas estandarizadas en la Incubadora UVM</p>
+        <div class="hero-proof-line" aria-label="Resultados verificables">
+          <div class="hero-proof-item">
+            <span class="hero-proof-metric">-30 % rondas de corrección</span>
+            <span class="hero-proof-desc">5 marcas estandarizadas en Incubadora UVM</span>
           </div>
-
-          <div class="kpi-card">
-            <span class="kpi-badge anto-badge anto-badge--accent">FRONTEND</span>
-            <div class="kpi-value">2 demos</div>
-            <div class="kpi-label">Sitios web en vivo</div>
-            <p class="kpi-context">Diseñados y programados en HTML5, CSS3 y JS</p>
+          <div class="hero-proof-item">
+            <span class="hero-proof-metric">2 demos web en producción</span>
+            <span class="hero-proof-desc">Código limpio en HTML5, CSS3 y JavaScript</span>
           </div>
-
-          <div class="kpi-card">
-            <span class="kpi-badge anto-badge anto-badge--accent">PRODUCCIÓN</span>
-            <div class="kpi-value">+150</div>
-            <div class="kpi-label">Activos comerciales</div>
-            <p class="kpi-context">Fotografías de producto y campaña</p>
-          </div>
-        </div>
-
-        <div class="hero-actions">
-          <div class="hero-action-group">
-            <a href="#proyectos" class="btn-hero-primary hero-btn-primary" aria-describedby="cta-primary-hint">
-              <span>Ver Casos de Estudio</span>
-              <svg class="icon icon-sm morph-arrow-down" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 5v14"></path>
-                <path class="arrow-head" d="M19 12l-7 7-7-7"></path>
-              </svg>
-            </a>
-            <span id="cta-primary-hint" class="cta-microcopy">(3 proyectos con métricas reales)</span>
-          </div>
-
-          <div class="hero-action-group">
-            <a href="#contacto" data-wa-link data-wa-msg="Hola Antonio, revisé tu portafolio ANTO y me gustaría conversar." target="_blank" rel="noopener noreferrer" class="btn-hero-secondary hero-btn-secondary" aria-label="Platicar por WhatsApp (abre en una pestaña nueva)" aria-describedby="cta-secondary-hint">
-              <span>Platicar por WhatsApp</span>
-              <svg class="icon-solid icon-sm icon-accent" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.95 9.95 0 0 0-8.6 14.94L2 22l5.2-1.36A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.14.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"></path></svg>
-            </a>
-            <span id="cta-secondary-hint" class="cta-microcopy">(Respuesta habitual en &lt; 2 hrs)</span>
+          <div class="hero-proof-item">
+            <span class="hero-proof-metric">+150 fotografías comerciales</span>
+            <span class="hero-proof-desc">3.er lugar en convocatoria de financiamiento UVM</span>
           </div>
         </div>
       </div>
@@ -4978,17 +4927,6 @@
       </div>
     </div>
   </dialog>
-
-  <!-- From Uiverse.io by Madflows - https://uiverse.io/Madflows/fresh-fireant-15 -->
-  <!-- MIT License, Copyright (c) Madflows (Folarin Lawal) -->
-  <div class="theme-float">
-    <div class="anto-toggle-switch">
-      <label class="anto-switch-label" title="Cambiar modo oscuro / día">
-        <input type="checkbox" class="anto-checkbox" id="themeCheckbox" aria-label="Cambiar entre modo oscuro y modo día" />
-        <span class="anto-slider"></span>
-      </label>
-    </div>
-  </div>
 
   <!-- Contenedor de Notificaciones Toast (estilo @kobra/toast) -->
   <div class="anto-toaster" id="antoToaster" role="region" aria-label="Notificaciones" aria-live="polite"></div>
