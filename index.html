@@ -1416,7 +1416,7 @@
 
     @media (min-width: 980px) {
       .hero-top-grid {
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
         gap: var(--space-6);
       }
     }
@@ -1441,7 +1441,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: 368px;
+        min-height: 400px;
       }
     }
 
@@ -1457,13 +1457,11 @@
       --orb-edge: rgba(37, 99, 235, 0.34);
       --orb-ring: #2563EB;
       --orb-ring-soft: rgba(37, 99, 235, 0.28);
-      --orb-crest: rgba(29, 78, 216, 0.28);
-      --orb-arc: rgba(21, 21, 21, 0.22);
       --orb-shadow: rgba(21, 35, 75, 0.26);
       position: relative;
       display: grid;
       place-items: center;
-      width: min(100%, 368px);
+      width: min(100%, 416px);
       aspect-ratio: 1;
       cursor: pointer;
       user-select: none;
@@ -1484,8 +1482,6 @@
       --orb-edge: rgba(147, 197, 253, 0.42);
       --orb-ring: #60A5FA;
       --orb-ring-soft: rgba(96, 165, 250, 0.35);
-      --orb-crest: rgba(37, 99, 235, 0.34);
-      --orb-arc: rgba(245, 245, 245, 0.28);
       --orb-shadow: rgba(0, 0, 0, 0.58);
     }
 
@@ -1526,15 +1522,6 @@
     }
     .anto-orb__sat {
       fill: var(--orb-ring);
-    }
-    .anto-orb__logo-arc {
-      fill: none;
-      stroke: var(--orb-arc);
-      stroke-width: 2.2;
-      stroke-linecap: butt;
-    }
-    .anto-orb__crest {
-      fill: var(--orb-crest);
     }
 
     /* Banda editorial suiza de pruebas verificables (1 sola línea limpia) */
@@ -4269,9 +4256,6 @@
                 <ellipse id="antoOrbShadow" class="anto-orb__shadow" cx="120" cy="212" rx="48" ry="6.5" filter="url(#antoOrbShade)" />
 
                 <g id="antoOrbFloat">
-                  <!-- Arco abierto en C característico del logotipo ANTO (Principal.png) -->
-                  <path class="anto-orb__logo-arc" d="M 76 48 A 84 84 0 1 1 76 192" />
-
                   <g id="antoOrbRingBack" transform="rotate(-18 120 120)">
                     <path class="anto-orb__ring-back" d="M 28 120 A 92 26 0 0 1 212 120" />
                   </g>
@@ -4284,12 +4268,6 @@
                       <rect width="240" height="240" fill="url(#antoOrbFrost)" />
                       <circle cx="106" cy="144" r="54" class="anto-orb__tint" filter="url(#antoOrbSoft)" />
                       <ellipse id="antoOrbShine" cx="102" cy="82" rx="30" ry="13" fill="#fff" opacity="0.82" filter="url(#antoOrbShade)" />
-                    </g>
-
-                    <!-- Sello minimalista del chevrón partido "A" de ANTO en la frente -->
-                    <g class="anto-orb__crest">
-                      <polygon points="120,76 127.5,90 124.2,90 120,82 117.6,86.5 115.6,83.2" />
-                      <polygon points="114.6,85.2 116.6,88.4 115.6,90 112.5,90" />
                     </g>
 
                     <g id="antoOrbEyes">
