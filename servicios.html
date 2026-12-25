@@ -1802,34 +1802,47 @@
       opacity: 1;
     }
 
-    /* Olas de luz tipo seda / oceano (solo transform + opacity, compositor sin repaint) */
-    .editorial-horizon::before,
-    .editorial-horizon::after {
-      content: "";
+    /* Bordes finos de olas en las orillas (trazo nítido sin manchas · solo transform GPU) */
+    .editorial-wave-edge {
       position: absolute;
-      left: -30%;
-      width: 160%;
-      z-index: 1;
+      left: -4%;
+      width: 108%;
+      height: 52px;
+      z-index: 2;
       pointer-events: none;
-      will-change: transform, opacity;
+      display: block;
     }
 
-    .editorial-horizon::before {
-      top: 26%;
-      height: 48%;
-      background:
-        radial-gradient(ellipse 50% 50% at 38% 50%, rgba(96, 165, 250, 0.24), transparent 72%),
-        radial-gradient(ellipse 30% 40% at 78% 40%, rgba(147, 197, 253, 0.14), transparent 74%);
-      animation: anto-swell-a 17s ease-in-out infinite alternate;
+    .editorial-wave-edge--top {
+      top: 10px;
     }
 
-    .editorial-horizon::after {
-      top: 46%;
-      height: 42%;
-      background:
-        radial-gradient(ellipse 46% 50% at 62% 50%, rgba(37, 99, 235, 0.22), transparent 72%),
-        radial-gradient(ellipse 28% 40% at 20% 55%, rgba(191, 219, 254, 0.12), transparent 74%);
-      animation: anto-swell-b 23s ease-in-out infinite alternate;
+    .editorial-wave-edge--bottom {
+      bottom: 6px;
+    }
+
+    .editorial-wave-path {
+      fill: none;
+      stroke: rgba(96, 165, 250, 0.42);
+      stroke-width: 1.25;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+      will-change: transform;
+      animation: anto-wave-line-a 16s ease-in-out infinite alternate;
+    }
+
+    .editorial-wave-path--sub {
+      stroke: rgba(245, 245, 245, 0.24);
+      stroke-width: 1;
+      animation: anto-wave-line-b 21s ease-in-out infinite alternate;
+    }
+
+    [data-theme="mineral"] .editorial-wave-path {
+      stroke: rgba(37, 99, 235, 0.36);
+    }
+
+    [data-theme="mineral"] .editorial-wave-path--sub {
+      stroke: rgba(21, 21, 21, 0.16);
     }
 
     @keyframes anto-horizon-breathe {
@@ -1838,23 +1851,21 @@
       100% { transform: scale(1.06) translate3d(0.9%, -0.5%, 0); }
     }
 
-    @keyframes anto-swell-a {
-      0% { transform: translate3d(-14%, 2%, 0) scaleY(1); opacity: 0.55; }
-      50% { opacity: 1; }
-      100% { transform: translate3d(14%, -3%, 0) scaleY(1.12); opacity: 0.6; }
+    @keyframes anto-wave-line-a {
+      0% { transform: translate3d(-2%, 0, 0); }
+      100% { transform: translate3d(2%, -2px, 0); }
     }
 
-    @keyframes anto-swell-b {
-      0% { transform: translate3d(12%, -2%, 0) scaleY(1.08); opacity: 0.9; }
-      50% { opacity: 0.5; }
-      100% { transform: translate3d(-13%, 3%, 0) scaleY(0.94); opacity: 0.85; }
+    @keyframes anto-wave-line-b {
+      0% { transform: translate3d(2%, 1px, 0); }
+      100% { transform: translate3d(-2%, -1px, 0); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .editorial-horizon::before,
-      .editorial-horizon::after {
+      .editorial-wave-path,
+      .editorial-wave-path--sub {
         animation: none;
-        opacity: 0.7;
+        transform: none;
       }
     }
 
@@ -2747,7 +2758,14 @@
     </div>
 
     <div class="editorial-horizon" aria-hidden="true">
+      <svg class="editorial-wave-edge editorial-wave-edge--top" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="editorial-wave-path" d="M0,34 C240,12 460,48 720,28 C980,8 1200,44 1440,22" />
+        <path class="editorial-wave-path editorial-wave-path--sub" d="M0,44 C280,26 520,54 780,36 C1040,18 1240,48 1440,32" />
+      </svg>
       <img src="assets/footer-grid-cobalt.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+      <svg class="editorial-wave-edge editorial-wave-edge--bottom" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="editorial-wave-path editorial-wave-path--sub" d="M0,26 C260,46 500,14 760,34 C1020,54 1220,18 1440,36" />
+      </svg>
     </div>
   </footer>
 
