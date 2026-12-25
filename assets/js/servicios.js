@@ -83,7 +83,7 @@
       const siteHeader = document.querySelector('.site-header');
 
       function applyTheme(theme, persist = true) {
-        const normalized = (theme === 'dark' || theme === 'mineral') ? theme : 'mineral';
+        const normalized = (theme === 'dark' || theme === 'mineral') ? theme : 'dark';
         htmlEl.setAttribute('data-theme', normalized);
         if (persist) {
           try {

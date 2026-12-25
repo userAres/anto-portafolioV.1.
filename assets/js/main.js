@@ -10,7 +10,7 @@
       const mobileNavMenu = document.getElementById('mobileNavMenu');
 
       function applyTheme(theme, persist = true) {
-        const normalized = (theme === 'dark' || theme === 'mineral') ? theme : 'mineral';
+        const normalized = (theme === 'dark' || theme === 'mineral') ? theme : 'dark';
         htmlEl.setAttribute('data-theme', normalized);
         if (persist) {
           try {
@@ -67,60 +67,6 @@
         syncHeaderScroll();
         window.addEventListener('scroll', syncHeaderScroll, { passive: true });
       }
-
-      // 1B. Selector interactivo del artefacto vivo en Hero (cero innerHTML)
-      (function () {
-        const imgEl = document.getElementById('heroArtifactImg');
-        const capEl = document.getElementById('heroArtifactCaption');
-        const linkEl = document.getElementById('heroArtifactLink');
-        const linkTextEl = document.getElementById('heroArtifactLinkText');
-        const tabs = document.querySelectorAll('[data-hero-slide]');
-        if (!imgEl || !tabs.length) return;
-
-        const slides = [
-          {
-            src: 'assets/uvm_identidades_cover.png',
-            alt: 'Sistemas de identidad visual para cinco emprendimientos de la Incubadora UVM Puebla',
-            caption: 'Identidad Visual · 5 marcas UVM (-30 % rondas)',
-            href: '#proyectos',
-            linkText: 'Ver caso'
-          },
-          {
-            src: 'demos/assets/veralba-hero.jpg',
-            alt: 'Demo interactiva en producción de Clínica Dental Veralba en Puebla',
-            caption: 'Web Clínica · Demo en vivo (HTML5 / CSS3 / JS)',
-            href: 'demos/dental-veralba.html?from=portafolio',
-            linkText: 'Abrir demo'
-          },
-          {
-            src: 'assets/uvm_fotografias_cover.webp',
-            alt: 'Banco comercial de más de 150 fotografías de producto y estudio',
-            caption: 'Fotografía Comercial · +150 activos · 3.er lugar UVM',
-            href: '#archivo',
-            linkText: 'Ver galería'
-          }
-        ];
-
-        let switchTimer = null;
-        tabs.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const idx = Number(btn.getAttribute('data-hero-slide'));
-            const slide = slides[idx];
-            if (!slide) return;
-            tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === btn)));
-            window.clearTimeout(switchTimer);
-            imgEl.classList.add('is-switching');
-            switchTimer = window.setTimeout(() => {
-              imgEl.src = slide.src;
-              imgEl.alt = slide.alt;
-              if (capEl) capEl.textContent = slide.caption;
-              if (linkEl) linkEl.setAttribute('href', slide.href);
-              if (linkTextEl) linkTextEl.textContent = slide.linkText;
-              imgEl.classList.remove('is-switching');
-            }, 130);
-          });
-        });
-      })();
 
       // 2. Menú de Navegación Móvil y Accesibilidad ARIA
       function closeMobileMenu() {
