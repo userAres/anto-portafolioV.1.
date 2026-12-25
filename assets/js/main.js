@@ -3,11 +3,10 @@
 
       // 1. Selector Modo Oscuro OLED / Modo Día Mineral integrado en Nav Bar + scroll chrome
       const htmlEl = document.documentElement;
-      const themeCheckbox = document.getElementById('themeCheckbox');
       const themeToggleBtn = document.getElementById('themeToggleBtn');
-      const siteHeader = document.querySelector('.site-header');
       const mobileMenuToggle = document.getElementById('mobileMenuToggle');
       const mobileNavMenu = document.getElementById('mobileNavMenu');
+      const showToast = (opts) => window.antoUI?.showToast(opts);
 
       function applyTheme(theme, persist = true) {
         const normalized = (theme === 'dark' || theme === 'mineral') ? theme : 'dark';
@@ -20,10 +19,6 @@
           }
         }
         const isDark = normalized === 'dark';
-        if (themeCheckbox) {
-          themeCheckbox.checked = isDark;
-          themeCheckbox.setAttribute('aria-label', isDark ? 'Cambiar a modo día mineral' : 'Cambiar a modo oscuro OLED');
-        }
         if (themeToggleBtn) {
           themeToggleBtn.setAttribute('aria-pressed', String(isDark));
           themeToggleBtn.setAttribute('aria-label', isDark ? 'Cambiar a modo día mineral' : 'Cambiar a modo oscuro OLED');
@@ -56,17 +51,8 @@
         });
       }
 
-      themeCheckbox?.addEventListener('change', toggleThemeWithToast);
       themeToggleBtn?.addEventListener('click', toggleThemeWithToast);
-
-      // Material translúcido con elevación sutil solo al hacer scroll (sin borde duro en reposo)
-      if (siteHeader) {
-        const syncHeaderScroll = () => {
-          siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
-        };
-        syncHeaderScroll();
-        window.addEventListener('scroll', syncHeaderScroll, { passive: true });
-      }
+      window.antoUI?.initHeaderScroll('.site-header');
 
       // 1B. ANTO Orb — física de resortes, seguimiento ocular, parpadeo y guiño al clic
       (function () {
@@ -695,133 +681,7 @@
         });
       }
 
-      // 6. Sistema de Notificaciones Toast Premium (estilo @kobra/toast: apilable, pausa en hover, swipe)
-      const toasterEl = document.getElementById('antoToaster');
-      const MAX_TOASTS = 3;
-
-      function showToast({ title, description = '', variant = 'info', duration = 3500 }) {
-        if (!toasterEl) return;
-
-        while (toasterEl.children.length >= MAX_TOASTS) {
-          toasterEl.firstElementChild?.remove();
-        }
-
-        const toast = document.createElement('div');
-        toast.className = 'anto-toast';
-        toast.dataset.variant = variant;
-        toast.setAttribute('role', 'status');
-        toast.style.setProperty('--toast-duration', `${duration}ms`);
-
-        const createSvg = (paths, extraCircle) => {
-          const ns = 'http://www.w3.org/2000/svg';
-          const svg = document.createElementNS(ns, 'svg');
-          svg.setAttribute('class', 'icon icon-xs');
-          svg.setAttribute('viewBox', '0 0 24 24');
-          svg.setAttribute('aria-hidden', 'true');
-          if (extraCircle) {
-            const c = document.createElementNS(ns, 'circle');
-            c.setAttribute('cx', '12');
-            c.setAttribute('cy', '12');
-            c.setAttribute('r', '9');
-            svg.appendChild(c);
-          }
-          paths.forEach((d) => {
-            const p = document.createElementNS(ns, 'path');
-            p.setAttribute('d', d);
-            svg.appendChild(p);
-          });
-          return svg;
-        };
-
-        const iconWrap = document.createElement('span');
-        iconWrap.className = 'anto-toast-icon';
-        iconWrap.appendChild(
-          variant === 'success'
-            ? createSvg(['M5 13l4 4L19 7'], false)
-            : createSvg(['M12 8v4', 'M12 16h.01'], true)
-        );
-
-        const body = document.createElement('div');
-        body.className = 'anto-toast-body';
-        const titleEl = document.createElement('span');
-        titleEl.className = 'anto-toast-title';
-        titleEl.textContent = title;
-        body.appendChild(titleEl);
-        if (description) {
-          const descEl = document.createElement('span');
-          descEl.className = 'anto-toast-desc';
-          descEl.textContent = description;
-          body.appendChild(descEl);
-        }
-
-        const closeBtn = document.createElement('button');
-        closeBtn.type = 'button';
-        closeBtn.className = 'anto-toast-close';
-        closeBtn.setAttribute('aria-label', 'Cerrar notificación');
-        closeBtn.appendChild(createSvg(['M18 6L6 18', 'M6 6l12 12'], false));
-
-        const progress = document.createElement('span');
-        progress.className = 'anto-toast-progress';
-        progress.setAttribute('aria-hidden', 'true');
-
-        toast.append(iconWrap, body, closeBtn, progress);
-        toasterEl.appendChild(toast);
-
-        window.requestAnimationFrame(() => toast.classList.add('is-open'));
-
-        let remaining = duration;
-        let startedAt = Date.now();
-        let timerId = null;
-        let dismissed = false;
-
-        const dismiss = () => {
-          if (dismissed) return;
-          dismissed = true;
-          window.clearTimeout(timerId);
-          toast.classList.remove('is-open');
-          toast.classList.add('is-closing');
-          window.setTimeout(() => toast.remove(), 240);
-        };
-
-        const startTimer = () => {
-          startedAt = Date.now();
-          timerId = window.setTimeout(dismiss, remaining);
-        };
-
-        const pauseTimer = () => {
-          window.clearTimeout(timerId);
-          remaining = Math.max(400, remaining - (Date.now() - startedAt));
-        };
-
-        startTimer();
-
-        closeBtn.addEventListener('click', dismiss);
-        toast.addEventListener('mouseenter', pauseTimer);
-        toast.addEventListener('mouseleave', startTimer);
-        toast.addEventListener('focusin', pauseTimer);
-        toast.addEventListener('focusout', startTimer);
-
-        // Swipe horizontal para descartar en táctil
-        let swipeStartX = 0;
-        toast.addEventListener('touchstart', (e) => {
-          swipeStartX = e.changedTouches[0].clientX;
-          pauseTimer();
-        }, { passive: true });
-
-        toast.addEventListener('touchend', (e) => {
-          const dx = e.changedTouches[0].clientX - swipeStartX;
-          if (Math.abs(dx) > 56) {
-            toast.style.transform = `translate3d(${dx > 0 ? 120 : -120}px, 0, 0)`;
-            dismiss();
-          } else {
-            startTimer();
-          }
-        }, { passive: true });
-      }
-
-      window.antoToast = showToast;
-
-      // Copiado de Correo con Morphing CopyIcon + Toast
+      // 6. Copiado de Correo con Morphing CopyIcon + Toast compartido (anto-ui.js)
       const copyBtn = document.getElementById('copyEmailBtn');
       const copyStatus = document.getElementById('copyStatus');
       let resetTimer;
@@ -1024,7 +884,7 @@
             name: 'Clínica Dental Veralba',
             shortName: 'Veralba',
             sub: 'Mineral-salvia · Angelópolis, Puebla',
-            img: 'demos/assets/veralba-hero.jpg',
+            img: 'demos/assets/veralba-hero.webp',
             alt: 'Vista previa de Clínica Dental Veralba',
             href: 'demos/dental-veralba.html?from=portafolio',
             services: ['Valoración', 'Endodoncia', 'Limpieza']
@@ -1033,7 +893,7 @@
             name: 'Mova · Fisioterapia Clínica',
             shortName: 'Mova',
             sub: 'Arquitectónico oscuro · Col. La Paz, Puebla',
-            img: 'demos/assets/mova-hero.jpg',
+            img: 'demos/assets/mova-hero.webp',
             alt: 'Vista previa de Mova Fisioterapia Clínica',
             href: 'demos/mova-fisioterapia.html?from=portafolio',
             services: ['Espalda / ciática', 'Postoperatorio', 'Lesión deportiva']
@@ -1165,14 +1025,6 @@
 
         renderSandbox();
       })();
+      window.antoUI?.hydrateWhatsApp();
     })();
-
-  // Hidratacion anti-scraping de enlaces WhatsApp (sin numero en texto plano en HTML)
-  (function () {
-    const waBase = atob('aHR0cHM6Ly93YS5tZS81MjIyMTIxMjA2MjE/dGV4dD0=');
-    document.querySelectorAll('[data-wa-link]').forEach((el) => {
-      const msg = el.getAttribute('data-wa-msg') || '';
-      el.setAttribute('href', waBase + encodeURIComponent(msg));
-    });
-  })();
 
