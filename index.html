@@ -1375,9 +1375,9 @@
       font-optical-sizing: auto;
       font-size: clamp(2.55rem, 5.1vw, 4.35rem);
       font-weight: 800;
-      line-height: 1.03;
+      line-height: 1.02;
       letter-spacing: -0.044em;
-      max-width: 15.5ch;
+      max-width: 100%;
       margin-bottom: var(--space-4);
       color: var(--text-primary);
     }
@@ -1386,8 +1386,33 @@
       display: block;
       overflow: hidden;
       padding: 0.08em 24px 0.1em;
-      margin: -0.08em -24px -0.06em;
+      margin: -0.08em -24px -0.04em;
       will-change: transform;
+    }
+
+    .hero-line--lead {
+      font-size: clamp(1.45rem, 2.3vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--text-secondary);
+      margin-bottom: 0.02em;
+    }
+
+    .hero-line--display {
+      font-size: clamp(2.85rem, 6.2vw, 5.35rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.048em;
+      color: var(--text-primary);
+    }
+
+    .hero-line--accent {
+      font-size: clamp(2.15rem, 4.4vw, 3.75rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
     }
 
     .hero-line-inner {
@@ -1458,10 +1483,18 @@
     }
 
     @media (max-width: 479px) {
-      .hero-title {
-        font-size: clamp(2rem, 8.8vw, 2.65rem);
-        line-height: 1.07;
-        letter-spacing: -0.036em;
+      .hero-line--lead {
+        font-size: 1.25rem;
+      }
+      .hero-line--display {
+        font-size: clamp(2.35rem, 10.6vw, 2.9rem);
+        line-height: 1.0;
+        letter-spacing: -0.04em;
+      }
+      .hero-line--accent {
+        font-size: clamp(1.75rem, 7.6vw, 2.2rem);
+        line-height: 1.08;
+        letter-spacing: -0.032em;
       }
     }
 
@@ -1487,8 +1520,8 @@
 
     @media (min-width: 980px) {
       .hero-top-grid {
-        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-        gap: var(--space-6);
+        grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+        gap: var(--space-5);
       }
     }
 
@@ -1512,7 +1545,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: 400px;
+        min-height: 360px;
       }
     }
 
@@ -1532,7 +1565,7 @@
       position: relative;
       display: grid;
       place-items: center;
-      width: min(100%, 416px);
+      width: min(100%, 360px);
       aspect-ratio: 1;
       cursor: pointer;
       user-select: none;
@@ -4256,9 +4289,9 @@
           <div class="hero-copy-col">
             <h1 class="hero-title hero-kinetic-title" id="heroKineticTitle">
               <span class="sr-only">Diseño interfaces claras que lanzan productos.</span>
-              <span class="hero-line" aria-hidden="true"><span class="hero-line-inner" data-kinetic-line="0">Diseño interfaces</span></span>
-              <span class="hero-line" aria-hidden="true"><span class="hero-line-inner" data-kinetic-line="1">claras que lanzan</span></span>
-              <span class="hero-line" aria-hidden="true"><span class="hero-line-inner" data-kinetic-line="2">productos<span class="hero-period">.</span></span></span>
+              <span class="hero-line hero-line--lead" aria-hidden="true"><span class="hero-line-inner" data-kinetic-line="0">Diseño</span></span>
+              <span class="hero-line hero-line--display" aria-hidden="true"><span class="hero-line-inner" data-kinetic-line="1">interfaces claras</span></span>
+              <span class="hero-line hero-line--accent" aria-hidden="true"><span class="hero-line-inner" data-kinetic-line="2">que lanzan productos<span class="hero-period">.</span></span></span>
             </h1>
 
             <p class="hero-lead">
