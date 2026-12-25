@@ -230,10 +230,19 @@
     .icon {
       flex-shrink: 0;
       stroke: currentColor;
-      stroke-width: 2;
+      stroke-width: 2.2;
       stroke-linecap: round;
       stroke-linejoin: round;
       fill: none;
+    }
+
+    .icon-solid {
+      flex-shrink: 0;
+      fill: currentColor;
+      stroke: none;
+      overflow: visible;
+      display: inline-block;
+      vertical-align: middle;
     }
 
     .icon-xs { width: 16px; height: 16px; }
@@ -1340,22 +1349,22 @@
       padding-top: var(--space-3);
     }
 
-    /* Footer de cierre */
+    /* Footer de cierre (Design System ANTO · 8pt) */
     .closing-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: var(--space-5);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
       gap: var(--space-4);
-      align-items: center;
+      align-items: flex-start;
     }
 
-    @media (min-width: 860px) {
+    @media (min-width: 640px) {
       .closing-card {
-        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
         padding: var(--space-6);
+        gap: var(--space-5);
       }
     }
 
@@ -1371,19 +1380,265 @@
       font-weight: 800;
       line-height: 1.2;
       letter-spacing: -0.03em;
-      margin-bottom: var(--space-2);
+      margin-bottom: 12px;
+      max-width: 34ch;
     }
 
     .closing-lead {
       color: var(--text-secondary);
       font-size: var(--text-base);
-      max-width: 48ch;
+      max-width: 52ch;
+      margin-bottom: 0;
     }
 
     .closing-actions {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .closing-actions .btn-primary,
+    .closing-actions .btn-secondary {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 18px;
+      border-radius: var(--radius-control);
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 640px) {
+      .closing-actions {
+        gap: 16px;
+      }
+
+      .closing-actions .btn-primary,
+      .closing-actions .btn-secondary {
+        width: auto;
+        min-height: 52px;
+        padding: 13px 24px;
+        font-size: 0.94rem;
+      }
+    }
+
+    @keyframes anto-horizon-drift {
+      0% {
+        transform: scale(1.04) translate3d(0, 0%, 0);
+      }
+      50% {
+        transform: scale(1.08) translate3d(0, -1.4%, 0);
+      }
+      100% {
+        transform: scale(1.05) translate3d(0, -0.6%, 0);
+      }
+    }
+
+    /* Footer Editorial Canopy-style (ANTO Studio · Concepto B Cobalto) */
+    footer#contacto,
+    footer#contacto.section {
+      padding-bottom: 0 !important;
+      margin-bottom: 0;
+    }
+
+    .editorial-footer {
+      position: relative;
+      z-index: 2;
+      margin-top: var(--space-6);
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .editorial-footer-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+      padding-bottom: var(--space-5);
+    }
+
+    @media (min-width: 860px) {
+      .editorial-footer-top {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.45fr);
+        gap: var(--space-7);
+        align-items: start;
+      }
+    }
+
+    .editorial-brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: var(--space-3);
+      text-decoration: none;
+    }
+
+    .editorial-brand-lockup img {
+      height: 34px;
+      width: auto;
+      display: block;
+      filter: var(--logo-filter);
+    }
+
+    .editorial-brand-copy {
+      max-width: 34ch;
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+      line-height: 1.65;
+      margin-bottom: var(--space-4);
+    }
+
+    .editorial-socials {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .editorial-social-link {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .editorial-social-link:hover,
+    .editorial-social-link:focus-visible {
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .editorial-social-link svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+      fill: currentColor;
+    }
+
+    .editorial-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-5) var(--space-4);
+    }
+
+    @media (min-width: 600px) {
+      .editorial-cols {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-5);
+      }
+    }
+
+    .editorial-col-title {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: var(--space-3);
+      letter-spacing: -0.01em;
+    }
+
+    .editorial-col-list {
+      list-style: none;
+      display: grid;
+      gap: 2px;
+    }
+
+    .editorial-col-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .editorial-col-link:hover,
+    .editorial-col-link:focus-visible {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .editorial-col-text {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .editorial-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: var(--space-3);
+      padding-top: var(--space-4);
+      padding-bottom: var(--space-4);
+      padding-right: 76px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .editorial-meta-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .editorial-horizon {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: clamp(260px, 32vw, 420px);
+      margin-top: 0;
+      margin-bottom: 0;
+      overflow: hidden;
+      pointer-events: none;
+      user-select: none;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.08) 14%,
+        rgba(0, 0, 0, 0.35) 32%,
+        rgba(0, 0, 0, 0.78) 56%,
+        #000 78%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.08) 14%,
+        rgba(0, 0, 0, 0.35) 32%,
+        rgba(0, 0, 0, 0.78) 56%,
+        #000 78%
+      );
+    }
+
+    .editorial-horizon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      display: block;
+      will-change: transform;
+      transform: scale(1.05) translate3d(0, 0, 0);
+      animation: anto-horizon-drift 22s ease-in-out infinite alternate;
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .editorial-horizon img {
+        animation: none;
+        transform: none;
+      }
     }
 
     .closing-bottom {
@@ -1529,7 +1784,7 @@
         margin-bottom: var(--space-3);
       }
       footer#contacto {
-        padding-bottom: calc(var(--space-8) + 72px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: 0 !important;
       }
       .closing-card {
         padding: var(--space-4);
@@ -1702,10 +1957,8 @@
             </svg>
           </a>
           <a href="#contacto" data-wa-link data-wa-msg="Hola Antonio, me interesa una página web para mi consultorio y quisiera agendar una breve llamada." target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <svg class="icon-solid icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.95 9.95 0 0 0-8.6 14.94L2 22l5.2-1.36A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.14.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"></path></svg>
             <span>Consultar directo por WhatsApp</span>
-            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7 17 17 7M7 7h10v10"></path>
-            </svg>
           </a>
         </div>
 
@@ -1943,10 +2196,8 @@
             </ul>
 
             <a href="#contacto" target="_blank" rel="noopener noreferrer" class="btn-primary summary-cta" id="quoteWhatsappBtn">
+              <svg class="icon-solid icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.95 9.95 0 0 0-8.6 14.94L2 22l5.2-1.36A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.14.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"></path></svg>
               <span>Enviar esta cotización por WhatsApp</span>
-              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12h14M12 5l7 7-7 7"></path>
-              </svg>
             </a>
 
             <div class="intl-note">
@@ -2165,7 +2416,6 @@
     <div class="container">
       <div class="closing-card">
         <div>
-          <img src="Principal.png" alt="ANTO" class="footer-logo" width="349" height="213" loading="lazy" decoding="async">
           <h2 class="closing-title">¿Le gustaría ver cómo se vería la página de su consultorio?</h2>
           <p class="closing-lead">
             Escríbame por WhatsApp con el nombre de su negocio y revisamos sin compromiso cuál paquete le conviene más.
@@ -2174,27 +2424,89 @@
 
         <div class="closing-actions">
           <a href="#contacto" data-wa-link data-wa-msg="Hola Antonio, revisé la página de servicios de ANTO Studio y me gustaría cotizar para mi negocio." target="_blank" rel="noopener noreferrer" class="btn-primary">
+            <svg class="icon-solid icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.95 9.95 0 0 0-8.6 14.94L2 22l5.2-1.36A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.14.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"></path></svg>
             <span>Escribir por WhatsApp</span>
-            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
           </a>
           <a href="mailto:hola@antoniotoxqui.com?subject=Cotizaci%C3%B3n%20p%C3%A1gina%20web%20%E2%80%94%20ANTO%20Studio" class="btn-secondary" aria-label="Enviar correo a hola@antoniotoxqui.com">
-            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg>
+            <svg class="icon-solid icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2v.4l8 5.1 8-5.1V7H4Zm16 10V9.55l-7.46 4.76a1 1 0 0 1-1.08 0L4 9.55V17h16Z"></path></svg>
             <span>hola@antoniotoxqui.com</span>
-          </a>
-          <a href="index.html" class="btn-secondary">
-            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
-            <span>Volver al portafolio principal</span>
           </a>
         </div>
       </div>
 
-      <div class="closing-bottom">
-        <p>© 2026 Antonio Toxqui · ANTO Studio · Puebla, México</p>
-        <a href="index.html" class="back-link">
-          <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
-          <span>Ir a anto / portafolio</span>
-        </a>
+      <div class="editorial-footer" aria-label="Navegación de pie de página">
+        <div class="editorial-footer-top">
+          <div class="editorial-brand">
+            <a href="index.html" class="editorial-brand-lockup" aria-label="Ir al portafolio — ANTO Studio">
+              <img src="Principal.png" alt="ANTO Studio" width="349" height="213" loading="lazy" decoding="async">
+            </a>
+            <p class="editorial-brand-copy">
+              Páginas web rápidas y accesibles para clínicas y consultorios privados, sin rentas mensuales.
+            </p>
+            <div class="editorial-socials" aria-label="Canales comerciales">
+              <a href="#contacto" data-wa-link data-wa-msg="Hola Antonio, revisé ANTO Studio y me gustaría cotizar una página web para mi consultorio." target="_blank" rel="noopener noreferrer" class="editorial-social-link" aria-label="Escribir por WhatsApp">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.95 9.95 0 0 0-8.6 14.94L2 22l5.2-1.36A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.14.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"></path></svg>
+              </a>
+              <a href="mailto:hola@antoniotoxqui.com?subject=Cotizaci%C3%B3n%20p%C3%A1gina%20web%20%E2%80%94%20ANTO%20Studio" class="editorial-social-link" aria-label="Enviar correo a hola@antoniotoxqui.com">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2v.4l8 5.1 8-5.1V7H4Zm16 10V9.55l-7.46 4.76a1 1 0 0 1-1.08 0L4 9.55V17h16Z"></path></svg>
+              </a>
+              <a href="https://www.instagram.com/anto_phos/" target="_blank" rel="noopener noreferrer" class="editorial-social-link" aria-label="Instagram (@anto_phos)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm9.6 1.7a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"></path></svg>
+              </a>
+              <a href="https://linkedin.com/in/antotoxqui" target="_blank" rel="noopener noreferrer" class="editorial-social-link" aria-label="LinkedIn (antotoxqui)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.25 2.25 0 1 1 0 4.5 2.25 2.25 0 0 1 0-4.5ZM3 9h3.95v12H3V9Zm6.75 0h3.79v1.64h.05c.53-1 1.82-2.05 3.74-2.05 4 0 4.74 2.63 4.74 6.06V21h-3.95v-5.63c0-1.34-.03-3.07-1.87-3.07-1.88 0-2.16 1.46-2.16 2.97V21H9.75V9Z"></path></svg>
+              </a>
+              <a href="https://www.behance.net/joseantoxqui3" target="_blank" rel="noopener noreferrer" class="editorial-social-link" aria-label="Behance (joseantoxqui3)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.5h6.1c2.4 0 3.95 1.12 3.95 3.05 0 1.32-.66 2.24-1.8 2.68 1.5.4 2.3 1.52 2.3 3.12 0 2.32-1.78 3.65-4.5 3.65H2V6.5Zm2.55 4.85h3.15c1.1 0 1.78-.48 1.78-1.42 0-.9-.65-1.35-1.78-1.35H4.55v2.77Zm0 5.55h3.4c1.28 0 2-.52 2-1.56 0-1.08-.78-1.58-2.08-1.58H4.55v3.14Zm10.05-9.8h5.35v1.55H14.6V7.1Zm2.7 2.55c2.95 0 4.7 2.02 4.7 5.05v.55h-6.95c.16 1.38 1.05 2.15 2.45 2.15 1.02 0 1.76-.42 2.15-1.15h2.15c-.58 1.85-2.2 2.98-4.35 2.98-2.95 0-4.8-2-4.8-4.8 0-2.82 1.85-4.78 4.65-4.78Zm-2.2 3.85h4.45c-.14-1.28-.95-2.05-2.2-2.05-1.24 0-2.06.76-2.25 2.05Z"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="editorial-cols">
+            <div>
+              <h3 class="editorial-col-title">Servicios</h3>
+              <ul class="editorial-col-list">
+                <li><a href="#problema" class="editorial-col-link">Qué Resolvemos</a></li>
+                <li><a href="#demos" class="editorial-col-link">Demos en Vivo</a></li>
+                <li><a href="#cotizador" class="editorial-col-link">Paquetes y Cotizador</a></li>
+                <li><a href="#faq" class="editorial-col-link">Preguntas Frecuentes</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="editorial-col-title">Portafolio</h3>
+              <ul class="editorial-col-list">
+                <li><a href="index.html" class="editorial-col-link">Inicio · ANTO</a></li>
+                <li><a href="index.html#proyectos" class="editorial-col-link">Casos UX/UI</a></li>
+                <li><a href="demos/dental-veralba.html" class="editorial-col-link">Demo Dental</a></li>
+                <li><a href="demos/mova-fisioterapia.html" class="editorial-col-link">Demo Fisioterapia</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="editorial-col-title">Atención</h3>
+              <ul class="editorial-col-list">
+                <li><span class="editorial-col-text">Puebla, México</span></li>
+                <li><span class="editorial-col-text">Entrega: 7–14 días hábiles</span></li>
+                <li><span class="editorial-col-text">Sin rentas mensuales</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="editorial-meta">
+          <p>Diseñado y desarrollado por ANTO Studio</p>
+          <div class="editorial-meta-right">
+            <p>© 2026 Antonio Toxqui. Todos los derechos reservados.</p>
+            <a href="index.html" class="back-link">
+              <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+              <span>Ir a anto / portafolio</span>
+            </a>
+          </div>
+        </div>
       </div>
+    </div>
+
+    <div class="editorial-horizon" aria-hidden="true">
+      <img src="assets/footer-grid-cobalt.jpg" alt="" width="1408" height="768" loading="lazy" decoding="async">
     </div>
   </footer>
 
