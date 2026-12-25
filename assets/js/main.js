@@ -519,25 +519,6 @@
         });
       }
 
-      // Micro-estado DownloadIcon (.is-done) + Toast al descargar CV
-      document.querySelectorAll('.cta-cv').forEach((cvLink) => {
-        let dlTimer;
-        cvLink.addEventListener('click', () => {
-          window.clearTimeout(dlTimer);
-          cvLink.classList.add('is-done');
-          const label = cvLink.querySelector('span')?.textContent?.trim() || 'CV (PDF)';
-          showToast({
-            title: 'Descarga iniciada',
-            description: `${label} · formato PDF.`,
-            variant: 'info',
-            duration: 3000
-          });
-          dlTimer = window.setTimeout(() => {
-            cvLink.classList.remove('is-done');
-          }, 1800);
-        });
-      });
-
       // 7. Capa de Luz Spotlight Interactivo (Entrada/Salida y 60 FPS)
       (function () {
         const heroSection = document.getElementById('metodo');

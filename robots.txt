@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /404.html
+Disallow: /CV_
+Disallow: /*.pdf$
 
 Sitemap: https://antoniotoxqui.com/sitemap.xml

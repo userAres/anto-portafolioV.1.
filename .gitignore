@@ -31,6 +31,9 @@ SISTEMA_ANTO_CONTEXTO-v2.md
 *.sqlite3
 *.bak
 
+# CVs privados (nunca publicar PDFs con datos personales en el repo)
+CV_*.pdf
+
 # Archivos temporales del sistema operativo
 .DS_Store
 Thumbs.db
