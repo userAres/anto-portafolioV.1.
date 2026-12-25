@@ -1630,8 +1630,64 @@
       display: block;
       will-change: transform;
       transform: scale(1.05) translate3d(0, 0, 0);
-      animation: anto-horizon-drift 22s ease-in-out infinite alternate;
+      animation: anto-horizon-breathe 26s ease-in-out infinite alternate;
       opacity: 1;
+    }
+
+    /* Olas de luz tipo seda / oceano (solo transform + opacity, compositor sin repaint) */
+    .editorial-horizon::before,
+    .editorial-horizon::after {
+      content: "";
+      position: absolute;
+      left: -30%;
+      width: 160%;
+      z-index: 1;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .editorial-horizon::before {
+      top: 26%;
+      height: 48%;
+      background:
+        radial-gradient(ellipse 50% 50% at 38% 50%, rgba(96, 165, 250, 0.24), transparent 72%),
+        radial-gradient(ellipse 30% 40% at 78% 40%, rgba(147, 197, 253, 0.14), transparent 74%);
+      animation: anto-swell-a 17s ease-in-out infinite alternate;
+    }
+
+    .editorial-horizon::after {
+      top: 46%;
+      height: 42%;
+      background:
+        radial-gradient(ellipse 46% 50% at 62% 50%, rgba(37, 99, 235, 0.22), transparent 72%),
+        radial-gradient(ellipse 28% 40% at 20% 55%, rgba(191, 219, 254, 0.12), transparent 74%);
+      animation: anto-swell-b 23s ease-in-out infinite alternate;
+    }
+
+    @keyframes anto-horizon-breathe {
+      0% { transform: scale(1.05) translate3d(0, 0, 0); }
+      50% { transform: scale(1.09) translate3d(-0.9%, -1.4%, 0); }
+      100% { transform: scale(1.06) translate3d(0.9%, -0.5%, 0); }
+    }
+
+    @keyframes anto-swell-a {
+      0% { transform: translate3d(-14%, 2%, 0) scaleY(1); opacity: 0.55; }
+      50% { opacity: 1; }
+      100% { transform: translate3d(14%, -3%, 0) scaleY(1.12); opacity: 0.6; }
+    }
+
+    @keyframes anto-swell-b {
+      0% { transform: translate3d(12%, -2%, 0) scaleY(1.08); opacity: 0.9; }
+      50% { opacity: 0.5; }
+      100% { transform: translate3d(-13%, 3%, 0) scaleY(0.94); opacity: 0.85; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .editorial-horizon::before,
+      .editorial-horizon::after {
+        animation: none;
+        opacity: 0.7;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2506,7 +2562,7 @@
     </div>
 
     <div class="editorial-horizon" aria-hidden="true">
-      <img src="assets/footer-grid-cobalt.jpg" alt="" width="1408" height="768" loading="lazy" decoding="async">
+      <img src="assets/footer-grid-cobalt.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
     </div>
   </footer>
 
