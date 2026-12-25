@@ -179,7 +179,6 @@
       font-weight: 400;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     main, footer {
@@ -904,7 +903,7 @@
       -webkit-backdrop-filter: blur(22px) saturate(185%);
       border-bottom: 1px solid transparent;
       box-shadow: 0 0 0 transparent;
-      transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .site-header.is-scrolled {
@@ -954,10 +953,17 @@
       background-color: var(--bg-surface);
       color: var(--text-primary);
       cursor: pointer;
-      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 100ms ease-out;
+      transition: transform 100ms ease-out;
     }
 
-    .nav-theme-btn:hover,
+    @media (hover: hover) {
+      .nav-theme-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        background-color: var(--bg-surface-elevated);
+      }
+    }
+
     .nav-theme-btn:focus-visible {
       border-color: var(--accent);
       color: var(--accent);
@@ -1384,30 +1390,30 @@
 
     .hero-line {
       display: block;
-      overflow: hidden;
-      padding: 0.08em 24px 0.1em;
-      margin: -0.08em -24px -0.04em;
+      overflow: visible;
+      padding: 0.08em 0 0.14em;
+      margin: -0.08em 0 -0.08em;
       will-change: transform;
     }
 
     .hero-line-inner {
       display: inline-block;
       will-change: transform;
-      animation: hero-line-rise 0.78s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: hero-line-rise 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .hero-line:nth-of-type(2) .hero-line-inner {
-      animation-delay: 90ms;
+      animation-delay: 45ms;
     }
 
     .hero-line:nth-of-type(3) .hero-line-inner {
-      animation-delay: 180ms;
+      animation-delay: 90ms;
     }
 
     @keyframes hero-line-rise {
       from {
-        transform: translate3d(0, 108%, 0);
-        opacity: 0.001;
+        transform: translate3d(0, 14px, 0);
+        opacity: 1;
       }
       to {
         transform: translate3d(0, 0, 0);
@@ -3202,6 +3208,9 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      min-height: 44px;
+      min-width: 44px;
+      padding-block: 5px;
       margin-bottom: var(--space-3);
       text-decoration: none;
     }
@@ -3284,7 +3293,8 @@
     .editorial-col-link {
       display: inline-flex;
       align-items: center;
-      min-height: 38px;
+      min-height: 44px;
+      padding-inline: 2px;
       font-size: 0.88rem;
       color: var(--text-secondary);
       text-decoration: none;
@@ -3466,8 +3476,9 @@
     .anto-toaster {
       position: fixed;
       z-index: 250;
+      top: calc(72px + env(safe-area-inset-top, 0px));
       left: 50%;
-      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      bottom: auto;
       transform: translateX(-50%);
       width: min(calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), 380px);
       display: flex;
@@ -3478,8 +3489,10 @@
 
     @media (min-width: 768px) {
       .anto-toaster {
-        left: calc(var(--space-4) + env(safe-area-inset-left, 0px));
-        bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+        top: calc(76px + env(safe-area-inset-top, 0px));
+        right: calc(var(--space-4) + env(safe-area-inset-right, 0px));
+        left: auto;
+        bottom: auto;
         transform: none;
         width: 360px;
       }
@@ -3493,16 +3506,22 @@
       padding: 12px 12px 14px 14px;
       border-radius: 14px;
       background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 18px 42px -10px rgba(21, 21, 21, 0.24);
       color: var(--text-primary);
       overflow: hidden;
       pointer-events: auto;
       touch-action: pan-y;
       opacity: 0;
-      transform: translate3d(0, 14px, 0) scale(0.96);
-      transition: transform 0.3s var(--morph-spring), opacity 0.22s ease, border-color 0.2s ease;
+      transform: translate3d(0, -12px, 0) scale(0.96);
+      transition: transform 0.28s var(--morph-spring), opacity 0.2s ease, border-color 0.2s ease;
       will-change: transform, opacity;
+    }
+
+    [data-theme="dark"] .anto-toast {
+      background-color: var(--bg-surface-elevated);
+      border-color: var(--border-strong);
+      box-shadow: 0 18px 44px -10px rgba(0, 0, 0, 0.68);
     }
 
     .anto-toast.is-open {
@@ -3512,7 +3531,7 @@
 
     .anto-toast.is-closing {
       opacity: 0;
-      transform: translate3d(0, 10px, 0) scale(0.96);
+      transform: translate3d(0, -10px, 0) scale(0.96);
     }
 
     .anto-toast:hover {
@@ -4496,7 +4515,7 @@
                   Arquitectura UX/UI responsiva (de diseño conceptual a código)
                 </h3>
                 <p class="case-copy">
-                  Ejercicio de arquitectura de información y diseño responsivo (móvil y escritorio) enfocado en simplificar un flujo típico de 4 a 3 pantallas eliminando pasos redundantes.
+                  Ejercicio de arquitectura de información y diseño responsivo enfocado en simplificar el flujo de reserva en móvil y escritorio eliminando pasos redundantes.
                 </p>
                 <div class="case-metric-highlight">
                   <span class="case-metric-icon" aria-hidden="true">✓</span>

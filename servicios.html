@@ -157,7 +157,6 @@
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     img, svg {
@@ -351,7 +350,7 @@
       -webkit-backdrop-filter: blur(22px) saturate(185%);
       border-bottom: 1px solid transparent;
       box-shadow: 0 0 0 transparent;
-      transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .site-header.is-scrolled {
@@ -401,10 +400,17 @@
       background-color: var(--bg-surface);
       color: var(--text-primary);
       cursor: pointer;
-      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 100ms ease-out;
+      transition: transform 100ms ease-out;
     }
 
-    .nav-theme-btn:hover,
+    @media (hover: hover) {
+      .nav-theme-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        background-color: var(--bg-surface-elevated);
+      }
+    }
+
     .nav-theme-btn:focus-visible {
       border-color: var(--accent);
       color: var(--accent);
@@ -1249,6 +1255,10 @@
     }
 
     .intl-note {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
       padding: 12px 14px;
       border-radius: var(--radius-control);
       background-color: var(--bg-surface-elevated);
@@ -1259,6 +1269,10 @@
     }
 
     .intl-note a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-block: 6px;
       color: var(--accent-soft-ink);
       font-weight: 700;
       text-decoration: underline;
@@ -1637,6 +1651,9 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      min-height: 44px;
+      min-width: 44px;
+      padding-block: 5px;
       margin-bottom: var(--space-3);
       text-decoration: none;
     }
@@ -1719,7 +1736,8 @@
     .editorial-col-link {
       display: inline-flex;
       align-items: center;
-      min-height: 38px;
+      min-height: 44px;
+      padding-inline: 2px;
       font-size: 0.88rem;
       color: var(--text-secondary);
       text-decoration: none;
@@ -2030,8 +2048,9 @@
     .anto-toaster {
       position: fixed;
       z-index: 250;
+      top: calc(72px + env(safe-area-inset-top, 0px));
       left: 50%;
-      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      bottom: auto;
       transform: translateX(-50%);
       width: min(calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), 380px);
       display: flex;
@@ -2042,8 +2061,10 @@
 
     @media (min-width: 768px) {
       .anto-toaster {
-        left: calc(var(--space-4) + env(safe-area-inset-left, 0px));
-        bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+        top: calc(76px + env(safe-area-inset-top, 0px));
+        right: calc(var(--space-4) + env(safe-area-inset-right, 0px));
+        left: auto;
+        bottom: auto;
         transform: none;
         width: 360px;
       }
@@ -2057,18 +2078,24 @@
       padding: 12px 12px 14px 14px;
       border-radius: 14px;
       background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 18px 42px -10px rgba(21, 21, 21, 0.24);
       color: var(--text-primary);
       overflow: hidden;
       pointer-events: auto;
       opacity: 0;
-      transform: translate3d(0, 14px, 0) scale(0.96);
-      transition: transform 0.3s var(--morph-spring), opacity 0.22s ease;
+      transform: translate3d(0, -12px, 0) scale(0.96);
+      transition: transform 0.28s var(--morph-spring), opacity 0.2s ease;
+    }
+
+    [data-theme="dark"] .anto-toast {
+      background-color: var(--bg-surface-elevated);
+      border-color: var(--border-strong);
+      box-shadow: 0 18px 44px -10px rgba(0, 0, 0, 0.68);
     }
 
     .anto-toast.is-open { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    .anto-toast.is-closing { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.96); }
+    .anto-toast.is-closing { opacity: 0; transform: translate3d(0, -10px, 0) scale(0.96); }
 
     .anto-toast-icon {
       width: 28px;
@@ -2179,7 +2206,7 @@
         <div class="hero-grid">
           <div>
             <h1 class="hero-title" id="heroTitle">
-              Páginas web para consultorios que convierten visitas en <span class="hero-title-accent">citas por WhatsApp</span>.
+              Páginas web para consultorios que convierten visitas en <span class="hero-title-accent">citas por WhatsApp.</span>
             </h1>
 
             <p class="hero-lead">
@@ -2453,7 +2480,8 @@
             </a>
 
             <div class="intl-note">
-              ¿Su proyecto es remoto o bilingüe (Español / Inglés)? Manejo una tarifa internacional de <strong>$550 – $850 USD</strong> (10 a 14 días). <a href="#contacto" data-wa-link data-wa-msg="Hola Antonio, me interesa cotizar un proyecto remoto bilingüe (USD)." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>.
+              <span>¿Su proyecto es remoto o bilingüe (Español / Inglés)? Manejo una tarifa internacional de <strong>$550 – $850 USD</strong> (10 a 14 días).</span>
+              <a href="#contacto" data-wa-link data-wa-msg="Hola Antonio, me interesa cotizar un proyecto remoto bilingüe (USD)." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp →</a>
             </div>
           </aside>
         </div>
