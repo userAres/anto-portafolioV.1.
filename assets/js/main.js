@@ -82,7 +82,8 @@
         const shadowRef = document.getElementById('antoOrbShadow');
         const ringBackRef = document.getElementById('antoOrbRingBack');
         const ringFrontRef = document.getElementById('antoOrbRingFront');
-        const satRef = document.getElementById('antoOrbSat');
+        const satBackRef = document.getElementById('antoOrbSatBack');
+        const satFrontRef = document.getElementById('antoOrbSatFront');
 
         const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const CX = 120;
@@ -146,12 +147,29 @@
           ringBackRef?.setAttribute('transform', `rotate(${ringTilt} ${CX} ${CY})`);
           ringFrontRef?.setAttribute('transform', `rotate(${ringTilt} ${CX} ${CY})`);
 
-          if (satRef && !still) {
-            const angle = (time * 0.55) % Math.PI;
-            const satX = CX + Math.cos(angle) * 92;
-            const satY = CY + Math.sin(angle) * 26;
-            satRef.setAttribute('cx', satX.toFixed(2));
-            satRef.setAttribute('cy', satY.toFixed(2));
+          if ((satBackRef || satFrontRef) && !still) {
+            // Órbita planetaria 3D continua (360° sin reinicio ni teletransporte)
+            const angle = time * 0.85;
+            const sinA = Math.sin(angle);
+            const satX = (CX + Math.cos(angle) * 92).toFixed(2);
+            const satY = (CY + sinA * 26).toFixed(2);
+            const depth = (sinA + 1) * 0.5;
+            const satR = (3.1 + depth * 2.3).toFixed(2);
+            const satOpacity = (0.52 + depth * 0.48).toFixed(3);
+            const isFront = sinA >= 0;
+
+            if (satFrontRef) {
+              satFrontRef.setAttribute('cx', satX);
+              satFrontRef.setAttribute('cy', satY);
+              satFrontRef.setAttribute('r', satR);
+              satFrontRef.setAttribute('opacity', isFront ? satOpacity : '0');
+            }
+            if (satBackRef) {
+              satBackRef.setAttribute('cx', satX);
+              satBackRef.setAttribute('cy', satY);
+              satBackRef.setAttribute('r', satR);
+              satBackRef.setAttribute('opacity', isFront ? '0' : satOpacity);
+            }
           }
 
           const both = blinkAt < 0

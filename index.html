@@ -1502,7 +1502,7 @@
 
     @media (min-width: 980px) {
       .hero-top-grid {
-        grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+        grid-template-columns: minmax(0, 1.26fr) minmax(0, 0.74fr);
         gap: var(--space-5);
       }
     }
@@ -1527,7 +1527,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: 360px;
+        min-height: 416px;
       }
     }
 
@@ -1542,12 +1542,19 @@
       --orb-halo: rgba(37, 99, 235, 0.22);
       --orb-edge: rgba(37, 99, 235, 0.34);
       --orb-ring: #2563EB;
-      --orb-ring-soft: rgba(37, 99, 235, 0.28);
+      --orb-ring-edge: #1E40AF;
+      --orb-ring-peak: #3B82F6;
+      --orb-ring-back-mid: #1D4ED8;
+      --orb-ring-back-op: 0.72;
+      --orb-ring-glow: rgba(37, 99, 235, 0.30);
+      --orb-sat-hi: #93C5FD;
+      --orb-sat-mid: #2563EB;
+      --orb-sat-lo: #1E3A8A;
       --orb-shadow: rgba(21, 35, 75, 0.26);
       position: relative;
       display: grid;
       place-items: center;
-      width: min(100%, 360px);
+      width: min(100%, 420px);
       aspect-ratio: 1;
       cursor: pointer;
       user-select: none;
@@ -1567,7 +1574,14 @@
       --orb-halo: rgba(59, 130, 246, 0.36);
       --orb-edge: rgba(147, 197, 253, 0.42);
       --orb-ring: #60A5FA;
-      --orb-ring-soft: rgba(96, 165, 250, 0.35);
+      --orb-ring-edge: #2563EB;
+      --orb-ring-peak: #DBEAFE;
+      --orb-ring-back-mid: #1D4ED8;
+      --orb-ring-back-op: 0.78;
+      --orb-ring-glow: rgba(96, 165, 250, 0.55);
+      --orb-sat-hi: #EFF6FF;
+      --orb-sat-mid: #60A5FA;
+      --orb-sat-lo: #1D4ED8;
       --orb-shadow: rgba(0, 0, 0, 0.58);
     }
 
@@ -1591,23 +1605,34 @@
     .anto-orb__eye-shade { stroke: var(--orb-eye-shade); }
     .anto-orb__ring-back {
       fill: none;
-      stroke: var(--orb-ring-soft);
-      stroke-width: 2.2;
+      stroke: url(#antoOrbRingBackGrad);
+      stroke-width: 2.4;
       stroke-linecap: round;
     }
     .anto-orb__ring-front {
       fill: none;
-      stroke: var(--orb-ring);
-      stroke-width: 2.6;
+      stroke: url(#antoOrbRingFrontGrad);
+      stroke-width: 3;
       stroke-linecap: round;
+      filter: drop-shadow(0 0 4px var(--orb-ring-glow));
       transition: stroke-width 0.25s ease, filter 0.25s ease;
     }
     .anto-orb.is-pulsing .anto-orb__ring-front {
-      stroke-width: 4;
-      filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.75));
+      stroke-width: 4.2;
+      filter: drop-shadow(0 0 10px var(--orb-ring-glow));
+    }
+    .anto-orb__ring-sheen {
+      fill: none;
+      stroke: url(#antoOrbRingSheenGrad);
+      stroke-width: 1;
+      stroke-linecap: round;
+      opacity: 0.78;
     }
     .anto-orb__sat {
-      fill: var(--orb-ring);
+      fill: url(#antoOrbSatGrad);
+    }
+    .anto-orb__sat--front {
+      filter: drop-shadow(0 0 6px var(--orb-ring-glow));
     }
 
     /* Banda editorial suiza de pruebas verificables (1 sola línea limpia) */
@@ -4207,6 +4232,30 @@
                     <stop offset="0" style="stop-color: var(--orb-eye-1)" />
                     <stop offset="1" style="stop-color: var(--orb-eye-2)" />
                   </linearGradient>
+                  <linearGradient id="antoOrbRingFrontGrad" x1="28" y1="120" x2="212" y2="120" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" style="stop-color: var(--orb-ring-edge)" />
+                    <stop offset="0.28" style="stop-color: var(--orb-ring)" />
+                    <stop offset="0.5" style="stop-color: var(--orb-ring-peak)" />
+                    <stop offset="0.72" style="stop-color: var(--orb-ring)" />
+                    <stop offset="1" style="stop-color: var(--orb-ring-edge)" />
+                  </linearGradient>
+                  <linearGradient id="antoOrbRingSheenGrad" x1="28" y1="120" x2="212" y2="120" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0" />
+                    <stop offset="0.32" stop-color="#FFFFFF" stop-opacity="0.35" />
+                    <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.9" />
+                    <stop offset="0.68" stop-color="#FFFFFF" stop-opacity="0.35" />
+                    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+                  </linearGradient>
+                  <linearGradient id="antoOrbRingBackGrad" x1="28" y1="120" x2="212" y2="120" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" style="stop-color: var(--orb-ring-edge)" stop-opacity="1" />
+                    <stop offset="0.5" style="stop-color: var(--orb-ring-back-mid); stop-opacity: var(--orb-ring-back-op)" />
+                    <stop offset="1" style="stop-color: var(--orb-ring-edge)" stop-opacity="1" />
+                  </linearGradient>
+                  <radialGradient id="antoOrbSatGrad" cx="35%" cy="32%" r="68%">
+                    <stop offset="0" style="stop-color: var(--orb-sat-hi)" />
+                    <stop offset="0.52" style="stop-color: var(--orb-sat-mid)" />
+                    <stop offset="1" style="stop-color: var(--orb-sat-lo)" />
+                  </radialGradient>
                   <clipPath id="antoOrbEyeClipL">
                     <rect x="98" y="106" width="16" height="28" rx="8" />
                   </clipPath>
@@ -4220,6 +4269,7 @@
                 <g id="antoOrbFloat">
                   <g id="antoOrbRingBack" transform="rotate(-18 120 120)">
                     <path class="anto-orb__ring-back" d="M 28 120 A 92 26 0 0 1 212 120" />
+                    <circle id="antoOrbSatBack" class="anto-orb__sat" cx="36" cy="112" r="3.4" opacity="0" />
                   </g>
 
                   <g id="antoOrbTurn">
@@ -4248,7 +4298,8 @@
 
                   <g id="antoOrbRingFront" transform="rotate(-18 120 120)">
                     <path class="anto-orb__ring-front" d="M 212 120 A 92 26 0 0 1 28 120" />
-                    <circle id="antoOrbSat" class="anto-orb__sat" cx="204" cy="128" r="4.2" />
+                    <path class="anto-orb__ring-sheen" d="M 212 120 A 92 26 0 0 1 28 120" />
+                    <circle id="antoOrbSatFront" class="anto-orb__sat anto-orb__sat--front" cx="204" cy="128" r="4.8" />
                   </g>
                 </g>
               </svg>
@@ -4915,6 +4966,6 @@
   <div class="anto-toaster" id="antoToaster" role="region" aria-label="Notificaciones" aria-live="polite"></div>
 
   <script src="assets/js/gsap.min.js?v=3.12.5" defer></script>
-  <script src="assets/js/main.js?v=20261225-2" defer></script>
+  <script src="assets/js/main.js?v=20261225-3" defer></script>
 </body>
 </html>
