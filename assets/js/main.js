@@ -257,6 +257,146 @@
         draw();
       })();
 
+      // 1C. Oversized Typography & Lettering in Motion (solo Hero de index.html · cero innerHTML)
+      (function () {
+        const titleEl = document.getElementById('heroKineticTitle');
+        if (!titleEl) return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (reduced) return;
+
+        const lines = [...titleEl.querySelectorAll('[data-kinetic-line]')];
+        if (!lines.length) return;
+
+        // 1) Desplazamiento cinético horizontal sutil ligado al scroll (en el wrapper .hero-line sin chocar con animation fill-mode)
+        const lineWrappers = [...titleEl.querySelectorAll('.hero-line')];
+        const lineSpeeds = [-18, 14, -12];
+        let scrollRaf = 0;
+        const updateScrollDrift = () => {
+          scrollRaf = 0;
+          const progress = Math.max(0, Math.min(1, window.scrollY / 420));
+          lineWrappers.forEach((wrapper, idx) => {
+            const dx = (lineSpeeds[idx] || 0) * progress;
+            wrapper.style.transform = progress > 0.002 ? `translate3d(${dx.toFixed(2)}px, 0, 0)` : '';
+          });
+        };
+        window.addEventListener('scroll', () => {
+          if (!scrollRaf) scrollRaf = window.requestAnimationFrame(updateScrollDrift);
+        }, { passive: true });
+
+        // 2) Onda cinética por proximidad de cursor en escritorio (solo transform + color)
+        if (!finePointer) return;
+
+        const chars = [];
+        lines.forEach((line) => {
+          const nodes = [...line.childNodes];
+          line.textContent = '';
+
+          nodes.forEach((node) => {
+            if (node.nodeType === Node.TEXT_NODE) {
+              const parts = (node.textContent || '').split(/(\s+)/);
+              parts.forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) {
+                  line.appendChild(document.createTextNode(part));
+                  return;
+                }
+                const wordSpan = document.createElement('span');
+                wordSpan.className = 'hero-word';
+                for (const ch of part) {
+                  const charSpan = document.createElement('span');
+                  charSpan.className = 'hero-char';
+                  charSpan.textContent = ch;
+                  wordSpan.appendChild(charSpan);
+                  chars.push({ el: charSpan, lift: 0, targetLift: 0, cx: 0, cy: 0 });
+                }
+                line.appendChild(wordSpan);
+              });
+            } else if (node.nodeType === Node.ELEMENT_NODE) {
+              line.appendChild(node);
+            }
+          });
+        });
+
+        let pointerActive = false;
+        let px = 0;
+        let py = 0;
+        let waveRaf = 0;
+        const radius = 115;
+
+        const measureChars = () => {
+          chars.forEach((c) => {
+            const r = c.el.getBoundingClientRect();
+            c.cx = r.left + r.width / 2;
+            c.cy = r.top + r.height / 2;
+          });
+        };
+
+        const stepWave = () => {
+          let moving = false;
+          for (let i = 0; i < chars.length; i += 1) {
+            const c = chars[i];
+            if (pointerActive) {
+              const dist = Math.hypot(px - c.cx, py - c.cy);
+              const influence = Math.max(0, 1 - dist / radius);
+              const eased = influence * influence;
+              c.targetLift = eased;
+            } else {
+              c.targetLift = 0;
+            }
+
+            c.lift += (c.targetLift - c.lift) * 0.22;
+            if (Math.abs(c.targetLift - c.lift) > 0.004 || c.lift > 0.004) {
+              moving = true;
+              const y = (-4.5 * c.lift).toFixed(2);
+              const s = (1 + 0.055 * c.lift).toFixed(4);
+              c.el.style.transform = `translate3d(0, ${y}px, 0) scale(${s})`;
+              c.el.classList.toggle('is-lit', c.lift > 0.42);
+            } else {
+              c.lift = 0;
+              c.el.style.transform = '';
+              c.el.classList.remove('is-lit');
+            }
+          }
+
+          if (moving || pointerActive) {
+            waveRaf = window.requestAnimationFrame(stepWave);
+          } else {
+            waveRaf = 0;
+          }
+        };
+
+        const kickWave = () => {
+          if (!waveRaf) waveRaf = window.requestAnimationFrame(stepWave);
+        };
+
+        titleEl.addEventListener('pointerenter', () => {
+          measureChars();
+          pointerActive = true;
+          kickWave();
+        }, { passive: true });
+
+        titleEl.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          px = e.clientX;
+          py = e.clientY;
+          if (!pointerActive) {
+            measureChars();
+            pointerActive = true;
+          }
+          kickWave();
+        }, { passive: true });
+
+        titleEl.addEventListener('pointerleave', () => {
+          pointerActive = false;
+          kickWave();
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+          if (pointerActive) measureChars();
+        }, { passive: true });
+      })();
+
       // 2. Menú de Navegación Móvil y Accesibilidad ARIA
       function closeMobileMenu() {
         if (mobileNavMenu && mobileMenuToggle && !mobileNavMenu.hidden) {

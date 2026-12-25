@@ -1373,24 +1373,95 @@
     .hero-title {
       font-family: var(--font-display);
       font-optical-sizing: auto;
-      font-size: clamp(2.1rem, 4.5vw, 3.55rem);
+      font-size: clamp(2.55rem, 5.1vw, 4.35rem);
       font-weight: 800;
-      line-height: 1.07;
-      letter-spacing: -0.038em;
-      text-wrap: balance;
-      max-width: 17ch;
+      line-height: 1.03;
+      letter-spacing: -0.044em;
+      max-width: 15.5ch;
       margin-bottom: var(--space-4);
       color: var(--text-primary);
     }
 
+    .hero-line {
+      display: block;
+      overflow: hidden;
+      padding: 0.08em 24px 0.1em;
+      margin: -0.08em -24px -0.06em;
+      will-change: transform;
+    }
+
+    .hero-line-inner {
+      display: inline-block;
+      will-change: transform;
+      animation: hero-line-rise 0.78s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .hero-line:nth-of-type(2) .hero-line-inner {
+      animation-delay: 90ms;
+    }
+
+    .hero-line:nth-of-type(3) .hero-line-inner {
+      animation-delay: 180ms;
+    }
+
+    @keyframes hero-line-rise {
+      from {
+        transform: translate3d(0, 108%, 0);
+        opacity: 0.001;
+      }
+      to {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+      }
+    }
+
+    .hero-word {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .hero-char {
+      display: inline-block;
+      will-change: transform;
+      transition: color 0.18s ease;
+    }
+
+    .hero-char.is-lit {
+      color: #2563EB;
+    }
+
+    [data-theme="dark"] .hero-char.is-lit {
+      color: #60A5FA;
+    }
+
     .hero-period {
+      display: inline-block;
       color: var(--accent);
+      transition: transform 0.28s var(--morph-spring);
+    }
+
+    .hero-title:hover .hero-period {
+      transform: scale(1.16);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-line-inner {
+        animation: none;
+        transform: none;
+        opacity: 1;
+      }
+      .hero-char,
+      .hero-period {
+        transition: none;
+        transform: none;
+      }
     }
 
     @media (max-width: 479px) {
       .hero-title {
-        font-size: clamp(1.85rem, 7.6vw, 2.3rem);
-        line-height: 1.1;
+        font-size: clamp(2rem, 8.8vw, 2.65rem);
+        line-height: 1.07;
+        letter-spacing: -0.036em;
       }
     }
 
@@ -4183,8 +4254,11 @@
       <div class="container hero-inner">
         <div class="hero-top-grid">
           <div class="hero-copy-col">
-            <h1 class="hero-title">
-              Diseño interfaces claras que reducen la fricción y lanzan productos<span class="hero-period">.</span>
+            <h1 class="hero-title hero-kinetic-title" id="heroKineticTitle">
+              <span class="sr-only">Diseño interfaces claras que lanzan productos.</span>
+              <span class="hero-line" aria-hidden="true"><span class="hero-line-inner" data-kinetic-line="0">Diseño interfaces</span></span>
+              <span class="hero-line" aria-hidden="true"><span class="hero-line-inner" data-kinetic-line="1">claras que lanzan</span></span>
+              <span class="hero-line" aria-hidden="true"><span class="hero-line-inner" data-kinetic-line="2">productos<span class="hero-period">.</span></span></span>
             </h1>
 
             <p class="hero-lead">
