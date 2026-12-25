@@ -230,10 +230,19 @@
     .icon {
       flex-shrink: 0;
       stroke: currentColor;
-      stroke-width: 2;
+      stroke-width: 2.2;
       stroke-linecap: round;
       stroke-linejoin: round;
       fill: none;
+    }
+
+    .icon-solid {
+      flex-shrink: 0;
+      fill: currentColor;
+      stroke: none;
+      overflow: visible;
+      display: inline-block;
+      vertical-align: middle;
     }
 
     .icon-xs { width: 16px; height: 16px; }
@@ -1386,9 +1395,23 @@
       gap: var(--space-3);
     }
 
+    @keyframes anto-horizon-drift {
+      0% {
+        transform: scale(1.07) translate3d(0%, 0%, 0);
+      }
+      50% {
+        transform: scale(1.11) translate3d(-1.4%, -1.8%, 0);
+      }
+      100% {
+        transform: scale(1.08) translate3d(1.1%, -0.8%, 0);
+      }
+    }
+
     /* Footer Editorial Canopy-style (ANTO Studio · Concepto B Cobalto) */
+    footer#contacto,
     footer#contacto.section {
-      padding-bottom: 0;
+      padding-bottom: 0 !important;
+      margin-bottom: 0;
     }
 
     .editorial-footer {
@@ -1526,7 +1549,7 @@
       align-items: center;
       min-height: 38px;
       font-size: 0.88rem;
-      color: var(--text-tertiary);
+      color: var(--text-muted);
     }
 
     .editorial-meta {
@@ -1539,7 +1562,7 @@
       padding-bottom: var(--space-3);
       border-top: 1px solid var(--border-subtle);
       font-size: 0.82rem;
-      color: var(--text-tertiary);
+      color: var(--text-muted);
     }
 
     .editorial-meta-right {
@@ -1552,8 +1575,9 @@
     .editorial-horizon {
       position: relative;
       width: 100%;
-      height: clamp(180px, 24vw, 320px);
+      height: clamp(190px, 24vw, 320px);
       margin-top: var(--space-2);
+      margin-bottom: 0;
       overflow: hidden;
       pointer-events: none;
       user-select: none;
@@ -1565,9 +1589,19 @@
       object-fit: cover;
       object-position: center 62%;
       display: block;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 26%, #000 68%);
-      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 26%, #000 68%);
+      will-change: transform;
+      transform: scale(1.07) translate3d(0, 0, 0);
+      animation: anto-horizon-drift 22s ease-in-out infinite alternate;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.48) 26%, #000 66%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.48) 26%, #000 66%);
       opacity: 0.96;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .editorial-horizon img {
+        animation: none;
+        transform: none;
+      }
     }
 
     .closing-bottom {
@@ -1713,7 +1747,7 @@
         margin-bottom: var(--space-3);
       }
       footer#contacto {
-        padding-bottom: calc(var(--space-8) + 72px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: 0 !important;
       }
       .closing-card {
         padding: var(--space-4);
@@ -1886,10 +1920,8 @@
             </svg>
           </a>
           <a href="#contacto" data-wa-link data-wa-msg="Hola Antonio, me interesa una página web para mi consultorio y quisiera agendar una breve llamada." target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <svg class="icon-solid icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.95 9.95 0 0 0-8.6 14.94L2 22l5.2-1.36A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.14.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"></path></svg>
             <span>Consultar directo por WhatsApp</span>
-            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7 17 17 7M7 7h10v10"></path>
-            </svg>
           </a>
         </div>
 
@@ -2127,10 +2159,8 @@
             </ul>
 
             <a href="#contacto" target="_blank" rel="noopener noreferrer" class="btn-primary summary-cta" id="quoteWhatsappBtn">
+              <svg class="icon-solid icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.95 9.95 0 0 0-8.6 14.94L2 22l5.2-1.36A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.14.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"></path></svg>
               <span>Enviar esta cotización por WhatsApp</span>
-              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12h14M12 5l7 7-7 7"></path>
-              </svg>
             </a>
 
             <div class="intl-note">
@@ -2349,7 +2379,6 @@
     <div class="container">
       <div class="closing-card">
         <div>
-          <img src="Principal.png" alt="ANTO" class="footer-logo" width="349" height="213" loading="lazy" decoding="async">
           <h2 class="closing-title">¿Le gustaría ver cómo se vería la página de su consultorio?</h2>
           <p class="closing-lead">
             Escríbame por WhatsApp con el nombre de su negocio y revisamos sin compromiso cuál paquete le conviene más.
@@ -2358,16 +2387,12 @@
 
         <div class="closing-actions">
           <a href="#contacto" data-wa-link data-wa-msg="Hola Antonio, revisé la página de servicios de ANTO Studio y me gustaría cotizar para mi negocio." target="_blank" rel="noopener noreferrer" class="btn-primary">
+            <svg class="icon-solid icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.95 9.95 0 0 0-8.6 14.94L2 22l5.2-1.36A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.14.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"></path></svg>
             <span>Escribir por WhatsApp</span>
-            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
           </a>
           <a href="mailto:hola@antoniotoxqui.com?subject=Cotizaci%C3%B3n%20p%C3%A1gina%20web%20%E2%80%94%20ANTO%20Studio" class="btn-secondary" aria-label="Enviar correo a hola@antoniotoxqui.com">
-            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg>
+            <svg class="icon-solid icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2v.4l8 5.1 8-5.1V7H4Zm16 10V9.55l-7.46 4.76a1 1 0 0 1-1.08 0L4 9.55V17h16Z"></path></svg>
             <span>hola@antoniotoxqui.com</span>
-          </a>
-          <a href="index.html" class="btn-secondary">
-            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
-            <span>Volver al portafolio principal</span>
           </a>
         </div>
       </div>
@@ -2421,11 +2446,11 @@
               </ul>
             </div>
             <div>
-              <h3 class="editorial-col-title">Contacto</h3>
+              <h3 class="editorial-col-title">Atención</h3>
               <ul class="editorial-col-list">
-                <li><a href="#contacto" data-wa-link data-wa-msg="Hola Antonio, me gustaría cotizar una página web para mi consultorio." target="_blank" rel="noopener noreferrer" class="editorial-col-link">WhatsApp Directo</a></li>
-                <li><a href="mailto:hola@antoniotoxqui.com?subject=Cotizaci%C3%B3n%20p%C3%A1gina%20web%20%E2%80%94%20ANTO%20Studio" class="editorial-col-link">hola@antoniotoxqui.com</a></li>
                 <li><span class="editorial-col-text">Puebla, México</span></li>
+                <li><span class="editorial-col-text">Entrega: 7–14 días hábiles</span></li>
+                <li><span class="editorial-col-text">Sin rentas mensuales</span></li>
               </ul>
             </div>
           </div>
