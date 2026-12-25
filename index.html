@@ -1373,10 +1373,10 @@
     .hero-title {
       font-family: var(--font-display);
       font-optical-sizing: auto;
-      font-size: clamp(2.55rem, 5.1vw, 4.35rem);
+      font-size: clamp(2.85rem, 5.6vw, 5rem);
       font-weight: 800;
       line-height: 1.02;
-      letter-spacing: -0.044em;
+      letter-spacing: -0.042em;
       max-width: 100%;
       margin-bottom: var(--space-4);
       color: var(--text-primary);
@@ -1388,31 +1388,6 @@
       padding: 0.08em 24px 0.1em;
       margin: -0.08em -24px -0.04em;
       will-change: transform;
-    }
-
-    .hero-line--lead {
-      font-size: clamp(1.45rem, 2.3vw, 2.25rem);
-      font-weight: 600;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      color: var(--text-secondary);
-      margin-bottom: 0.02em;
-    }
-
-    .hero-line--display {
-      font-size: clamp(2.85rem, 6.2vw, 5.35rem);
-      font-weight: 800;
-      line-height: 0.96;
-      letter-spacing: -0.048em;
-      color: var(--text-primary);
-    }
-
-    .hero-line--accent {
-      font-size: clamp(2.15rem, 4.4vw, 3.75rem);
-      font-weight: 700;
-      line-height: 1.04;
-      letter-spacing: -0.04em;
-      color: var(--text-primary);
     }
 
     .hero-line-inner {
@@ -1483,27 +1458,19 @@
     }
 
     @media (max-width: 479px) {
-      .hero-line--lead {
-        font-size: 1.25rem;
-      }
-      .hero-line--display {
-        font-size: clamp(2.35rem, 10.6vw, 2.9rem);
-        line-height: 1.0;
-        letter-spacing: -0.04em;
-      }
-      .hero-line--accent {
-        font-size: clamp(1.75rem, 7.6vw, 2.2rem);
-        line-height: 1.08;
-        letter-spacing: -0.032em;
+      .hero-title {
+        font-size: clamp(2.15rem, 9.4vw, 2.8rem);
+        line-height: 1.06;
+        letter-spacing: -0.036em;
       }
     }
 
     .hero-lead {
-      max-width: 50ch;
+      max-width: 44ch;
       color: var(--text-secondary);
       font-optical-sizing: auto;
       font-size: clamp(1rem, 1.25vw, 1.125rem);
-      line-height: 1.58;
+      line-height: 1.55;
       letter-spacing: 0;
       text-wrap: pretty;
       margin-bottom: var(--space-5);
@@ -4014,11 +3981,6 @@
       }
     }
 
-    /* Hero móvil: titular fluido sin desbordes */
-    .hero-title {
-      font-size: clamp(1.75rem, 4.5vw, 3.25rem);
-    }
-
     @media (max-width: 639px) {
       .hero {
         min-height: auto;
@@ -4026,14 +3988,9 @@
         padding-bottom: var(--space-6);
       }
 
-      .hero-status-bar {
-        gap: 8px;
-        padding-bottom: 12px;
-        margin-bottom: var(--space-4);
-      }
-
       .hero-title {
-        line-height: 1.24;
+        font-size: clamp(2.15rem, 9.4vw, 2.8rem);
+        line-height: 1.06;
         max-width: 100%;
         margin-bottom: 14px;
       }
@@ -4041,7 +3998,7 @@
       .hero-lead {
         font-size: 0.9375rem;
         line-height: 1.6;
-        margin-bottom: 0;
+        margin-bottom: var(--space-4);
       }
 
       .hero-top-grid {
@@ -4288,10 +4245,9 @@
         <div class="hero-top-grid">
           <div class="hero-copy-col">
             <h1 class="hero-title hero-kinetic-title" id="heroKineticTitle">
-              <span class="sr-only">Diseño interfaces claras que lanzan productos.</span>
-              <span class="hero-line hero-line--lead" aria-hidden="true"><span class="hero-line-inner" data-kinetic-line="0">Diseño</span></span>
-              <span class="hero-line hero-line--display" aria-hidden="true"><span class="hero-line-inner" data-kinetic-line="1">interfaces claras</span></span>
-              <span class="hero-line hero-line--accent" aria-hidden="true"><span class="hero-line-inner" data-kinetic-line="2">que lanzan productos<span class="hero-period">.</span></span></span>
+              <span class="sr-only">Diseño interfaces claras y rápidas.</span>
+              <span class="hero-line" aria-hidden="true"><span class="hero-line-inner" data-kinetic-line="0">Diseño interfaces</span></span>
+              <span class="hero-line" aria-hidden="true"><span class="hero-line-inner" data-kinetic-line="1">claras y rápidas<span class="hero-period">.</span></span></span>
             </h1>
 
             <p class="hero-lead">

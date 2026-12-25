@@ -270,7 +270,7 @@
 
         // 1) Desplazamiento cinético horizontal sutil ligado al scroll (en el wrapper .hero-line sin chocar con animation fill-mode)
         const lineWrappers = [...titleEl.querySelectorAll('.hero-line')];
-        const lineSpeeds = [-18, 14, -12];
+        const lineSpeeds = [-16, 14];
         let scrollRaf = 0;
         const updateScrollDrift = () => {
           scrollRaf = 0;
