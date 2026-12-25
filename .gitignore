@@ -34,9 +34,6 @@ SISTEMA_ANTO_CONTEXTO-v2.md
 # CVs privados (nunca publicar PDFs con datos personales en el repo)
 CV_*.pdf
 
-# Maestros pesados sin comprimir (se publica su versión optimizada)
-assets/Mercury 001.jpg
-
 # Archivos temporales del sistema operativo
 .DS_Store
 Thumbs.db

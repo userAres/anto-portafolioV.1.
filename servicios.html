@@ -1794,63 +1794,48 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 55%;
+      object-position: center bottom;
       display: block;
       will-change: transform;
-      transform: scale(1.07) translate3d(0, 0, 0);
-      filter: brightness(1.01) contrast(1.06) saturate(0.86);
-      animation: anto-mercury-flow 24s ease-in-out infinite alternate;
-      transition: filter 0.35s ease;
+      transform: scale(1.05) translate3d(0, 0, 0);
+      animation: anto-horizon-breathe 26s ease-in-out infinite alternate;
       opacity: 1;
     }
 
-    [data-theme="dark"] .editorial-horizon img {
-      filter: brightness(0.56) contrast(1.24) saturate(0.92);
-    }
-
-    /* Reflejos especulares cobalto y cromo sobre mercurio líquido (GPU-only · sin repaint) */
+    /* Olas de luz tipo seda / oceano (solo transform + opacity, compositor sin repaint) */
     .editorial-horizon::before,
     .editorial-horizon::after {
       content: "";
       position: absolute;
-      left: -32%;
-      width: 164%;
-      z-index: 2;
+      left: -30%;
+      width: 160%;
+      z-index: 1;
       pointer-events: none;
       will-change: transform, opacity;
     }
 
     .editorial-horizon::before {
-      top: 18%;
-      height: 64%;
+      top: 26%;
+      height: 48%;
       background:
-        radial-gradient(ellipse 46% 52% at 34% 48%, rgba(37, 99, 235, 0.36), transparent 70%),
-        radial-gradient(ellipse 32% 44% at 76% 42%, rgba(96, 165, 250, 0.24), transparent 72%);
-      mix-blend-mode: soft-light;
-      animation: anto-swell-a 14s ease-in-out infinite alternate;
-    }
-
-    [data-theme="dark"] .editorial-horizon::before {
-      background:
-        radial-gradient(ellipse 48% 52% at 34% 48%, rgba(37, 99, 235, 0.44), transparent 70%),
-        radial-gradient(ellipse 32% 44% at 76% 42%, rgba(96, 165, 250, 0.28), transparent 72%);
-      mix-blend-mode: screen;
+        radial-gradient(ellipse 50% 50% at 38% 50%, rgba(96, 165, 250, 0.24), transparent 72%),
+        radial-gradient(ellipse 30% 40% at 78% 40%, rgba(147, 197, 253, 0.14), transparent 74%);
+      animation: anto-swell-a 17s ease-in-out infinite alternate;
     }
 
     .editorial-horizon::after {
-      top: 34%;
-      height: 54%;
+      top: 46%;
+      height: 42%;
       background:
-        radial-gradient(ellipse 42% 48% at 62% 52%, rgba(255, 255, 255, 0.28), transparent 70%),
-        radial-gradient(ellipse 28% 40% at 22% 58%, rgba(147, 197, 253, 0.22), transparent 72%);
-      mix-blend-mode: overlay;
-      animation: anto-swell-b 20s ease-in-out infinite alternate;
+        radial-gradient(ellipse 46% 50% at 62% 50%, rgba(37, 99, 235, 0.22), transparent 72%),
+        radial-gradient(ellipse 28% 40% at 20% 55%, rgba(191, 219, 254, 0.12), transparent 74%);
+      animation: anto-swell-b 23s ease-in-out infinite alternate;
     }
 
-    @keyframes anto-mercury-flow {
-      0% { transform: scale(1.07) translate3d(-1.4%, 0.4%, 0) rotate(-0.5deg); }
-      50% { transform: scale(1.12) translate3d(0.8%, -1.8%, 0) rotate(0.45deg); }
-      100% { transform: scale(1.08) translate3d(1.6%, -0.4%, 0) rotate(-0.25deg); }
+    @keyframes anto-horizon-breathe {
+      0% { transform: scale(1.05) translate3d(0, 0, 0); }
+      50% { transform: scale(1.09) translate3d(-0.9%, -1.4%, 0); }
+      100% { transform: scale(1.06) translate3d(0.9%, -0.5%, 0); }
     }
 
     @keyframes anto-swell-a {
@@ -2762,7 +2747,7 @@
     </div>
 
     <div class="editorial-horizon" aria-hidden="true">
-      <img src="assets/footer-mercury.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="assets/footer-grid-cobalt.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
     </div>
   </footer>
 
