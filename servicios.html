@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="ANTO Studio. Páginas web rápidas para clínicas y consultorios privados en Puebla y México. Entrega en máximo 2 semanas, citas directo a WhatsApp y sin renta mensual.">
-  <link rel="canonical" href="https://antoniotoxqui.com/servicios.html">
-  <meta property="og:url" content="https://antoniotoxqui.com/servicios.html">
+  <link rel="canonical" href="https://antoniotoxqui.com/servicios">
+  <meta property="og:url" content="https://antoniotoxqui.com/servicios">
   <meta property="og:title" content="Servicios para Clínicas y Consultorios — ANTO Studio">
   <meta property="og:description" content="Calcule el presupuesto estimado de su página web en menos de un minuto. Entrega en máximo 2 semanas, anticipo 50 % a 60 % y sin renta mensual.">
   <meta property="og:type" content="website">
@@ -1527,6 +1527,7 @@
     }
 
     .dialog-head h2 {
+      text-wrap: balance;
       font-size: 1.25rem;
       font-weight: 700;
       letter-spacing: -0.02em;
@@ -1564,91 +1565,151 @@
       color: var(--text-primary);
     }
 
+    /* Horizonte arquitectónico editorial del footer (congruente con header/hero DemoLab) */
     .editorial-horizon {
       position: relative;
       z-index: 1;
       width: 100%;
-      height: clamp(240px, 30vw, 400px);
+      height: clamp(240px, 28vw, 380px);
       overflow: hidden;
       pointer-events: none;
       user-select: none;
       -webkit-mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        rgba(0, 0, 0, 0.08) 14%,
-        rgba(0, 0, 0, 0.35) 32%,
-        rgba(0, 0, 0, 0.78) 56%,
-        #000 78%
+        rgba(0, 0, 0, 0.08) 16%,
+        rgba(0, 0, 0, 0.36) 36%,
+        rgba(0, 0, 0, 0.78) 60%,
+        #000 80%
       );
       mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        rgba(0, 0, 0, 0.08) 14%,
-        rgba(0, 0, 0, 0.35) 32%,
-        rgba(0, 0, 0, 0.78) 56%,
-        #000 78%
+        rgba(0, 0, 0, 0.08) 16%,
+        rgba(0, 0, 0, 0.36) 36%,
+        rgba(0, 0, 0, 0.78) 60%,
+        #000 80%
       );
     }
 
-    .editorial-horizon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center bottom;
-      transform: scale(1.05);
-      animation: anto-horizon-breathe 26s ease-in-out infinite alternate;
+    .st-px {
+      position: absolute;
+      inset: 0;
       will-change: transform;
+      transform: translate3d(0, 0, 0);
     }
 
-    .editorial-wave-edge {
+    .st-px-cobalt,
+    .st-px-glow {
+      will-change: transform, opacity;
+    }
+
+    /* Retícula de precisión 56px que refleja el rigor del cotizador y la página */
+    .st-grid {
       position: absolute;
-      left: -4%;
-      width: 108%;
-      height: 52px;
-      z-index: 2;
+      inset: -12% -6% -8% -6%;
+      background-image:
+        linear-gradient(to right, rgba(96, 165, 250, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(96, 165, 250, 0.12) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(66% 86% at 50% 92%, #000 18%, rgba(0, 0, 0, 0.4) 56%, transparent 88%);
+      mask-image: radial-gradient(66% 86% at 50% 92%, #000 18%, rgba(0, 0, 0, 0.4) 56%, transparent 88%);
+    }
+
+    [data-theme="mineral"] .st-grid {
+      background-image:
+        linear-gradient(to right, rgba(37, 99, 235, 0.13) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 99, 235, 0.13) 1px, transparent 1px);
+    }
+
+    /* Atmósfera cobalto editorial contenida (sin adorno ruidoso) */
+    .st-cobalt-field {
+      position: absolute;
+      inset: -20% -14% -10% -14%;
+      background:
+        radial-gradient(58% 68% at 50% 96%, rgba(37, 99, 235, 0.34) 0%, rgba(26, 66, 172, 0.22) 38%, rgba(19, 52, 149, 0.10) 64%, transparent 84%),
+        radial-gradient(38% 46% at 24% 82%, rgba(29, 78, 216, 0.18) 0%, transparent 74%),
+        radial-gradient(40% 48% at 78% 78%, rgba(96, 165, 250, 0.16) 0%, transparent 74%);
+      filter: blur(28px);
+      animation: st-field-breathe 20s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+
+    [data-theme="mineral"] .st-cobalt-field {
+      background:
+        radial-gradient(58% 68% at 50% 96%, rgba(59, 130, 246, 0.20) 0%, rgba(147, 197, 253, 0.26) 42%, transparent 82%),
+        radial-gradient(38% 46% at 26% 82%, rgba(191, 219, 254, 0.34) 0%, transparent 74%),
+        radial-gradient(40% 48% at 76% 78%, rgba(96, 165, 250, 0.16) 0%, transparent 74%);
+    }
+
+    /* Resplandor inferior de cierre (estable, limpio y sereno) */
+    .st-horizon-glow {
+      position: absolute;
+      left: 50%;
+      bottom: -36%;
+      width: min(1100px, 120%);
+      height: 110%;
+      transform: translateX(-50%);
+      background: radial-gradient(
+        ellipse at 50% 50%,
+        rgba(147, 197, 253, 0.28) 0%,
+        rgba(37, 99, 235, 0.22) 32%,
+        rgba(19, 52, 149, 0.06) 62%,
+        transparent 80%
+      );
+      filter: blur(24px);
+      animation: st-glow-pulse 14s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+
+    [data-theme="mineral"] .st-horizon-glow {
+      background: radial-gradient(
+        ellipse at 50% 50%,
+        rgba(96, 165, 250, 0.24) 0%,
+        rgba(191, 219, 254, 0.34) 38%,
+        transparent 76%
+      );
+    }
+
+    /* Grano muy fino para evitar banding (100% CSP data:) */
+    .st-grain {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      mix-blend-mode: soft-light;
+      opacity: 0.20;
       pointer-events: none;
     }
 
-    .editorial-wave-edge--top { top: 10px; }
-    .editorial-wave-edge--bottom { bottom: 6px; }
-
-    .editorial-wave-path {
-      fill: none;
-      stroke: rgba(96, 165, 250, 0.42);
-      stroke-width: 1.25;
-      stroke-linecap: round;
-      vector-effect: non-scaling-stroke;
-      animation: anto-wave-line-a 16s ease-in-out infinite alternate;
+    [data-theme="mineral"] .st-grain {
+      opacity: 0.10;
+      mix-blend-mode: overlay;
     }
 
-    .editorial-wave-path--sub {
-      stroke: rgba(245, 245, 245, 0.24);
-      stroke-width: 1;
-      animation: anto-wave-line-b 21s ease-in-out infinite alternate;
+    @keyframes st-field-breathe {
+      0% { transform: translate3d(-1.2%, 0.8%, 0) scale(0.98); opacity: 0.86; }
+      100% { transform: translate3d(1.2%, -1%, 0) scale(1.05); opacity: 1; }
     }
 
-    [data-theme="mineral"] .editorial-wave-path {
-      stroke: rgba(37, 99, 235, 0.36);
+    @keyframes st-glow-pulse {
+      0% { transform: translateX(-50%) scale(0.94); opacity: 0.78; }
+      100% { transform: translateX(-50%) scale(1.08); opacity: 1; }
     }
 
-    [data-theme="mineral"] .editorial-wave-path--sub {
-      stroke: rgba(21, 21, 21, 0.16);
-    }
-
-    @keyframes anto-horizon-breathe {
-      0% { transform: scale(1.05) translate3d(0, 0, 0); }
-      50% { transform: scale(1.09) translate3d(-0.9%, -1.4%, 0); }
-      100% { transform: scale(1.06) translate3d(0.9%, -0.5%, 0); }
-    }
-
-    @keyframes anto-wave-line-a {
-      0% { transform: translate3d(-2%, 0, 0); }
-      100% { transform: translate3d(2%, -2px, 0); }
-    }
-
-    @keyframes anto-wave-line-b {
-      0% { transform: translate3d(2%, 1px, 0); }
-      100% { transform: translate3d(-2%, -1px, 0); }
+    @media (prefers-reduced-motion: reduce) {
+      .st-px,
+      .st-px-cobalt,
+      .st-px-glow,
+      .st-cobalt-field,
+      .st-horizon-glow {
+        animation: none;
+        transform: none;
+        will-change: auto;
+      }
+      .st-horizon-glow {
+        transform: translateX(-50%);
+      }
     }
 
     /* Sistema de notificaciones Toast (bajo header, superficie opaca AAA) */
@@ -1853,7 +1914,7 @@
       <div class="container">
         <h2 class="section-title" id="resultsTitle">Trabajo real y verificable en diseño y código.</h2>
         <p class="section-copy">
-          Jose Antonio Toxqui Oropeza (ANTO), Licenciatura en Diseño Multimedia por la UVM Puebla (2021 a 2026; 100 % de créditos concluidos, titulación en trámite). Español nativo e inglés B2+.
+          Antonio Toxqui (ANTO) · Diseño Multimedia UVM Puebla (2021–2026; créditos completos, titulación en trámite; ES/EN B2+). Trato directo y alcances claros.
         </p>
 
         <ul class="evidence-list">
@@ -2058,7 +2119,7 @@
           <li class="process-row">
             <span class="process-num">1</span>
             <h3 class="process-name">Diagnóstico y anticipo</h3>
-            <p class="process-desc">Revisamos sus servicios, horarios, fotos y objetivo por WhatsApp o llamada de 15 minutos. Con el anticipo (50 % a 60 %) reservamos fecha de entrega.</p>
+            <p class="process-desc">Revisamos sus servicios y fotos por WhatsApp (o llamada de 15 min). Con 50 %–60 % de anticipo apartamos fecha.</p>
           </li>
           <li class="process-row">
             <span class="process-num">2</span>
@@ -2183,7 +2244,7 @@
         <div>
           <h2 class="closing-title">¿Le gustaría ver cómo se vería la página de su consultorio?</h2>
           <p class="closing-lead">
-            Escríbame por WhatsApp con el nombre de su negocio y revisamos sin compromiso cuál paquete le conviene más.
+            Escríbame con el nombre de su consultorio y le digo con franqueza qué paquete necesita y qué no.
           </p>
         </div>
 
@@ -2270,15 +2331,11 @@
       </div>
     </div>
 
-    <div class="editorial-horizon" aria-hidden="true">
-      <svg class="editorial-wave-edge editorial-wave-edge--top" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path class="editorial-wave-path" d="M0,34 C240,12 460,48 720,28 C980,8 1200,44 1440,22" />
-        <path class="editorial-wave-path editorial-wave-path--sub" d="M0,44 C280,26 520,54 780,36 C1040,18 1240,48 1440,32" />
-      </svg>
-      <img src="assets/footer-grid-cobalt.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
-      <svg class="editorial-wave-edge editorial-wave-edge--bottom" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path class="editorial-wave-path editorial-wave-path--sub" d="M0,26 C260,46 500,14 760,34 C1020,54 1220,18 1440,36" />
-      </svg>
+    <div class="editorial-horizon" id="servicesFooterHorizon" aria-hidden="true">
+      <div class="st-px st-px-cobalt" data-st-px="cobalt"><div class="st-cobalt-field"></div></div>
+      <div class="st-px" data-st-px="grid"><div class="st-grid"></div></div>
+      <div class="st-px st-px-glow" data-st-px="glow"><div class="st-horizon-glow"></div></div>
+      <div class="st-grain"></div>
     </div>
   </footer>
 
@@ -2305,7 +2362,8 @@
 
   <div class="anto-toaster" id="antoToaster" role="region" aria-label="Notificaciones" aria-live="polite"></div>
 
+  <script src="assets/js/gsap.min.js?v=3.12.5" defer></script>
   <script src="assets/js/anto-ui.js?v=20261225" defer></script>
-  <script src="assets/js/servicios.js?v=20261226-2" defer></script>
+  <script src="assets/js/servicios.js?v=20261227-1" defer></script>
 </body>
 </html>

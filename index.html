@@ -1109,8 +1109,8 @@
     }
 
     /* ==========================================================================
-       8. HERO SECTION — ATMÓSFERA "BLUE CROSSING · PURE COBALT" AUTÓNOMA (GPU 60fps)
-       Cero imágenes · Sin cortes de borde/SVG · Animación propia (sin seguir cursor)
+       8. HERO SECTION — ATMÓSFERA GALÁCTICA "DEEP COBALT NEBULA" (GPU 60fps)
+       Cero líneas vectoriales · Cero imágenes · Deriva orgánica fluida (sin cursor)
        ========================================================================== */
     .hero {
       position: relative;
@@ -1141,134 +1141,159 @@
       -webkit-mask-image: linear-gradient(
         to bottom,
         #000 0%,
-        #000 78%,
-        rgba(0, 0, 0, 0.58) 91%,
+        #000 76%,
+        rgba(0, 0, 0, 0.56) 90%,
         transparent 100%
       );
       mask-image: linear-gradient(
         to bottom,
         #000 0%,
-        #000 78%,
-        rgba(0, 0, 0, 0.58) 91%,
+        #000 76%,
+        rgba(0, 0, 0, 0.56) 90%,
         transparent 100%
       );
     }
 
-    /* Capa 1: Campo atmosférico Pure Cobalt continuo (inset negativo amplio = 0 cortes) */
+    /* Wrappers de paralaje GSAP (desacoplados de las @keyframes CSS internas) */
+    .hc-px {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .hc-px-orb-glow {
+      will-change: transform, opacity;
+    }
+
+    /* Capa 1: Campo profundo cobalto (inset negativo amplio = 0 bordes) */
     .hc-field {
       position: absolute;
-      inset: -20%;
+      inset: -24%;
       background:
-        radial-gradient(46% 52% at 75% 46%, rgba(37, 99, 235, 0.34) 0%, rgba(26, 66, 172, 0.22) 32%, rgba(19, 52, 149, 0.11) 58%, transparent 78%),
-        radial-gradient(44% 48% at 86% 22%, rgba(96, 165, 250, 0.20) 0%, rgba(19, 52, 149, 0.13) 44%, transparent 74%),
-        radial-gradient(56% 48% at 22% 84%, rgba(15, 30, 84, 0.34) 0%, rgba(10, 11, 15, 0.14) 50%, transparent 78%);
+        radial-gradient(50% 56% at 74% 48%, rgba(37, 99, 235, 0.32) 0%, rgba(26, 66, 172, 0.20) 34%, rgba(19, 52, 149, 0.10) 58%, transparent 80%),
+        radial-gradient(46% 48% at 88% 20%, rgba(96, 165, 250, 0.16) 0%, rgba(19, 52, 149, 0.12) 44%, transparent 76%),
+        radial-gradient(58% 52% at 24% 86%, rgba(15, 30, 84, 0.36) 0%, rgba(10, 11, 15, 0.12) 52%, transparent 80%),
+        radial-gradient(42% 38% at 54% 16%, rgba(26, 66, 172, 0.18) 0%, transparent 74%);
       will-change: transform, opacity;
       transform: translate3d(0, 0, 0);
-      animation: hc-field-drift 26s ease-in-out infinite alternate;
+      animation: hc-field-drift 28s ease-in-out infinite alternate;
     }
 
     [data-theme="mineral"] .hc-field {
       background:
-        radial-gradient(48% 52% at 75% 46%, rgba(69, 119, 210, 0.20) 0%, rgba(147, 197, 253, 0.24) 36%, rgba(215, 236, 244, 0.16) 62%, transparent 80%),
-        radial-gradient(44% 46% at 88% 20%, rgba(37, 99, 235, 0.13) 0%, rgba(215, 236, 244, 0.18) 46%, transparent 76%),
-        radial-gradient(52% 44% at 18% 88%, rgba(215, 236, 244, 0.30) 0%, transparent 74%);
+        radial-gradient(52% 54% at 75% 46%, rgba(69, 119, 210, 0.18) 0%, rgba(147, 197, 253, 0.24) 36%, rgba(215, 236, 244, 0.16) 62%, transparent 82%),
+        radial-gradient(46% 48% at 88% 20%, rgba(37, 99, 235, 0.11) 0%, rgba(215, 236, 244, 0.18) 46%, transparent 76%),
+        radial-gradient(54% 46% at 18% 88%, rgba(215, 236, 244, 0.30) 0%, transparent 74%);
     }
 
-    /* Capa 2: Haz diagonal "Blue Crossing" full-bleed (sin bordes internos recortados) */
-    .hc-beam {
+    /* Capa 2A: Brazo nebular amplio superior-derecha (sin crestas lineales duras) */
+    .hc-nebula-a {
+      position: absolute;
+      inset: -26%;
+      background:
+        radial-gradient(38% 30% at 68% 36%, rgba(59, 130, 246, 0.26) 0%, rgba(29, 78, 216, 0.14) 44%, transparent 76%),
+        radial-gradient(34% 26% at 84% 62%, rgba(30, 64, 175, 0.24) 0%, rgba(15, 30, 84, 0.12) 48%, transparent 78%),
+        radial-gradient(30% 24% at 50% 70%, rgba(37, 99, 235, 0.12) 0%, transparent 74%);
+      filter: blur(44px);
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0);
+      animation: hc-nebula-drift-a 19s ease-in-out infinite alternate;
+    }
+
+    [data-theme="mineral"] .hc-nebula-a {
+      background:
+        radial-gradient(38% 30% at 68% 36%, rgba(147, 197, 253, 0.32) 0%, rgba(96, 165, 250, 0.14) 48%, transparent 78%),
+        radial-gradient(34% 26% at 84% 62%, rgba(215, 236, 244, 0.36) 0%, transparent 78%);
+      filter: blur(48px);
+    }
+
+    /* Capa 2B: Nube nebular secundaria en contra-fase para volumen 3D real */
+    .hc-nebula-b {
       position: absolute;
       inset: -24%;
       background:
-        linear-gradient(
-          158deg,
-          transparent 0%,
-          transparent 37%,
-          rgba(19, 52, 149, 0.24) 45%,
-          rgba(37, 99, 235, 0.32) 50%,
-          rgba(96, 165, 250, 0.28) 53%,
-          rgba(215, 236, 244, 0.16) 54.6%,
-          rgba(15, 30, 84, 0.22) 58%,
-          transparent 68%,
-          transparent 100%
-        );
-      filter: blur(36px);
+        radial-gradient(32% 36% at 80% 34%, rgba(147, 197, 253, 0.14) 0%, rgba(37, 99, 235, 0.16) 34%, transparent 72%),
+        radial-gradient(36% 24% at 58% 58%, rgba(29, 78, 216, 0.18) 0%, rgba(19, 52, 149, 0.08) 48%, transparent 76%),
+        radial-gradient(28% 22% at 36% 24%, rgba(30, 58, 138, 0.14) 0%, transparent 72%);
+      filter: blur(54px);
       will-change: transform, opacity;
       transform: translate3d(0, 0, 0);
-      animation: hc-beam-flow 20s ease-in-out infinite alternate;
+      animation: hc-nebula-drift-b 23s ease-in-out infinite alternate;
     }
 
-    [data-theme="mineral"] .hc-beam {
+    [data-theme="mineral"] .hc-nebula-b {
       background:
-        linear-gradient(
-          158deg,
-          transparent 0%,
-          transparent 38%,
-          rgba(147, 197, 253, 0.24) 46%,
-          rgba(69, 119, 210, 0.20) 51%,
-          rgba(215, 236, 244, 0.42) 54.5%,
-          rgba(37, 99, 235, 0.10) 59%,
-          transparent 68%,
-          transparent 100%
-        );
-      filter: blur(38px);
+        radial-gradient(34% 36% at 80% 34%, rgba(215, 236, 244, 0.42) 0%, rgba(147, 197, 253, 0.16) 46%, transparent 76%),
+        radial-gradient(34% 24% at 58% 58%, rgba(96, 165, 250, 0.12) 0%, transparent 74%);
+      filter: blur(58px);
     }
 
-    /* Capa 3: Resplandor ambiental autónomo detrás del ANTO Orb (respiración propia, cero cursor) */
+    /* Capa 3: Resplandor ambiental autónomo detrás del ANTO Orb */
     .hc-orb-glow {
       position: absolute;
       inset: -16%;
       background:
         radial-gradient(
-          34% 44% at 74% 48%,
-          rgba(215, 236, 244, 0.14) 0%,
-          rgba(96, 165, 250, 0.22) 22%,
-          rgba(37, 99, 235, 0.16) 44%,
-          rgba(19, 52, 149, 0.06) 64%,
-          transparent 80%
+          32% 42% at 74% 48%,
+          rgba(191, 219, 254, 0.15) 0%,
+          rgba(96, 165, 250, 0.22) 24%,
+          rgba(37, 99, 235, 0.16) 46%,
+          rgba(19, 52, 149, 0.06) 66%,
+          transparent 82%
         );
-      filter: blur(22px);
+      filter: blur(26px);
       will-change: transform, opacity;
       transform: translate3d(0, 0, 0);
-      animation: hc-orb-breathe 16s ease-in-out infinite alternate;
+      animation: hc-orb-breathe 13s ease-in-out infinite alternate;
     }
 
     [data-theme="mineral"] .hc-orb-glow {
       background:
         radial-gradient(
-          34% 44% at 74% 48%,
-          rgba(215, 236, 244, 0.48) 0%,
-          rgba(96, 165, 250, 0.22) 24%,
-          rgba(37, 99, 235, 0.12) 48%,
+          32% 42% at 74% 48%,
+          rgba(215, 236, 244, 0.46) 0%,
+          rgba(96, 165, 250, 0.20) 26%,
+          rgba(37, 99, 235, 0.10) 50%,
           transparent 76%
         );
     }
 
-    /* Capa 4: Trazos orbitales continuos borde-a-borde + micro-estrellas (0 filtros recortables) */
+    /* Capa 4: Campo estelar orgánico en 3 planos de profundidad (sin líneas) */
     .hc-arc-svg {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
       display: block;
     }
 
-    .hc-arc-lines {
+    .hc-stars-far {
+      transform-origin: 50% 50%;
       will-change: transform, opacity;
-      animation: hc-arc-glide 24s ease-in-out infinite alternate;
+      animation:
+        hc-stars-drift-far 42s ease-in-out infinite alternate,
+        hc-twinkle-far 11s ease-in-out infinite alternate;
     }
 
-    .hc-stars-a {
-      will-change: opacity;
-      animation: hc-twinkle-a 9s ease-in-out infinite alternate;
+    .hc-stars-mid {
+      transform-origin: 50% 50%;
+      will-change: transform, opacity;
+      animation:
+        hc-stars-drift-mid 32s ease-in-out infinite alternate,
+        hc-twinkle-mid 8.5s ease-in-out infinite alternate;
     }
 
-    .hc-stars-b {
-      will-change: opacity;
-      animation: hc-twinkle-b 13s ease-in-out infinite alternate;
+    .hc-stars-near {
+      transform-origin: 50% 50%;
+      will-change: transform, opacity;
+      animation:
+        hc-stars-drift-near 26s ease-in-out infinite alternate,
+        hc-twinkle-near 6.5s ease-in-out infinite alternate;
     }
 
     [data-theme="mineral"] .hc-arc-svg {
-      opacity: 0.55;
+      opacity: 0.34;
     }
 
     /* Capa 5: Grano fotográfico fino (elimina banding en degradados, 100% CSP data:) */
@@ -1278,11 +1303,11 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
       background-size: 180px 180px;
       mix-blend-mode: soft-light;
-      opacity: 0.26;
+      opacity: 0.22;
     }
 
     [data-theme="mineral"] .hc-grain {
-      opacity: 0.13;
+      opacity: 0.11;
       mix-blend-mode: overlay;
     }
 
@@ -1292,8 +1317,8 @@
       inset: 0;
       background: radial-gradient(
         68% 82% at 24% 48%,
-        rgba(21, 21, 21, 0.58) 0%,
-        rgba(21, 21, 21, 0.20) 56%,
+        rgba(21, 21, 21, 0.62) 0%,
+        rgba(21, 21, 21, 0.22) 56%,
         transparent 86%
       );
     }
@@ -1301,42 +1326,63 @@
     [data-theme="mineral"] .hc-readability-scrim {
       background: radial-gradient(
         68% 82% at 24% 48%,
-        rgba(245, 245, 245, 0.70) 0%,
-        rgba(245, 245, 245, 0.24) 56%,
+        rgba(245, 245, 245, 0.72) 0%,
+        rgba(245, 245, 245, 0.26) 56%,
         transparent 86%
       );
     }
 
     @keyframes hc-field-drift {
-      0% { transform: translate3d(-1.5%, -1%, 0) scale(1); opacity: 0.92; }
-      50% { transform: translate3d(1.5%, 0.8%, 0) scale(1.04); opacity: 1; }
-      100% { transform: translate3d(-0.6%, 1.4%, 0) scale(1.015); opacity: 0.95; }
+      0% { transform: translate3d(-2%, -1.4%, 0) scale(1); opacity: 0.90; }
+      50% { transform: translate3d(2%, 1%, 0) scale(1.06); opacity: 1; }
+      100% { transform: translate3d(-0.8%, 1.8%, 0) scale(1.02); opacity: 0.94; }
     }
 
-    @keyframes hc-beam-flow {
-      0% { transform: translate3d(-2%, 1.2%, 0) rotate(-0.8deg); opacity: 0.86; }
-      50% { transform: translate3d(1.6%, -1.4%, 0) rotate(0.9deg); opacity: 1; }
-      100% { transform: translate3d(2.4%, 0.6%, 0) rotate(-0.4deg); opacity: 0.92; }
+    @keyframes hc-nebula-drift-a {
+      0% { transform: translate3d(-3.2%, 2%, 0) scale(0.96) rotate(-1.5deg); opacity: 0.80; }
+      50% { transform: translate3d(2.6%, -2.4%, 0) scale(1.08) rotate(1.4deg); opacity: 1; }
+      100% { transform: translate3d(1.4%, 1.8%, 0) scale(1.01) rotate(-0.6deg); opacity: 0.86; }
+    }
+
+    @keyframes hc-nebula-drift-b {
+      0% { transform: translate3d(2.8%, -1.8%, 0) scale(1.05) rotate(1.2deg); opacity: 0.76; }
+      50% { transform: translate3d(-2.4%, 2.2%, 0) scale(0.95) rotate(-1.4deg); opacity: 0.96; }
+      100% { transform: translate3d(1%, 1.6%, 0) scale(1.04) rotate(0.4deg); opacity: 0.84; }
     }
 
     @keyframes hc-orb-breathe {
-      0% { transform: translate3d(-1%, 0.8%, 0) scale(0.96); opacity: 0.84; }
-      100% { transform: translate3d(1.2%, -1.2%, 0) scale(1.06); opacity: 1; }
+      0% { transform: translate3d(-1.4%, 1.2%, 0) scale(0.94); opacity: 0.78; }
+      100% { transform: translate3d(1.6%, -1.4%, 0) scale(1.09); opacity: 1; }
     }
 
-    @keyframes hc-arc-glide {
-      0% { transform: translate3d(-10px, 6px, 0); opacity: 0.88; }
-      100% { transform: translate3d(12px, -8px, 0); opacity: 1; }
+    @keyframes hc-stars-drift-far {
+      0% { transform: translate3d(-8px, 6px, 0); }
+      100% { transform: translate3d(10px, -8px, 0); }
     }
 
-    @keyframes hc-twinkle-a {
-      0% { opacity: 0.45; }
-      100% { opacity: 0.88; }
+    @keyframes hc-stars-drift-mid {
+      0% { transform: translate3d(12px, -8px, 0); }
+      100% { transform: translate3d(-14px, 10px, 0); }
     }
 
-    @keyframes hc-twinkle-b {
-      0% { opacity: 0.82; }
-      100% { opacity: 0.36; }
+    @keyframes hc-stars-drift-near {
+      0% { transform: translate3d(-16px, -10px, 0) scale(1); }
+      100% { transform: translate3d(16px, 12px, 0) scale(1.02); }
+    }
+
+    @keyframes hc-twinkle-far {
+      0% { opacity: 0.42; }
+      100% { opacity: 0.78; }
+    }
+
+    @keyframes hc-twinkle-mid {
+      0% { opacity: 0.86; }
+      100% { opacity: 0.46; }
+    }
+
+    @keyframes hc-twinkle-near {
+      0% { opacity: 0.56; }
+      100% { opacity: 1; }
     }
 
     @media (max-width: 767px) {
@@ -1352,12 +1398,15 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .hc-px,
+      .hc-px-orb-glow,
       .hc-field,
-      .hc-beam,
+      .hc-nebula-a,
+      .hc-nebula-b,
       .hc-orb-glow,
-      .hc-arc-lines,
-      .hc-stars-a,
-      .hc-stars-b {
+      .hc-stars-far,
+      .hc-stars-mid,
+      .hc-stars-near {
         animation: none;
         transform: none;
         will-change: auto;
@@ -1368,8 +1417,90 @@
       .hc-grain {
         opacity: 0.08;
       }
-      .hc-beam {
-        opacity: 0.55;
+      .hc-nebula-a,
+      .hc-nebula-b {
+        opacity: 0.52;
+      }
+    }
+
+    /* Control minimalista Pause/Play para animaciones ambientales (WCAG 2.2.2 · Note 04) */
+    .hero-motion-toggle {
+      position: absolute;
+      right: var(--space-3);
+      bottom: var(--space-3);
+      z-index: 3;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: rgba(21, 21, 21, 0.72);
+      color: var(--text-primary);
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+    }
+
+    [data-theme="mineral"] .hero-motion-toggle {
+      background: rgba(245, 245, 245, 0.82);
+    }
+
+    .hero-motion-toggle:hover {
+      border-color: var(--accent);
+      background: rgba(37, 99, 235, 0.16);
+    }
+
+    .hero-motion-toggle:active {
+      transform: scale(0.95);
+    }
+
+    .hero-motion-toggle:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .hero-motion-toggle .icon-play {
+      display: none;
+    }
+
+    html[data-motion="paused"] .hero-motion-toggle .icon-pause {
+      display: none;
+    }
+
+    html[data-motion="paused"] .hero-motion-toggle .icon-play {
+      display: block;
+    }
+
+    html[data-motion="paused"] .hc-field,
+    html[data-motion="paused"] .hc-nebula-a,
+    html[data-motion="paused"] .hc-nebula-b,
+    html[data-motion="paused"] .hc-orb-glow,
+    html[data-motion="paused"] .hc-stars-far,
+    html[data-motion="paused"] .hc-stars-mid,
+    html[data-motion="paused"] .hc-stars-near,
+    html[data-motion="paused"] .bc-sky,
+    html[data-motion="paused"] .bc-nebula-a,
+    html[data-motion="paused"] .bc-nebula-b,
+    html[data-motion="paused"] .bc-core-glow,
+    html[data-motion="paused"] .bc-stars-far,
+    html[data-motion="paused"] .bc-stars-mid,
+    html[data-motion="paused"] .bc-stars-near {
+      animation-play-state: paused !important;
+    }
+
+    @media (min-width: 768px) {
+      .hero-motion-toggle {
+        right: var(--space-4);
+        bottom: var(--space-4);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-motion-toggle {
+        display: none;
       }
     }
 
@@ -2467,6 +2598,39 @@
       transition: opacity 0.25s ease;
     }
 
+    /* Note 03 (Mobile): texto DEBAJO de cada foto limpia; en escritorio conserva overlay en hover/focus */
+    @media (max-width: 767px) {
+      .editorial-gallery .gallery-item {
+        height: auto;
+        display: flex;
+      }
+
+      .gallery-open {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+      }
+
+      .gallery-open img {
+        height: 220px;
+        flex: 0 0 220px;
+      }
+
+      .gallery-overlay {
+        position: static;
+        inset: auto;
+        padding: 14px 16px;
+        color: var(--text-primary);
+        background: var(--bg-surface);
+        border-top: 1px solid var(--border-subtle);
+        opacity: 1;
+      }
+
+      .gallery-overlay span {
+        color: var(--text-secondary);
+      }
+    }
+
     @media (min-width: 768px) {
       .gallery-overlay {
         opacity: 0;
@@ -3422,163 +3586,250 @@
       );
     }
 
-    /* Capa 1: Cielo cobalto nocturno que desciende hacia el filo glacial del horizonte */
+    /* Wrappers de paralaje GSAP del footer (mismo universo Deep Cobalt Nebula del hero) */
+    .bc-px {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .bc-px-core {
+      will-change: transform, opacity;
+    }
+
+    /* Capa 1: Campo profundo cobalto inferior (espejo narrativo del hero) */
     .bc-sky {
       position: absolute;
-      inset: -6% -4% 36% -4%;
+      inset: -18% -14% -8% -14%;
       background:
-        radial-gradient(95% 82% at 50% 90%, rgba(215, 236, 244, 0.92) 0%, rgba(69, 119, 210, 0.72) 26%, rgba(26, 66, 172, 0.55) 56%, rgba(19, 52, 149, 0.25) 82%, transparent 100%),
-        linear-gradient(
-          180deg,
-          #0C1A4D 0%,
-          var(--bc-abyss) 24%,
-          var(--bc-deep) 48%,
-          var(--bc-cobalt) 68%,
-          var(--bc-sky-mid) 80%,
-          var(--bc-ice) 89%,
-          rgba(215, 236, 244, 0) 100%
-        );
-      will-change: transform;
-      animation: bc-sky-breathe 24s ease-in-out infinite alternate;
+        radial-gradient(62% 72% at 50% 96%, rgba(37, 99, 235, 0.38) 0%, rgba(26, 66, 172, 0.24) 36%, rgba(19, 52, 149, 0.12) 62%, transparent 82%),
+        radial-gradient(46% 52% at 24% 78%, rgba(15, 30, 84, 0.36) 0%, transparent 76%),
+        radial-gradient(48% 54% at 78% 72%, rgba(96, 165, 250, 0.16) 0%, rgba(19, 52, 149, 0.14) 44%, transparent 78%);
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0);
+      animation: bc-sky-breathe 26s ease-in-out infinite alternate;
     }
 
     [data-theme="mineral"] .bc-sky {
       background:
-        radial-gradient(95% 82% at 50% 90%, rgba(215, 236, 244, 0.98) 0%, rgba(69, 119, 210, 0.65) 32%, rgba(37, 99, 235, 0.36) 62%, transparent 100%),
-        linear-gradient(
-          180deg,
-          rgba(215, 236, 244, 0.45) 0%,
-          rgba(147, 197, 253, 0.68) 26%,
-          var(--bc-sky-mid) 54%,
-          var(--bc-cobalt) 74%,
-          var(--bc-ice) 88%,
-          rgba(215, 236, 244, 0) 100%
-        );
+        radial-gradient(64% 74% at 50% 96%, rgba(69, 119, 210, 0.22) 0%, rgba(147, 197, 253, 0.26) 38%, rgba(215, 236, 244, 0.16) 64%, transparent 84%),
+        radial-gradient(46% 52% at 78% 72%, rgba(37, 99, 235, 0.12) 0%, transparent 76%);
     }
 
-    /* Capa 2: Banda luminosa del horizonte (filo glacial #D7ECF4 + halo cobalto puro) */
-    .bc-horizon-band {
+    /* Capa 2A: Nebulosa izquierda-centro en deriva orgánica */
+    .bc-nebula-a {
       position: absolute;
-      left: -8%;
-      right: -8%;
-      top: 52%;
-      height: 22%;
+      inset: -24%;
       background:
-        radial-gradient(72% 46% at 50% 22%, rgba(215, 236, 244, 0.94) 0%, rgba(147, 197, 253, 0.46) 40%, transparent 76%),
-        linear-gradient(
-          180deg,
-          rgba(215, 236, 244, 0.90) 0%,
-          rgba(147, 197, 253, 0.56) 20%,
-          rgba(96, 165, 250, 0.34) 44%,
-          rgba(37, 99, 235, 0.14) 68%,
-          rgba(10, 11, 15, 0) 100%
+        radial-gradient(42% 38% at 32% 74%, rgba(59, 130, 246, 0.26) 0%, rgba(29, 78, 216, 0.14) 44%, transparent 76%),
+        radial-gradient(36% 32% at 62% 88%, rgba(30, 64, 175, 0.24) 0%, transparent 76%);
+      filter: blur(46px);
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0);
+      animation: bc-nebula-drift-a 21s ease-in-out infinite alternate;
+    }
+
+    [data-theme="mineral"] .bc-nebula-a {
+      background:
+        radial-gradient(42% 38% at 32% 74%, rgba(147, 197, 253, 0.34) 0%, rgba(96, 165, 250, 0.14) 48%, transparent 78%),
+        radial-gradient(36% 32% at 62% 88%, rgba(215, 236, 244, 0.38) 0%, transparent 78%);
+      filter: blur(50px);
+    }
+
+    /* Capa 2B: Nebulosa derecha en contra-fase (volumen 3D sin líneas duras) */
+    .bc-nebula-b {
+      position: absolute;
+      inset: -24%;
+      background:
+        radial-gradient(38% 40% at 72% 76%, rgba(147, 197, 253, 0.16) 0%, rgba(37, 99, 235, 0.20) 36%, transparent 74%),
+        radial-gradient(34% 28% at 48% 66%, rgba(29, 78, 216, 0.18) 0%, transparent 74%);
+      filter: blur(54px);
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0);
+      animation: bc-nebula-drift-b 24s ease-in-out infinite alternate;
+    }
+
+    [data-theme="mineral"] .bc-nebula-b {
+      background:
+        radial-gradient(38% 40% at 72% 76%, rgba(215, 236, 244, 0.44) 0%, rgba(147, 197, 253, 0.18) 46%, transparent 76%),
+        radial-gradient(34% 28% at 48% 66%, rgba(96, 165, 250, 0.12) 0%, transparent 74%);
+      filter: blur(58px);
+    }
+
+    /* Capa 3: Resplandor inferior cobalto de cierre (reemplaza la banda blanca dura) */
+    .bc-core-glow {
+      position: absolute;
+      inset: -10% -8% -14% -8%;
+      background:
+        radial-gradient(
+          48% 42% at 50% 98%,
+          rgba(191, 219, 254, 0.20) 0%,
+          rgba(96, 165, 250, 0.26) 24%,
+          rgba(37, 99, 235, 0.18) 48%,
+          rgba(19, 52, 149, 0.06) 68%,
+          transparent 84%
         );
-      filter: blur(11px);
+      filter: blur(30px);
       transform: translate3d(0, 0, 0);
       will-change: transform, opacity;
-      animation: bc-horizon-glow 18s ease-in-out infinite alternate;
+      animation: bc-core-breathe 15s ease-in-out infinite alternate;
     }
 
-    [data-theme="mineral"] .bc-horizon-band {
-      opacity: 0.92;
-      filter: blur(9px);
+    [data-theme="mineral"] .bc-core-glow {
+      background:
+        radial-gradient(
+          48% 42% at 50% 98%,
+          rgba(215, 236, 244, 0.56) 0%,
+          rgba(96, 165, 250, 0.22) 28%,
+          rgba(37, 99, 235, 0.12) 52%,
+          transparent 78%
+        );
     }
 
-    /* Capa 3: Vacío estelar + Cruce diagonal orbital (SVG panorámico) */
+    /* Capa 4: Campo estelar en 3 planos de profundidad (mismo lenguaje del hero) */
     .bc-scene {
       position: absolute;
-      inset: 0;
+      inset: -6% 0 0 0;
       width: 100%;
-      height: 100%;
+      height: 106%;
       display: block;
     }
 
-    .bc-crossing-group {
-      will-change: transform;
-      transform-origin: 70% 85%;
-      animation: bc-crossing-drift 28s ease-in-out infinite alternate;
+    .bc-stars-far {
+      transform-origin: 50% 50%;
+      will-change: transform, opacity;
+      animation:
+        bc-stars-drift-far 44s ease-in-out infinite alternate,
+        bc-twinkle-far 11s ease-in-out infinite alternate;
     }
 
-    .bc-stars-a {
-      will-change: opacity;
-      animation: bc-twinkle-a 9s ease-in-out infinite alternate;
+    .bc-stars-mid {
+      transform-origin: 50% 50%;
+      will-change: transform, opacity;
+      animation:
+        bc-stars-drift-mid 33s ease-in-out infinite alternate,
+        bc-twinkle-mid 8.5s ease-in-out infinite alternate;
     }
 
-    .bc-stars-b {
-      will-change: opacity;
-      animation: bc-twinkle-b 13s ease-in-out infinite alternate;
+    .bc-stars-near {
+      transform-origin: 50% 50%;
+      will-change: transform, opacity;
+      animation:
+        bc-stars-drift-near 26s ease-in-out infinite alternate,
+        bc-twinkle-near 6.5s ease-in-out infinite alternate;
     }
 
-    /* Capa 4: Grano fotográfico fino (data-URI SVG estático, CSP img-src data:, 0 repaint) */
+    [data-theme="mineral"] .bc-scene {
+      opacity: 0.36;
+    }
+
+    /* Capa 5: Grano fotográfico fino (data-URI SVG estático, CSP img-src data:, 0 repaint) */
     .bc-grain {
       position: absolute;
       inset: 0;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
       background-size: 180px 180px;
       mix-blend-mode: soft-light;
-      opacity: 0.42;
+      opacity: 0.24;
       pointer-events: none;
     }
 
     [data-theme="mineral"] .bc-grain {
-      opacity: 0.28;
+      opacity: 0.12;
       mix-blend-mode: overlay;
     }
 
-    /* Micro-destello especular sutil sobre el borde inferior del lienzo */
+    /* Viñeta sutil inferior para fundir con el cierre editorial */
     .bc-vignette {
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(120% 75% at 50% 100%, transparent 56%, rgba(10, 11, 15, 0.42) 100%);
+        radial-gradient(120% 75% at 50% 100%, transparent 58%, rgba(10, 11, 15, 0.38) 100%);
       pointer-events: none;
     }
 
     [data-theme="mineral"] .bc-vignette {
       background:
-        radial-gradient(120% 75% at 50% 100%, transparent 62%, rgba(19, 52, 149, 0.14) 100%);
+        radial-gradient(120% 75% at 50% 100%, transparent 64%, rgba(19, 52, 149, 0.12) 100%);
     }
 
     @keyframes bc-sky-breathe {
-      0% { transform: scale(1.02) translate3d(0, 0, 0); }
-      50% { transform: scale(1.05) translate3d(-0.8%, -1.2%, 0); }
-      100% { transform: scale(1.03) translate3d(0.8%, -0.4%, 0); }
+      0% { transform: scale(1.01) translate3d(-1.2%, 0, 0); opacity: 0.90; }
+      50% { transform: scale(1.05) translate3d(1.2%, -1.6%, 0); opacity: 1; }
+      100% { transform: scale(1.02) translate3d(0.4%, -0.6%, 0); opacity: 0.94; }
     }
 
-    @keyframes bc-horizon-glow {
-      0% { transform: translate3d(-0.6%, 0, 0) scaleY(1); opacity: 0.92; }
-      100% { transform: translate3d(0.6%, -3px, 0) scaleY(1.08); opacity: 1; }
+    @keyframes bc-nebula-drift-a {
+      0% { transform: translate3d(-2.6%, 1.6%, 0) scale(0.96) rotate(-1.2deg); opacity: 0.80; }
+      50% { transform: translate3d(2.2%, -2%, 0) scale(1.08) rotate(1.2deg); opacity: 1; }
+      100% { transform: translate3d(1%, 1.2%, 0) scale(1.01) rotate(-0.4deg); opacity: 0.86; }
     }
 
-    @keyframes bc-crossing-drift {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(-1.4%, -1.8%, 0) scale(1.025); }
+    @keyframes bc-nebula-drift-b {
+      0% { transform: translate3d(2.4%, -1.2%, 0) scale(1.04) rotate(1deg); opacity: 0.78; }
+      50% { transform: translate3d(-2%, 1.8%, 0) scale(0.96) rotate(-1.2deg); opacity: 0.96; }
+      100% { transform: translate3d(0.8%, 1%, 0) scale(1.03) rotate(0.4deg); opacity: 0.84; }
     }
 
-    @keyframes bc-twinkle-a {
-      0% { opacity: 0.55; }
-      100% { opacity: 0.92; }
+    @keyframes bc-core-breathe {
+      0% { transform: translate3d(-1%, 1.4%, 0) scale(0.94); opacity: 0.78; }
+      100% { transform: translate3d(1%, -1.2%, 0) scale(1.08); opacity: 1; }
     }
 
-    @keyframes bc-twinkle-b {
-      0% { opacity: 0.85; }
-      100% { opacity: 0.4; }
+    @keyframes bc-stars-drift-far {
+      0% { transform: translate3d(-6px, 4px, 0); }
+      100% { transform: translate3d(8px, -6px, 0); }
+    }
+
+    @keyframes bc-stars-drift-mid {
+      0% { transform: translate3d(10px, -6px, 0); }
+      100% { transform: translate3d(-12px, 8px, 0); }
+    }
+
+    @keyframes bc-stars-drift-near {
+      0% { transform: translate3d(-14px, -8px, 0) scale(1); }
+      100% { transform: translate3d(14px, 10px, 0) scale(1.02); }
+    }
+
+    @keyframes bc-twinkle-far {
+      0% { opacity: 0.40; }
+      100% { opacity: 0.78; }
+    }
+
+    @keyframes bc-twinkle-mid {
+      0% { opacity: 0.86; }
+      100% { opacity: 0.46; }
+    }
+
+    @keyframes bc-twinkle-near {
+      0% { opacity: 0.54; }
+      100% { opacity: 1; }
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .bc-px,
+      .bc-px-core,
       .bc-sky,
-      .bc-horizon-band,
-      .bc-crossing-group,
-      .bc-stars-a,
-      .bc-stars-b {
+      .bc-nebula-a,
+      .bc-nebula-b,
+      .bc-core-glow,
+      .bc-stars-far,
+      .bc-stars-mid,
+      .bc-stars-near {
         animation: none;
         transform: none;
+        will-change: auto;
       }
     }
 
     @media (prefers-contrast: more) {
       .bc-grain {
-        opacity: 0.12;
+        opacity: 0.08;
+      }
+      .bc-nebula-a,
+      .bc-nebula-b {
+        opacity: 0.52;
       }
     }
 
@@ -4230,56 +4481,107 @@
     <!-- HERO SECTION: FOCO NARRATIVO Y RESULTADOS -->
     <section id="metodo" class="hero" tabindex="-1">
       <div class="hero-crossing" aria-hidden="true">
-        <div class="hc-field"></div>
-        <div class="hc-beam"></div>
-        <div class="hc-orb-glow"></div>
+        <div class="hc-px hc-px-field" data-hc-px="field"><div class="hc-field"></div></div>
+        <div class="hc-px hc-px-nebula-a" data-hc-px="nebulaA"><div class="hc-nebula-a"></div></div>
+        <div class="hc-px hc-px-nebula-b" data-hc-px="nebulaB"><div class="hc-nebula-b"></div></div>
+        <div class="hc-px hc-px-orb-glow" data-hc-px="orbGlow"><div class="hc-orb-glow"></div></div>
         <svg class="hc-arc-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="hcLineGrad" gradientUnits="userSpaceOnUse" x1="-120" y1="920" x2="1760" y2="80">
-              <stop offset="0%" stop-color="#2563EB" stop-opacity="0" />
-              <stop offset="28%" stop-color="#4577D2" stop-opacity="0.28" />
-              <stop offset="64%" stop-color="#D7ECF4" stop-opacity="0.62" />
-              <stop offset="88%" stop-color="#60A5FA" stop-opacity="0.34" />
+            <radialGradient id="hcStarHalo">
+              <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.95" />
+              <stop offset="32%" stop-color="#93C5FD" stop-opacity="0.38" />
               <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
-            </linearGradient>
-            <linearGradient id="hcLineHaloGrad" gradientUnits="userSpaceOnUse" x1="-120" y1="920" x2="1760" y2="80">
-              <stop offset="0%" stop-color="#2563EB" stop-opacity="0" />
-              <stop offset="36%" stop-color="#60A5FA" stop-opacity="0.14" />
-              <stop offset="66%" stop-color="#D7ECF4" stop-opacity="0.22" />
-              <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
-            </linearGradient>
-            <linearGradient id="hcLineSubGrad" gradientUnits="userSpaceOnUse" x1="-180" y1="1000" x2="1800" y2="210">
-              <stop offset="0%" stop-color="#1A42AC" stop-opacity="0" />
-              <stop offset="44%" stop-color="#4577D2" stop-opacity="0.24" />
-              <stop offset="76%" stop-color="#93C5FD" stop-opacity="0.34" />
-              <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
-            </linearGradient>
+            </radialGradient>
+            <radialGradient id="hcStarHaloWarm">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+              <stop offset="38%" stop-color="#BFDBFE" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#60A5FA" stop-opacity="0" />
+            </radialGradient>
           </defs>
 
-          <!-- Micro-estrellas en 2 capas con centelleo propio -->
-          <g class="hc-stars-a" fill="#D7ECF4">
-            <circle cx="912" cy="118" r="1.05" opacity="0.54" />
-            <circle cx="1054" cy="78" r="0.9" opacity="0.46" />
-            <circle cx="1218" cy="146" r="1.15" opacity="0.62" />
-            <circle cx="1392" cy="102" r="0.95" opacity="0.52" />
-            <circle cx="1496" cy="198" r="1.1" opacity="0.58" />
-            <circle cx="1312" cy="592" r="1.05" opacity="0.50" />
-            <circle cx="1048" cy="668" r="0.9" opacity="0.42" />
+          <!-- Plano lejano: polvo estelar fino con deriva muy lenta -->
+          <g class="hc-px-stars-far" data-hc-px="starsFar">
+          <g class="hc-stars-far" fill="#CBD5E1">
+            <circle cx="148" cy="112" r="0.65" opacity="0.24" />
+            <circle cx="312" cy="186" r="0.55" opacity="0.20" />
+            <circle cx="484" cy="94" r="0.7" opacity="0.28" />
+            <circle cx="628" cy="142" r="0.6" opacity="0.22" />
+            <circle cx="742" cy="64" r="0.75" opacity="0.30" />
+            <circle cx="848" cy="138" r="0.6" opacity="0.28" />
+            <circle cx="964" cy="52" r="0.7" opacity="0.34" />
+            <circle cx="1018" cy="182" r="0.55" opacity="0.26" />
+            <circle cx="1116" cy="96" r="0.75" opacity="0.32" />
+            <circle cx="1234" cy="68" r="0.65" opacity="0.36" />
+            <circle cx="1318" cy="162" r="0.6" opacity="0.30" />
+            <circle cx="1442" cy="88" r="0.75" opacity="0.34" />
+            <circle cx="1526" cy="154" r="0.6" opacity="0.26" />
+            <circle cx="1478" cy="276" r="0.7" opacity="0.30" />
+            <circle cx="1364" cy="312" r="0.55" opacity="0.26" />
+            <circle cx="1548" cy="408" r="0.65" opacity="0.28" />
+            <circle cx="1418" cy="482" r="0.6" opacity="0.28" />
+            <circle cx="1492" cy="618" r="0.75" opacity="0.34" />
+            <circle cx="1346" cy="674" r="0.6" opacity="0.26" />
+            <circle cx="1218" cy="624" r="0.7" opacity="0.32" />
+            <circle cx="1092" cy="708" r="0.6" opacity="0.28" />
+            <circle cx="944" cy="662" r="0.75" opacity="0.30" />
+            <circle cx="806" cy="744" r="0.6" opacity="0.24" />
+            <circle cx="662" cy="688" r="0.65" opacity="0.22" />
+            <circle cx="498" cy="756" r="0.55" opacity="0.18" />
+            <circle cx="242" cy="712" r="0.6" opacity="0.18" />
           </g>
-          <g class="hc-stars-b" fill="#FFFFFF">
-            <circle cx="814" cy="202" r="0.8" opacity="0.38" />
-            <circle cx="1434" cy="342" r="0.95" opacity="0.48" />
-            <circle cx="1512" cy="524" r="0.85" opacity="0.46" />
-            <circle cx="696" cy="702" r="0.8" opacity="0.32" />
-            <circle cx="1164" cy="726" r="0.95" opacity="0.44" />
           </g>
 
-          <!-- Curvas orbitales continuas de extremo a extremo (sin filtros SVG que recorten) -->
-          <g class="hc-arc-lines">
-            <path d="M-220,960 Q780,620 1840,56" fill="none" stroke="url(#hcLineHaloGrad)" stroke-width="14" stroke-linecap="round" />
-            <path d="M-220,960 Q780,620 1840,56" fill="none" stroke="url(#hcLineHaloGrad)" stroke-width="5" stroke-linecap="round" />
-            <path d="M-220,960 Q780,620 1840,56" fill="none" stroke="url(#hcLineGrad)" stroke-width="1.2" stroke-linecap="round" />
-            <path d="M-260,1040 Q720,715 1860,185" fill="none" stroke="url(#hcLineSubGrad)" stroke-width="0.95" stroke-linecap="round" />
+          <!-- Plano medio: estrellas más densas alrededor de la nebulosa cobalto -->
+          <g class="hc-px-stars-mid" data-hc-px="starsMid">
+          <g class="hc-stars-mid" fill="#E0F2FE">
+            <circle cx="694" cy="204" r="0.9" opacity="0.34" />
+            <circle cx="792" cy="116" r="1.05" opacity="0.46" />
+            <circle cx="888" cy="238" r="0.85" opacity="0.36" />
+            <circle cx="954" cy="128" r="1.15" opacity="0.54" />
+            <circle cx="1058" cy="84" r="0.95" opacity="0.44" />
+            <circle cx="1148" cy="196" r="0.85" opacity="0.38" />
+            <circle cx="1218" cy="144" r="1.2" opacity="0.58" />
+            <circle cx="1348" cy="112" r="0.95" opacity="0.46" />
+            <circle cx="1464" cy="198" r="1.1" opacity="0.52" />
+            <circle cx="1518" cy="316" r="0.95" opacity="0.44" />
+            <circle cx="1426" cy="382" r="1.05" opacity="0.46" />
+            <circle cx="1508" cy="528" r="0.9" opacity="0.42" />
+            <circle cx="1392" cy="586" r="1.15" opacity="0.50" />
+            <circle cx="1282" cy="716" r="0.95" opacity="0.42" />
+            <circle cx="1156" cy="656" r="1.05" opacity="0.48" />
+            <circle cx="1014" cy="598" r="0.85" opacity="0.34" />
+            <circle cx="868" cy="618" r="0.9" opacity="0.36" />
+            <circle cx="564" cy="722" r="0.85" opacity="0.28" />
+          </g>
+          </g>
+
+          <!-- Plano cercano: estrellas focales con halo óptico suave (cero líneas duras) -->
+          <g class="hc-px-stars-near" data-hc-px="starsNear">
+          <g class="hc-stars-near">
+            <circle cx="912" cy="108" r="4.8" fill="url(#hcStarHalo)" opacity="0.72" />
+            <circle cx="912" cy="108" r="1.1" fill="#F8FAFC" opacity="0.92" />
+
+            <circle cx="1194" cy="138" r="5.6" fill="url(#hcStarHaloWarm)" opacity="0.68" />
+            <circle cx="1194" cy="138" r="1.25" fill="#FFFFFF" opacity="0.9" />
+
+            <circle cx="1408" cy="156" r="4.6" fill="url(#hcStarHalo)" opacity="0.62" />
+            <circle cx="1408" cy="156" r="1.05" fill="#E0F2FE" opacity="0.86" />
+
+            <circle cx="1496" cy="346" r="5.2" fill="url(#hcStarHalo)" opacity="0.58" />
+            <circle cx="1496" cy="346" r="1.1" fill="#F1F5F9" opacity="0.84" />
+
+            <circle cx="1328" cy="614" r="5.4" fill="url(#hcStarHaloWarm)" opacity="0.64" />
+            <circle cx="1328" cy="614" r="1.15" fill="#FFFFFF" opacity="0.88" />
+
+            <circle cx="1044" cy="686" r="4.4" fill="url(#hcStarHalo)" opacity="0.52" />
+            <circle cx="1044" cy="686" r="0.95" fill="#E0F2FE" opacity="0.78" />
+
+            <circle cx="776" cy="158" r="4.2" fill="url(#hcStarHalo)" opacity="0.48" />
+            <circle cx="776" cy="158" r="0.9" fill="#E0F2FE" opacity="0.74" />
+
+            <circle cx="884" cy="564" r="4" fill="url(#hcStarHaloWarm)" opacity="0.44" />
+            <circle cx="884" cy="564" r="0.9" fill="#FFFFFF" opacity="0.72" />
+          </g>
           </g>
         </svg>
         <div class="hc-grain"></div>
@@ -4295,7 +4597,7 @@
             </h1>
 
             <p class="hero-lead">
-              Producto Digital (UX/UI), Identidad Visual y Frontend en código limpio. De Figma a producción en HTML5, CSS3 y JavaScript.
+              UX/UI, identidad visual y frontend limpio en HTML, CSS y JS. Trabajo directo y asíncrono: hechos claros, sin relleno ni adorno extra.
             </p>
 
             <div class="hero-actions">
@@ -4442,6 +4744,15 @@
           </div>
         </div>
       </div>
+      <button type="button" class="hero-motion-toggle" id="heroMotionToggle" aria-pressed="false" aria-label="Pausar animaciones de fondo">
+        <svg class="icon icon-xs icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+          <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+        </svg>
+        <svg class="icon icon-xs icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="6 4 20 12 6 20 6 4"></polygon>
+        </svg>
+      </button>
     </section>
 
     <!-- 01 / CASOS DE ESTUDIO -->
@@ -4475,7 +4786,7 @@
                   Estandarización de 5 marcas (-30% rondas de corrección)
                 </h3>
                 <p class="case-copy">
-                  Sustitución de identidades inconsistentes por manuales de marca unificados y sistemas vectoriales listos para implementación comercial.
+                  Unifiqué identidades dispersas en manuales claros y archivos listos para cualquier medio, reduciendo ajustes en cada entrega.
                 </p>
                 <div class="case-metric-highlight">
                   <span class="case-metric-icon" aria-hidden="true">✓</span>
@@ -4555,11 +4866,11 @@
                   Arquitectura UX/UI responsiva (de diseño conceptual a código)
                 </h3>
                 <p class="case-copy">
-                  Ejercicio de arquitectura de información y diseño responsivo enfocado en simplificar el flujo de reserva en móvil y escritorio eliminando pasos redundantes.
+                  Rediseño conceptual de reserva para móvil y escritorio, quitando pasos que frenaban la cita.
                 </p>
                 <div class="case-metric-highlight">
                   <span class="case-metric-icon" aria-hidden="true">✓</span>
-                  <span><strong>Enfoque y ejecución:</strong> Propuesta conceptual llevada a código limpio en HTML5 y CSS3, cuidando jerarquía visual, lectura rápida y accesibilidad en pantalla.</span>
+                  <span><strong>Enfoque y ejecución:</strong> De Figma a HTML5 y CSS3 limpio: lectura rápida, buen contraste y cero formularios largos.</span>
                 </div>
               </div>
               <div class="case-action">
@@ -4600,7 +4911,7 @@
                   Banco comercial de +150 fotos (3.er lugar en financiamiento)
                 </h3>
                 <p class="case-copy">
-                  Producción fotográfica de producto con iluminación cinematográfica y retoque digital en Lightroom/Photoshop para campañas comerciales y catálogos.
+                  Sesiones de producto con luz controlada y retoque limpio para catálogos y campañas reales.
                 </p>
                 <div class="case-metric-highlight">
                   <span class="case-metric-icon" aria-hidden="true">✓</span>
@@ -4950,7 +5261,7 @@
               ¿Tiene un proyecto en puerta o busca sumar un UI/UX &amp; Web Designer a su equipo?
             </h2>
             <p class="closing-lead">
-              Estoy disponible para vacantes de UI/UX &amp; Web Designer (remoto o presencial en Puebla) y proyectos de diseño y desarrollo frontend.
+              Disponible para UX/UI &amp; Web (remoto o Puebla) y proyectos puntuales. Sin juntas eternas: revisamos su caso por WhatsApp o correo.
             </p>
           </div>
 
@@ -5056,101 +5367,97 @@
       </div>
     </div>
 
-    <div class="editorial-horizon blue-crossing" aria-hidden="true">
-      <div class="bc-sky"></div>
-      <div class="bc-horizon-band"></div>
+    <div class="editorial-horizon blue-crossing" id="footerGalaxy" aria-hidden="true">
+      <div class="bc-px" data-bc-px="sky"><div class="bc-sky"></div></div>
+      <div class="bc-px" data-bc-px="nebulaA"><div class="bc-nebula-a"></div></div>
+      <div class="bc-px" data-bc-px="nebulaB"><div class="bc-nebula-b"></div></div>
+      <div class="bc-px bc-px-core" data-bc-px="core"><div class="bc-core-glow"></div></div>
 
       <svg class="bc-scene" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="bcArcBody" x1="22%" y1="100%" x2="88%" y2="34%">
-            <stop offset="0%" stop-color="#0B1226" />
-            <stop offset="38%" stop-color="#0F1E54" />
-            <stop offset="74%" stop-color="#133495" />
-            <stop offset="100%" stop-color="#1A42AC" />
-          </linearGradient>
-
-          <linearGradient id="bcArcRim" x1="16%" y1="95%" x2="96%" y2="32%">
-            <stop offset="0%" stop-color="#2563EB" stop-opacity="0.18" />
-            <stop offset="36%" stop-color="#60A5FA" stop-opacity="0.86" />
-            <stop offset="70%" stop-color="#D7ECF4" stop-opacity="0.94" />
-            <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.72" />
-          </linearGradient>
-
-          <linearGradient id="bcPrismGlow" x1="20%" y1="92%" x2="94%" y2="34%">
-            <stop offset="0%" stop-color="#1A42AC" stop-opacity="0" />
-            <stop offset="44%" stop-color="#2563EB" stop-opacity="0.52" />
-            <stop offset="76%" stop-color="#60A5FA" stop-opacity="0.62" />
-            <stop offset="100%" stop-color="#D7ECF4" stop-opacity="0.48" />
-          </linearGradient>
-
-          <linearGradient id="bcHorizonEdge" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#D7ECF4" stop-opacity="0.12" />
-            <stop offset="28%" stop-color="#D7ECF4" stop-opacity="0.88" />
-            <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.96" />
-            <stop offset="74%" stop-color="#D7ECF4" stop-opacity="0.85" />
-            <stop offset="100%" stop-color="#D7ECF4" stop-opacity="0.12" />
-          </linearGradient>
-
-          <filter id="bcSoftBlur" filterUnits="userSpaceOnUse" x="-240" y="-120" width="1920" height="660">
-            <feGaussianBlur stdDeviation="11" />
-          </filter>
-
-          <filter id="bcFineGlow" filterUnits="userSpaceOnUse" x="-240" y="-120" width="1920" height="660">
-            <feGaussianBlur stdDeviation="3.5" />
-          </filter>
+          <radialGradient id="bcStarHalo">
+            <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.95" />
+            <stop offset="32%" stop-color="#93C5FD" stop-opacity="0.38" />
+            <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="bcStarHaloWarm">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="38%" stop-color="#BFDBFE" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#60A5FA" stop-opacity="0" />
+          </radialGradient>
         </defs>
 
-        <!-- Micro-estrellas en el cielo profundo y el vacío central #0A0B0F -->
-        <g class="bc-stars-a" fill="#D7ECF4">
-          <circle cx="94" cy="86" r="0.9" opacity="0.55" />
-          <circle cx="212" cy="142" r="1.1" opacity="0.7" />
-          <circle cx="348" cy="74" r="0.8" opacity="0.5" />
-          <circle cx="516" cy="126" r="1.2" opacity="0.75" />
-          <circle cx="682" cy="88" r="0.9" opacity="0.6" />
-          <circle cx="844" cy="118" r="1.1" opacity="0.68" />
-          <circle cx="1028" cy="76" r="0.85" opacity="0.55" />
-          <circle cx="1194" cy="134" r="1.2" opacity="0.78" />
-          <circle cx="1342" cy="92" r="0.95" opacity="0.62" />
-          <circle cx="164" cy="296" r="1.15" opacity="0.82" />
-          <circle cx="296" cy="332" r="0.9" opacity="0.68" />
-          <circle cx="438" cy="284" r="1.25" opacity="0.86" />
-          <circle cx="584" cy="316" r="0.85" opacity="0.62" />
-          <circle cx="712" cy="278" r="1.1" opacity="0.78" />
-          <circle cx="886" cy="272" r="0.9" opacity="0.65" />
+        <!-- Plano lejano: polvo estelar sutil -->
+        <g class="bc-px-stars-far" data-bc-px="starsFar">
+          <g class="bc-stars-far" fill="#CBD5E1">
+            <circle cx="88" cy="118" r="0.6" opacity="0.26" />
+            <circle cx="196" cy="84" r="0.65" opacity="0.30" />
+            <circle cx="318" cy="152" r="0.55" opacity="0.22" />
+            <circle cx="446" cy="96" r="0.7" opacity="0.32" />
+            <circle cx="578" cy="142" r="0.6" opacity="0.24" />
+            <circle cx="712" cy="78" r="0.75" opacity="0.34" />
+            <circle cx="844" cy="134" r="0.6" opacity="0.26" />
+            <circle cx="988" cy="88" r="0.7" opacity="0.32" />
+            <circle cx="1126" cy="148" r="0.55" opacity="0.24" />
+            <circle cx="1268" cy="94" r="0.7" opacity="0.34" />
+            <circle cx="1376" cy="164" r="0.6" opacity="0.26" />
+            <circle cx="156" cy="248" r="0.65" opacity="0.28" />
+            <circle cx="364" cy="284" r="0.6" opacity="0.26" />
+            <circle cx="524" cy="256" r="0.7" opacity="0.30" />
+            <circle cx="696" cy="292" r="0.55" opacity="0.24" />
+            <circle cx="886" cy="264" r="0.65" opacity="0.28" />
+            <circle cx="1058" cy="298" r="0.6" opacity="0.26" />
+            <circle cx="1214" cy="242" r="0.7" opacity="0.30" />
+            <circle cx="1352" cy="294" r="0.55" opacity="0.22" />
+            <circle cx="242" cy="348" r="0.6" opacity="0.24" />
+            <circle cx="614" cy="362" r="0.65" opacity="0.28" />
+            <circle cx="952" cy="354" r="0.6" opacity="0.26" />
+            <circle cx="1178" cy="366" r="0.7" opacity="0.30" />
+          </g>
         </g>
 
-        <g class="bc-stars-b" fill="#FFFFFF">
-          <circle cx="148" cy="166" r="0.75" opacity="0.45" />
-          <circle cx="412" cy="158" r="0.9" opacity="0.58" />
-          <circle cx="624" cy="148" r="0.7" opacity="0.48" />
-          <circle cx="932" cy="156" r="1.0" opacity="0.64" />
-          <circle cx="1116" cy="112" r="0.8" opacity="0.52" />
-          <circle cx="1276" cy="164" r="0.9" opacity="0.58" />
-          <circle cx="92" cy="346" r="0.95" opacity="0.72" />
-          <circle cx="242" cy="272" r="0.8" opacity="0.64" />
-          <circle cx="372" cy="356" r="1.05" opacity="0.74" />
-          <circle cx="518" cy="348" r="0.8" opacity="0.58" />
-          <circle cx="642" cy="294" r="1.15" opacity="0.82" />
-          <circle cx="798" cy="292" r="0.85" opacity="0.6" />
+        <!-- Plano medio: constelación suave sobre la nebulosa -->
+        <g class="bc-px-stars-mid" data-bc-px="starsMid">
+          <g class="bc-stars-mid" fill="#E0F2FE">
+            <circle cx="128" cy="168" r="0.9" opacity="0.42" />
+            <circle cx="274" cy="126" r="1.05" opacity="0.48" />
+            <circle cx="398" cy="204" r="0.95" opacity="0.44" />
+            <circle cx="546" cy="182" r="1.15" opacity="0.54" />
+            <circle cx="662" cy="218" r="0.85" opacity="0.38" />
+            <circle cx="786" cy="176" r="1.0" opacity="0.46" />
+            <circle cx="912" cy="208" r="1.1" opacity="0.52" />
+            <circle cx="1064" cy="164" r="0.9" opacity="0.44" />
+            <circle cx="1194" cy="198" r="1.15" opacity="0.56" />
+            <circle cx="1324" cy="142" r="0.95" opacity="0.46" />
+            <circle cx="186" cy="312" r="1.0" opacity="0.46" />
+            <circle cx="468" cy="326" r="1.05" opacity="0.50" />
+            <circle cx="748" cy="338" r="0.95" opacity="0.46" />
+            <circle cx="1008" cy="318" r="1.1" opacity="0.52" />
+            <circle cx="1286" cy="324" r="0.95" opacity="0.44" />
+          </g>
         </g>
 
-        <!-- Filo cristalino del horizonte superior -->
-        <path d="M-160,236 Q720,216 1620,236" fill="none" stroke="url(#bcHorizonEdge)" stroke-width="5" filter="url(#bcFineGlow)" />
-        <path d="M-160,236 Q720,216 1620,236" fill="none" stroke="url(#bcHorizonEdge)" stroke-width="1.35" opacity="0.9" />
+        <!-- Plano cercano: estrellas focales con halo óptico suave (cero trazos rígidos) -->
+        <g class="bc-px-stars-near" data-bc-px="starsNear">
+          <g class="bc-stars-near">
+            <circle cx="236" cy="198" r="4.8" fill="url(#bcStarHalo)" opacity="0.64" />
+            <circle cx="236" cy="198" r="1.1" fill="#F8FAFC" opacity="0.88" />
 
-        <!-- El "Crossing": arco orbital diagonal cobalto emergiendo desde abajo a la derecha -->
-        <g class="bc-crossing-group">
-          <!-- Halo prismático suave detrás del borde del arco -->
-          <path d="M160,455 Q780,350 1640,164" fill="none" stroke="url(#bcPrismGlow)" stroke-width="26" filter="url(#bcSoftBlur)" />
+            <circle cx="494" cy="264" r="5.4" fill="url(#bcStarHaloWarm)" opacity="0.66" />
+            <circle cx="494" cy="264" r="1.2" fill="#FFFFFF" opacity="0.90" />
 
-          <!-- Masa principal del arco planetario Blue Crossing -->
-          <path d="M140,460 Q780,354 1660,164 L1660,460 Z" fill="url(#bcArcBody)" />
+            <circle cx="724" cy="236" r="5.0" fill="url(#bcStarHalo)" opacity="0.62" />
+            <circle cx="724" cy="236" r="1.05" fill="#E0F2FE" opacity="0.86" />
 
-          <!-- Velo luminoso interior del borde del arco -->
-          <path d="M160,455 Q780,352 1640,166" fill="none" stroke="url(#bcArcRim)" stroke-width="10" filter="url(#bcFineGlow)" opacity="0.85" />
+            <circle cx="964" cy="272" r="5.6" fill="url(#bcStarHaloWarm)" opacity="0.68" />
+            <circle cx="964" cy="272" r="1.2" fill="#FFFFFF" opacity="0.90" />
 
-          <!-- Trazo orbital nítido estilo ANTO Orb -->
-          <path d="M165,455 Q780,352 1640,166" fill="none" stroke="#D7ECF4" stroke-width="1.5" opacity="0.82" />
+            <circle cx="1164" cy="222" r="4.8" fill="url(#bcStarHalo)" opacity="0.60" />
+            <circle cx="1164" cy="222" r="1.05" fill="#E0F2FE" opacity="0.84" />
+
+            <circle cx="1312" cy="284" r="4.4" fill="url(#bcStarHaloWarm)" opacity="0.54" />
+            <circle cx="1312" cy="284" r="0.95" fill="#FFFFFF" opacity="0.80" />
+          </g>
         </g>
       </svg>
 
@@ -5198,6 +5505,6 @@
 
   <script src="assets/js/anto-ui.js?v=20261225" defer></script>
   <script src="assets/js/gsap.min.js?v=3.12.5" defer></script>
-  <script src="assets/js/main.js?v=20261226-4" defer></script>
+  <script src="assets/js/main.js?v=20261227-3" defer></script>
 </body>
 </html>
