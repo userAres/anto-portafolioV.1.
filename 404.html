@@ -8,10 +8,10 @@
   <meta name="theme-color" content="#F5F5F5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
 
-  <script src="assets/js/theme-init.js?v=20261225"></script>
+  <script src="/assets/js/theme-init.js?v=20261225"></script>
 
   <title>404 · Ruta no encontrada — ANTO</title>
-  <link rel="icon" type="image/png" href="Apoyowhite.png">
+  <link rel="icon" type="image/png" href="/Apoyowhite.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -248,7 +248,8 @@
     }
 
     /* ==========================================================================
-       3. ATMÓSFERA EDITORIAL (RETÍCULA ARQUITECTÓNICA + MESH COBALTO)
+       3. ATMÓSFERA 404 — "FUERA DEL SISTEMA" (VACÍO ORBITAL PROFUNDO + FARO COBALTO)
+       Mismo universo cromático del portafolio, efectos exclusivos guiados por puntero
        ========================================================================== */
     .atmosphere {
       position: fixed;
@@ -258,7 +259,22 @@
       pointer-events: none;
     }
 
-    /* Retícula sutil de sistema de diseño con máscara radial */
+    /* Profundidad espacial enmarcando el 4 [ANTO] 4 (sin líneas ni cortes) */
+    .void-depth {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(62% 58% at 50% 48%, rgba(21, 21, 21, 0) 0%, rgba(10, 14, 30, 0.36) 72%, rgba(8, 12, 26, 0.72) 100%),
+        radial-gradient(50% 42% at 50% 50%, rgba(37, 99, 235, 0.10) 0%, transparent 72%);
+    }
+
+    [data-theme="mineral"] .void-depth {
+      background:
+        radial-gradient(62% 58% at 50% 48%, rgba(245, 245, 245, 0) 0%, rgba(219, 234, 254, 0.34) 76%, rgba(191, 219, 254, 0.42) 100%),
+        radial-gradient(50% 42% at 50% 50%, rgba(37, 99, 235, 0.06) 0%, transparent 72%);
+    }
+
+    /* Retícula del sistema que se desvanece al alejarse del centro */
     .atmosphere-grid {
       position: absolute;
       inset: 0;
@@ -266,42 +282,163 @@
         linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
       background-size: 64px 64px;
-      mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, #000 15%, transparent 80%);
-      -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, #000 15%, transparent 80%);
+      opacity: 0.48;
+      mask-image: radial-gradient(ellipse 58% 52% at 50% 50%, #000 0%, rgba(0, 0, 0, 0.32) 48%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse 58% 52% at 50% 50%, #000 0%, rgba(0, 0, 0, 0.32) 48%, transparent 82%);
+    }
+
+    /* Campo estelar perimetral en 2 planos con óptica Apple-style (exclusivo de 404) */
+    .void-stars {
+      position: absolute;
+      inset: -5%;
+      width: 110%;
+      height: 110%;
+      display: block;
+    }
+
+    .vs-plane {
+      will-change: transform;
+    }
+
+    .vs-twinkle-1 {
+      animation: vs-pulse-soft 5.4s ease-in-out infinite alternate;
+    }
+
+    .vs-twinkle-2 {
+      animation: vs-pulse-soft 7.8s ease-in-out -2.6s infinite alternate;
+    }
+
+    .vs-twinkle-3 {
+      animation: vs-pulse-deep 10.2s ease-in-out -4.1s infinite alternate;
+    }
+
+    .vs-beacon {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: vs-beacon-shimmer 7.6s ease-in-out infinite alternate;
+    }
+
+    .vs-beacon--b {
+      animation-duration: 9.4s;
+      animation-delay: -3.2s;
+    }
+
+    .vs-beacon--c {
+      animation-duration: 8.2s;
+      animation-delay: -5.1s;
+    }
+
+    /* Traza de señal ocasional ultra-discreta (80% silencio, 20% cruce suave) */
+    .vs-signal {
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: vs-signal-glide 13s cubic-bezier(0.22, 1, 0.36, 1) 2.5s infinite;
+    }
+
+    @keyframes vs-pulse-soft {
+      0% { opacity: 0.48; }
+      100% { opacity: 0.96; }
+    }
+
+    @keyframes vs-pulse-deep {
+      0% { opacity: 0.28; }
+      100% { opacity: 0.84; }
+    }
+
+    @keyframes vs-beacon-shimmer {
+      0% { opacity: 0.56; transform: scale(0.93); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    @keyframes vs-signal-glide {
+      0% { opacity: 0; transform: translate3d(0, 0, 0); }
+      3% { opacity: 0.46; }
+      11% { opacity: 0; transform: translate3d(-190px, 92px, 0); }
+      100% { opacity: 0; transform: translate3d(-190px, 92px, 0); }
+    }
+
+    [data-theme="mineral"] .void-stars {
+      opacity: 0.30;
+    }
+
+    [data-theme="mineral"] .vs-signal {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vs-twinkle-1,
+      .vs-twinkle-2,
+      .vs-twinkle-3,
+      .vs-beacon,
+      .vs-signal {
+        animation: none;
+        will-change: auto;
+      }
+      .vs-signal {
+        display: none;
+      }
+    }
+
+    /* Grano cinematográfico fino (100% CSP data:, evita banding) */
+    .void-grain {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      mix-blend-mode: soft-light;
+      opacity: 0.22;
+    }
+
+    [data-theme="mineral"] .void-grain {
+      opacity: 0.10;
+      mix-blend-mode: overlay;
     }
 
     .mesh-blob {
       position: absolute;
       border-radius: 50%;
-      filter: blur(96px);
+      filter: blur(92px);
       will-change: transform, opacity;
       transform: translate3d(0, 0, 0);
     }
 
     .mesh-blob--tl {
-      width: min(65vw, 640px);
-      height: min(60vh, 540px);
-      top: -18%;
-      left: -10%;
-      background: radial-gradient(circle, var(--blob-primary) 0%, transparent 72%);
+      width: min(68vw, 680px);
+      height: min(62vh, 560px);
+      top: -22%;
+      left: -14%;
+      background: radial-gradient(circle, rgba(29, 78, 216, 0.34) 0%, rgba(19, 52, 149, 0.16) 46%, transparent 74%);
     }
 
     .mesh-blob--br {
-      width: min(65vw, 640px);
-      height: min(62vh, 560px);
-      bottom: -20%;
-      right: -10%;
-      background: radial-gradient(circle, var(--blob-secondary) 0%, transparent 72%);
+      width: min(68vw, 680px);
+      height: min(64vh, 580px);
+      bottom: -24%;
+      right: -14%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.30) 0%, rgba(15, 30, 84, 0.18) 48%, transparent 74%);
     }
 
     .mesh-blob--pointer {
-      width: min(46vw, 420px);
-      height: min(46vw, 420px);
+      width: min(48vw, 460px);
+      height: min(48vw, 460px);
       top: 50%;
       left: 50%;
-      margin-top: calc(min(46vw, 420px) * -0.5);
-      margin-left: calc(min(46vw, 420px) * -0.5);
-      background: radial-gradient(circle, var(--blob-pointer) 0%, transparent 68%);
+      margin-top: calc(min(48vw, 460px) * -0.5);
+      margin-left: calc(min(48vw, 460px) * -0.5);
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.24) 0%, rgba(37, 99, 235, 0.12) 42%, transparent 70%);
+      opacity: 0.72;
+    }
+
+    [data-theme="mineral"] .mesh-blob--tl {
+      background: radial-gradient(circle, rgba(147, 197, 253, 0.38) 0%, rgba(191, 219, 254, 0.18) 48%, transparent 74%);
+    }
+
+    [data-theme="mineral"] .mesh-blob--br {
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.26) 0%, rgba(219, 234, 254, 0.22) 48%, transparent 74%);
+    }
+
+    [data-theme="mineral"] .mesh-blob--pointer {
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, rgba(147, 197, 253, 0.10) 44%, transparent 70%);
       opacity: 0.65;
     }
 
@@ -705,19 +842,130 @@
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-no-exit>Saltar al contenido principal</a>
-  <!-- Atmósfera de sistema de diseño + luz cobalto viva -->
+  <!-- Atmósfera exclusiva 404: vacío orbital fuera del sistema + faro cobalto guiado por puntero -->
   <div class="atmosphere" aria-hidden="true">
+    <div class="void-depth"></div>
     <div class="atmosphere-grid"></div>
     <div class="mesh-blob mesh-blob--tl" id="blobTL"></div>
     <div class="mesh-blob mesh-blob--br" id="blobBR"></div>
     <div class="mesh-blob mesh-blob--pointer" id="blobPointer"></div>
+    <svg class="void-stars" id="voidStars" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="vsHalo">
+          <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.95" />
+          <stop offset="34%" stop-color="#93C5FD" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="vsHaloWarm">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
+          <stop offset="36%" stop-color="#BFDBFE" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#60A5FA" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="vsSignalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.95" />
+          <stop offset="30%" stop-color="#93C5FD" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+
+      <!-- Plano lejano (paralaje sutil -0.022) -->
+      <g class="vs-plane" id="voidStarsFar">
+        <g class="vs-twinkle-3" fill="#CBD5E1">
+          <circle cx="72" cy="88" r="0.6" opacity="0.32" />
+          <circle cx="154" cy="142" r="0.55" opacity="0.26" />
+          <circle cx="298" cy="68" r="0.65" opacity="0.30" />
+          <circle cx="416" cy="112" r="0.55" opacity="0.24" />
+          <circle cx="564" cy="62" r="0.6" opacity="0.22" />
+          <circle cx="728" cy="48" r="0.65" opacity="0.20" />
+          <circle cx="912" cy="74" r="0.55" opacity="0.22" />
+          <circle cx="1056" cy="108" r="0.65" opacity="0.28" />
+          <circle cx="1188" cy="64" r="0.7" opacity="0.34" />
+          <circle cx="1312" cy="128" r="0.6" opacity="0.30" />
+          <circle cx="1396" cy="74" r="0.65" opacity="0.32" />
+          <circle cx="64" cy="364" r="0.6" opacity="0.28" />
+          <circle cx="138" cy="492" r="0.55" opacity="0.26" />
+          <circle cx="88" cy="624" r="0.7" opacity="0.34" />
+          <circle cx="176" cy="792" r="0.6" opacity="0.28" />
+          <circle cx="328" cy="836" r="0.55" opacity="0.24" />
+          <circle cx="524" cy="818" r="0.6" opacity="0.20" />
+          <circle cx="896" cy="828" r="0.6" opacity="0.20" />
+          <circle cx="1084" cy="796" r="0.65" opacity="0.28" />
+          <circle cx="1226" cy="842" r="0.6" opacity="0.30" />
+          <circle cx="1358" cy="788" r="0.7" opacity="0.32" />
+          <circle cx="1384" cy="596" r="0.6" opacity="0.28" />
+          <circle cx="1322" cy="412" r="0.55" opacity="0.26" />
+          <circle cx="1394" cy="264" r="0.65" opacity="0.30" />
+        </g>
+
+        <g class="vs-twinkle-2" fill="#E0F2FE">
+          <circle cx="118" cy="236" r="0.85" opacity="0.44" />
+          <circle cx="246" cy="186" r="0.75" opacity="0.38" />
+          <circle cx="378" cy="164" r="0.8" opacity="0.36" />
+          <circle cx="1098" cy="148" r="0.85" opacity="0.42" />
+          <circle cx="1264" cy="212" r="0.9" opacity="0.46" />
+          <circle cx="1348" cy="318" r="0.75" opacity="0.38" />
+          <circle cx="114" cy="568" r="0.8" opacity="0.40" />
+          <circle cx="264" cy="738" r="0.9" opacity="0.46" />
+          <circle cx="436" cy="784" r="0.75" opacity="0.34" />
+          <circle cx="1012" cy="744" r="0.85" opacity="0.38" />
+          <circle cx="1178" cy="726" r="0.9" opacity="0.44" />
+          <circle cx="1308" cy="692" r="0.8" opacity="0.42" />
+        </g>
+      </g>
+
+      <!-- Plano cercano (paralaje más ágil -0.052) + óptica estelar de precisión -->
+      <g class="vs-plane" id="voidStarsNear">
+        <g class="vs-twinkle-1" fill="#F1F5F9">
+          <circle cx="182" cy="314" r="1.05" opacity="0.54" />
+          <circle cx="1238" cy="284" r="1.1" opacity="0.58" />
+          <circle cx="196" cy="694" r="1.0" opacity="0.50" />
+          <circle cx="1296" cy="734" r="1.1" opacity="0.54" />
+          <circle cx="468" cy="138" r="0.95" opacity="0.40" />
+          <circle cx="964" cy="118" r="0.9" opacity="0.38" />
+          <circle cx="318" cy="482" r="0.85" opacity="0.36" />
+          <circle cx="1146" cy="468" r="0.85" opacity="0.36" />
+        </g>
+
+        <!-- 4 estrellas focales con halo óptico + micro-difracción en cruz -->
+        <g class="vs-beacon">
+          <circle cx="268" cy="148" r="6" fill="url(#vsHalo)" opacity="0.68" />
+          <path d="M261,148 L275,148 M268,141 L268,155" stroke="#E0F2FE" stroke-width="0.45" stroke-linecap="round" opacity="0.38" />
+          <circle cx="268" cy="148" r="1.15" fill="#FFFFFF" opacity="0.94" />
+        </g>
+
+        <g class="vs-beacon vs-beacon--b">
+          <circle cx="1196" cy="182" r="6.4" fill="url(#vsHaloWarm)" opacity="0.72" />
+          <path d="M1188,182 L1204,182 M1196,174 L1196,190" stroke="#FFFFFF" stroke-width="0.45" stroke-linecap="round" opacity="0.42" />
+          <circle cx="1196" cy="182" r="1.25" fill="#FFFFFF" opacity="0.96" />
+        </g>
+
+        <g class="vs-beacon vs-beacon--c">
+          <circle cx="216" cy="608" r="5.6" fill="url(#vsHalo)" opacity="0.58" />
+          <path d="M210,608 L222,608 M216,602 L216,614" stroke="#BFDBFE" stroke-width="0.4" stroke-linecap="round" opacity="0.32" />
+          <circle cx="216" cy="608" r="1.05" fill="#E0F2FE" opacity="0.88" />
+        </g>
+
+        <g class="vs-beacon vs-beacon--b">
+          <circle cx="1276" cy="596" r="6" fill="url(#vsHaloWarm)" opacity="0.64" />
+          <path d="M1269,596 L1283,596 M1276,589 L1276,603" stroke="#E0F2FE" stroke-width="0.4" stroke-linecap="round" opacity="0.34" />
+          <circle cx="1276" cy="596" r="1.15" fill="#F8FAFC" opacity="0.92" />
+        </g>
+      </g>
+
+      <!-- Traza de señal ocasional en el borde superior derecho (silenciosa y cinematográfica) -->
+      <g class="vs-signal">
+        <line x1="1280" y1="96" x2="1364" y2="55" stroke="url(#vsSignalGrad)" stroke-width="1.1" stroke-linecap="round" />
+        <circle cx="1280" cy="96" r="1.4" fill="#FFFFFF" />
+      </g>
+    </svg>
+    <div class="void-grain"></div>
   </div>
 
   <!-- Contenedor full-viewport (clic en espacio libre -> index.html) -->
   <div class="shell" id="canvasShell">
     <header class="top-bar">
-      <a href="index.html" class="brand-link" data-no-exit aria-label="ANTO — Antonio Toxqui, volver al inicio">
-        <img src="Apoyowhite2.png" alt="ANTO" width="324" height="73" decoding="async">
+      <a href="/" class="brand-link" data-no-exit aria-label="ANTO — Antonio Toxqui, volver al inicio">
+        <img src="/Apoyowhite2.png" alt="ANTO" width="324" height="73" decoding="async">
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-sub">Antonio Toxqui</span>
       </a>
@@ -752,7 +1000,7 @@
         <div class="lockup-3d" id="lockup3d">
           <span class="digit-4" aria-hidden="true">4</span>
           <span class="logo-zero" id="logoZero">
-            <img src="Principal.png" alt="Logotipo ANTO formando el cero de 404" width="349" height="213" decoding="async">
+            <img src="/Principal.png" alt="Logotipo ANTO formando el cero de 404" width="349" height="213" decoding="async">
           </span>
           <span class="digit-4" aria-hidden="true">4</span>
         </div>
@@ -768,7 +1016,7 @@
       </div>
 
       <nav class="actions" aria-label="Navegación de retorno" data-reveal>
-        <a href="index.html" class="btn-primary" data-no-exit>
+        <a href="/" class="btn-primary" data-no-exit>
           <svg class="icon icon-sm morph-arrow-left" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M19 12H5"></path>
             <path class="arrow-head" d="M12 19l-7-7 7-7"></path>
@@ -776,7 +1024,7 @@
           <span>Volver al inicio</span>
         </a>
 
-        <a href="index.html#proyectos" class="btn-secondary" data-no-exit>
+        <a href="/#proyectos" class="btn-secondary" data-no-exit>
           <svg class="icon icon-sm morph-briefcase" viewBox="0 0 24 24" aria-hidden="true">
             <rect x="2" y="7" width="20" height="14" rx="2"></rect>
             <path class="bf-handle" d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
@@ -791,7 +1039,7 @@
     </footer>
   </div>
 
-  <script src="assets/js/gsap.min.js?v=3.12.5" defer></script>
-  <script src="assets/js/404.js?v=20261225-2" defer></script>
+  <script src="/assets/js/gsap.min.js?v=3.12.5" defer></script>
+  <script src="/assets/js/404.js?v=20261227-3" defer></script>
 </body>
 </html>
