@@ -46,7 +46,7 @@
         isExiting = true;
 
         if (!hasGSAP || reduceMotionQuery.matches) {
-          window.location.href = 'index.html';
+          window.location.href = '/';
           return;
         }
 
@@ -68,7 +68,7 @@
           duration: 0.36,
           ease: 'power2.inOut',
           onComplete: () => {
-            window.location.href = 'index.html';
+            window.location.href = '/';
           }
         });
       }

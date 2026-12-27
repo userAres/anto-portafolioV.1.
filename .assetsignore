@@ -1,0 +1,16 @@
+.git
+.gitignore
+.agents
+brain
+scratch
+node_modules
+*.md
+*.mjs
+CV_*.pdf
+generar_cotizacion.*
+wrangler.jsonc
+wrangler.toml
+wrangler.json
+.assetsignore
+.env
+.env.*
