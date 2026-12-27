@@ -385,5 +385,59 @@
   // Hidratación anti-scraping de enlaces WhatsApp restantes (módulo compartido anto-ui.js)
   ui?.hydrateWhatsApp();
 
+  // Parallax arquitectónico GSAP (quickTo) para el horizonte del footer en servicios.html
+  (function initFooterParallax() {
+    if (typeof window.gsap === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const horizon = document.getElementById('servicesFooterHorizon');
+    const footer = document.getElementById('contacto');
+    if (!horizon || !footer) return;
+
+    const cobalt = horizon.querySelector('[data-st-px="cobalt"]');
+    const grid = horizon.querySelector('[data-st-px="grid"]');
+    const glow = horizon.querySelector('[data-st-px="glow"]');
+    if (!cobalt && !grid && !glow) return;
+
+    const q = [];
+    const bind = (el, prop, from, to, opts = { duration: 0.95, ease: 'power3.out' }) => {
+      if (!el) return;
+      q.push({ fn: window.gsap.quickTo(el, prop, opts), from, to });
+    };
+
+    bind(cobalt, 'y', 56, 0);
+    bind(cobalt, 'opacity', 0.55, 1, { duration: 0.9, ease: 'power2.out' });
+    bind(grid, 'y', 38, 0);
+    bind(grid, 'scale', 1.05, 1, { duration: 1.05, ease: 'power2.out' });
+    bind(glow, 'y', 28, 0);
+    bind(glow, 'scale', 0.94, 1.04, { duration: 1, ease: 'power2.out' });
+
+    let lastProgress = -1;
+    let rafId = 0;
+
+    const apply = () => {
+      rafId = 0;
+      const rect = footer.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const raw = (vh - rect.top) / Math.max(rect.height + vh * 0.25, 480);
+      const progress = Math.max(0, Math.min(1, raw));
+      if (Math.abs(progress - lastProgress) < 0.001) return;
+      lastProgress = progress;
+      q.forEach(({ fn, from, to }) => fn(from + (to - from) * progress));
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(apply);
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', () => {
+      lastProgress = -1;
+      schedule();
+    }, { passive: true });
+
+    apply();
+  })();
+
   renderQuote();
 })();

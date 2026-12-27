@@ -401,6 +401,172 @@
         }, { passive: true });
       })();
 
+      // 1D. Parallax galáctico GSAP (quickTo) desacoplado de las @keyframes CSS y de la tipografía del Hero
+      (function () {
+        if (typeof window.gsap === 'undefined') return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) return;
+
+        const hero = document.getElementById('metodo');
+        if (!hero) return;
+
+        const get = (key) => hero.querySelector(`[data-hc-px="${key}"]`);
+        const field = get('field');
+        const nebulaA = get('nebulaA');
+        const nebulaB = get('nebulaB');
+        const orbGlow = get('orbGlow');
+        const starsFar = get('starsFar');
+        const starsMid = get('starsMid');
+        const starsNear = get('starsNear');
+        if (!field && !nebulaA && !starsFar) return;
+
+        const easeCfg = { duration: 0.9, ease: 'power3.out' };
+        const q = [];
+        const bind = (el, prop, factor, base = 0, opts = easeCfg) => {
+          if (!el) return;
+          q.push({ fn: window.gsap.quickTo(el, prop, opts), factor, base });
+        };
+
+        // Planos profundos → se hunden despacio; estrellas cercanas → avanzan más rápido hacia #proyectos
+        bind(field, 'y', 34);
+        bind(field, 'scale', 0.045, 1, { duration: 1.05, ease: 'power2.out' });
+        bind(nebulaA, 'y', 68);
+        bind(nebulaA, 'x', -18);
+        bind(nebulaB, 'y', 94);
+        bind(nebulaB, 'x', 20);
+        bind(orbGlow, 'y', 82);
+        bind(orbGlow, 'scale', 0.12, 1, { duration: 1, ease: 'power2.out' });
+        bind(orbGlow, 'opacity', -0.42, 1, { duration: 0.85, ease: 'power2.out' });
+        bind(starsFar, 'y', 24);
+        bind(starsMid, 'y', 58);
+        bind(starsNear, 'y', 108);
+
+        let lastProgress = -1;
+        let rafId = 0;
+
+        const applyParallax = () => {
+          rafId = 0;
+          const heroHeight = Math.max(hero.offsetHeight, 560);
+          const progress = Math.max(0, Math.min(1, window.scrollY / heroHeight));
+          if (Math.abs(progress - lastProgress) < 0.001) return;
+          lastProgress = progress;
+
+          q.forEach(({ fn, factor, base }) => {
+            fn(base + progress * factor);
+          });
+        };
+
+        const schedule = () => {
+          if (!rafId) rafId = window.requestAnimationFrame(applyParallax);
+        };
+
+        window.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', () => {
+          lastProgress = -1;
+          schedule();
+        }, { passive: true });
+
+        // Estado inicial limpio en carga
+        applyParallax();
+      })();
+
+      // 1E. Parallax galáctico GSAP del Footer (mismo universo Deep Cobalt Nebula: aterrizaje cinematográfico al cierre)
+      (function () {
+        if (typeof window.gsap === 'undefined') return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) return;
+
+        const footerGalaxy = document.getElementById('footerGalaxy');
+        const footer = document.getElementById('contacto');
+        if (!footerGalaxy || !footer) return;
+
+        const get = (key) => footerGalaxy.querySelector(`[data-bc-px="${key}"]`);
+        const sky = get('sky');
+        const nebulaA = get('nebulaA');
+        const nebulaB = get('nebulaB');
+        const core = get('core');
+        const starsFar = get('starsFar');
+        const starsMid = get('starsMid');
+        const starsNear = get('starsNear');
+        if (!sky && !nebulaA && !starsFar) return;
+
+        const easeCfg = { duration: 0.95, ease: 'power3.out' };
+        const q = [];
+        const bind = (el, prop, from, to, opts = easeCfg) => {
+          if (!el) return;
+          q.push({ fn: window.gsap.quickTo(el, prop, opts), from, to });
+        };
+
+        // Al entrar en el footer (progress 0 → 1), la galaxia asciende y se asienta como cierre del recorrido
+        bind(sky, 'y', 48, 0);
+        bind(sky, 'scale', 1.06, 1, { duration: 1.1, ease: 'power2.out' });
+        bind(nebulaA, 'y', 62, 0);
+        bind(nebulaA, 'x', -24, 0);
+        bind(nebulaB, 'y', 74, 0);
+        bind(nebulaB, 'x', 24, 0);
+        bind(core, 'y', 36, 0);
+        bind(core, 'scale', 0.92, 1.04, { duration: 1.05, ease: 'power2.out' });
+        bind(core, 'opacity', 0.52, 1, { duration: 0.9, ease: 'power2.out' });
+        bind(starsFar, 'y', 22, 0);
+        bind(starsMid, 'y', 46, 0);
+        bind(starsNear, 'y', 76, 0);
+
+        let lastProgress = -1;
+        let rafId = 0;
+
+        const applyFooterParallax = () => {
+          rafId = 0;
+          const rect = footer.getBoundingClientRect();
+          const vh = window.innerHeight || 800;
+          // 0 cuando el borde superior del footer asoma abajo; 1 cuando el cierre queda encuadrado
+          const raw = (vh - rect.top) / Math.max(rect.height + vh * 0.25, 480);
+          const progress = Math.max(0, Math.min(1, raw));
+          if (Math.abs(progress - lastProgress) < 0.001) return;
+          lastProgress = progress;
+
+          q.forEach(({ fn, from, to }) => {
+            fn(from + (to - from) * progress);
+          });
+        };
+
+        const schedule = () => {
+          if (!rafId) rafId = window.requestAnimationFrame(applyFooterParallax);
+        };
+
+        window.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', () => {
+          lastProgress = -1;
+          schedule();
+        }, { passive: true });
+
+        applyFooterParallax();
+      })();
+
+      // 1F. Control accesible Pause/Play para animaciones ambientales (WCAG 2.2.2)
+      (function () {
+        const btn = document.getElementById('heroMotionToggle');
+        if (!btn) return;
+        const setPaused = (paused) => {
+          if (paused) {
+            document.documentElement.dataset.motion = 'paused';
+            btn.setAttribute('aria-pressed', 'true');
+            btn.setAttribute('aria-label', 'Reanudar animaciones de fondo');
+          } else {
+            delete document.documentElement.dataset.motion;
+            btn.setAttribute('aria-pressed', 'false');
+            btn.setAttribute('aria-label', 'Pausar animaciones de fondo');
+          }
+        };
+        try {
+          if (sessionStorage.getItem('anto-motion') === 'paused') setPaused(true);
+        } catch {}
+        btn.addEventListener('click', () => {
+          const next = document.documentElement.dataset.motion !== 'paused';
+          setPaused(next);
+          try { sessionStorage.setItem('anto-motion', next ? 'paused' : 'running'); } catch {}
+        });
+      })();
+
       // 2. Menú de Navegación Móvil y Accesibilidad ARIA
       function closeMobileMenu() {
         if (mobileNavMenu && mobileMenuToggle && !mobileNavMenu.hidden) {
