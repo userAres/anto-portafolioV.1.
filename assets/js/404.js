@@ -19,6 +19,7 @@
         const isDark = normalized === 'dark';
         if (themeBtnLabel) themeBtnLabel.textContent = isDark ? 'Mineral' : 'OLED';
         if (themeBtn) {
+          themeBtn.setAttribute('aria-pressed', String(isDark));
           themeBtn.setAttribute('aria-label', isDark ? 'Cambiar a modo día mineral' : 'Cambiar a modo oscuro OLED');
         }
         document.querySelector('meta[name="theme-color"][media*="light"]')?.setAttribute('content', isDark ? '#151515' : '#F5F5F5');

@@ -468,25 +468,32 @@
       }
 
       function syncActiveNavIndicator() {
-        const activeLink = desktopNavList?.querySelector('a[aria-current="page"]') || navLinks[0];
-        if (activeLink) moveNavIndicator(activeLink);
+        const activeLink = desktopNavList?.querySelector('a[aria-current="location"]');
+        if (activeLink) {
+          moveNavIndicator(activeLink);
+        } else if (navIndicator) {
+          navIndicator.classList.remove('is-ready');
+        }
       }
 
       function setActiveNavById(id) {
         let matched = null;
         navLinks.forEach((link) => {
           if (link.getAttribute('href') === `#${id}`) {
-            link.setAttribute('aria-current', 'page');
+            link.setAttribute('aria-current', 'location');
             matched = link;
           } else {
             link.removeAttribute('aria-current');
           }
         });
-        if (matched) moveNavIndicator(matched);
+        if (matched) {
+          moveNavIndicator(matched);
+        } else if (navIndicator) {
+          navIndicator.classList.remove('is-ready');
+        }
       }
 
       if (navLinks.length) {
-        navLinks[0].setAttribute('aria-current', 'page');
         navLinks.forEach((link) => {
           link.addEventListener('pointerenter', () => moveNavIndicator(link));
           link.addEventListener('focus', () => moveNavIndicator(link));
@@ -497,6 +504,9 @@
         });
 
         desktopNavList?.addEventListener('pointerleave', syncActiveNavIndicator);
+        desktopNavList?.addEventListener('focusout', (e) => {
+          if (!desktopNavList.contains(e.relatedTarget)) syncActiveNavIndicator();
+        });
         window.addEventListener('resize', syncActiveNavIndicator, { passive: true });
         if (document.fonts?.ready) {
           document.fonts.ready.then(syncActiveNavIndicator);
@@ -542,7 +552,8 @@
           dot.setAttribute('aria-label', `Ir a fotografía ${index + 1}`);
           dot.setAttribute('aria-current', index === 0 ? 'true' : 'false');
           dot.addEventListener('click', () => {
-            item.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            const behavior = !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto';
+            item.scrollIntoView({ behavior, inline: 'center', block: 'nearest' });
           });
           galleryPagination.append(dot);
         });
@@ -580,7 +591,8 @@
           if (editorialGallery) {
             editorialGallery.setAttribute('data-filter', selected);
             editorialGallery.dataset.count = String(visibleCount);
-            editorialGallery.scrollTo({ left: 0, behavior: 'smooth' });
+            const behavior = !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto';
+            editorialGallery.scrollTo({ left: 0, behavior });
           }
           if (galleryFilterStatus) {
             galleryFilterStatus.textContent = selected === 'all'
@@ -709,7 +721,7 @@
             copyStatus.textContent = '✓ ¡Correo copiado!';
             showToast({
               title: 'Correo copiado',
-              description: `${email} listo en tu portapapeles.`,
+              description: `${email} listo en su portapapeles.`,
               variant: 'success',
               duration: 3500
             });
@@ -717,7 +729,7 @@
             copyStatus.textContent = email;
             showToast({
               title: 'Contacto directo',
-              description: `Escribe a ${email}`,
+              description: `Escriba a ${email}`,
               variant: 'info',
               duration: 4000
             });
@@ -730,83 +742,9 @@
         });
       }
 
-      // 7. Capa de Luz Spotlight Interactivo (Entrada/Salida y 60 FPS)
-      (function () {
-        const heroSection = document.getElementById('metodo');
-        const spotlight = document.getElementById('heroSpotlight');
-        if (!heroSection || !spotlight) return;
-
-        const isTouchOrReduced = window.matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)').matches;
-        if (isTouchOrReduced) return;
-
-        let ticking = false;
-
-        heroSection.addEventListener('mousemove', (e) => {
-          if (!ticking) {
-            window.requestAnimationFrame(() => {
-              const rect = heroSection.getBoundingClientRect();
-              spotlight.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-              spotlight.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-              ticking = false;
-            });
-            ticking = true;
-          }
-        }, { passive: true });
-
-        heroSection.addEventListener('mouseenter', () => {
-          spotlight.style.opacity = '1';
-        });
-
-        heroSection.addEventListener('mouseleave', () => {
-          spotlight.style.opacity = '0';
-        });
-      })();
-
-      // 8. Micro-interacción GSAP ligera en Hero (render inmediato sin ocultar contenido al cargar)
+      // 7. Micro-interacción GSAP ligera en Nav Bar (solo escritorio; el fondo del Hero anima de forma autónoma en CSS)
       if (typeof gsap !== 'undefined') {
         const mm = gsap.matchMedia();
-
-        mm.add({
-          reduceMotion: '(prefers-reduced-motion: reduce)',
-          isDesktopFine: '(hover: hover) and (pointer: fine)'
-        }, (context) => {
-          const { reduceMotion, isDesktopFine } = context.conditions;
-          if (reduceMotion || !isDesktopFine) return;
-
-          // Seguimiento sutil de .hero-aura dentro de .hero (máx. ±24px)
-          const heroSection = document.getElementById('metodo');
-          const heroAura = document.querySelector('.hero-aura');
-          if (heroSection && heroAura) {
-            heroAura.style.animation = 'none';
-            gsap.set(heroAura, { xPercent: -50, yPercent: -50 });
-
-            const auraX = gsap.quickTo(heroAura, 'x', { duration: 0.9, ease: 'power3.out' });
-            const auraY = gsap.quickTo(heroAura, 'y', { duration: 0.9, ease: 'power3.out' });
-            const maxShift = 24;
-
-            const onHeroMove = (e) => {
-              const rect = heroSection.getBoundingClientRect();
-              if (!rect.width || !rect.height) return;
-              const normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-              const normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-              auraX(gsap.utils.clamp(-maxShift, maxShift, normX * maxShift));
-              auraY(gsap.utils.clamp(-maxShift, maxShift, normY * maxShift));
-            };
-
-            const onHeroLeave = () => {
-              auraX(0);
-              auraY(0);
-            };
-
-            heroSection.addEventListener('pointermove', onHeroMove, { passive: true });
-            heroSection.addEventListener('pointerleave', onHeroLeave, { passive: true });
-
-            return () => {
-              heroSection.removeEventListener('pointermove', onHeroMove);
-              heroSection.removeEventListener('pointerleave', onHeroLeave);
-            };
-          }
-        });
 
         // D. Efecto magnético táctil en enlaces y botón del Nav Bar (solo escritorio)
         mm.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
@@ -951,7 +889,7 @@
           });
 
           if (state.step === 1) {
-            if (stagePrompt) stagePrompt.textContent = '1. Toca un motivo de consulta para probar el flujo:';
+            if (stagePrompt) stagePrompt.textContent = '1. Toque un motivo de consulta para probar el flujo:';
             if (optionsGrid) optionsGrid.hidden = false;
             if (confirmBox) confirmBox.hidden = true;
             if (backBtn) backBtn.hidden = true;
@@ -963,7 +901,7 @@
               btn.textContent = b.services[i] || '';
             });
           } else if (state.step === 2) {
-            if (stagePrompt) stagePrompt.textContent = `2. Elige horario para ${state.service}:`;
+            if (stagePrompt) stagePrompt.textContent = `2. Elija horario para ${state.service}:`;
             if (optionsGrid) optionsGrid.hidden = false;
             if (confirmBox) confirmBox.hidden = true;
             if (backBtn) {

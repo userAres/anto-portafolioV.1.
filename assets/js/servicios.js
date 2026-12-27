@@ -66,7 +66,7 @@
   }
 
   function syncActiveNavIndicator() {
-    const active = desktopNavList?.querySelector('a[aria-current="page"]') || sectionLinks[0];
+    const active = desktopNavList?.querySelector('a[aria-current="location"]') || sectionLinks[0];
     if (active) moveNavIndicator(active);
   }
 
@@ -74,7 +74,7 @@
     let matched = null;
     sectionLinks.forEach((link) => {
       if (link.getAttribute('href') === `#${id}`) {
-        link.setAttribute('aria-current', 'page');
+        link.setAttribute('aria-current', 'location');
         matched = link;
       } else {
         link.removeAttribute('aria-current');
@@ -354,6 +354,32 @@
     link.addEventListener('click', () => {
       try { sessionStorage.setItem('anto-demo-origin', 'servicios'); } catch {}
     });
+  });
+
+  // Dialog nativo de Aviso de Privacidad (cierre por Esc, clic en backdrop y retorno de foco)
+  const privacyDialog = document.getElementById('privacyDialog');
+  const openPrivacyBtn = document.getElementById('openPrivacyBtn');
+  const closePrivacyBtn = document.getElementById('closePrivacyBtn');
+
+  openPrivacyBtn?.addEventListener('click', () => {
+    if (privacyDialog && typeof privacyDialog.showModal === 'function') {
+      privacyDialog.showModal();
+      closePrivacyBtn?.focus();
+    }
+  });
+
+  closePrivacyBtn?.addEventListener('click', () => {
+    privacyDialog?.close();
+  });
+
+  privacyDialog?.addEventListener('click', (e) => {
+    if (e.target === privacyDialog) {
+      privacyDialog.close();
+    }
+  });
+
+  privacyDialog?.addEventListener('close', () => {
+    openPrivacyBtn?.focus();
   });
 
   // Hidratación anti-scraping de enlaces WhatsApp restantes (módulo compartido anto-ui.js)

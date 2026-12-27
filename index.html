@@ -105,7 +105,7 @@
       --text-primary: #151515;       /* 15.6:1 contrast ratio vs #F5F5F5 */
       --text-secondary: #2E2E2E;     /* 10.8:1 contrast ratio vs #F5F5F5 */
       --text-muted: #4A4A4A;         /* 7.5:1 contrast ratio vs #F5F5F5 */
-      --border-subtle: #E0E0E0;
+      --border-subtle: #E5E5E5;
       --border-strong: #CFCFCF;
       --accent-soft: #DBEAFE;
       --accent-soft-ink: #1E40AF;
@@ -132,7 +132,7 @@
       --bg-surface-elevated: #262626;
       --text-primary: #F5F5F5;       /* 15.6:1 contrast ratio vs #151515 */
       --text-secondary: #D4D4D4;     /* 9.8:1 contrast ratio vs #151515 */
-      --text-muted: #B0B0B0;         /* 7.2:1 contrast ratio vs #151515 */
+      --text-muted: #B5B5B5;         /* 7.35:1 vs #262626 · 8.9:1 vs #151515 */
       --border-subtle: #333333;
       --border-strong: #404040;
       --accent-soft: rgba(37, 99, 235, 0.20);
@@ -164,9 +164,16 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 84px;
       font-size: 16px;
       overflow-x: clip;
+      scrollbar-gutter: stable;
       color-scheme: light;
+    }
+
+    section[id],
+    footer[id] {
+      scroll-margin-top: 84px;
     }
 
     html[data-theme="dark"] {
@@ -354,19 +361,30 @@
       transition: transform 0.26s var(--morph-spring);
     }
 
-    a:hover .morph-arrow-down .arrow-head,
     a:focus-visible .morph-arrow-down .arrow-head {
       transform: translateY(2.5px);
     }
 
-    a:hover .morph-arrow-up-right .arrow-head,
     a:focus-visible .morph-arrow-up-right .arrow-head {
       transform: translate(2px, -2px);
     }
 
-    a:hover .morph-arrow-up .arrow-head,
     a:focus-visible .morph-arrow-up .arrow-head {
       transform: translateY(-2.5px);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      a:hover .morph-arrow-down .arrow-head {
+        transform: translateY(2.5px);
+      }
+
+      a:hover .morph-arrow-up-right .arrow-head {
+        transform: translate(2px, -2px);
+      }
+
+      a:hover .morph-arrow-up .arrow-head {
+        transform: translateY(-2.5px);
+      }
     }
 
 
@@ -486,14 +504,16 @@
       transition: var(--btn-transition);
     }
 
-    .header-cta:hover,
-    .hero-btn-primary:hover,
-    .btn-hero-primary:hover,
-    .cta-whatsapp:hover {
-      background-color: #1D4ED8;
-      border-color: transparent;
-      color: #FFFFFF;
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.28);
+    @media (hover: hover) and (pointer: fine) {
+      .header-cta:hover,
+      .hero-btn-primary:hover,
+      .btn-hero-primary:hover,
+      .cta-whatsapp:hover {
+        background-color: #1D4ED8;
+        border-color: transparent;
+        color: #FFFFFF;
+        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.28);
+      }
     }
 
     .header-cta:active,
@@ -544,15 +564,17 @@
       background-color: var(--bg-surface-elevated);
     }
 
-    .hero-btn-secondary:hover,
-    .btn-hero-secondary:hover,
-    .btn-secondary:hover,
-    .btn-case-cta:hover,
-    .cta-cv:hover,
-    .cta-copy:hover {
-      border-color: #2563EB;
-      color: var(--accent-soft-ink);
-      background-color: var(--bg-surface-elevated);
+    @media (hover: hover) and (pointer: fine) {
+      .hero-btn-secondary:hover,
+      .btn-hero-secondary:hover,
+      .btn-secondary:hover,
+      .btn-case-cta:hover,
+      .cta-cv:hover,
+      .cta-copy:hover {
+        border-color: #2563EB;
+        color: var(--accent-soft-ink);
+        background-color: var(--bg-surface-elevated);
+      }
     }
 
     .hero-btn-secondary:active,
@@ -592,19 +614,21 @@
     }
 
     [data-theme="dark"] .filter-pill[aria-pressed="false"] {
-      border-color: #333333;
+      border-color: #666666;
       color: #A3A3A3;
       background-color: transparent;
     }
 
-    .filter-pill[aria-pressed="false"]:hover {
-      border-color: #2563EB;
-      color: var(--text-primary);
-    }
+    @media (hover: hover) and (pointer: fine) {
+      .filter-pill[aria-pressed="false"]:hover {
+        border-color: #2563EB;
+        color: var(--text-primary);
+      }
 
-    [data-theme="dark"] .filter-pill[aria-pressed="false"]:hover {
-      border-color: #2563EB;
-      color: #FFFFFF;
+      [data-theme="dark"] .filter-pill[aria-pressed="false"]:hover {
+        border-color: #60A5FA;
+        color: #FFFFFF;
+      }
     }
 
     /* Estado Activo (aria-pressed="true") */
@@ -615,10 +639,12 @@
       box-shadow: 0 4px 14px rgba(37, 99, 235, 0.20);
     }
 
-    .filter-pill[aria-pressed="true"]:hover {
-      background-color: #1D4ED8;
-      border-color: #1D4ED8;
-      color: #FFFFFF;
+    @media (hover: hover) and (pointer: fine) {
+      .filter-pill[aria-pressed="true"]:hover {
+        background-color: #1D4ED8;
+        border-color: #1D4ED8;
+        color: #FFFFFF;
+      }
     }
 
     .filter-pill:active {
@@ -645,10 +671,16 @@
       transition: var(--btn-transition);
     }
 
-    .mobile-menu-toggle:hover,
     .mobile-menu-toggle:focus-visible {
-      border-color: #2563EB;
-      color: #2563EB;
+      border-color: var(--focus-ring);
+      color: var(--focus-ring);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .mobile-menu-toggle:hover {
+        border-color: var(--focus-ring);
+        color: var(--focus-ring);
+      }
     }
 
     .mobile-menu-toggle:active {
@@ -673,11 +705,13 @@
       transition: var(--btn-transition);
     }
 
-    .lightbox-close:hover,
-    .lightbox-nav:hover {
-      border-color: #2563EB;
-      background-color: #2563EB;
-      color: #FFFFFF;
+    @media (hover: hover) and (pointer: fine) {
+      .lightbox-close:hover,
+      .lightbox-nav:hover {
+        border-color: #2563EB;
+        background-color: #2563EB;
+        color: #FFFFFF;
+      }
     }
 
     .lightbox-close:active {
@@ -817,17 +851,17 @@
       transition: transform 100ms ease-out;
     }
 
-    @media (hover: hover) {
+    @media (hover: hover) and (pointer: fine) {
       .nav-theme-btn:hover {
-        border-color: var(--accent);
-        color: var(--accent);
+        border-color: var(--focus-ring);
+        color: var(--focus-ring);
         background-color: var(--bg-surface-elevated);
       }
     }
 
     .nav-theme-btn:focus-visible {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: var(--focus-ring);
+      color: var(--focus-ring);
       background-color: var(--bg-surface-elevated);
     }
 
@@ -923,8 +957,8 @@
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
       pointer-events: none;
       opacity: 0;
-      will-change: transform, width, opacity;
-      transition: transform 0.34s var(--morph-spring), width 0.34s var(--morph-spring), opacity 0.2s ease, border-color 0.2s ease;
+      will-change: transform, opacity;
+      transition: transform 0.34s var(--morph-spring), opacity 0.2s ease, border-color 0.2s ease;
     }
 
     [data-theme="dark"] .nav-tab-indicator {
@@ -958,13 +992,18 @@
       transition: color 0.18s ease;
     }
 
-    .nav-links a:hover,
     .nav-links a:focus-visible,
-    .nav-links a[aria-current="page"] {
+    .nav-links a[aria-current="location"] {
       color: var(--accent-soft-ink);
     }
 
-    .nav-links a[aria-current="page"] {
+    @media (hover: hover) and (pointer: fine) {
+      .nav-links a:hover {
+        color: var(--accent-soft-ink);
+      }
+    }
+
+    .nav-links a[aria-current="location"] {
       color: var(--text-primary);
     }
 
@@ -999,10 +1038,16 @@
       transition: var(--btn-transition);
     }
 
-    .mobile-nav-menu a:hover,
     .mobile-nav-menu a:focus-visible {
       background-color: var(--accent-soft);
       color: var(--accent-soft-ink);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .mobile-nav-menu a:hover {
+        background-color: var(--accent-soft);
+        color: var(--accent-soft-ink);
+      }
     }
 
     .mobile-nav-menu li:last-child a {
@@ -1013,8 +1058,10 @@
       box-shadow: 0 4px 14px rgba(37, 99, 235, 0.20);
     }
 
-    .mobile-nav-menu li:last-child a:hover {
-      background-color: #1D4ED8;
+    @media (hover: hover) and (pointer: fine) {
+      .mobile-nav-menu li:last-child a:hover {
+        background-color: #1D4ED8;
+      }
     }
 
     .mobile-nav-menu a:active {
@@ -1062,7 +1109,8 @@
     }
 
     /* ==========================================================================
-       8. HERO SECTION
+       8. HERO SECTION — ATMÓSFERA "BLUE CROSSING · PURE COBALT" AUTÓNOMA (GPU 60fps)
+       Cero imágenes · Sin cortes de borde/SVG · Animación propia (sin seguir cursor)
        ========================================================================== */
     .hero {
       position: relative;
@@ -1083,75 +1131,251 @@
       }
     }
 
-    .hero-aura {
+    .hero-crossing {
       position: absolute;
-      top: 40%;
-      left: 50%;
+      inset: 0;
       z-index: 0;
-      width: min(96vw, 1180px);
-      height: 660px;
-      transform: translate3d(-50%, -50%, 0);
-      background: radial-gradient(ellipse at top, var(--aura-color) 0%, transparent 70%);
-      filter: blur(72px);
+      overflow: hidden;
       pointer-events: none;
-      will-change: transform, opacity;
-      animation: aura-drift 16s ease-in-out infinite alternate;
-      transition: --aura-color 700ms ease;
+      user-select: none;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 78%,
+        rgba(0, 0, 0, 0.58) 91%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 78%,
+        rgba(0, 0, 0, 0.58) 91%,
+        transparent 100%
+      );
     }
 
-    @keyframes aura-drift {
-      0% {
-        transform: translate3d(-52%, -52%, 0) scale(1);
-        opacity: 0.85;
-      }
-      50% {
-        transform: translate3d(-47%, -48%, 0) scale(1.06);
-        opacity: 1;
-      }
-      100% {
-        transform: translate3d(-51%, -54%, 0) scale(0.98);
-        opacity: 0.9;
+    /* Capa 1: Campo atmosférico Pure Cobalt continuo (inset negativo amplio = 0 cortes) */
+    .hc-field {
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(46% 52% at 75% 46%, rgba(37, 99, 235, 0.34) 0%, rgba(26, 66, 172, 0.22) 32%, rgba(19, 52, 149, 0.11) 58%, transparent 78%),
+        radial-gradient(44% 48% at 86% 22%, rgba(96, 165, 250, 0.20) 0%, rgba(19, 52, 149, 0.13) 44%, transparent 74%),
+        radial-gradient(56% 48% at 22% 84%, rgba(15, 30, 84, 0.34) 0%, rgba(10, 11, 15, 0.14) 50%, transparent 78%);
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0);
+      animation: hc-field-drift 26s ease-in-out infinite alternate;
+    }
+
+    [data-theme="mineral"] .hc-field {
+      background:
+        radial-gradient(48% 52% at 75% 46%, rgba(69, 119, 210, 0.20) 0%, rgba(147, 197, 253, 0.24) 36%, rgba(215, 236, 244, 0.16) 62%, transparent 80%),
+        radial-gradient(44% 46% at 88% 20%, rgba(37, 99, 235, 0.13) 0%, rgba(215, 236, 244, 0.18) 46%, transparent 76%),
+        radial-gradient(52% 44% at 18% 88%, rgba(215, 236, 244, 0.30) 0%, transparent 74%);
+    }
+
+    /* Capa 2: Haz diagonal "Blue Crossing" full-bleed (sin bordes internos recortados) */
+    .hc-beam {
+      position: absolute;
+      inset: -24%;
+      background:
+        linear-gradient(
+          158deg,
+          transparent 0%,
+          transparent 37%,
+          rgba(19, 52, 149, 0.24) 45%,
+          rgba(37, 99, 235, 0.32) 50%,
+          rgba(96, 165, 250, 0.28) 53%,
+          rgba(215, 236, 244, 0.16) 54.6%,
+          rgba(15, 30, 84, 0.22) 58%,
+          transparent 68%,
+          transparent 100%
+        );
+      filter: blur(36px);
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0);
+      animation: hc-beam-flow 20s ease-in-out infinite alternate;
+    }
+
+    [data-theme="mineral"] .hc-beam {
+      background:
+        linear-gradient(
+          158deg,
+          transparent 0%,
+          transparent 38%,
+          rgba(147, 197, 253, 0.24) 46%,
+          rgba(69, 119, 210, 0.20) 51%,
+          rgba(215, 236, 244, 0.42) 54.5%,
+          rgba(37, 99, 235, 0.10) 59%,
+          transparent 68%,
+          transparent 100%
+        );
+      filter: blur(38px);
+    }
+
+    /* Capa 3: Resplandor ambiental autónomo detrás del ANTO Orb (respiración propia, cero cursor) */
+    .hc-orb-glow {
+      position: absolute;
+      inset: -16%;
+      background:
+        radial-gradient(
+          34% 44% at 74% 48%,
+          rgba(215, 236, 244, 0.14) 0%,
+          rgba(96, 165, 250, 0.22) 22%,
+          rgba(37, 99, 235, 0.16) 44%,
+          rgba(19, 52, 149, 0.06) 64%,
+          transparent 80%
+        );
+      filter: blur(22px);
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0);
+      animation: hc-orb-breathe 16s ease-in-out infinite alternate;
+    }
+
+    [data-theme="mineral"] .hc-orb-glow {
+      background:
+        radial-gradient(
+          34% 44% at 74% 48%,
+          rgba(215, 236, 244, 0.48) 0%,
+          rgba(96, 165, 250, 0.22) 24%,
+          rgba(37, 99, 235, 0.12) 48%,
+          transparent 76%
+        );
+    }
+
+    /* Capa 4: Trazos orbitales continuos borde-a-borde + micro-estrellas (0 filtros recortables) */
+    .hc-arc-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hc-arc-lines {
+      will-change: transform, opacity;
+      animation: hc-arc-glide 24s ease-in-out infinite alternate;
+    }
+
+    .hc-stars-a {
+      will-change: opacity;
+      animation: hc-twinkle-a 9s ease-in-out infinite alternate;
+    }
+
+    .hc-stars-b {
+      will-change: opacity;
+      animation: hc-twinkle-b 13s ease-in-out infinite alternate;
+    }
+
+    [data-theme="mineral"] .hc-arc-svg {
+      opacity: 0.55;
+    }
+
+    /* Capa 5: Grano fotográfico fino (elimina banding en degradados, 100% CSP data:) */
+    .hc-grain {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      mix-blend-mode: soft-light;
+      opacity: 0.26;
+    }
+
+    [data-theme="mineral"] .hc-grain {
+      opacity: 0.13;
+      mix-blend-mode: overlay;
+    }
+
+    /* Velo de legibilidad AAA sobre la columna de texto izquierda */
+    .hc-readability-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        68% 82% at 24% 48%,
+        rgba(21, 21, 21, 0.58) 0%,
+        rgba(21, 21, 21, 0.20) 56%,
+        transparent 86%
+      );
+    }
+
+    [data-theme="mineral"] .hc-readability-scrim {
+      background: radial-gradient(
+        68% 82% at 24% 48%,
+        rgba(245, 245, 245, 0.70) 0%,
+        rgba(245, 245, 245, 0.24) 56%,
+        transparent 86%
+      );
+    }
+
+    @keyframes hc-field-drift {
+      0% { transform: translate3d(-1.5%, -1%, 0) scale(1); opacity: 0.92; }
+      50% { transform: translate3d(1.5%, 0.8%, 0) scale(1.04); opacity: 1; }
+      100% { transform: translate3d(-0.6%, 1.4%, 0) scale(1.015); opacity: 0.95; }
+    }
+
+    @keyframes hc-beam-flow {
+      0% { transform: translate3d(-2%, 1.2%, 0) rotate(-0.8deg); opacity: 0.86; }
+      50% { transform: translate3d(1.6%, -1.4%, 0) rotate(0.9deg); opacity: 1; }
+      100% { transform: translate3d(2.4%, 0.6%, 0) rotate(-0.4deg); opacity: 0.92; }
+    }
+
+    @keyframes hc-orb-breathe {
+      0% { transform: translate3d(-1%, 0.8%, 0) scale(0.96); opacity: 0.84; }
+      100% { transform: translate3d(1.2%, -1.2%, 0) scale(1.06); opacity: 1; }
+    }
+
+    @keyframes hc-arc-glide {
+      0% { transform: translate3d(-10px, 6px, 0); opacity: 0.88; }
+      100% { transform: translate3d(12px, -8px, 0); opacity: 1; }
+    }
+
+    @keyframes hc-twinkle-a {
+      0% { opacity: 0.45; }
+      100% { opacity: 0.88; }
+    }
+
+    @keyframes hc-twinkle-b {
+      0% { opacity: 0.82; }
+      100% { opacity: 0.36; }
+    }
+
+    @media (max-width: 767px) {
+      .hc-orb-glow {
+        background:
+          radial-gradient(
+            62% 46% at 50% 62%,
+            rgba(96, 165, 250, 0.22) 0%,
+            rgba(37, 99, 235, 0.14) 44%,
+            transparent 78%
+          );
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-aura {
+      .hc-field,
+      .hc-beam,
+      .hc-orb-glow,
+      .hc-arc-lines,
+      .hc-stars-a,
+      .hc-stars-b {
         animation: none;
+        transform: none;
         will-change: auto;
       }
     }
 
-    /* 2. Capa de Luz Spotlight (Ultra-Sutil) */
-    .hero-spotlight {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none; /* No interfiere con clics ni hover de texto */
-      opacity: 0;
-      transition: opacity 500ms ease;
-      background: radial-gradient(
-        480px circle at var(--mouse-x, 50%) var(--mouse-y, 30%),
-        rgba(37, 99, 235, 0.10) 0%,
-        rgba(37, 99, 235, 0.03) 45%,
-        transparent 75%
-      );
-    }
-
-    /* En pantallas móviles (<768px): Luz ambiental fija sutil, sin script */
-    @media (max-width: 767px) {
-      .hero-spotlight {
-        opacity: 1 !important;
-        background: radial-gradient(
-          300px circle at 50% 25%,
-          rgba(37, 99, 235, 0.08) 0%,
-          transparent 70%
-        );
+    @media (prefers-contrast: more) {
+      .hc-grain {
+        opacity: 0.08;
+      }
+      .hc-beam {
+        opacity: 0.55;
       }
     }
 
     .hero-inner {
       position: relative;
-      z-index: 1; /* El texto y botones siempre quedan POR ENCIMA de la luz */
+      z-index: 1; /* El texto y botones siempre quedan POR ENCIMA de la atmósfera */
     }
 
     .sr-only {
@@ -1234,8 +1458,10 @@
       transition: transform 0.28s var(--morph-spring);
     }
 
-    .hero-title:hover .hero-period {
-      transform: scale(1.16);
+    @media (hover: hover) and (pointer: fine) {
+      .hero-title:hover .hero-period {
+        transform: scale(1.16);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1365,7 +1591,7 @@
     }
 
     .anto-orb:focus-visible {
-      outline: 3px solid var(--accent);
+      outline: 3px solid var(--focus-ring);
       outline-offset: 6px;
     }
 
@@ -1505,10 +1731,16 @@
       transition: border-color 0.24s ease, box-shadow 0.24s ease;
     }
 
-    .case-article:hover,
     .case-article:focus-within {
       border-color: #2563EB;
       box-shadow: var(--card-hover-shadow);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .case-article:hover {
+        border-color: #2563EB;
+        box-shadow: var(--card-hover-shadow);
+      }
     }
 
     @media (min-width: 900px) {
@@ -1553,8 +1785,10 @@
       transition: transform 0.4s var(--ease-out);
     }
 
-    .case-article:hover .case-media img {
-      transform: scale(1.025);
+    @media (hover: hover) and (pointer: fine) {
+      .case-article:hover .case-media img {
+        transform: scale(1.025);
+      }
     }
 
     /* Mini-Prototipo Interactivo del Caso 2 (Opción A + B: flujo 3 pasos + cambio de sistema real) */
@@ -1714,8 +1948,8 @@
 
     @media (min-width: 480px) {
       .ux-stage {
-        height: 204px;
         min-height: 204px;
+        height: auto;
       }
     }
 
@@ -1743,8 +1977,8 @@
     }
 
     .ux-opt-btn {
-      height: 52px;
       min-height: 52px;
+      height: auto;
       padding: 6px 8px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--ux-border);
@@ -1761,10 +1995,12 @@
       transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
     }
 
-    .ux-opt-btn:hover {
-      border-color: var(--ux-accent);
-      background-color: var(--ux-soft);
-      transform: translateY(-1px);
+    @media (hover: hover) and (pointer: fine) {
+      .ux-opt-btn:hover {
+        border-color: var(--ux-accent);
+        background-color: var(--ux-soft);
+        transform: translateY(-1px);
+      }
     }
 
     .ux-opt-btn:active {
@@ -1795,8 +2031,10 @@
       gap: 4px;
     }
 
-    .ux-text-btn:hover {
-      background-color: var(--ux-soft);
+    @media (hover: hover) and (pointer: fine) {
+      .ux-text-btn:hover {
+        background-color: var(--ux-soft);
+      }
     }
 
     .ux-confirm-box {
@@ -1837,9 +2075,11 @@
       transition: transform 0.16s ease, opacity 0.16s ease;
     }
 
-    .ux-demo-cta:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
+    @media (hover: hover) and (pointer: fine) {
+      .ux-demo-cta:hover {
+        opacity: 0.92;
+        transform: translateY(-1px);
+      }
     }
 
     .case-content {
@@ -1946,7 +2186,7 @@
     }
 
     .case-metric-icon {
-      color: #2563EB;
+      color: var(--focus-ring);
       flex-shrink: 0;
       font-weight: 700;
       font-size: 0.875rem;
@@ -2077,10 +2317,16 @@
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
       }
 
-      .gallery-item:hover,
       .gallery-item:focus-within {
         border-color: #2563EB;
         box-shadow: 0 8px 24px rgba(37, 99, 235, 0.20);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .gallery-item:hover {
+          border-color: #2563EB;
+          box-shadow: 0 8px 24px rgba(37, 99, 235, 0.20);
+        }
       }
 
       /* Disposición asimétrica editorial por defecto (Todas / sin filtro activo) */
@@ -2179,9 +2425,14 @@
       outline-offset: -3px;
     }
 
-    .gallery-open:hover img,
     .gallery-open:focus-visible img {
       transform: scale(1.04);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .gallery-open:hover img {
+        transform: scale(1.04);
+      }
     }
 
     .gallery-overlay {
@@ -2202,9 +2453,14 @@
         opacity: 0;
       }
 
-      .gallery-open:hover .gallery-overlay,
       .gallery-open:focus-visible .gallery-overlay {
         opacity: 1;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .gallery-open:hover .gallery-overlay {
+          opacity: 1;
+        }
       }
     }
 
@@ -2275,6 +2531,7 @@
       position: relative;
       width: min(1080px, 100%);
       max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
       display: grid;
       gap: var(--space-3);
     }
@@ -2282,6 +2539,7 @@
     .lightbox-image-wrap {
       min-height: 0;
       max-height: calc(100vh - 160px);
+      max-height: calc(100dvh - 160px);
       display: grid;
       place-items: center;
       overflow: hidden;
@@ -2293,6 +2551,7 @@
     .lightbox-image-wrap img {
       width: 100%;
       max-height: calc(100vh - 160px);
+      max-height: calc(100dvh - 160px);
       object-fit: contain;
       user-select: none;
       -webkit-user-select: none;
@@ -2534,8 +2793,10 @@
       transition: var(--btn-transition);
     }
 
-    .verify-link:hover {
-      color: var(--accent);
+    @media (hover: hover) and (pointer: fine) {
+      .verify-link:hover {
+        color: var(--text-primary);
+      }
     }
 
     .verify-link:active {
@@ -2577,9 +2838,11 @@
       }
     }
 
-    .certificate-showcase:hover {
-      border-color: #2563EB;
-      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.10);
+    @media (hover: hover) and (pointer: fine) {
+      .certificate-showcase:hover {
+        border-color: #2563EB;
+        box-shadow: 0 12px 32px rgba(37, 99, 235, 0.10);
+      }
     }
 
     .certificate-header {
@@ -2652,7 +2915,7 @@
     .cert-logo-icon {
       width: 28px;
       height: 28px;
-      color: #2563EB;
+      color: var(--focus-ring);
       flex-shrink: 0;
     }
 
@@ -2783,10 +3046,12 @@
       white-space: nowrap;
     }
 
-    .btn-cert-verify:hover {
-      border-color: #2563EB;
-      color: var(--accent-soft-ink);
-      background-color: var(--bg-surface-elevated);
+    @media (hover: hover) and (pointer: fine) {
+      .btn-cert-verify:hover {
+        border-color: #2563EB;
+        color: var(--accent-soft-ink);
+        background-color: var(--bg-surface-elevated);
+      }
     }
 
     .btn-cert-verify:active {
@@ -2886,10 +3151,12 @@
       font-weight: 600;
     }
 
-    .closing-cta-row .cta-copy:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background-color: var(--accent-soft);
+    @media (hover: hover) and (pointer: fine) {
+      .closing-cta-row .cta-copy:hover {
+        border-color: var(--focus-ring);
+        color: var(--text-primary);
+        background-color: var(--bg-surface-elevated);
+      }
     }
 
     .footer-logo {
@@ -2990,11 +3257,18 @@
       transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
     }
 
-    .editorial-social-link:hover,
     .editorial-social-link:focus-visible {
-      color: var(--accent);
+      color: var(--accent-soft-ink);
       background-color: var(--accent-soft);
       transform: translateY(-2px);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .editorial-social-link:hover {
+        color: var(--accent-soft-ink);
+        background-color: var(--accent-soft);
+        transform: translateY(-2px);
+      }
     }
 
     .editorial-social-link svg {
@@ -3043,11 +3317,18 @@
       transition: color 0.18s ease;
     }
 
-    .editorial-col-link:hover,
     .editorial-col-link:focus-visible {
       color: var(--text-primary);
       text-decoration: underline;
       text-underline-offset: 3px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .editorial-col-link:hover {
+        color: var(--text-primary);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
     }
 
     .editorial-col-text {
@@ -3066,7 +3347,6 @@
       gap: var(--space-3);
       padding-top: var(--space-4);
       padding-bottom: var(--space-4);
-      padding-right: 76px;
       border-top: 1px solid var(--border-subtle);
       font-size: 0.82rem;
       color: var(--text-muted);
@@ -3079,129 +3359,207 @@
       gap: var(--space-4);
     }
 
-    @keyframes anto-horizon-drift {
-      0% {
-        transform: scale(1.05) translate3d(0, 0%, 0);
-      }
-      50% {
-        transform: scale(1.09) translate3d(0, -1.6%, 0);
-      }
-      100% {
-        transform: scale(1.06) translate3d(0, -0.6%, 0);
-      }
-    }
-
-    .editorial-horizon {
+    /* ==========================================================================
+       12A. HORIZONTE ATMOSFÉRICO "BLUE CROSSING" (HTML5 + CSS3 + SVG · GPU 60fps)
+       Paleta Blue Crossing (#D7ECF4 · #4577D2 · #2563EB · #1A42AC · #133495 · #0A0B0F)
+       ========================================================================== */
+    .editorial-horizon.blue-crossing {
+      --bc-ice: #D7ECF4;
+      --bc-ice-soft: #93C5FD;
+      --bc-glow: #60A5FA;
+      --bc-sky-mid: #4577D2;
+      --bc-cobalt: #2563EB;
+      --bc-deep: #1A42AC;
+      --bc-abyss: #133495;
+      --bc-void: #0A0B0F;
       position: relative;
       z-index: 1;
       width: 100%;
-      height: clamp(260px, 32vw, 420px);
+      height: clamp(290px, 34vw, 450px);
       margin-top: 0;
       margin-bottom: 0;
       overflow: hidden;
       pointer-events: none;
       user-select: none;
+      isolation: isolate;
+      background-color: var(--bc-void);
       -webkit-mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        rgba(0, 0, 0, 0.08) 14%,
-        rgba(0, 0, 0, 0.35) 32%,
-        rgba(0, 0, 0, 0.78) 56%,
-        #000 78%
+        rgba(0, 0, 0, 0.06) 8%,
+        rgba(0, 0, 0, 0.22) 18%,
+        rgba(0, 0, 0, 0.52) 30%,
+        rgba(0, 0, 0, 0.84) 44%,
+        #000 60%
       );
       mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        rgba(0, 0, 0, 0.08) 14%,
-        rgba(0, 0, 0, 0.35) 32%,
-        rgba(0, 0, 0, 0.78) 56%,
-        #000 78%
+        rgba(0, 0, 0, 0.06) 8%,
+        rgba(0, 0, 0, 0.22) 18%,
+        rgba(0, 0, 0, 0.52) 30%,
+        rgba(0, 0, 0, 0.84) 44%,
+        #000 60%
       );
     }
 
-    .editorial-horizon img {
+    /* Capa 1: Cielo cobalto nocturno que desciende hacia el filo glacial del horizonte */
+    .bc-sky {
+      position: absolute;
+      inset: -6% -4% 36% -4%;
+      background:
+        radial-gradient(95% 82% at 50% 90%, rgba(215, 236, 244, 0.92) 0%, rgba(69, 119, 210, 0.72) 26%, rgba(26, 66, 172, 0.55) 56%, rgba(19, 52, 149, 0.25) 82%, transparent 100%),
+        linear-gradient(
+          180deg,
+          #0C1A4D 0%,
+          var(--bc-abyss) 24%,
+          var(--bc-deep) 48%,
+          var(--bc-cobalt) 68%,
+          var(--bc-sky-mid) 80%,
+          var(--bc-ice) 89%,
+          rgba(215, 236, 244, 0) 100%
+        );
+      will-change: transform;
+      animation: bc-sky-breathe 24s ease-in-out infinite alternate;
+    }
+
+    [data-theme="mineral"] .bc-sky {
+      background:
+        radial-gradient(95% 82% at 50% 90%, rgba(215, 236, 244, 0.98) 0%, rgba(69, 119, 210, 0.65) 32%, rgba(37, 99, 235, 0.36) 62%, transparent 100%),
+        linear-gradient(
+          180deg,
+          rgba(215, 236, 244, 0.45) 0%,
+          rgba(147, 197, 253, 0.68) 26%,
+          var(--bc-sky-mid) 54%,
+          var(--bc-cobalt) 74%,
+          var(--bc-ice) 88%,
+          rgba(215, 236, 244, 0) 100%
+        );
+    }
+
+    /* Capa 2: Banda luminosa del horizonte (filo glacial #D7ECF4 + halo cobalto puro) */
+    .bc-horizon-band {
+      position: absolute;
+      left: -8%;
+      right: -8%;
+      top: 52%;
+      height: 22%;
+      background:
+        radial-gradient(72% 46% at 50% 22%, rgba(215, 236, 244, 0.94) 0%, rgba(147, 197, 253, 0.46) 40%, transparent 76%),
+        linear-gradient(
+          180deg,
+          rgba(215, 236, 244, 0.90) 0%,
+          rgba(147, 197, 253, 0.56) 20%,
+          rgba(96, 165, 250, 0.34) 44%,
+          rgba(37, 99, 235, 0.14) 68%,
+          rgba(10, 11, 15, 0) 100%
+        );
+      filter: blur(11px);
+      transform: translate3d(0, 0, 0);
+      will-change: transform, opacity;
+      animation: bc-horizon-glow 18s ease-in-out infinite alternate;
+    }
+
+    [data-theme="mineral"] .bc-horizon-band {
+      opacity: 0.92;
+      filter: blur(9px);
+    }
+
+    /* Capa 3: Vacío estelar + Cruce diagonal orbital (SVG panorámico) */
+    .bc-scene {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center bottom;
       display: block;
-      will-change: transform;
-      transform: scale(1.05) translate3d(0, 0, 0);
-      animation: anto-horizon-breathe 26s ease-in-out infinite alternate;
-      opacity: 1;
     }
 
-    /* Bordes finos de olas en las orillas (trazo nítido sin manchas · solo transform GPU) */
-    .editorial-wave-edge {
+    .bc-crossing-group {
+      will-change: transform;
+      transform-origin: 70% 85%;
+      animation: bc-crossing-drift 28s ease-in-out infinite alternate;
+    }
+
+    .bc-stars-a {
+      will-change: opacity;
+      animation: bc-twinkle-a 9s ease-in-out infinite alternate;
+    }
+
+    .bc-stars-b {
+      will-change: opacity;
+      animation: bc-twinkle-b 13s ease-in-out infinite alternate;
+    }
+
+    /* Capa 4: Grano fotográfico fino (data-URI SVG estático, CSP img-src data:, 0 repaint) */
+    .bc-grain {
       position: absolute;
-      left: -4%;
-      width: 108%;
-      height: 52px;
-      z-index: 2;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      mix-blend-mode: soft-light;
+      opacity: 0.42;
       pointer-events: none;
-      display: block;
     }
 
-    .editorial-wave-edge--top {
-      top: 10px;
+    [data-theme="mineral"] .bc-grain {
+      opacity: 0.28;
+      mix-blend-mode: overlay;
     }
 
-    .editorial-wave-edge--bottom {
-      bottom: 6px;
+    /* Micro-destello especular sutil sobre el borde inferior del lienzo */
+    .bc-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(120% 75% at 50% 100%, transparent 56%, rgba(10, 11, 15, 0.42) 100%);
+      pointer-events: none;
     }
 
-    .editorial-wave-path {
-      fill: none;
-      stroke: rgba(96, 165, 250, 0.42);
-      stroke-width: 1.25;
-      stroke-linecap: round;
-      vector-effect: non-scaling-stroke;
-      will-change: transform;
-      animation: anto-wave-line-a 16s ease-in-out infinite alternate;
+    [data-theme="mineral"] .bc-vignette {
+      background:
+        radial-gradient(120% 75% at 50% 100%, transparent 62%, rgba(19, 52, 149, 0.14) 100%);
     }
 
-    .editorial-wave-path--sub {
-      stroke: rgba(245, 245, 245, 0.24);
-      stroke-width: 1;
-      animation: anto-wave-line-b 21s ease-in-out infinite alternate;
+    @keyframes bc-sky-breathe {
+      0% { transform: scale(1.02) translate3d(0, 0, 0); }
+      50% { transform: scale(1.05) translate3d(-0.8%, -1.2%, 0); }
+      100% { transform: scale(1.03) translate3d(0.8%, -0.4%, 0); }
     }
 
-    [data-theme="mineral"] .editorial-wave-path {
-      stroke: rgba(37, 99, 235, 0.36);
+    @keyframes bc-horizon-glow {
+      0% { transform: translate3d(-0.6%, 0, 0) scaleY(1); opacity: 0.92; }
+      100% { transform: translate3d(0.6%, -3px, 0) scaleY(1.08); opacity: 1; }
     }
 
-    [data-theme="mineral"] .editorial-wave-path--sub {
-      stroke: rgba(21, 21, 21, 0.16);
+    @keyframes bc-crossing-drift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-1.4%, -1.8%, 0) scale(1.025); }
     }
 
-    @keyframes anto-horizon-breathe {
-      0% { transform: scale(1.05) translate3d(0, 0, 0); }
-      50% { transform: scale(1.09) translate3d(-0.9%, -1.4%, 0); }
-      100% { transform: scale(1.06) translate3d(0.9%, -0.5%, 0); }
+    @keyframes bc-twinkle-a {
+      0% { opacity: 0.55; }
+      100% { opacity: 0.92; }
     }
 
-    @keyframes anto-wave-line-a {
-      0% { transform: translate3d(-2%, 0, 0); }
-      100% { transform: translate3d(2%, -2px, 0); }
-    }
-
-    @keyframes anto-wave-line-b {
-      0% { transform: translate3d(2%, 1px, 0); }
-      100% { transform: translate3d(-2%, -1px, 0); }
+    @keyframes bc-twinkle-b {
+      0% { opacity: 0.85; }
+      100% { opacity: 0.4; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .editorial-wave-path,
-      .editorial-wave-path--sub {
+      .bc-sky,
+      .bc-horizon-band,
+      .bc-crossing-group,
+      .bc-stars-a,
+      .bc-stars-b {
         animation: none;
         transform: none;
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .editorial-horizon img {
-        animation: none;
-        transform: none;
+    @media (prefers-contrast: more) {
+      .bc-grain {
+        opacity: 0.12;
       }
     }
 
@@ -3276,8 +3634,10 @@
       transform: translate3d(0, -10px, 0) scale(0.96);
     }
 
-    .anto-toast:hover {
-      border-color: var(--border-strong);
+    @media (hover: hover) and (pointer: fine) {
+      .anto-toast:hover {
+        border-color: var(--border-strong);
+      }
     }
 
     .anto-toast-icon {
@@ -3337,9 +3697,15 @@
       transition: background-color 0.16s ease, color 0.16s ease;
     }
 
-    .anto-toast-close:hover {
-      background-color: var(--bg-surface-elevated);
-      color: var(--text-primary);
+    .anto-toast-close:focus-visible {
+      outline-offset: -3px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .anto-toast-close:hover {
+        background-color: var(--bg-surface-elevated);
+        color: var(--text-primary);
+      }
     }
 
     .anto-toast-progress {
@@ -3358,9 +3724,14 @@
       background-color: var(--verified-ink);
     }
 
-    .anto-toast:hover .anto-toast-progress,
     .anto-toast:focus-within .anto-toast-progress {
       animation-play-state: paused;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .anto-toast:hover .anto-toast-progress {
+        animation-play-state: paused;
+      }
     }
 
     @keyframes anto-toast-timer {
@@ -3390,8 +3761,10 @@
       transition: var(--btn-transition);
     }
 
-    .terminal-back:hover {
-      color: var(--accent-soft-ink);
+    @media (hover: hover) and (pointer: fine) {
+      .terminal-back:hover {
+        color: var(--accent-soft-ink);
+      }
     }
 
     .terminal-back:active {
@@ -3824,7 +4197,7 @@
           </ul>
         </nav>
 
-        <button type="button" class="nav-theme-btn" id="themeToggleBtn" aria-label="Cambiar entre modo día mineral y modo oscuro OLED" aria-pressed="false" title="Cambiar tema">
+        <button type="button" class="nav-theme-btn" id="themeToggleBtn" aria-label="Cambiar entre modo día mineral y modo oscuro OLED" aria-pressed="true" title="Cambiar tema">
           <svg class="icon-solid icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm0-16a1 1 0 0 1 1 1v1.5a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 16.5a1 1 0 0 1 1 1V21a1 1 0 1 1-2 0v-1.5a1 1 0 0 1 1-1ZM4.22 5.64a1 1 0 0 1 1.42-1.42l1.06 1.06a1 1 0 1 1-1.42 1.42L4.22 5.64Zm13.08 13.08a1 1 0 0 1 1.42-1.42l1.06 1.06a1 1 0 1 1-1.42 1.42l-1.06-1.06ZM2 12a1 1 0 0 1 1-1h1.5a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm16.5 0a1 1 0 0 1 1-1H21a1 1 0 1 1 0 2h-1.5a1 1 0 0 1-1-1ZM5.64 19.78a1 1 0 0 1-1.42-1.42l1.06-1.06a1 1 0 1 1 1.42 1.42l-1.06 1.06ZM18.72 6.7a1 1 0 0 1-1.42-1.42l1.06-1.06a1 1 0 1 1 1.42 1.42L18.72 6.7Z"></path></svg>
           <svg class="icon-solid icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.74 13.05a1 1 0 0 0-1.2-.22 7.5 7.5 0 0 1-8.37-8.37 1 1 0 0 0-1.15-1.15A9.5 9.5 0 1 0 20.96 14.2a1 1 0 0 0-.22-1.15Z"></path></svg>
         </button>
@@ -3837,8 +4210,62 @@
   <main id="inicio" tabindex="-1">
     <!-- HERO SECTION: FOCO NARRATIVO Y RESULTADOS -->
     <section id="metodo" class="hero" tabindex="-1">
-      <div class="hero-aura" aria-hidden="true"></div>
-      <div class="hero-spotlight" id="heroSpotlight" aria-hidden="true"></div>
+      <div class="hero-crossing" aria-hidden="true">
+        <div class="hc-field"></div>
+        <div class="hc-beam"></div>
+        <div class="hc-orb-glow"></div>
+        <svg class="hc-arc-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hcLineGrad" gradientUnits="userSpaceOnUse" x1="-120" y1="920" x2="1760" y2="80">
+              <stop offset="0%" stop-color="#2563EB" stop-opacity="0" />
+              <stop offset="28%" stop-color="#4577D2" stop-opacity="0.28" />
+              <stop offset="64%" stop-color="#D7ECF4" stop-opacity="0.62" />
+              <stop offset="88%" stop-color="#60A5FA" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="hcLineHaloGrad" gradientUnits="userSpaceOnUse" x1="-120" y1="920" x2="1760" y2="80">
+              <stop offset="0%" stop-color="#2563EB" stop-opacity="0" />
+              <stop offset="36%" stop-color="#60A5FA" stop-opacity="0.14" />
+              <stop offset="66%" stop-color="#D7ECF4" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="hcLineSubGrad" gradientUnits="userSpaceOnUse" x1="-180" y1="1000" x2="1800" y2="210">
+              <stop offset="0%" stop-color="#1A42AC" stop-opacity="0" />
+              <stop offset="44%" stop-color="#4577D2" stop-opacity="0.24" />
+              <stop offset="76%" stop-color="#93C5FD" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+
+          <!-- Micro-estrellas en 2 capas con centelleo propio -->
+          <g class="hc-stars-a" fill="#D7ECF4">
+            <circle cx="912" cy="118" r="1.05" opacity="0.54" />
+            <circle cx="1054" cy="78" r="0.9" opacity="0.46" />
+            <circle cx="1218" cy="146" r="1.15" opacity="0.62" />
+            <circle cx="1392" cy="102" r="0.95" opacity="0.52" />
+            <circle cx="1496" cy="198" r="1.1" opacity="0.58" />
+            <circle cx="1312" cy="592" r="1.05" opacity="0.50" />
+            <circle cx="1048" cy="668" r="0.9" opacity="0.42" />
+          </g>
+          <g class="hc-stars-b" fill="#FFFFFF">
+            <circle cx="814" cy="202" r="0.8" opacity="0.38" />
+            <circle cx="1434" cy="342" r="0.95" opacity="0.48" />
+            <circle cx="1512" cy="524" r="0.85" opacity="0.46" />
+            <circle cx="696" cy="702" r="0.8" opacity="0.32" />
+            <circle cx="1164" cy="726" r="0.95" opacity="0.44" />
+          </g>
+
+          <!-- Curvas orbitales continuas de extremo a extremo (sin filtros SVG que recorten) -->
+          <g class="hc-arc-lines">
+            <path d="M-220,960 Q780,620 1840,56" fill="none" stroke="url(#hcLineHaloGrad)" stroke-width="14" stroke-linecap="round" />
+            <path d="M-220,960 Q780,620 1840,56" fill="none" stroke="url(#hcLineHaloGrad)" stroke-width="5" stroke-linecap="round" />
+            <path d="M-220,960 Q780,620 1840,56" fill="none" stroke="url(#hcLineGrad)" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M-260,1040 Q720,715 1860,185" fill="none" stroke="url(#hcLineSubGrad)" stroke-width="0.95" stroke-linecap="round" />
+          </g>
+        </svg>
+        <div class="hc-grain"></div>
+        <div class="hc-readability-scrim"></div>
+      </div>
       <div class="container hero-inner">
         <div class="hero-top-grid">
           <div class="hero-copy-col">
@@ -3879,7 +4306,7 @@
               id="antoOrb"
               role="button"
               tabindex="0"
-              aria-label="ANTO Orb: esfera esmerilada interactiva con anillo orbital que sigue tu cursor y guiña al hacer clic"
+              aria-label="ANTO Orb: esfera esmerilada interactiva con anillo orbital que sigue su cursor y guiña al hacer clic"
             >
               <svg viewBox="0 0 240 240" aria-hidden="true">
                 <defs>
@@ -3981,7 +4408,7 @@
           </div>
         </div>
 
-        <div class="hero-proof-line" aria-label="Resultados verificables">
+        <div class="hero-proof-line" role="region" aria-label="Resultados verificables">
           <div class="hero-proof-item">
             <span class="hero-proof-metric">-30 % rondas de corrección</span>
             <span class="hero-proof-desc">5 marcas estandarizadas en Incubadora UVM</span>
@@ -4029,11 +4456,11 @@
                   Estandarización de 5 marcas (-30% rondas de corrección)
                 </h3>
                 <p class="case-copy">
-                  Sustitución de identidades inconsistentes por manuales de marca unificados y sistemas vectoriales listos para registro comercial ante el IMPI.
+                  Sustitución de identidades inconsistentes por manuales de marca unificados y sistemas vectoriales listos para implementación comercial.
                 </p>
                 <div class="case-metric-highlight">
                   <span class="case-metric-icon" aria-hidden="true">✓</span>
-                  <span><strong>Impacto comercial:</strong> 5 emprendimientos incubados con manuales de identidad en Illustrator y registro directo sin observaciones.</span>
+                  <span><strong>Impacto comercial:</strong> 5 emprendimientos estandarizados en la Incubadora de Negocios UVM Puebla con -30 % en rondas de corrección.</span>
                 </div>
               </div>
               <div class="case-action">
@@ -4048,7 +4475,7 @@
           <!-- CASO 2 -->
           <article class="case-article" id="caso-ux" data-project="1">
             <div class="case-media">
-              <div class="ux-sandbox" id="uxSandbox" data-brand="veralba" aria-label="Mini-prototipo interactivo de 3 pasos">
+              <div class="ux-sandbox" id="uxSandbox" data-brand="veralba" role="region" aria-label="Mini-prototipo interactivo de 3 pasos">
                 <div class="ux-sandbox-top">
                   <div class="ux-brand-switch" role="group" aria-label="Cambiar sistema visual de ejemplo">
                     <button type="button" class="ux-brand-tab" data-sandbox-brand="veralba" aria-pressed="true">Veralba Dental</button>
@@ -4081,7 +4508,7 @@
                 </div>
 
                 <div class="ux-stage" id="uxStage" aria-live="polite">
-                  <div class="ux-stage-prompt" id="uxStagePrompt">1. Toca un motivo de consulta para probar el flujo:</div>
+                  <div class="ux-stage-prompt" id="uxStagePrompt">1. Toque un motivo de consulta para probar el flujo:</div>
                   <div class="ux-options-grid" id="uxOptionsGrid">
                     <button type="button" class="ux-opt-btn" data-opt-idx="0">Valoración</button>
                     <button type="button" class="ux-opt-btn" data-opt-idx="1">Endodoncia</button>
@@ -4288,7 +4715,7 @@
             <button type="button" class="gallery-open" data-title="Retrato de Fisioterapeutas" data-exif="Sesión en estudio para marca personal y consultorios de fisioterapia" aria-label="Abrir fotografía en visor: Retrato en estudio de fisioterapeutas">
               <img
                 src="assets/fotografias_estudio.webp"
-                alt="Retrato en estudio sobre fondo blanco de dos fisioterapeutas con uniforme clínico negro"
+                alt="Retrato corporativo en estudio de fisioterapeutas de frente sobre fondo neutro para marca personal clínica"
                 width="900"
                 height="500"
                 loading="lazy"
@@ -4303,7 +4730,7 @@
         </div>
 
         <!-- Paginación táctil para móvil (<768px) -->
-        <div class="gallery-pagination" id="galleryPagination" aria-label="Paginación de galería móvil"></div>
+        <nav class="gallery-pagination" id="galleryPagination" aria-label="Paginación de galería móvil"></nav>
 
         <div class="gallery-more">
           <p>Fotografía comercial en formato RAW con procesado en Lightroom y Photoshop.</p>
@@ -4410,6 +4837,16 @@
                       </a>
                     </li>
                     <li>
+                      <strong>Domina la IA con Gemini</strong>
+                      <a class="verify-link" href="assets/certificados/Domina%20la%20IA%20con%20Gemini%20Certificado.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir certificado de Domina la IA con Gemini (PDF)">
+                        <span>Abrir certificado</span>
+                        <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M7 17 17 7"></path>
+                          <path d="M7 7h10v10"></path>
+                        </svg>
+                      </a>
+                    </li>
+                    <li>
                       <strong>Fundamentos de ChatGPT y Marca Personal 360°</strong>
                       <span class="cred-org">Santander Open Academy</span>
                     </li>
@@ -4438,7 +4875,7 @@
                 <div class="cert-top-row">
                   <div class="cert-brand-group">
                     <svg class="cert-logo-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                     <div>
                       <div class="cert-issuer">DeepLearning.AI &middot; Coursera</div>
@@ -4476,7 +4913,7 @@
             </div>
 
             <div class="cert-bottom-info">
-              <p>4 certificados completados &middot; Formación continua UVM, Google &amp; DeepLearning.AI</p>
+              <p>7 cursos y certificaciones listados &middot; 5 con certificado PDF verificable (UVM, Google &amp; DeepLearning.AI)</p>
             </div>
           </aside>
         </div>
@@ -4491,7 +4928,7 @@
         <div class="closing-grid">
           <div class="closing-message">
             <h2 class="closing-headline">
-              ¿Tienes un proyecto en puerta o buscas sumar un UI/UX &amp; Web Designer a tu equipo?
+              ¿Tiene un proyecto en puerta o busca sumar un UI/UX &amp; Web Designer a su equipo?
             </h2>
             <p class="closing-lead">
               Estoy disponible para vacantes de UI/UX &amp; Web Designer (remoto o presencial en Puebla) y proyectos de diseño y desarrollo frontend.
@@ -4520,7 +4957,7 @@
         </div>
       </div>
 
-      <div class="editorial-footer" aria-label="Navegación de pie de página">
+      <div class="editorial-footer">
           <div class="editorial-footer-top">
             <div class="editorial-brand">
               <a href="#metodo" class="editorial-brand-lockup" aria-label="Volver al inicio — ANTO">
@@ -4529,7 +4966,7 @@
               <p class="editorial-brand-copy">
                 Diseño de producto digital, UX/UI y maquetación frontend en código limpio desde Puebla, México.
               </p>
-              <div class="editorial-socials" aria-label="Redes y contacto">
+              <div class="editorial-socials" role="group" aria-label="Redes y contacto">
                 <a href="https://www.instagram.com/anto_phos/" target="_blank" rel="noopener noreferrer" class="editorial-social-link" aria-label="Instagram (@anto_phos)">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm9.6 1.7a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"></path></svg>
                 </a>
@@ -4554,7 +4991,7 @@
               </div>
             </div>
 
-            <div class="editorial-cols">
+            <nav class="editorial-cols" aria-label="Navegación de pie de página">
               <div>
                 <h3 class="editorial-col-title">Portafolio</h3>
                 <ul class="editorial-col-list">
@@ -4578,10 +5015,10 @@
                 <ul class="editorial-col-list">
                   <li><span class="editorial-col-text">Puebla, México</span></li>
                   <li><span class="editorial-col-text">Remoto · Nacional / Int.</span></li>
-                  <li><span class="editorial-col-text">Respuesta habitual &lt; 2 hrs</span></li>
+                  <li><span class="editorial-col-text">Respuesta el mismo día hábil</span></li>
                 </ul>
               </div>
-            </div>
+            </nav>
           </div>
 
           <div class="editorial-meta">
@@ -4600,15 +5037,106 @@
       </div>
     </div>
 
-    <div class="editorial-horizon" aria-hidden="true">
-      <svg class="editorial-wave-edge editorial-wave-edge--top" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path class="editorial-wave-path" d="M0,34 C240,12 460,48 720,28 C980,8 1200,44 1440,22" />
-        <path class="editorial-wave-path editorial-wave-path--sub" d="M0,44 C280,26 520,54 780,36 C1040,18 1240,48 1440,32" />
+    <div class="editorial-horizon blue-crossing" aria-hidden="true">
+      <div class="bc-sky"></div>
+      <div class="bc-horizon-band"></div>
+
+      <svg class="bc-scene" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bcArcBody" x1="22%" y1="100%" x2="88%" y2="34%">
+            <stop offset="0%" stop-color="#0B1226" />
+            <stop offset="38%" stop-color="#0F1E54" />
+            <stop offset="74%" stop-color="#133495" />
+            <stop offset="100%" stop-color="#1A42AC" />
+          </linearGradient>
+
+          <linearGradient id="bcArcRim" x1="16%" y1="95%" x2="96%" y2="32%">
+            <stop offset="0%" stop-color="#2563EB" stop-opacity="0.18" />
+            <stop offset="36%" stop-color="#60A5FA" stop-opacity="0.86" />
+            <stop offset="70%" stop-color="#D7ECF4" stop-opacity="0.94" />
+            <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.72" />
+          </linearGradient>
+
+          <linearGradient id="bcPrismGlow" x1="20%" y1="92%" x2="94%" y2="34%">
+            <stop offset="0%" stop-color="#1A42AC" stop-opacity="0" />
+            <stop offset="44%" stop-color="#2563EB" stop-opacity="0.52" />
+            <stop offset="76%" stop-color="#60A5FA" stop-opacity="0.62" />
+            <stop offset="100%" stop-color="#D7ECF4" stop-opacity="0.48" />
+          </linearGradient>
+
+          <linearGradient id="bcHorizonEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#D7ECF4" stop-opacity="0.12" />
+            <stop offset="28%" stop-color="#D7ECF4" stop-opacity="0.88" />
+            <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.96" />
+            <stop offset="74%" stop-color="#D7ECF4" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="#D7ECF4" stop-opacity="0.12" />
+          </linearGradient>
+
+          <filter id="bcSoftBlur" filterUnits="userSpaceOnUse" x="-240" y="-120" width="1920" height="660">
+            <feGaussianBlur stdDeviation="11" />
+          </filter>
+
+          <filter id="bcFineGlow" filterUnits="userSpaceOnUse" x="-240" y="-120" width="1920" height="660">
+            <feGaussianBlur stdDeviation="3.5" />
+          </filter>
+        </defs>
+
+        <!-- Micro-estrellas en el cielo profundo y el vacío central #0A0B0F -->
+        <g class="bc-stars-a" fill="#D7ECF4">
+          <circle cx="94" cy="86" r="0.9" opacity="0.55" />
+          <circle cx="212" cy="142" r="1.1" opacity="0.7" />
+          <circle cx="348" cy="74" r="0.8" opacity="0.5" />
+          <circle cx="516" cy="126" r="1.2" opacity="0.75" />
+          <circle cx="682" cy="88" r="0.9" opacity="0.6" />
+          <circle cx="844" cy="118" r="1.1" opacity="0.68" />
+          <circle cx="1028" cy="76" r="0.85" opacity="0.55" />
+          <circle cx="1194" cy="134" r="1.2" opacity="0.78" />
+          <circle cx="1342" cy="92" r="0.95" opacity="0.62" />
+          <circle cx="164" cy="296" r="1.15" opacity="0.82" />
+          <circle cx="296" cy="332" r="0.9" opacity="0.68" />
+          <circle cx="438" cy="284" r="1.25" opacity="0.86" />
+          <circle cx="584" cy="316" r="0.85" opacity="0.62" />
+          <circle cx="712" cy="278" r="1.1" opacity="0.78" />
+          <circle cx="886" cy="272" r="0.9" opacity="0.65" />
+        </g>
+
+        <g class="bc-stars-b" fill="#FFFFFF">
+          <circle cx="148" cy="166" r="0.75" opacity="0.45" />
+          <circle cx="412" cy="158" r="0.9" opacity="0.58" />
+          <circle cx="624" cy="148" r="0.7" opacity="0.48" />
+          <circle cx="932" cy="156" r="1.0" opacity="0.64" />
+          <circle cx="1116" cy="112" r="0.8" opacity="0.52" />
+          <circle cx="1276" cy="164" r="0.9" opacity="0.58" />
+          <circle cx="92" cy="346" r="0.95" opacity="0.72" />
+          <circle cx="242" cy="272" r="0.8" opacity="0.64" />
+          <circle cx="372" cy="356" r="1.05" opacity="0.74" />
+          <circle cx="518" cy="348" r="0.8" opacity="0.58" />
+          <circle cx="642" cy="294" r="1.15" opacity="0.82" />
+          <circle cx="798" cy="292" r="0.85" opacity="0.6" />
+        </g>
+
+        <!-- Filo cristalino del horizonte superior -->
+        <path d="M-160,236 Q720,216 1620,236" fill="none" stroke="url(#bcHorizonEdge)" stroke-width="5" filter="url(#bcFineGlow)" />
+        <path d="M-160,236 Q720,216 1620,236" fill="none" stroke="url(#bcHorizonEdge)" stroke-width="1.35" opacity="0.9" />
+
+        <!-- El "Crossing": arco orbital diagonal cobalto emergiendo desde abajo a la derecha -->
+        <g class="bc-crossing-group">
+          <!-- Halo prismático suave detrás del borde del arco -->
+          <path d="M160,455 Q780,350 1640,164" fill="none" stroke="url(#bcPrismGlow)" stroke-width="26" filter="url(#bcSoftBlur)" />
+
+          <!-- Masa principal del arco planetario Blue Crossing -->
+          <path d="M140,460 Q780,354 1660,164 L1660,460 Z" fill="url(#bcArcBody)" />
+
+          <!-- Velo luminoso interior del borde del arco -->
+          <path d="M160,455 Q780,352 1640,166" fill="none" stroke="url(#bcArcRim)" stroke-width="10" filter="url(#bcFineGlow)" opacity="0.85" />
+
+          <!-- Trazo orbital nítido estilo ANTO Orb -->
+          <path d="M165,455 Q780,352 1640,166" fill="none" stroke="#D7ECF4" stroke-width="1.5" opacity="0.82" />
+        </g>
       </svg>
-      <img src="assets/footer-grid-cobalt.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
-      <svg class="editorial-wave-edge editorial-wave-edge--bottom" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path class="editorial-wave-path editorial-wave-path--sub" d="M0,26 C260,46 500,14 760,34 C1020,54 1220,18 1440,36" />
-      </svg>
+
+      <div class="bc-grain"></div>
+      <div class="bc-vignette"></div>
     </div>
   </footer>
 
@@ -4626,14 +5154,14 @@
         </svg>
       </button>
       <div class="lightbox-image-wrap">
-        <img id="lightboxImage" src="" alt="" width="1200" height="800" draggable="false">
+        <img id="lightboxImage" alt="" width="1200" height="800" draggable="false">
       </div>
       <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Fotografía siguiente">
         <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M9 18l6-6-6-6"></path>
         </svg>
       </button>
-      <div class="lightbox-meta" id="lightboxMeta"></div>
+      <div class="lightbox-meta" id="lightboxMeta" aria-live="polite"></div>
       <div class="lightbox-mobile-controls">
         <button type="button" class="lightbox-mobile-btn" id="lightboxPrevMobile" aria-label="Fotografía anterior">
           <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
@@ -4651,6 +5179,6 @@
 
   <script src="assets/js/anto-ui.js?v=20261225" defer></script>
   <script src="assets/js/gsap.min.js?v=3.12.5" defer></script>
-  <script src="assets/js/main.js?v=20261225-4" defer></script>
+  <script src="assets/js/main.js?v=20261226-4" defer></script>
 </body>
 </html>
