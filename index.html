@@ -1375,7 +1375,7 @@
 
     .hero-inner {
       position: relative;
-      z-index: 1; /* El texto y botones siempre quedan POR ENCIMA de la atmósfera */
+      z-index: auto; /* Permite que mix-blend-mode: plus-lighter interactúe con la atmósfera cobalto */
     }
 
     .sr-only {
@@ -1450,12 +1450,31 @@
 
     [data-theme="dark"] .hero-char.is-lit {
       color: #60A5FA;
+      mix-blend-mode: plus-lighter;
+    }
+
+    [data-theme="dark"] .hero-lead {
+      color: rgba(215, 236, 244, 0.76);
+      mix-blend-mode: plus-lighter;
+    }
+
+    @media (prefers-contrast: more) {
+      [data-theme="dark"] .hero-char.is-lit,
+      [data-theme="dark"] .hero-lead {
+        mix-blend-mode: normal;
+        color: #F4F6F8;
+      }
     }
 
     .hero-period {
       display: inline-block;
       color: var(--accent);
       transition: transform 0.28s var(--morph-spring);
+    }
+
+    [data-theme="dark"] .hero-period {
+      color: #60A5FA;
+      mix-blend-mode: plus-lighter;
     }
 
     @media (hover: hover) and (pointer: fine) {

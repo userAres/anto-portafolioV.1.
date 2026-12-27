@@ -76,8 +76,14 @@
           'Me gustaría consultar disponibilidad de valoración o cotizar una página similar para mi consultorio.'
         ].join('\n');
         const url = window.antoUI ? window.antoUI.waUrl(message) : '#contacto';
+        const isExternal = /^https:\/\//i.test(url);
         waLinks.forEach((link) => {
           link.href = url;
+          if (isExternal) {
+            link.target = '_blank';
+          } else {
+            link.removeAttribute('target');
+          }
         });
         if (selectedReasonText) {
           selectedReasonText.textContent = `Motivo preparado: ${reason}`;
