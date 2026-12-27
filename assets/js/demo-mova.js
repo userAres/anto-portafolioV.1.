@@ -112,7 +112,7 @@
         }
       };
 
-      const tabs = document.querySelectorAll('.protocol-tab');
+      const tabs = [...document.querySelectorAll('.protocol-tab')];
       const panel = document.getElementById('protocolPanel');
       const protoBadge = document.getElementById('protoBadge');
       const protoTitle = document.getElementById('protoTitle');
@@ -123,12 +123,14 @@
       const selectedAreaText = document.getElementById('selectedAreaText');
       const waLinks = document.querySelectorAll('[data-wa-cta]');
 
-      function selectProtocol(key) {
+      function selectProtocol(key, moveFocus) {
         const data = PROTOCOLS[key] || PROTOCOLS.espalda;
 
         tabs.forEach((t) => {
           const active = t.dataset.protocol === key;
           t.setAttribute('aria-selected', String(active));
+          t.setAttribute('tabindex', active ? '0' : '-1');
+          if (active && moveFocus) t.focus();
         });
 
         if (panel) panel.setAttribute('aria-labelledby', data.tabId);
@@ -146,19 +148,38 @@
           'Me gustaría consultar disponibilidad esta semana o cotizar una página similar para mi consultorio.'
         ].join('\n');
 
-        const url = `${atob('aHR0cHM6Ly93YS5tZS81MjIyMTIxMjA2MjE/dGV4dD0=')}${encodeURIComponent(message)}`;
+        const url = window.antoUI ? window.antoUI.waUrl(message) : '#contacto';
         waLinks.forEach((link) => {
           link.href = url;
         });
       }
 
-      tabs.forEach((tab) => {
+      tabs.forEach((tab, index) => {
         tab.addEventListener('click', () => {
-          selectProtocol(tab.dataset.protocol || 'espalda');
+          selectProtocol(tab.dataset.protocol || 'espalda', false);
+        });
+
+        tab.addEventListener('keydown', (e) => {
+          if (!tabs.length) return;
+          let nextIndex = null;
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+            nextIndex = (index + 1) % tabs.length;
+          } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+            nextIndex = (index - 1 + tabs.length) % tabs.length;
+          } else if (e.key === 'Home') {
+            nextIndex = 0;
+          } else if (e.key === 'End') {
+            nextIndex = tabs.length - 1;
+          }
+          if (nextIndex !== null) {
+            e.preventDefault();
+            const targetTab = tabs[nextIndex];
+            selectProtocol(targetTab.dataset.protocol || 'espalda', true);
+          }
         });
       });
 
-      selectProtocol('espalda');
+      selectProtocol('espalda', false);
 
       // 3. Dialog nativo de Aviso de Privacidad (light-dismiss + retorno de foco)
       const privacyDialog = document.getElementById('privacyDialog');

@@ -62,6 +62,7 @@
       scroll-padding-top: 90px;
       font-size: 16px;
       overflow-x: clip;
+      scrollbar-gutter: stable;
     }
 
     body {
@@ -121,7 +122,7 @@
     /* Skip Link */
     .skip-link {
       position: fixed;
-      top: -120px;
+      top: 16px;
       left: 16px;
       z-index: 300;
       min-height: 44px;
@@ -134,11 +135,12 @@
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 0.9rem;
-      transition: top 0.2s ease;
+      transform: translateY(-160%);
+      transition: transform 0.2s ease;
     }
 
     .skip-link:focus-visible {
-      top: 16px;
+      transform: translateY(0);
       outline: 3px solid #FFFFFF;
       outline-offset: 3px;
     }
@@ -203,8 +205,10 @@
       transition: background-color 0.16s ease;
     }
 
-    .demo-back-link:hover {
-      background-color: rgba(255, 255, 255, 0.2);
+    @media (hover: hover) and (pointer: fine) {
+      .demo-back-link:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+      }
     }
 
     /* Header oscuro arquitectónico */
@@ -217,6 +221,21 @@
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-dark);
       color: var(--text-on-dark);
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .site-header {
+        background-color: var(--bg-dark);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      .site-header {
+        background-color: var(--bg-dark);
+        border-bottom-color: var(--text-on-dark);
+      }
     }
 
     .header-inner {
@@ -289,9 +308,11 @@
       transition: color 0.16s ease, background-color 0.16s ease;
     }
 
-    .desktop-nav a:hover {
-      color: var(--text-on-dark);
-      background-color: rgba(255, 255, 255, 0.08);
+    @media (hover: hover) and (pointer: fine) {
+      .desktop-nav a:hover {
+        color: var(--text-on-dark);
+        background-color: rgba(255, 255, 255, 0.08);
+      }
     }
 
     .header-actions {
@@ -325,9 +346,11 @@
       color: var(--ink-on-bright);
     }
 
-    .btn-bright:hover {
-      background-color: var(--accent-bright-hover);
-      transform: translateY(-1px);
+    @media (hover: hover) and (pointer: fine) {
+      .btn-bright:hover {
+        background-color: var(--accent-bright-hover);
+        transform: translateY(-1px);
+      }
     }
 
     .btn-ghost-dark {
@@ -336,9 +359,11 @@
       border: 1px solid rgba(244, 246, 248, 0.34);
     }
 
-    .btn-ghost-dark:hover {
-      background-color: rgba(255, 255, 255, 0.08);
-      border-color: var(--accent-bright);
+    @media (hover: hover) and (pointer: fine) {
+      .btn-ghost-dark:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+        border-color: var(--accent-bright);
+      }
     }
 
     .btn-petrol {
@@ -346,9 +371,11 @@
       color: var(--on-accent);
     }
 
-    .btn-petrol:hover {
-      background-color: var(--accent-hover);
-      transform: translateY(-1px);
+    @media (hover: hover) and (pointer: fine) {
+      .btn-petrol:hover {
+        background-color: var(--accent-hover);
+        transform: translateY(-1px);
+      }
     }
 
     .btn-outline-light {
@@ -357,9 +384,11 @@
       border: 1px solid var(--border-strong);
     }
 
-    .btn-outline-light:hover {
-      border-color: var(--accent);
-      background-color: var(--bg-surface-soft);
+    @media (hover: hover) and (pointer: fine) {
+      .btn-outline-light:hover {
+        border-color: var(--accent);
+        background-color: var(--bg-surface-soft);
+      }
     }
 
     .header-cta {
@@ -407,9 +436,11 @@
       color: var(--text-on-dark);
     }
 
-    .mobile-menu a:hover {
-      background-color: rgba(94, 234, 212, 0.12);
-      color: var(--accent-bright);
+    @media (hover: hover) and (pointer: fine) {
+      .mobile-menu a:hover {
+        background-color: rgba(94, 234, 212, 0.12);
+        color: var(--accent-bright);
+      }
     }
 
     @media (min-width: 860px) {
@@ -711,8 +742,10 @@
       transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
     }
 
-    .protocol-tab:hover {
-      background-color: var(--bg-surface);
+    @media (hover: hover) and (pointer: fine) {
+      .protocol-tab:hover {
+        background-color: var(--bg-surface);
+      }
     }
 
     .protocol-tab[aria-selected="true"] {
@@ -1164,8 +1197,10 @@
       display: none;
     }
 
-    details.faq-item summary:hover {
-      color: var(--accent);
+    @media (hover: hover) and (pointer: fine) {
+      details.faq-item summary:hover {
+        color: var(--accent);
+      }
     }
 
     details.faq-item summary:focus-visible {
@@ -1316,18 +1351,32 @@
     .demo-footer-cols button {
       display: inline-flex;
       align-items: center;
-      min-height: 38px;
+      min-height: 44px;
       color: var(--text-muted-dark);
       text-decoration: none;
       font-size: 0.86rem;
       text-align: left;
     }
 
-    .demo-footer-cols a:hover,
-    .demo-footer-cols button:hover {
-      color: var(--accent-bright);
+    @media (hover: hover) and (pointer: fine) {
+      .demo-footer-cols a:hover,
+      .demo-footer-cols button:hover {
+        color: var(--accent-bright);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    }
+
+    .footer-studio-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-block: 10px;
+      margin-block: -10px;
       text-decoration: underline;
       text-underline-offset: 3px;
+      color: var(--accent-bright);
+      font-weight: 600;
     }
 
     .footer-inner {
@@ -1521,8 +1570,10 @@
       flex-shrink: 0;
     }
 
-    .dialog-close:hover {
-      background-color: var(--bg-surface-soft);
+    @media (hover: hover) and (pointer: fine) {
+      .dialog-close:hover {
+        background-color: var(--bg-surface-soft);
+      }
     }
 
     .dialog-body {
@@ -1698,7 +1749,7 @@
         </header>
 
         <div class="protocol-shell">
-          <div class="protocol-list" role="tablist" aria-label="Áreas de fisioterapia">
+          <div class="protocol-list" role="tablist" aria-label="Áreas de fisioterapia" aria-orientation="vertical">
             <button
               type="button"
               class="protocol-tab"
@@ -1706,6 +1757,7 @@
               id="tab-espalda"
               aria-selected="true"
               aria-controls="protocolPanel"
+              tabindex="0"
               data-protocol="espalda"
             >
               <span class="protocol-tab-left">
@@ -1722,6 +1774,7 @@
               id="tab-postop"
               aria-selected="false"
               aria-controls="protocolPanel"
+              tabindex="-1"
               data-protocol="postop"
             >
               <span class="protocol-tab-left">
@@ -1738,6 +1791,7 @@
               id="tab-deportiva"
               aria-selected="false"
               aria-controls="protocolPanel"
+              tabindex="-1"
               data-protocol="deportiva"
             >
               <span class="protocol-tab-left">
@@ -1754,6 +1808,7 @@
               id="tab-manual"
               aria-selected="false"
               aria-controls="protocolPanel"
+              tabindex="-1"
               data-protocol="manual"
             >
               <span class="protocol-tab-left">
@@ -1770,6 +1825,7 @@
               id="tab-biomecanica"
               aria-selected="false"
               aria-controls="protocolPanel"
+              tabindex="-1"
               data-protocol="biomecanica"
             >
               <span class="protocol-tab-left">
@@ -1785,7 +1841,6 @@
             id="protocolPanel"
             role="tabpanel"
             aria-labelledby="tab-espalda"
-            aria-live="polite"
           >
             <span class="protocol-badge" id="protoBadge">Protocolo 01 · Columna y nervio ciático</span>
             <h3 id="protoTitle">Dolor de espalda, cuello y ciática</h3>
@@ -2055,7 +2110,7 @@
     </section>
 
     <!-- 6. BANDA FINAL WHATSAPP -->
-    <section class="closing-band on-dark" aria-labelledby="closingHeading">
+    <section id="contacto" class="closing-band on-dark" aria-labelledby="closingHeading">
       <div class="container closing-inner">
         <div>
           <h2 class="closing-title" id="closingHeading">Agende su valoración inicial esta semana directo por WhatsApp.</h2>
@@ -2112,7 +2167,7 @@
       </div>
 
       <div class="footer-inner">
-        <span>Prototipo demostrativo de <a href="../servicios.html" style="text-decoration: underline; color: var(--accent-bright);">ANTO Studio</a>.</span>
+        <span>Prototipo demostrativo de <a href="../servicios.html" class="footer-studio-link">ANTO Studio</a>.</span>
         <span>© 2026 Mova Fisioterapia (Demo conceptual)</span>
       </div>
     </div>
@@ -2150,6 +2205,7 @@
     </div>
   </dialog>
 
-  <script src="../assets/js/demo-mova.js?v=20261225" defer></script>
+  <script src="../assets/js/anto-ui.js?v=20261225" defer></script>
+  <script src="../assets/js/demo-mova.js?v=20261226-3" defer></script>
 </body>
 </html>

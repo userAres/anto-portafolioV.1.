@@ -75,7 +75,7 @@
           `Motivo seleccionado: ${reason}.`,
           'Me gustaría consultar disponibilidad de valoración o cotizar una página similar para mi consultorio.'
         ].join('\n');
-        const url = `${atob('aHR0cHM6Ly93YS5tZS81MjIyMTIxMjA2MjE/dGV4dD0=')}${encodeURIComponent(message)}`;
+        const url = window.antoUI ? window.antoUI.waUrl(message) : '#contacto';
         waLinks.forEach((link) => {
           link.href = url;
         });

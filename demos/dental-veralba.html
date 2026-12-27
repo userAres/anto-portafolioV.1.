@@ -67,6 +67,7 @@
       scroll-padding-top: 92px;
       font-size: 16px;
       overflow-x: clip;
+      scrollbar-gutter: stable;
     }
 
     body {
@@ -120,7 +121,7 @@
     /* Skip Link */
     .skip-link {
       position: fixed;
-      top: -120px;
+      top: 16px;
       left: 16px;
       z-index: 300;
       min-height: 44px;
@@ -133,11 +134,12 @@
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 0.875rem;
-      transition: top 0.2s ease;
+      transform: translateY(-160%);
+      transition: transform 0.2s ease;
     }
 
     .skip-link:focus-visible {
-      top: 16px;
+      transform: translateY(0);
     }
 
     /* Cinta discreta de prototipo ANTO Studio */
@@ -191,8 +193,10 @@
       outline-offset: 3px;
     }
 
-    .demo-back-link:hover {
-      background-color: rgba(255, 255, 255, 0.22);
+    @media (hover: hover) and (pointer: fine) {
+      .demo-back-link:hover {
+        background-color: rgba(255, 255, 255, 0.22);
+      }
     }
 
     /* Iconos SVG */
@@ -216,6 +220,21 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .site-header {
+        background-color: var(--bg-canvas);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      .site-header {
+        background-color: var(--bg-canvas);
+        border-bottom-color: var(--text-primary);
+      }
     }
 
     .header-inner {
@@ -285,9 +304,11 @@
       transition: background-color 0.16s ease, color 0.16s ease;
     }
 
-    .desktop-nav a:hover {
-      background-color: var(--bg-surface-soft);
-      color: var(--text-primary);
+    @media (hover: hover) and (pointer: fine) {
+      .desktop-nav a:hover {
+        background-color: var(--bg-surface-soft);
+        color: var(--text-primary);
+      }
     }
 
     .header-actions {
@@ -321,9 +342,11 @@
       box-shadow: var(--shadow-cta);
     }
 
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-      transform: translateY(-1px);
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover {
+        background-color: var(--accent-hover);
+        transform: translateY(-1px);
+      }
     }
 
     .btn-secondary {
@@ -332,9 +355,11 @@
       border: 1px solid var(--border-strong);
     }
 
-    .btn-secondary:hover {
-      background-color: var(--bg-surface-soft);
-      border-color: var(--accent);
+    @media (hover: hover) and (pointer: fine) {
+      .btn-secondary:hover {
+        background-color: var(--bg-surface-soft);
+        border-color: var(--accent);
+      }
     }
 
     .header-cta {
@@ -381,9 +406,11 @@
       color: var(--text-primary);
     }
 
-    .mobile-menu a:hover {
-      background-color: var(--bg-surface-soft);
-      color: var(--accent-ink);
+    @media (hover: hover) and (pointer: fine) {
+      .mobile-menu a:hover {
+        background-color: var(--bg-surface-soft);
+        color: var(--accent-ink);
+      }
     }
 
     @media (min-width: 860px) {
@@ -608,9 +635,11 @@
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .service-card:hover {
-      border-color: var(--accent);
-      box-shadow: var(--shadow-card);
+    @media (hover: hover) and (pointer: fine) {
+      .service-card:hover {
+        border-color: var(--accent);
+        box-shadow: var(--shadow-card);
+      }
     }
 
     .service-num {
@@ -652,9 +681,11 @@
       transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
     }
 
-    .service-select-btn:hover {
-      border-color: var(--accent);
-      background-color: var(--accent-soft);
+    @media (hover: hover) and (pointer: fine) {
+      .service-select-btn:hover {
+        border-color: var(--accent);
+        background-color: var(--accent-soft);
+      }
     }
 
     .service-select-btn[aria-pressed="true"] {
@@ -881,6 +912,26 @@
       gap: 10px;
     }
 
+    .panel-note {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .map-address-copy {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .panel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .section--closing {
+      padding-top: 0;
+    }
+
     /* 5. FAQ */
     .faq-list {
       display: grid;
@@ -917,9 +968,11 @@
       display: none;
     }
 
-    details.faq-item summary:hover {
-      background-color: var(--bg-surface-soft);
-      color: var(--accent-ink);
+    @media (hover: hover) and (pointer: fine) {
+      details.faq-item summary:hover {
+        background-color: var(--bg-surface-soft);
+        color: var(--accent-ink);
+      }
     }
 
     details.faq-item summary:focus-visible {
@@ -1001,9 +1054,11 @@
       box-shadow: none;
     }
 
-    .btn-on-dark:hover {
-      background-color: #2DBB9F;
-      transform: translateY(-1px);
+    @media (hover: hover) and (pointer: fine) {
+      .btn-on-dark:hover {
+        background-color: #2DBB9F;
+        transform: translateY(-1px);
+      }
     }
 
     .site-footer {
@@ -1041,7 +1096,7 @@
       display: block;
       font-family: var(--font-display);
       font-size: 1.05rem;
-      color: var(--text-ink);
+      color: var(--text-primary);
       margin-bottom: 8px;
     }
 
@@ -1060,7 +1115,7 @@
     .demo-footer-cols h3 {
       font-size: 0.86rem;
       font-weight: 700;
-      color: var(--text-ink);
+      color: var(--text-primary);
       margin-bottom: 10px;
     }
 
@@ -1074,18 +1129,32 @@
     .demo-footer-cols button {
       display: inline-flex;
       align-items: center;
-      min-height: 38px;
+      min-height: 44px;
       color: var(--text-muted);
       text-decoration: none;
       font-size: 0.86rem;
       text-align: left;
     }
 
-    .demo-footer-cols a:hover,
-    .demo-footer-cols button:hover {
-      color: var(--accent-ink);
+    @media (hover: hover) and (pointer: fine) {
+      .demo-footer-cols a:hover,
+      .demo-footer-cols button:hover {
+        color: var(--accent-ink);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    }
+
+    .footer-studio-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-block: 10px;
+      margin-block: -10px;
       text-decoration: underline;
       text-underline-offset: 3px;
+      color: var(--accent-ink);
+      font-weight: 600;
     }
 
     .footer-inner {
@@ -1272,8 +1341,10 @@
       flex-shrink: 0;
     }
 
-    .dialog-close:hover {
-      background-color: var(--bg-surface-soft);
+    @media (hover: hover) and (pointer: fine) {
+      .dialog-close:hover {
+        background-color: var(--bg-surface-soft);
+      }
     }
 
     .dialog-body {
@@ -1618,7 +1689,7 @@
                 <li><span>Domingos</span><span>Cerrado</span></li>
               </ul>
             </div>
-            <p style="font-size: 0.9rem; color: var(--text-secondary);">
+            <p class="panel-note">
               Atendemos únicamente con cita previa para garantizar puntualidad y sanitización completa entre cada paciente.
             </p>
           </div>
@@ -1626,11 +1697,11 @@
           <div class="info-panel">
             <div class="map-placeholder">
               <h3>Torre Médica Atlixcáyotl · Consultorio 408 (Demo)</h3>
-              <p style="font-size: 0.94rem; color: var(--text-secondary);">
+              <p class="map-address-copy">
                 Vía Atlixcáyotl, Reserva Territorial Atlixcáyotl, Puebla, Pue. · Estacionamiento en planta baja y acceso con elevador.
               </p>
             </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <div class="panel-actions">
               <a
                 href="https://maps.google.com/?q=Via+Atlixcayotl+Puebla+Puebla"
                 target="_blank"
@@ -1707,7 +1778,7 @@
     </section>
 
     <!-- 6. CIERRE WHATSAPP -->
-    <section class="section" style="padding-top: 0;" aria-labelledby="closingHeading">
+    <section id="contacto" class="section section--closing" aria-labelledby="closingHeading">
       <div class="container">
         <div class="closing-box">
           <div>
@@ -1765,7 +1836,7 @@
       </div>
 
       <div class="footer-inner">
-        <span>Prototipo demostrativo diseñado por <a href="../servicios.html" style="text-decoration: underline; color: var(--accent-ink);">ANTO Studio</a>.</span>
+        <span>Prototipo demostrativo diseñado por <a href="../servicios.html" class="footer-studio-link">ANTO Studio</a>.</span>
         <span>© 2026 Clínica Dental Veralba (Demo conceptual)</span>
       </div>
     </div>
@@ -1803,6 +1874,7 @@
     </div>
   </dialog>
 
-  <script src="../assets/js/demo-veralba.js?v=20261225" defer></script>
+  <script src="../assets/js/anto-ui.js?v=20261225" defer></script>
+  <script src="../assets/js/demo-veralba.js?v=20261226" defer></script>
 </body>
 </html>
