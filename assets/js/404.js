@@ -126,24 +126,38 @@
             yoyo: true
           });
 
-          // Inclinación 3D sutil en el lockup 4 [ANTO] 4 + seguimiento de luz
+          // Inclinación 3D sedosa pero ágil + luz y paralaje estelar en 2 planos (estilo Apple Systems)
           const lockup = document.getElementById('lockup3d');
           const blobPointer = document.getElementById('blobPointer');
+          const starsFar = document.getElementById('voidStarsFar');
+          const starsNear = document.getElementById('voidStarsNear');
           if (!lockup || !blobPointer) return;
 
-          const rotX = gsap.quickTo(lockup, 'rotationX', { duration: 0.5, ease: 'power3.out' });
-          const rotY = gsap.quickTo(lockup, 'rotationY', { duration: 0.5, ease: 'power3.out' });
-          const lightX = gsap.quickTo(blobPointer, 'x', { duration: 0.8, ease: 'power3.out' });
-          const lightY = gsap.quickTo(blobPointer, 'y', { duration: 0.8, ease: 'power3.out' });
-          const maxTilt = isDesktopFine ? 12 : 8;
+          const rotX = gsap.quickTo(lockup, 'rotationX', { duration: 0.34, ease: 'power2.out' });
+          const rotY = gsap.quickTo(lockup, 'rotationY', { duration: 0.34, ease: 'power2.out' });
+          const lightX = gsap.quickTo(blobPointer, 'x', { duration: 0.52, ease: 'power2.out' });
+          const lightY = gsap.quickTo(blobPointer, 'y', { duration: 0.52, ease: 'power2.out' });
+          const farX = starsFar ? gsap.quickTo(starsFar, 'x', { duration: 0.68, ease: 'power2.out' }) : null;
+          const farY = starsFar ? gsap.quickTo(starsFar, 'y', { duration: 0.68, ease: 'power2.out' }) : null;
+          const nearX = starsNear ? gsap.quickTo(starsNear, 'x', { duration: 0.56, ease: 'power2.out' }) : null;
+          const nearY = starsNear ? gsap.quickTo(starsNear, 'y', { duration: 0.56, ease: 'power2.out' }) : null;
+          const maxTilt = isDesktopFine ? 11 : 7;
 
           const updatePoint = (clientX, clientY) => {
             const w = window.innerWidth || 1;
             const h = window.innerHeight || 1;
             const dx = clientX - w * 0.5;
             const dy = clientY - h * 0.5;
-            lightX(dx * 0.5);
-            lightY(dy * 0.5);
+            lightX(dx * 0.46);
+            lightY(dy * 0.46);
+            if (farX && farY) {
+              farX(-dx * 0.022);
+              farY(-dy * 0.022);
+            }
+            if (nearX && nearY) {
+              nearX(-dx * 0.052);
+              nearY(-dy * 0.052);
+            }
             rotY(gsap.utils.clamp(-maxTilt, maxTilt, (dx / (w * 0.5)) * maxTilt));
             rotX(gsap.utils.clamp(-maxTilt, maxTilt, -(dy / (h * 0.5)) * maxTilt));
           };
@@ -153,6 +167,14 @@
             rotY(0);
             lightX(0);
             lightY(0);
+            if (farX && farY) {
+              farX(0);
+              farY(0);
+            }
+            if (nearX && nearY) {
+              nearX(0);
+              nearY(0);
+            }
           };
 
           const onPointerMove = (e) => {
