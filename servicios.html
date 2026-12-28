@@ -13,6 +13,7 @@
   <meta property="og:image" content="https://antoniotoxqui.com/assets/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ANTO Studio — Páginas web rápidas para clínicas y consultorios privados">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Servicios para Clínicas y Consultorios — ANTO Studio">
   <meta name="twitter:description" content="Páginas web claras que cargan rápido en celular y envían citas directo a su WhatsApp.">
@@ -870,6 +871,8 @@
     }
 
     .package-items li {
+      min-width: 0;
+      overflow-wrap: anywhere;
       position: relative;
       padding-left: var(--space-4);
       max-width: 58ch;
@@ -933,6 +936,8 @@
     }
 
     .extra-name {
+      min-width: 0;
+      overflow-wrap: anywhere;
       font-weight: 600;
       color: var(--text-primary);
     }
@@ -946,6 +951,8 @@
     }
 
     .extra-desc {
+      min-width: 0;
+      overflow-wrap: anywhere;
       font-size: var(--text-sm);
       color: var(--text-muted);
     }
@@ -986,13 +993,12 @@
     }
 
     .summary-total.is-updated {
-      animation: total-pop 240ms var(--morph-spring);
+      animation: total-pop 130ms var(--ease-out);
     }
 
     @keyframes total-pop {
-      0% { transform: scale(1); }
-      45% { transform: scale(1.03); }
-      100% { transform: scale(1); }
+      0% { opacity: 0.72; }
+      100% { opacity: 1; }
     }
 
     .summary-days {
@@ -1018,10 +1024,13 @@
     }
 
     .summary-key {
+      flex-shrink: 0;
       color: var(--text-muted);
     }
 
     .summary-val {
+      min-width: 0;
+      overflow-wrap: anywhere;
       color: var(--text-primary);
       font-weight: 600;
       text-align: right;
@@ -1565,7 +1574,34 @@
       color: var(--text-primary);
     }
 
-    /* Horizonte arquitectónico editorial del footer (congruente con header/hero DemoLab) */
+    /* Fallback limpio ANTO Studio cuando falla una imagen WebP (conserva 16:9, cero layout shift) */
+    .stage-figure.is-img-broken,
+    .demo-media.is-img-broken {
+      position: relative;
+      background-color: var(--bg-subtle);
+    }
+
+    .stage-figure.is-img-broken img,
+    .demo-media.is-img-broken img {
+      opacity: 0;
+    }
+
+    .stage-figure.is-img-broken::after,
+    .demo-media.is-img-broken::after {
+      content: attr(data-img-fallback);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: var(--space-4);
+      text-align: center;
+      font-family: var(--font-data);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
     .editorial-horizon {
       position: relative;
       z-index: 1;
@@ -1787,11 +1823,13 @@
     .anto-toast-title {
       font-size: var(--text-sm);
       font-weight: 700;
+      overflow-wrap: anywhere;
     }
 
     .anto-toast-desc {
       font-size: var(--text-sm);
       color: var(--text-secondary);
+      overflow-wrap: anywhere;
     }
 
     .anto-toast-close {
@@ -2363,7 +2401,7 @@
   <div class="anto-toaster" id="antoToaster" role="region" aria-label="Notificaciones" aria-live="polite"></div>
 
   <script src="assets/js/gsap.min.js?v=3.12.5" defer></script>
-  <script src="assets/js/anto-ui.js?v=20261225" defer></script>
+  <script src="assets/js/anto-ui.js?v=20261227-3" defer></script>
   <script src="assets/js/servicios.js?v=20261227-1" defer></script>
 </body>
 </html>
