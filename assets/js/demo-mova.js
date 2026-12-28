@@ -1,214 +1,303 @@
 (function () {
-      'use strict';
+  'use strict';
 
-      // 0. Retorno contextual (inmune a redirects clean-URL de serve/Cloudflare)
-      const backLink = document.getElementById('demoBackLink');
-      const backLabel = document.getElementById('demoBackLabel');
-      let demoOrigin = new URLSearchParams(window.location.search).get('from') || '';
-      if (!demoOrigin) {
-        try { demoOrigin = sessionStorage.getItem('anto-demo-origin') || ''; } catch {}
+  const prefersReducedMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 0. Retorno contextual hacia el portafolio o servicios (inmune a redirects clean-URL)
+  const backLinks = [
+    document.getElementById('demoBackLink'),
+    document.getElementById('footerBackLink')
+  ].filter(Boolean);
+  const backLabel = document.getElementById('demoBackLabel');
+
+  let demoOrigin = new URLSearchParams(window.location.search).get('from') || '';
+  if (!demoOrigin) {
+    try {
+      demoOrigin = sessionStorage.getItem('anto-demo-origin') || '';
+    } catch {
+      demoOrigin = '';
+    }
+  }
+  if (!demoOrigin && document.referrer) {
+    try {
+      const refPath = new URL(document.referrer).pathname.toLowerCase();
+      if (refPath.endsWith('/servicios.html') || refPath.endsWith('/servicios')) {
+        demoOrigin = 'servicios';
+      } else if (refPath === '/' || refPath.endsWith('/index.html')) {
+        demoOrigin = 'portafolio';
       }
-      if (!demoOrigin && document.referrer) {
-        try {
-          const refPath = new URL(document.referrer).pathname.toLowerCase();
-          if (refPath === '/' || refPath.endsWith('/index.html')) demoOrigin = 'portafolio';
-        } catch {}
+    } catch {
+      // Ignorar referrer inválido
+    }
+  }
+
+  let backHref = '../servicios.html#demos';
+  let backText = 'Volver a demos';
+  if (demoOrigin === 'portafolio') {
+    backHref = '../index.html#caso-ux';
+    backText = 'Volver al portafolio';
+  } else if (demoOrigin === 'servicios') {
+    backHref = '../servicios.html#demos';
+    backText = 'Volver a servicios';
+  }
+
+  const footerBackLink = document.getElementById('footerBackLink');
+  backLinks.forEach((link) => {
+    link.setAttribute('href', backHref);
+  });
+  if (backLabel) {
+    backLabel.textContent = backText;
+  }
+  if (footerBackLink) {
+    footerBackLink.textContent = backText;
+  }
+
+  // 1. Fallback defensivo de imágenes rotas (sin dependencias externas)
+  document.querySelectorAll('figure[data-img-fallback] img').forEach((img) => {
+    const figure = img.closest('figure');
+    if (!figure) return;
+    const markBroken = () => figure.classList.add('is-img-broken');
+    img.addEventListener('error', markBroken, { once: true });
+    if (img.complete && img.naturalWidth === 0) {
+      markBroken();
+    }
+  });
+
+  // 2. Sincronización entre tarjetas de servicios (Bloque 4) y agenda (Bloque 8)
+  const serviceCards = Array.from(document.querySelectorAll('.service-card[data-service-reason]'));
+  const agendaSection = document.getElementById('agenda');
+  const bookingForm = document.getElementById('bookingForm');
+  const agendaFeedback = document.getElementById('agendaFeedback');
+
+  function setFeedback(message, state) {
+    if (!agendaFeedback) return;
+    agendaFeedback.textContent = message;
+    agendaFeedback.classList.toggle('is-error', state === 'error');
+    agendaFeedback.classList.toggle('is-ready', state === 'ready');
+    agendaFeedback.setAttribute('role', state === 'error' ? 'alert' : 'status');
+  }
+
+  function syncServiceCards(selectedReason) {
+    serviceCards.forEach((card) => {
+      const isMatch = card.getAttribute('data-service-reason') === selectedReason;
+      card.setAttribute('aria-pressed', String(isMatch));
+      const statusEl = card.querySelector('.service-card-status');
+      if (statusEl) {
+        statusEl.textContent = isMatch ? 'Motivo seleccionado' : 'Seleccionar este motivo';
       }
-      if (backLink && demoOrigin === 'portafolio') {
-        backLink.href = '../index.html#caso-ux';
-        if (backLabel) backLabel.textContent = 'Volver al Portafolio';
+    });
+  }
+
+  serviceCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const reason = card.getAttribute('data-service-reason') || '';
+      if (!reason) return;
+
+      syncServiceCards(reason);
+
+      const radio = bookingForm?.querySelector(`input[name="motivo"][value="${reason}"]`);
+      if (radio) {
+        radio.checked = true;
       }
 
-      // 1. Menú móvil accesible con retorno de foco en Escape
-      const mobileToggle = document.getElementById('mobileToggle');
-      const mobileMenu = document.getElementById('mobileMenu');
+      setFeedback(`Motivo preseleccionado en la agenda: ${reason}.`, 'info');
 
-      function closeMobileMenu(restoreFocus) {
-        if (!mobileToggle || !mobileMenu) return;
-        mobileMenu.hidden = true;
-        mobileToggle.setAttribute('aria-expanded', 'false');
-        mobileToggle.setAttribute('aria-label', 'Abrir menú de navegación');
-        if (restoreFocus) mobileToggle.focus();
-      }
-
-      mobileToggle?.addEventListener('click', () => {
-        const willOpen = mobileMenu.hidden;
-        mobileMenu.hidden = !willOpen;
-        mobileToggle.setAttribute('aria-expanded', String(willOpen));
-        mobileToggle.setAttribute('aria-label', willOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
-        if (willOpen) {
-          const firstLink = mobileMenu.querySelector('a');
-          if (firstLink) firstLink.focus();
-        }
-      });
-
-      mobileMenu?.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => closeMobileMenu(false));
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && mobileMenu && !mobileMenu.hidden) {
-          closeMobileMenu(true);
-        }
-      });
-
-      document.addEventListener('click', (e) => {
-        if (
-          mobileMenu &&
-          !mobileMenu.hidden &&
-          !mobileMenu.contains(e.target) &&
-          !mobileToggle.contains(e.target)
-        ) {
-          closeMobileMenu(false);
-        }
-      });
-
-      // 2. Selector clínico interactivo en panel dividido (cero innerHTML)
-      const PROTOCOLS = {
-        espalda: {
-          tabId: 'tab-espalda',
-          badge: 'Protocolo 01 · Columna y nervio ciático',
-          title: 'Dolor de espalda, cuello y ciática',
-          desc: 'Evaluamos rango articular, control motor y postura laboral para identificar el origen mecánico del dolor antes de prescribir ejercicios terapéuticos progresivos.',
-          evalText: 'Pruebas ortopédicas de columna, movilidad y descarga dirigida.',
-          bringText: 'Ropa cómoda y radiografía o resonancia previa (si dispone de ellas).',
-          ctaLabel: 'Consultar horario para columna y espalda'
-        },
-        postop: {
-          tabId: 'tab-postop',
-          badge: 'Protocolo 02 · Recuperación quirúrgica',
-          title: 'Rehabilitación postoperatoria (rodilla / hombro)',
-          desc: 'Seguimos los tiempos biológicos de cicatrización indicados por su cirujano para recuperar movilidad articular, control de inflamación y fuerza funcional de forma segura.',
-          evalText: 'Medición de rango articular, edema y revisión de protocolo quirúrgico.',
-          bringText: 'Nota médica o indicaciones de su traumatólogo y calzado estable.',
-          ctaLabel: 'Consultar horario postoperatorio'
-        },
-        deportiva: {
-          tabId: 'tab-deportiva',
-          badge: 'Protocolo 03 · Esguinces y tendones',
-          title: 'Lesiones deportivas y tendinopatías',
-          desc: 'Tratamiento enfocado en esguinces, desgarros musculares, fascitis plantar y sobrecarga por carrera o gimnasio, con plan gradual de retorno a su deporte.',
-          evalText: 'Evaluación de carga tendinosa, estabilidad y gesto deportivo.',
-          bringText: 'Short o prenda deportiva y el calzado que usa al entrenar.',
-          ctaLabel: 'Consultar horario por lesión deportiva'
-        },
-        manual: {
-          tabId: 'tab-manual',
-          badge: 'Protocolo 04 · Movilidad articular',
-          title: 'Terapia manual ortopédica y punción seca',
-          desc: 'Técnicas manuales específicas para liberar restricciones articulares y puntos gatillo miofasciales, siempre integradas a ejercicio activo para sostener el avance.',
-          evalText: 'Palpación clínica, pruebas de movilidad segmentaria y plan activo.',
-          bringText: 'Prenda holgada que permita acceder cómodamente a la zona a tratar.',
-          ctaLabel: 'Consultar horario de terapia manual'
-        },
-        biomecanica: {
-          tabId: 'tab-biomecanica',
-          badge: 'Protocolo 05 · Prevención y retorno',
-          title: 'Valoración biomecánica y readaptación',
-          desc: 'Análisis práctico de fuerza asimétrica, control de pisada y estabilidad lumbar/cadera para prevenir recaídas antes de incrementar cargas de trabajo o entrenamiento.',
-          evalText: 'Pruebas funcionales de equilibrio, simetría de fuerza y movilidad.',
-          bringText: 'Ropa deportiva cómoda y objetivos concretos de actividad.',
-          ctaLabel: 'Agendar valoración biomecánica'
-        }
-      };
-
-      const tabs = [...document.querySelectorAll('.protocol-tab')];
-      const panel = document.getElementById('protocolPanel');
-      const protoBadge = document.getElementById('protoBadge');
-      const protoTitle = document.getElementById('protoTitle');
-      const protoDesc = document.getElementById('protoDesc');
-      const protoEval = document.getElementById('protoEval');
-      const protoBring = document.getElementById('protoBring');
-      const protoCtaLabel = document.getElementById('protoCtaLabel');
-      const selectedAreaText = document.getElementById('selectedAreaText');
-      const waLinks = document.querySelectorAll('[data-wa-cta]');
-
-      function selectProtocol(key, moveFocus) {
-        const data = PROTOCOLS[key] || PROTOCOLS.espalda;
-
-        tabs.forEach((t) => {
-          const active = t.dataset.protocol === key;
-          t.setAttribute('aria-selected', String(active));
-          t.setAttribute('tabindex', active ? '0' : '-1');
-          if (active && moveFocus) t.focus();
-        });
-
-        if (panel) panel.setAttribute('aria-labelledby', data.tabId);
-        if (protoBadge) protoBadge.textContent = data.badge;
-        if (protoTitle) protoTitle.textContent = data.title;
-        if (protoDesc) protoDesc.textContent = data.desc;
-        if (protoEval) protoEval.textContent = data.evalText;
-        if (protoBring) protoBring.textContent = data.bringText;
-        if (protoCtaLabel) protoCtaLabel.textContent = data.ctaLabel;
-        if (selectedAreaText) selectedAreaText.textContent = `Área preparada: ${data.title}`;
-
-        const message = [
-          'Hola, estoy probando la Demo 02 (Mova Fisioterapia · ANTO Studio).',
-          `Área seleccionada: ${data.title}.`,
-          'Me gustaría consultar disponibilidad esta semana o cotizar una página similar para mi consultorio.'
-        ].join('\n');
-
-        const url = window.antoUI ? window.antoUI.waUrl(message) : '#contacto';
-        const isExternal = /^https:\/\//i.test(url);
-        waLinks.forEach((link) => {
-          link.href = url;
-          if (isExternal) {
-            link.target = '_blank';
-          } else {
-            link.removeAttribute('target');
-          }
+      if (agendaSection) {
+        agendaSection.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          block: 'start'
         });
       }
+    });
+  });
 
-      tabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => {
-          selectProtocol(tab.dataset.protocol || 'espalda', false);
-        });
+  bookingForm?.addEventListener('change', (e) => {
+    const target = e.target;
+    if (!(target instanceof HTMLInputElement)) return;
+    if (target.name === 'motivo') {
+      syncServiceCards(target.value);
+    }
 
-        tab.addEventListener('keydown', (e) => {
-          if (!tabs.length) return;
-          let nextIndex = null;
-          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
-            nextIndex = (index + 1) % tabs.length;
-          } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-            nextIndex = (index - 1 + tabs.length) % tabs.length;
-          } else if (e.key === 'Home') {
-            nextIndex = 0;
-          } else if (e.key === 'End') {
-            nextIndex = tabs.length - 1;
-          }
-          if (nextIndex !== null) {
-            e.preventDefault();
-            const targetTab = tabs[nextIndex];
-            selectProtocol(targetTab.dataset.protocol || 'espalda', true);
-          }
-        });
-      });
+    const modalidad = bookingForm.querySelector('input[name="modalidad"]:checked');
+    const motivo = bookingForm.querySelector('input[name="motivo"]:checked');
+    const horario = bookingForm.querySelector('input[name="horario"]:checked');
+    if (modalidad && motivo && horario) {
+      setFeedback('Selección completa. Listo para simular su solicitud.', 'ready');
+    } else if (agendaFeedback && agendaFeedback.classList.contains('is-error')) {
+      const remaining = [];
+      if (!modalidad) remaining.push('modalidad');
+      if (!motivo) remaining.push('motivo');
+      if (!horario) remaining.push('horario preferido');
+      setFeedback(`Falta seleccionar: ${remaining.join(', ')}.`, 'error');
+    }
+  });
 
-      selectProtocol('espalda', false);
+  // 3. Utilidad accesible para modales nativos <dialog>
+  function wireDialog(dialogId, closeBtnIds, restoreFocusEl) {
+    const dialog = document.getElementById(dialogId);
+    if (!dialog) return null;
 
-      // 3. Dialog nativo de Aviso de Privacidad (light-dismiss + retorno de foco)
-      const privacyDialog = document.getElementById('privacyDialog');
-      const openPrivacyBtn = document.getElementById('openPrivacyBtn');
-      const closePrivacyBtn = document.getElementById('closePrivacyBtn');
+    closeBtnIds.forEach((btnId) => {
+      const btn = document.getElementById(btnId);
+      btn?.addEventListener('click', () => dialog.close());
+    });
 
-      openPrivacyBtn?.addEventListener('click', () => {
-        if (privacyDialog && typeof privacyDialog.showModal === 'function') {
-          privacyDialog.showModal();
-        }
-      });
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) {
+        dialog.close();
+      }
+    });
 
-      closePrivacyBtn?.addEventListener('click', () => {
-        privacyDialog?.close();
-      });
+    dialog.addEventListener('close', () => {
+      if (restoreFocusEl && typeof restoreFocusEl.focus === 'function') {
+        restoreFocusEl.focus();
+      }
+    });
 
-      privacyDialog?.addEventListener('click', (e) => {
-        if (e.target === privacyDialog) {
-          privacyDialog.close();
-        }
-      });
+    return dialog;
+  }
 
-      privacyDialog?.addEventListener('close', () => {
-        openPrivacyBtn?.focus();
-      });
-    })();
+  const simulateBookingBtn = document.getElementById('simulateBookingBtn');
+  const openPrivacyBtn = document.getElementById('openPrivacyBtn');
+
+  const bookingDialog = wireDialog(
+    'bookingDialog',
+    ['closeBookingBtn', 'confirmCloseBookingBtn'],
+    simulateBookingBtn
+  );
+
+  const privacyDialog = wireDialog(
+    'privacyDialog',
+    ['closePrivacyBtn', 'confirmClosePrivacyBtn'],
+    openPrivacyBtn
+  );
+
+  openPrivacyBtn?.addEventListener('click', () => {
+    if (privacyDialog && typeof privacyDialog.showModal === 'function') {
+      privacyDialog.showModal();
+    }
+  });
+
+  // 4. Validación inline, estado loading breve, folio MOVA-2026-XXX y copiado
+  const summaryFolio = document.getElementById('summaryFolio');
+  const summaryModalidad = document.getElementById('summaryModalidad');
+  const summaryMotivo = document.getElementById('summaryMotivo');
+  const summaryHorario = document.getElementById('summaryHorario');
+  const copyFolioBtn = document.getElementById('copyFolioBtn');
+  const copyFolioStatus = document.getElementById('copyFolioStatus');
+  const DEFAULT_SUBMIT_LABEL = 'Simular solicitud de valoración';
+  const DEFAULT_COPY_LABEL = 'Copiar folio';
+  let isSubmitting = false;
+  let currentFolio = 'MOVA-2026-084';
+
+  function generateSimulatedFolio() {
+    const num = Math.floor(100 + Math.random() * 900);
+    return `MOVA-2026-${num}`;
+  }
+
+  copyFolioBtn?.addEventListener('click', async () => {
+    let copied = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(currentFolio);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+
+    if (!copied) {
+      const temp = document.createElement('textarea');
+      temp.value = currentFolio;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      }
+      temp.remove();
+    }
+
+    if (copied) {
+      copyFolioBtn.textContent = 'Folio copiado';
+      if (copyFolioStatus) {
+        copyFolioStatus.textContent = `Folio ${currentFolio} copiado al portapapeles.`;
+      }
+    } else if (copyFolioStatus) {
+      copyFolioStatus.textContent = `Copie manualmente el folio: ${currentFolio}`;
+    }
+
+    window.setTimeout(() => {
+      if (copyFolioBtn) copyFolioBtn.textContent = DEFAULT_COPY_LABEL;
+    }, 2200);
+  });
+
+  bookingDialog?.addEventListener('close', () => {
+    if (copyFolioBtn) copyFolioBtn.textContent = DEFAULT_COPY_LABEL;
+    if (copyFolioStatus) copyFolioStatus.textContent = '';
+  });
+
+  bookingForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (isSubmitting) return;
+
+    const modalidad = bookingForm.querySelector('input[name="modalidad"]:checked');
+    const motivo = bookingForm.querySelector('input[name="motivo"]:checked');
+    const horario = bookingForm.querySelector('input[name="horario"]:checked');
+
+    const missing = [];
+    if (!modalidad) missing.push('modalidad');
+    if (!motivo) missing.push('motivo');
+    if (!horario) missing.push('horario preferido');
+
+    if (missing.length > 0) {
+      setFeedback(`Por favor seleccione: ${missing.join(', ')} para simular su solicitud.`, 'error');
+      const firstMissingGroup = !modalidad ? 'modalidad' : !motivo ? 'motivo' : 'horario';
+      const firstInput = bookingForm.querySelector(`input[name="${firstMissingGroup}"]`);
+      firstInput?.focus();
+      return;
+    }
+
+    const openConfirmation = () => {
+      isSubmitting = false;
+      if (simulateBookingBtn) {
+        simulateBookingBtn.disabled = false;
+        simulateBookingBtn.removeAttribute('aria-busy');
+        simulateBookingBtn.textContent = DEFAULT_SUBMIT_LABEL;
+      }
+
+      setFeedback('Solicitud simulada lista. Puede revisarla en la ventana de confirmación.', 'ready');
+
+      currentFolio = generateSimulatedFolio();
+      if (summaryFolio) summaryFolio.textContent = currentFolio;
+      if (summaryModalidad) summaryModalidad.textContent = modalidad.value;
+      if (summaryMotivo) summaryMotivo.textContent = motivo.value;
+      if (summaryHorario) summaryHorario.textContent = horario.value;
+      if (copyFolioStatus) copyFolioStatus.textContent = '';
+      if (copyFolioBtn) copyFolioBtn.textContent = DEFAULT_COPY_LABEL;
+
+      if (bookingDialog && typeof bookingDialog.showModal === 'function') {
+        bookingDialog.showModal();
+      }
+    };
+
+    if (prefersReducedMotion) {
+      openConfirmation();
+      return;
+    }
+
+    isSubmitting = true;
+    if (simulateBookingBtn) {
+      simulateBookingBtn.disabled = true;
+      simulateBookingBtn.setAttribute('aria-busy', 'true');
+      simulateBookingBtn.textContent = 'Preparando confirmación…';
+    }
+    setFeedback('Preparando resumen simulado…', 'info');
+    window.setTimeout(openConfirmation, 200);
+  });
+})();
