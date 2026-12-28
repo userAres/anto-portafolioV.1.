@@ -3,2326 +3,594 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#090E12">
-  <meta name="color-scheme" content="dark light">
-  <title>Mova · Fisioterapia y Rehabilitación Clínica en Puebla (Demo ANTO Studio)</title>
-  <meta name="description" content="Prototipo demostrativo de ANTO Studio para consultorio de fisioterapia clínica y rehabilitación ortopédica en Col. La Paz, Puebla. Sesiones individuales de 50 min, cédula visible y cita por WhatsApp.">
+  <meta name="theme-color" content="#102A3A">
+  <meta name="color-scheme" content="light">
+  <title>MOVA · Fisioterapia Geriátrica y Cuidado en Casa — Demo conceptual · ANTO Studio</title>
+  <meta name="description" content="Demo conceptual de ANTO Studio para fisioterapia geriátrica a domicilio y en consultorio en planta baja en Puebla. Reporte semanal claro para la familia.">
   <meta name="robots" content="noindex, follow">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    /* ==========================================================================
-       SISTEMA VISUAL — MOVA FISIOTERAPIA CLÍNICA (WCAG 2.2 AAA · ARQUITECTÓNICO)
-       Hero/Bloques Oscuros: #10171D + #5EEAD4 | Lienzo Día: #F4F6F8 + #FFFFFF + #164E63
-       ========================================================================== */
-    :root {
-      --bg-dark: #10171D;
-      --bg-dark-elevated: #17212A;
-      --border-dark: rgba(244, 246, 248, 0.14);
-      --text-on-dark: #F4F6F8;
-      --text-muted-dark: #B6C4CF;
-      --accent-bright: #5EEAD4;
-      --accent-bright-hover: #7CF3E0;
-      --ink-on-bright: #081A1C;
-
-      --bg-canvas: #F4F6F8;
-      --bg-surface: #FFFFFF;
-      --bg-surface-soft: #E8EEF2;
-
-      --text-primary: #151C22;
-      --text-secondary: #42505C;
-      --text-muted: #4C5B68;
-
-      --border-subtle: #D5DEE6;
-      --border-strong: #B0C0CE;
-
-      --accent: #164E63;
-      --accent-hover: #0F3B4C;
-      --accent-soft: #DFEEF3;
-      --on-accent: #FFFFFF;
-
-      --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
-
-      --radius-sm: 6px;
-      --radius-md: 12px;
-      --radius-lg: 18px;
-      --radius-pill: 999px;
-
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-      font-size: 16px;
-      -webkit-text-size-adjust: 100%;
-      overflow-x: clip;
-      scrollbar-gutter: stable;
-    }
-
-    body {
-      font-family: var(--font-body);
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: clip;
-    }
-
-    img, svg {
-      display: block;
-      max-width: 100%;
-    }
-
-    figure.is-img-broken {
-      position: relative;
-      background-color: var(--bg-dark-elevated, rgba(22, 78, 99, 0.14));
-    }
-
-    figure.is-img-broken img {
-      opacity: 0;
-    }
-
-    figure.is-img-broken::after {
-      content: attr(data-img-fallback);
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      padding: 16px;
-      text-align: center;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--text-muted-dark, #94A3B8);
-      pointer-events: none;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-      color: inherit;
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    a, button, summary {
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-    }
-
-    button, summary, .btn, .protocol-tab {
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-    }
-
-    :focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    .on-dark :focus-visible,
-    .on-dark:focus-visible {
-      outline: 3px solid var(--accent-bright);
-      outline-offset: 3px;
-    }
-
-    .container {
-      width: calc(100% - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
-      max-width: 1180px;
-      margin-inline: auto;
-    }
-
-    @media (min-width: 640px) {
-      .container {
-        width: calc(100% - 48px);
-      }
-    }
-
-    /* Skip Link */
-    .skip-link {
-      position: fixed;
-      top: 16px;
-      left: 16px;
-      z-index: 300;
-      min-height: 44px;
-      padding: 10px 18px;
-      display: inline-flex;
-      align-items: center;
-      border-radius: var(--radius-pill);
-      background-color: var(--accent-bright);
-      color: var(--ink-on-bright);
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 0.9rem;
-      transform: translateY(-160%);
-      transition: transform 0.2s var(--ease-out);
-    }
-
-    .skip-link:focus-visible {
-      transform: translateY(0);
-      outline: 3px solid #FFFFFF;
-      outline-offset: 3px;
-    }
-
-    .icon {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    /* Cinta superior ANTO Studio */
-    .demo-ribbon {
-      background-color: #090E12;
-      color: var(--text-on-dark);
-      border-bottom: 1px solid var(--border-dark);
-      padding-top: calc(6px + env(safe-area-inset-top, 0px));
-      padding-bottom: 6px;
-      font-size: 0.84rem;
-    }
-
-    .demo-ribbon-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 16px;
-    }
-
-    .demo-ribbon-note {
-      display: inline-flex;
-      align-items: flex-start;
-      gap: 8px;
-      color: var(--text-muted-dark);
-      font-size: 0.78rem;
-      line-height: 1.35;
-    }
-
-    .demo-ribbon-note strong {
-      color: var(--text-on-dark);
-    }
-
-    .demo-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--accent-bright);
-      flex-shrink: 0;
-      margin-top: 5px;
-    }
-
-    @media (max-width: 639px) {
-      .demo-ribbon {
-        padding-top: calc(6px + env(safe-area-inset-top, 0px));
-        padding-bottom: 6px;
-      }
-      .demo-ribbon-inner {
-        flex-wrap: wrap;
-        gap: 6px 8px;
-      }
-      .demo-ribbon-note {
-        font-size: 0.73rem;
-      }
-      .demo-ribbon-detail {
-        display: none;
-      }
-      .demo-back-link {
-        max-width: 100%;
-        white-space: normal;
-        padding: 6px 10px;
-        font-size: 0.74rem;
-        line-height: 1.2;
-      }
-    }
-
-    .demo-back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      background-color: rgba(255, 255, 255, 0.1);
-      color: var(--text-on-dark);
-      font-weight: 600;
-      transition: background-color 160ms var(--ease-out), transform 140ms var(--ease-out);
-    }
-
-    .demo-back-link:active {
-      transform: scale(0.97);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .demo-back-link:hover {
-        background-color: rgba(255, 255, 255, 0.2);
-      }
-    }
-
-    /* Header oscuro arquitectónico */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background-color: rgba(16, 23, 29, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-dark);
-      color: var(--text-on-dark);
-    }
-
-    @media (prefers-reduced-transparency: reduce) {
-      .site-header {
-        background-color: var(--bg-dark);
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-      }
-    }
-
-    @media (prefers-contrast: more) {
-      .site-header {
-        background-color: var(--bg-dark);
-        border-bottom-color: var(--text-on-dark);
-      }
-    }
-
-    .header-inner {
-      min-height: 72px;
-      padding-block: 8px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 16px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      min-height: 44px;
-    }
-
-    .brand-mark {
-      min-width: 34px;
-      min-height: 34px;
-      width: 2.125rem;
-      height: 2.125rem;
-      border-radius: 8px;
-      border: 1.5px solid var(--accent-bright);
-      color: var(--accent-bright);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 0.95rem;
-      letter-spacing: -0.04em;
-      flex-shrink: 0;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.08;
-    }
-
-    .brand-name {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .brand-sub {
-      font-size: 0.7rem;
-      color: var(--text-muted-dark);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .desktop-nav {
-      display: none;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .desktop-nav a {
-      min-height: 44px;
-      padding: 8px 14px;
-      display: inline-flex;
-      align-items: center;
-      border-radius: var(--radius-sm);
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--text-muted-dark);
-      white-space: nowrap;
-      transition: color 140ms var(--ease-out), background-color 140ms var(--ease-out);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .desktop-nav a:hover {
-        color: var(--text-on-dark);
-        background-color: rgba(255, 255, 255, 0.08);
-      }
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* Botones */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      min-height: 48px;
-      padding: 12px 22px;
-      border-radius: var(--radius-sm);
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 0.95rem;
-      line-height: 1.2;
-      text-align: center;
-      transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .btn-bright {
-      background-color: var(--accent-bright);
-      color: var(--ink-on-bright);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .btn-bright:hover {
-        background-color: var(--accent-bright-hover);
-        transform: translateY(-1px);
-      }
-    }
-
-    .btn-ghost-dark {
-      background-color: transparent;
-      color: var(--text-on-dark);
-      border: 1px solid rgba(244, 246, 248, 0.34);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .btn-ghost-dark:hover {
-        background-color: rgba(255, 255, 255, 0.08);
-        border-color: var(--accent-bright);
-      }
-    }
-
-    .btn-petrol {
-      background-color: var(--accent);
-      color: var(--on-accent);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .btn-petrol:hover {
-        background-color: var(--accent-hover);
-        transform: translateY(-1px);
-      }
-    }
-
-    .btn-outline-light {
-      background-color: var(--bg-surface);
-      color: var(--text-primary);
-      border: 1px solid var(--border-strong);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .btn-outline-light:hover {
-        border-color: var(--accent);
-        background-color: var(--bg-surface-soft);
-      }
-    }
-
-    .header-cta {
-      min-height: 44px;
-      min-width: 44px;
-      padding: 10px 16px;
-      font-size: 0.88rem;
-    }
-
-    .mobile-toggle {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-dark);
-      background-color: rgba(255, 255, 255, 0.06);
-      color: var(--text-on-dark);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out);
-    }
-
-    .mobile-toggle:active {
-      transform: scale(0.94);
-    }
-
-    .mobile-menu {
-      background-color: var(--bg-dark-elevated);
-      border-bottom: 1px solid var(--border-dark);
-      padding: 12px 16px 20px;
-    }
-
-    .mobile-menu[hidden] {
-      display: none;
-    }
-
-    .mobile-menu ul {
-      list-style: none;
-      display: grid;
-      gap: 6px;
-    }
-
-    .mobile-menu a {
-      min-height: 46px;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      display: flex;
-      align-items: center;
-      font-weight: 600;
-      color: var(--text-on-dark);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .mobile-menu a:hover {
-        background-color: rgba(94, 234, 212, 0.12);
-        color: var(--accent-bright);
-      }
-    }
-
-    @media (min-width: 980px) {
-      .desktop-nav {
-        display: flex;
-      }
-      .mobile-toggle,
-      .mobile-menu {
-        display: none !important;
-      }
-    }
-
-    @media (max-width: 430px) {
-      .header-cta span {
-        display: none;
-      }
-      .header-cta {
-        padding: 10px 12px;
-      }
-    }
-
-    /* ==========================================================================
-       1. HERO ARQUITECTÓNICO OSCURO (#10171D)
-       ========================================================================== */
-    .hero-dark {
-      background-color: var(--bg-dark);
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 56px 56px;
-      color: var(--text-on-dark);
-      padding-top: 40px;
-      border-bottom: 1px solid var(--border-dark);
-    }
-
-    @media (max-width: 767px) {
-      .hero-dark {
-        padding-top: 24px;
-      }
-      .hero-kicker {
-        margin-bottom: 12px;
-      }
-      .hero-title {
-        margin-bottom: 14px;
-      }
-      .hero-lead {
-        margin-bottom: 20px;
-      }
-    }
-
-    @media (min-width: 900px) {
-      .hero-dark {
-        padding-top: 64px;
-      }
-    }
-
-    .hero-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 32px;
-      align-items: center;
-      padding-bottom: 40px;
-    }
-
-    @media (min-width: 960px) {
-      .hero-layout {
-        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-        gap: 44px;
-        padding-bottom: 56px;
-      }
-    }
-
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-display);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-bright);
-      margin-bottom: 18px;
-    }
-
-    .hero-kicker-line {
-      width: 28px;
-      height: 2px;
-      background-color: var(--accent-bright);
-      display: inline-block;
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: clamp(2.15rem, 4.8vw, 3.75rem);
-      line-height: 1.07;
-      letter-spacing: -0.03em;
-      text-wrap: balance;
-      margin-bottom: 20px;
-    }
-
-    .hero-title em {
-      font-style: normal;
-      color: var(--accent-bright);
-      white-space: nowrap;
-    }
-
-    .hero-lead {
-      font-size: clamp(1.05rem, 1.4vw, 1.18rem);
-      color: var(--text-muted-dark);
-      max-width: 52ch;
-      margin-bottom: 28px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    @media (min-width: 540px) {
-      .hero-actions {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-      }
-    }
-
-    .hero-visual {
-      position: relative;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      border: 1px solid var(--border-dark);
-      background-color: var(--bg-dark-elevated);
-    }
-
-    .hero-visual img {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-    }
-
-    .hero-visual-bar {
-      padding: 14px 18px;
-      background-color: var(--bg-dark-elevated);
-      border-top: 1px solid var(--border-dark);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px 16px;
-      font-size: 0.86rem;
-      color: var(--text-muted-dark);
-    }
-
-    .hero-visual-bar strong {
-      color: var(--text-on-dark);
-    }
-
-    /* Tira de telemetría clínica */
-    .telemetry-strip {
-      border-top: 1px solid var(--border-dark);
-      background-color: rgba(9, 14, 18, 0.55);
-    }
-
-    .telemetry-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    @media (min-width: 720px) {
-      .telemetry-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    .telemetry-cell {
-      padding: 20px 0;
-      border-bottom: 1px solid var(--border-dark);
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .telemetry-cell:last-child {
-      border-bottom: none;
-    }
-
-    @media (min-width: 720px) {
-      .telemetry-cell {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-        padding: 22px 24px;
-        border-bottom: none;
-        border-right: 1px solid var(--border-dark);
-      }
-      .telemetry-cell:first-child {
-        padding-left: 0;
-      }
-      .telemetry-cell:last-child {
-        border-right: none;
-        padding-right: 0;
-      }
-    }
-
-    .telemetry-value {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 1.55rem;
-      color: var(--accent-bright);
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .telemetry-label {
-      font-size: 0.92rem;
-      color: var(--text-muted-dark);
-    }
-
-    /* ==========================================================================
-       SECCIONES CLARAS (#F4F6F8 / #FFFFFF)
-       ========================================================================== */
-    .section {
-      padding-block: 56px;
-    }
-
-    @media (min-width: 820px) {
-      .section {
-        padding-block: 84px;
-      }
-    }
-
-    .section--white {
-      background-color: var(--bg-surface);
-      border-top: 1px solid var(--border-subtle);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .eyebrow {
-      font-family: var(--font-display);
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .section-head-split {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
-      margin-bottom: 36px;
-      align-items: end;
-    }
-
-    @media (min-width: 820px) {
-      .section-head-split {
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-        gap: 32px;
-      }
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
-      line-height: 1.14;
-      letter-spacing: -0.025em;
-      text-wrap: balance;
-    }
-
-    .section-lead {
-      font-size: 1.02rem;
-      color: var(--text-secondary);
-    }
-
-    /* ==========================================================================
-       2. SELECTOR CLÍNICO INTERACTIVO (PANEL DIVIDIDO — DISTINTO A DEMO 01)
-       ========================================================================== */
-    .protocol-shell {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
-      align-items: start;
-    }
-
-    @media (min-width: 880px) {
-      .protocol-shell {
-        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-        gap: 36px;
-      }
-    }
-
-    .protocol-list {
-      display: grid;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .protocol-tab {
-      width: 100%;
-      min-height: 60px;
-      padding: 16px 18px;
-      border-bottom: 1px solid var(--border-subtle);
-      border-left: 4px solid transparent;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      text-align: left;
-      transition: background-color 0.16s var(--ease-out), border-color 0.16s var(--ease-out), color 0.16s var(--ease-out), transform 0.12s var(--ease-out);
-    }
-
-    .protocol-tab:active {
-      transform: scale(0.985);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .protocol-tab:hover {
-        background-color: var(--bg-surface);
-      }
-    }
-
-    .protocol-tab[aria-selected="true"] {
-      background-color: var(--bg-surface);
-      border-left-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .protocol-tab-left {
-      display: flex;
-      align-items: baseline;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .protocol-num {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 0.9rem;
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-    }
-
-    .protocol-name {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.06rem;
-      color: var(--text-primary);
-      text-wrap: balance;
-      overflow-wrap: anywhere;
-    }
-
-    .protocol-tab[aria-selected="true"] .protocol-name {
-      color: var(--accent);
-    }
-
-    .protocol-panel {
-      background-color: var(--bg-dark);
-      color: var(--text-on-dark);
-      border-radius: var(--radius-lg);
-      padding: 28px 24px;
-      display: grid;
-      gap: 20px;
-      border: 1px solid var(--border-dark);
-    }
-
-    @media (min-width: 640px) {
-      .protocol-panel {
-        padding: 36px 32px;
-      }
-    }
-
-    .protocol-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-display);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent-bright);
-    }
-
-    .protocol-panel h3 {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: clamp(1.35rem, 2.4vw, 1.8rem);
-      line-height: 1.2;
-    }
-
-    .protocol-desc {
-      color: var(--text-muted-dark);
-      font-size: 1rem;
-    }
-
-    .protocol-specs {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
-      padding-block: 18px;
-      border-top: 1px solid var(--border-dark);
-      border-bottom: 1px solid var(--border-dark);
-    }
-
-    @media (min-width: 560px) {
-      .protocol-specs {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .spec-item {
-      display: grid;
-      gap: 4px;
-    }
-
-    .spec-label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-bright);
-      font-weight: 700;
-    }
-
-    .spec-value {
-      font-size: 0.95rem;
-      color: var(--text-on-dark);
-    }
-
-    /* ==========================================================================
-       3. MÉTODO HORIZONTAL EN 3 FASES + ESPECIALISTA EDITORIAL
-       ========================================================================== */
-    .method-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
-      margin-bottom: 48px;
-      padding-bottom: 44px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    @media (min-width: 820px) {
-      .method-row {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0;
-      }
-    }
-
-    .method-step {
-      display: grid;
-      gap: 10px;
-      align-content: start;
-    }
-
-    @media (min-width: 820px) {
-      .method-step {
-        padding-inline: 28px;
-        border-right: 1px solid var(--border-subtle);
-      }
-      .method-step:first-child {
-        padding-left: 0;
-      }
-      .method-step:last-child {
-        padding-right: 0;
-        border-right: none;
-      }
-    }
-
-    .method-num {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 2.5rem;
-      line-height: 1;
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .method-step h3 {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.15rem;
-    }
-
-    .method-step p {
-      color: var(--text-secondary);
-      font-size: 0.96rem;
-    }
-
-    /* Spread asimétrico del especialista + sesión 1 a 1 */
-    .specialist-spread {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    @media (min-width: 900px) {
-      .specialist-spread {
-        grid-template-columns: 310px minmax(0, 1fr);
-        gap: 32px;
-      }
-    }
-
-    .specialist-photo {
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-surface-soft);
-    }
-
-    .specialist-photo img {
-      width: 100%;
-      height: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      object-position: top center;
-    }
-
-    .specialist-content {
-      display: grid;
-      gap: 20px;
-      align-content: space-between;
-    }
-
-    .specialist-card {
-      background-color: var(--bg-canvas);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      display: grid;
-      gap: 14px;
-    }
-
-    .specialist-name {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 1.45rem;
-      line-height: 1.2;
-    }
-
-    .specialist-role {
-      color: var(--text-secondary);
-      font-size: 0.96rem;
-    }
-
-    .credential-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-subtle);
-      font-variant-numeric: tabular-nums;
-    }
-
-    @media (min-width: 560px) {
-      .credential-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .credential-pill {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 10px 14px;
-      font-size: 0.88rem;
-      overflow-wrap: anywhere;
-    }
-
-    .credential-pill strong {
-      display: block;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      margin-bottom: 2px;
-    }
-
-    .session-card {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      background-color: var(--bg-surface-soft);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-
-    @media (min-width: 620px) {
-      .session-card {
-        grid-template-columns: 240px minmax(0, 1fr);
-        align-items: center;
-      }
-    }
-
-    .session-card img {
-      width: 100%;
-      height: 100%;
-      min-height: 180px;
-      object-fit: cover;
-    }
-
-    .session-copy {
-      padding: 20px 22px;
-      display: grid;
-      gap: 6px;
-    }
-
-    .session-copy h3 {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.08rem;
-    }
-
-    .session-copy p {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-    }
-
-    /* ==========================================================================
-       4. UBICACIÓN EN PLANTA BAJA + HORARIOS (BANDA DIVIDIDA)
-       ========================================================================== */
-    .location-band {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
-    }
-
-    @media (min-width: 840px) {
-      .location-band {
-        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-        gap: 32px;
-      }
-    }
-
-    .access-panel {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 28px 24px;
-      display: grid;
-      gap: 20px;
-      align-content: space-between;
-    }
-
-    .access-list {
-      list-style: none;
-      display: grid;
-      gap: 12px;
-    }
-
-    .access-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 0.96rem;
-      color: var(--text-secondary);
-    }
-
-    .access-list strong {
-      color: var(--text-primary);
-    }
-
-    .access-icon {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .dark-panel {
-      background-color: var(--bg-dark);
-      color: var(--text-on-dark);
-      border-radius: var(--radius-lg);
-      padding: 28px 24px;
-      display: grid;
-      gap: 20px;
-      align-content: space-between;
-    }
-
-    .dark-panel h3 {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.25rem;
-    }
-
-    .hours-list {
-      list-style: none;
-      display: grid;
-      gap: 12px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .hours-list li {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-dark);
-      color: var(--text-muted-dark);
-    }
-
-    .hours-list li:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .hours-list span:last-child {
-      color: var(--text-on-dark);
-      font-weight: 700;
-    }
-
-    .dark-note {
-      font-size: 0.9rem;
-      color: var(--text-muted-dark);
-    }
-
-    /* ==========================================================================
-       5. FAQ EDITORIAL EN 2 COLUMNAS (SIN CAJAS PESADAS)
-       ========================================================================== */
-    .faq-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 28px;
-    }
-
-    @media (min-width: 860px) {
-      .faq-layout {
-        grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
-        gap: 48px;
-        align-items: start;
-      }
-    }
-
-    .faq-aside-note {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-    }
-
-    .faq-stack {
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    details.faq-item {
-      border-bottom: 1px solid var(--border-subtle);
-      overflow: hidden;
-    }
-
-    details.faq-item summary {
-      list-style: none;
-      min-height: 60px;
-      padding: 18px 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      cursor: pointer;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.04rem;
-    }
-
-    details.faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      details.faq-item summary:hover {
-        color: var(--accent);
-      }
-    }
-
-    details.faq-item summary:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: -3px;
-      border-radius: var(--radius-sm);
-    }
-
-    .faq-indicator {
-      width: 30px;
-      height: 30px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: transform 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
-    }
-
-    details.faq-item[open] .faq-indicator {
-      transform: rotate(45deg);
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: var(--on-accent);
-    }
-
-    .faq-body {
-      padding: 0 6px 20px;
-      color: var(--text-secondary);
-      font-size: 0.97rem;
-      max-width: 62ch;
-    }
-
-    /* ==========================================================================
-       6. BANDA FINAL DE CONVERSIÓN + FOOTER + DIALOG
-       ========================================================================== */
-    .closing-band {
-      background-color: var(--bg-dark);
-      color: var(--text-on-dark);
-      padding-block: 56px;
-      border-top: 1px solid var(--border-dark);
-    }
-
-    .closing-inner {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
-      align-items: center;
-    }
-
-    @media (min-width: 820px) {
-      .closing-inner {
-        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-      }
-    }
-
-    .closing-title {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: clamp(1.65rem, 3vw, 2.35rem);
-      line-height: 1.16;
-      margin-bottom: 10px;
-    }
-
-    .closing-sub {
-      color: var(--text-muted-dark);
-      max-width: 50ch;
-    }
-
-    .closing-cta-wrap {
-      display: grid;
-      gap: 10px;
-    }
-
-    .closing-selected {
-      font-size: 0.88rem;
-      color: var(--accent-bright);
-      font-weight: 600;
-    }
-
-    .site-footer {
-      position: relative;
-      overflow: hidden;
-      background-color: #090E12;
-      color: var(--text-muted-dark);
-      padding-top: 48px;
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-      border-top: 1px solid var(--border-dark);
-      font-size: 0.88rem;
-    }
-
-    .site-footer > .container {
-      position: relative;
-      z-index: 2;
-    }
-
-    .demo-footer-top {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 32px;
-      padding-bottom: 32px;
-    }
-
-    @media (min-width: 800px) {
-      .demo-footer-top {
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr);
-        gap: 48px;
-        align-items: start;
-      }
-    }
-
-    .demo-footer-brand strong {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      color: var(--text-on-dark);
-      margin-bottom: 8px;
-    }
-
-    .demo-footer-brand p {
-      max-width: 38ch;
-      line-height: 1.6;
-      margin-bottom: 14px;
-    }
-
-    .demo-footer-cols {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .demo-footer-cols h3 {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text-on-dark);
-      margin-bottom: 10px;
-    }
-
-    .demo-footer-cols ul {
-      list-style: none;
-      display: grid;
-      gap: 4px;
-    }
-
-    .demo-footer-cols a,
-    .demo-footer-cols button {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      color: var(--text-muted-dark);
-      text-decoration: none;
-      font-size: 0.86rem;
-      text-align: left;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .demo-footer-cols a:hover,
-      .demo-footer-cols button:hover {
-        color: var(--accent-bright);
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
-    }
-
-    .footer-studio-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding-block: 10px;
-      margin-block: -10px;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      color: var(--accent-bright);
-      font-weight: 600;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 24px;
-      padding-top: 20px;
-      padding-bottom: 16px;
-      border-top: 1px solid var(--border-dark);
-      font-size: 0.82rem;
-    }
-
-    .demo-footer-horizon {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      height: clamp(260px, 32vw, 420px);
-      margin-top: 0;
-      overflow: hidden;
-      pointer-events: none;
-      user-select: none;
-      margin-bottom: 0;
-      -webkit-mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgba(0, 0, 0, 0.08) 14%,
-        rgba(0, 0, 0, 0.35) 32%,
-        rgba(0, 0, 0, 0.78) 56%,
-        #000 78%
-      );
-      mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgba(0, 0, 0, 0.08) 14%,
-        rgba(0, 0, 0, 0.35) 32%,
-        rgba(0, 0, 0, 0.78) 56%,
-        #000 78%
-      );
-    }
-
-    /* Bordes finos de olas en las orillas (trazo nítido sin manchas · solo transform GPU) */
-    .demo-wave-edge {
-      position: absolute;
-      left: -4%;
-      width: 108%;
-      height: 52px;
-      z-index: 2;
-      pointer-events: none;
-      display: block;
-    }
-
-    .demo-wave-edge--top { top: 10px; }
-    .demo-wave-edge--bottom { bottom: 6px; }
-
-    .demo-wave-path {
-      fill: none;
-      stroke: rgba(34, 211, 238, 0.36);
-      stroke-width: 1.25;
-      stroke-linecap: round;
-      vector-effect: non-scaling-stroke;
-      animation: demo-wave-line-a 16s ease-in-out infinite alternate;
-    }
-
-    .demo-wave-path--sub {
-      stroke: rgba(255, 255, 255, 0.18);
-      stroke-width: 1;
-      animation: demo-wave-line-b 21s ease-in-out infinite alternate;
-    }
-
-    @keyframes demo-horizon-breathe {
-      0% { transform: scale(1.05) translate3d(0, 0, 0); }
-      50% { transform: scale(1.09) translate3d(-0.9%, -1.4%, 0); }
-      100% { transform: scale(1.06) translate3d(0.9%, -0.5%, 0); }
-    }
-
-    @keyframes demo-wave-line-a {
-      0% { transform: translate3d(-2%, 0, 0); }
-      100% { transform: translate3d(2%, -2px, 0); }
-    }
-
-    @keyframes demo-wave-line-b {
-      0% { transform: translate3d(2%, 1px, 0); }
-      100% { transform: translate3d(-2%, -1px, 0); }
-    }
-
-    .demo-footer-horizon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center bottom;
-      display: block;
-      transform: scale(1.05) translate3d(0, 0, 0);
-      animation: demo-horizon-breathe 26s ease-in-out infinite alternate;
-      filter: brightness(0.78) contrast(1.08) saturate(0.95);
-    }
-
-    .footer-inner strong {
-      color: var(--text-on-dark);
-    }
-
-    .footer-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 20px;
-      align-items: center;
-    }
-
-    .footer-link {
-      min-height: 44px;
-      padding: 6px 4px;
-      display: inline-flex;
-      align-items: center;
-      color: var(--accent-bright);
-      font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    /* Dialog nativo Aviso de Privacidad */
-    dialog.privacy-dialog {
-      margin: auto;
-      width: min(92vw, 560px);
-      max-height: 85dvh;
-      overflow-y: auto;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      background-color: var(--bg-surface);
-      color: var(--text-primary);
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(9, 14, 18, 0.35);
-      transform-origin: center;
-      opacity: 1;
-      transform: scale(1);
-      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
-    }
-
-    @starting-style {
-      dialog.privacy-dialog[open] {
-        opacity: 0;
-        transform: scale(0.96);
-      }
-    }
-
-    dialog.privacy-dialog::backdrop {
-      background-color: rgba(9, 14, 18, 0.64);
-      backdrop-filter: blur(4px);
-      opacity: 1;
-      transition: opacity 180ms var(--ease-out);
-    }
-
-    @starting-style {
-      dialog.privacy-dialog[open]::backdrop {
-        opacity: 0;
-      }
-    }
-
-    .dialog-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .dialog-head h2 {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 800;
-    }
-
-    .dialog-close {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out);
-    }
-
-    .dialog-close:active {
-      transform: scale(0.94);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .dialog-close:hover {
-        background-color: var(--bg-surface-soft);
-      }
-    }
-
-    .dialog-body {
-      display: grid;
-      gap: 12px;
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-    }
-
-    @media (forced-colors: active) {
-      .btn,
-      .protocol-tab,
-      .mobile-toggle {
-        border: 1px solid ButtonText;
-      }
-      :focus-visible {
-        outline: 2px solid Highlight;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-      .demo-wave-path,
-      .demo-wave-path--sub,
-      .demo-footer-horizon img {
-        animation: none !important;
-        transform: none !important;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lora:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/mova-demo.css?v=20261228-2">
 </head>
 <body>
   <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
 
-  <!-- Cinta superior ANTO Studio -->
-  <div class="demo-ribbon on-dark" role="note" aria-label="Aviso de prototipo demostrativo">
-    <div class="container demo-ribbon-inner">
-      <span class="demo-ribbon-note">
-        <span class="demo-dot" aria-hidden="true"></span>
-        <span><strong>Demo conceptual · ANTO Studio</strong><span class="demo-ribbon-detail"> — Consultorio 100 % ficticio · Caso demostrativo de atención clínica.</span></span>
-      </span>
-      <a href="../servicios.html#demos" class="demo-back-link" id="demoBackLink">
+  <!-- FRANJA DISCRETA DE RETORNO AL PORTAFOLIO (SEPARADA DEL HEADER CLÍNICO) -->
+  <div class="demo-bar" role="note" aria-label="Aviso de prototipo demostrativo">
+    <div class="container demo-bar-inner">
+      <span class="demo-bar-label">Demo <span class="demo-bar-detail">conceptual </span>· ANTO Studio</span>
+      <a href="../servicios.html#demos" class="back-link" id="demoBackLink">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>
-        <span id="demoBackLabel">Volver a Servicios</span>
+        <span id="demoBackLabel">Volver a demos</span>
       </a>
     </div>
   </div>
 
-  <!-- HEADER OSCURO -->
-  <header class="site-header on-dark">
+  <!-- BLOQUE 1: HEADER STICKY MÍNIMO -->
+  <header class="site-header">
     <div class="container header-inner">
-      <a href="#contenido" class="brand" aria-label="Mova Fisioterapia Clínica — Inicio">
-        <span class="brand-mark" aria-hidden="true">MV</span>
-        <span class="brand-text">
-          <span class="brand-name">MOVA</span>
-          <span class="brand-sub">Fisioterapia · Puebla</span>
+      <a href="#contenido" class="brand" aria-label="MOVA Fisioterapia Geriátrica — Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 18V7l5 6 5-6v11"></path><path d="M18 11v7"></path><circle cx="18" cy="7" r="1.5"></circle></svg>
         </span>
+        <span>MOVA</span>
       </a>
 
-      <nav class="desktop-nav" aria-label="Navegación del consultorio">
-        <a href="#areas">Áreas clínicas</a>
-        <a href="#metodo">Método y Cédula</a>
-        <a href="#ubicacion">Planta baja</a>
-        <a href="#preguntas">Preguntas</a>
-      </nav>
-
-      <div class="header-actions">
-        <a
-          href="#contacto" data-wa-link data-wa-msg="Hola, estoy probando la Demo 02 (Mova Fisioterapia) y deseo consultar disponibilidad."
-          rel="noopener noreferrer"
-          class="btn btn-bright header-cta"
-          aria-label="Consultar horario por WhatsApp"
-          data-wa-cta
-        >
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"></path></svg>
-          <span>Consultar horario</span>
-        </a>
-
-        <button
-          type="button"
-          class="mobile-toggle"
-          id="mobileToggle"
-          aria-expanded="false"
-          aria-controls="mobileMenu"
-          aria-label="Abrir menú de navegación"
-        >
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg>
-        </button>
-      </div>
+      <a href="#agenda" class="btn btn-primary header-cta">Agendar valoración</a>
     </div>
-
-    <nav class="mobile-menu" id="mobileMenu" hidden aria-label="Menú móvil">
-      <ul>
-        <li><a href="#areas">Áreas clínicas</a></li>
-        <li><a href="#metodo">Método y Cédula</a></li>
-        <li><a href="#ubicacion">Ubicación en planta baja</a></li>
-        <li><a href="#preguntas">Preguntas frecuentes</a></li>
-      </ul>
-    </nav>
   </header>
 
   <main id="contenido">
-    <!-- 1. HERO OSCURO ARQUITECTÓNICO -->
-    <section class="hero-dark on-dark" aria-labelledby="heroHeading">
-      <div class="container">
-        <div class="hero-layout">
-          <div>
-            <span class="hero-kicker">
-              <span class="hero-kicker-line" aria-hidden="true"></span>
-              <span>Fisioterapia Ortopédica · Col. La Paz, Puebla</span>
-            </span>
-
-            <h1 class="hero-title" id="heroHeading">
-              Rehabilitación <em>uno a uno</em> para recuperar su movilidad sin improvisaciones.
-            </h1>
-
-            <p class="hero-lead">
-              Sesiones individuales de 50 minutos con fisioterapeuta titulado para dolor lumbar, lesiones deportivas y recuperación postoperatoria. Sin cabinas masivas ni terapias pasivas sin diagnóstico.
-            </p>
-
-            <div class="hero-actions">
-              <a
-                href="#contacto" data-wa-link data-wa-msg="Hola, estoy probando la Demo 02 (Mova Fisioterapia) y deseo consultar disponibilidad."
-                rel="noopener noreferrer"
-                class="btn btn-bright"
-                data-wa-cta
-              >
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"></path></svg>
-                <span>Agendar valoración</span>
-              </a>
-              <a href="#areas" class="btn btn-ghost-dark">
-                <span>Explorar áreas clínicas</span>
-              </a>
-            </div>
-          </div>
-
-          <figure class="hero-visual">
-            <img
-              src="assets/mova-hero.webp"
-              alt="Estudio de fisioterapia Mova con camilla clínica, espaldera de madera clara y equipamiento funcional en luz natural"
-              width="1344"
-              height="756"
-              fetchpriority="high"
-              decoding="async"
-            >
-            <figcaption class="hero-visual-bar">
-              <span><strong>Céd. Prof. 00000000</strong> (Ejemplo Demo)</span>
-              <span>Acceso en planta baja · Sin gradas</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <!-- Tira de telemetría clínica -->
-      <div class="telemetry-strip">
-        <div class="container telemetry-grid">
-          <div class="telemetry-cell">
-            <span class="telemetry-value">50 min</span>
-            <span class="telemetry-label">Atención individual 1 a 1 de principio a fin</span>
-          </div>
-          <div class="telemetry-cell">
-            <span class="telemetry-value">Planta baja</span>
-            <span class="telemetry-label">Ingreso sin escaleras y estacionamiento al frente</span>
-          </div>
-          <div class="telemetry-cell">
-            <span class="telemetry-value">Plan escrito</span>
-            <span class="telemetry-label">Objetivos medibles desde su primera valoración</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. SELECTOR CLÍNICO INTERACTIVO (PANEL DIVIDIDO) -->
-    <section id="areas" class="section" aria-labelledby="areasHeading">
-      <div class="container">
-        <header class="section-head-split">
-          <div>
-            <span class="eyebrow">01 · Áreas de atención clínica</span>
-            <h2 class="section-title" id="areasHeading">Seleccione qué zona desea rehabilitar para ver cómo trabajamos.</h2>
-          </div>
-          <p class="section-lead">
-            Cada padecimiento sigue una evaluación biomecánica concreta. Al elegir su área, también preparamos su mensaje de WhatsApp con el motivo exacto.
+    <!-- BLOQUE 2: HERO (ABOVE THE FOLD — REGLA DE LOS 5 SEGUNDOS) -->
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="demo-kicker">
+            Demo conceptual · ANTO Studio · Atención en casa y planta baja
           </p>
-        </header>
 
-        <div class="protocol-shell">
-          <div class="protocol-list" role="tablist" aria-label="Áreas de fisioterapia" aria-orientation="vertical">
-            <button
-              type="button"
-              class="protocol-tab"
-              role="tab"
-              id="tab-espalda"
-              aria-selected="true"
-              aria-controls="protocolPanel"
-              tabindex="0"
-              data-protocol="espalda"
-            >
-              <span class="protocol-tab-left">
-                <span class="protocol-num">01</span>
-                <span class="protocol-name">Dolor de espalda, cuello y ciática</span>
-              </span>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-            </button>
+          <h1 id="heroHeading">Recupere su movilidad sin salir de casa ni pisar un hospital.</h1>
 
-            <button
-              type="button"
-              class="protocol-tab"
-              role="tab"
-              id="tab-postop"
-              aria-selected="false"
-              aria-controls="protocolPanel"
-              tabindex="-1"
-              data-protocol="postop"
-            >
-              <span class="protocol-tab-left">
-                <span class="protocol-num">02</span>
-                <span class="protocol-name">Rehabilitación postoperatoria (rodilla / hombro)</span>
-              </span>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-            </button>
+          <p class="hero-subtitle">
+            Fisioterapia geriátrica personalizada. Reporte claro tras cada sesión para usted; trato cálido y seguro para su familiar.
+          </p>
 
-            <button
-              type="button"
-              class="protocol-tab"
-              role="tab"
-              id="tab-deportiva"
-              aria-selected="false"
-              aria-controls="protocolPanel"
-              tabindex="-1"
-              data-protocol="deportiva"
-            >
-              <span class="protocol-tab-left">
-                <span class="protocol-num">03</span>
-                <span class="protocol-name">Lesiones deportivas y tendinopatías</span>
-              </span>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-            </button>
-
-            <button
-              type="button"
-              class="protocol-tab"
-              role="tab"
-              id="tab-manual"
-              aria-selected="false"
-              aria-controls="protocolPanel"
-              tabindex="-1"
-              data-protocol="manual"
-            >
-              <span class="protocol-tab-left">
-                <span class="protocol-num">04</span>
-                <span class="protocol-name">Terapia manual ortopédica y punción seca</span>
-              </span>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-            </button>
-
-            <button
-              type="button"
-              class="protocol-tab"
-              role="tab"
-              id="tab-biomecanica"
-              aria-selected="false"
-              aria-controls="protocolPanel"
-              tabindex="-1"
-              data-protocol="biomecanica"
-            >
-              <span class="protocol-tab-left">
-                <span class="protocol-num">05</span>
-                <span class="protocol-name">Valoración biomecánica y readaptación</span>
-              </span>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-            </button>
+          <div class="hero-actions">
+            <a href="#agenda" class="btn btn-primary">Agendar valoración inicial</a>
+            <a href="#proceso" class="btn btn-secondary">Ver cómo funciona</a>
           </div>
+        </div>
 
-          <div
-            class="protocol-panel on-dark"
-            id="protocolPanel"
-            role="tabpanel"
-            aria-labelledby="tab-espalda"
+        <figure class="hero-figure" data-img-fallback="Fotografía ilustrativa de cuidado y fisioterapia geriátrica en casa">
+          <img
+            src="assets/mova-hero.webp"
+            alt="Espacio cálido y luminoso preparado para sesiones de fisioterapia geriátrica segura sin escalones"
+            width="1344"
+            height="756"
+            fetchpriority="high"
+            decoding="async"
           >
-            <span class="protocol-badge" id="protoBadge">Protocolo 01 · Columna y nervio ciático</span>
-            <h3 id="protoTitle">Dolor de espalda, cuello y ciática</h3>
-            <p class="protocol-desc" id="protoDesc">
-              Evaluamos rango articular, control motor y postura laboral para identificar el origen mecánico del dolor antes de prescribir ejercicios terapéuticos progresivos.
-            </p>
-
-            <div class="protocol-specs">
-              <div class="spec-item">
-                <span class="spec-label">En su 1.ª valoración</span>
-                <span class="spec-value" id="protoEval">Pruebas ortopédicas de columna, movilidad y descarga dirigida.</span>
-              </div>
-              <div class="spec-item">
-                <span class="spec-label">Qué traer si cuenta con ello</span>
-                <span class="spec-value" id="protoBring">Ropa cómoda y radiografía o resonancia previa (si dispone de ellas).</span>
-              </div>
-            </div>
-
-            <div>
-              <a
-                href="#contacto" data-wa-link data-wa-msg="Hola, estoy probando la Demo 02 (Mova Fisioterapia) y deseo consultar disponibilidad."
-                rel="noopener noreferrer"
-                class="btn btn-bright"
-                data-wa-cta
-              >
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"></path></svg>
-                <span id="protoCtaLabel">Consultar horario para columna y espalda</span>
-              </a>
-            </div>
-          </div>
-        </div>
+          <figcaption class="hero-caption">
+            Atención tranquila, sin traslados desgastantes y adaptada al ritmo de su familiar.
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- 3. MÉTODO EN 3 FASES + ESPECIALISTA Y CÉDULA -->
-    <section id="metodo" class="section section--white" aria-labelledby="methodHeading">
+    <!-- BLOQUE 3: BARRA DE CONFIANZA INMEDIATA -->
+    <section class="trust-strip" aria-label="Pilares de confianza clínica">
       <div class="container">
-        <header class="section-head-split">
-          <div>
-            <span class="eyebrow">02 · Método clínico y respaldo profesional</span>
-            <h2 class="section-title" id="methodHeading">Evaluación física real antes de iniciar cualquier plan.</h2>
-          </div>
+        <ul class="trust-grid">
+          <li class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            </span>
+            <div>
+              <strong class="trust-title">Cédula profesional verificable</strong>
+              <span class="trust-note tabular">Céd. Prof. 00000000 (Ejemplo Demo)</span>
+            </div>
+          </li>
+          <li class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path></svg>
+            </span>
+            <div>
+              <strong class="trust-title">Atención a domicilio o consultorio en planta baja</strong>
+              <span class="trust-note">Sin escaleras ni salas saturadas</span>
+            </div>
+          </li>
+          <li class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6"></path><path d="M8 13h8"></path><path d="M8 17h5"></path></svg>
+            </span>
+            <div>
+              <strong class="trust-title">Reporte semanal de progreso al familiar</strong>
+              <span class="trust-note">Avances y cuidados explicados con claridad</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOQUE 4: SERVICIOS POR SITUACIÓN REAL -->
+    <section id="servicios" class="section" aria-labelledby="servicesHeading">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="servicesHeading">Atención pensada para la situación real de su familiar</h2>
           <p class="section-lead">
-            Cada recuperación avanza a su ritmo biológico y clínico. No ofrecemos soluciones instantáneas; medimos su rango de movimiento y fuerza en cada fase.
+            Seleccione la situación que mejor describe lo que necesitan hoy. Su elección se marcará automáticamente en la agenda.
           </p>
         </header>
 
-        <div class="method-row">
-          <article class="method-step">
-            <span class="method-num">01</span>
-            <h3>Valoración física de 50 min</h3>
-            <p>Revisamos su historial, estudios médicos si ya los tiene y realizamos pruebas funcionales para ubicar el origen de la molestia.</p>
-          </article>
+        <div class="services-grid">
+          <button
+            type="button"
+            class="service-card"
+            data-service-reason="Post-caída o cirugía"
+            aria-pressed="false"
+          >
+            <span class="service-card-body">
+              <span class="service-card-title">Recuperación post-caída o cirugía</span>
+              <span class="service-card-desc">
+                Acompañamiento paso a paso tras cirugía de cadera o rodilla, fractura o pérdida de fuerza por reposo prolongado.
+              </span>
+            </span>
+            <span class="service-card-cta">
+              <span class="service-card-status">Seleccionar este motivo</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </span>
+          </button>
 
-          <article class="method-step">
-            <span class="method-num">02</span>
-            <h3>Plan escrito con metas claras</h3>
-            <p>Le entregamos objetivos concretos por etapa, frecuencia recomendada de sesiones y ejercicios seguros para realizar en casa.</p>
-          </article>
+          <button
+            type="button"
+            class="service-card"
+            data-service-reason="Movilidad y equilibrio"
+            aria-pressed="false"
+          >
+            <span class="service-card-body">
+              <span class="service-card-title">Movilidad y equilibrio diario</span>
+              <span class="service-card-desc">
+                Ejercicios seguros para caminar con más firmeza, prevenir caídas en casa y conservar su independencia cotidiana.
+              </span>
+            </span>
+            <span class="service-card-cta">
+              <span class="service-card-status">Seleccionar este motivo</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </span>
+          </button>
 
-          <article class="method-step">
-            <span class="method-num">03</span>
-            <h3>Rehabilitación activa 1 a 1</h3>
-            <p>Combinamos terapia manual y ejercicio dosificado bajo supervisión continua del mismo fisioterapeuta hasta su alta funcional.</p>
-          </article>
-        </div>
-
-        <div class="specialist-spread">
-          <div class="specialist-photo">
-            <img
-              src="assets/mova-terapeuta.webp"
-              alt="Retrato profesional del L.F.T. Ricardo Castellanos, fisioterapeuta ficticio titular de Mova"
-              width="864"
-              height="1152"
-              loading="lazy"
-              decoding="async"
-            >
-          </div>
-
-          <div class="specialist-content">
-            <div class="specialist-card">
-              <div>
-                <h3 class="specialist-name">L.F.T. Ricardo Castellanos V.</h3>
-                <p class="specialist-role">Licenciado en Fisioterapia · Enfoque en Rehabilitación Ortopédica y Deportiva (Perfil ficticio de demostración)</p>
-              </div>
-              <div class="credential-grid">
-                <div class="credential-pill">
-                  <strong>Cédula Profesional</strong>
-                  <span>00000000 (Ejemplo Demo)</span>
-                </div>
-                <div class="credential-pill">
-                  <strong>Coordinación Médica</strong>
-                  <span>Seguimiento con su traumatólogo</span>
-                </div>
-                <div class="credential-pill">
-                  <strong>Duración Real</strong>
-                  <span>50 minutos completos 1 a 1</span>
-                </div>
-                <div class="credential-pill">
-                  <strong>Comprobantes</strong>
-                  <span>Factura CFDI para aseguradoras</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="session-card">
-              <img
-                src="assets/mova-sesion.webp"
-                alt="Fisioterapeuta realizando evaluación individual de movilidad de hombro a un paciente adulto en consultorio"
-                width="1152"
-                height="864"
-                loading="lazy"
-                decoding="async"
-              >
-              <div class="session-copy">
-                <h3>Sin delegar su sesión a máquinas automáticas</h3>
-                <p>Las modalidades físicas se utilizan únicamente como complemento puntual; el núcleo de cada cita es el trabajo manual y el movimiento guiado.</p>
-              </div>
-            </div>
-          </div>
+          <button
+            type="button"
+            class="service-card"
+            data-service-reason="Cuidado en casa"
+            aria-pressed="false"
+          >
+            <span class="service-card-body">
+              <span class="service-card-title">Cuidado en casa y adulto mayor frágil</span>
+              <span class="service-card-desc">
+                Movilización suave en cama o sala para adultos mayores con fatiga o movilidad reducida, sin traslados riesgosos.
+              </span>
+            </span>
+            <span class="service-card-cta">
+              <span class="service-card-status">Seleccionar este motivo</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </span>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- 4. UBICACIÓN EN PLANTA BAJA Y HORARIOS -->
+    <!-- BLOQUE 5: EL PROCESO EN 3 PASOS -->
+    <section id="proceso" class="section section--warm" aria-labelledby="processHeading">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="processHeading">Cómo trabajamos con usted y su familiar</h2>
+          <p class="section-lead">
+            Un proceso claro desde el primer día, sin improvisaciones ni rutinas agresivas.
+          </p>
+        </header>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-badge tabular" aria-hidden="true">01</span>
+            <h3>Valoración inicial</h3>
+            <p class="tabular">
+              Sesión de 45 min en casa o en nuestro consultorio en planta baja para evaluar fuerza, equilibrio, dolor y entorno diario.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <span class="step-badge tabular" aria-hidden="true">02</span>
+            <h3>Plan adaptado a su ritmo</h3>
+            <p>
+              Definimos ejercicios seguros y alcanzables según la energía y confianza de su familiar, sin forzar articulaciones.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <span class="step-badge tabular" aria-hidden="true">03</span>
+            <h3>Seguimiento claro al familiar</h3>
+            <p>
+              Usted recibe un resumen semanal con avances reales, recomendaciones prácticas en casa y próximos objetivos.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- BLOQUE 6: UBICACIÓN DEL CONSULTORIO + FICHA DE ACCESIBILIDAD FÍSICA -->
     <section id="ubicacion" class="section" aria-labelledby="locationHeading">
       <div class="container">
-        <header class="section-head-split">
-          <div>
-            <span class="eyebrow">03 · Ubicación y accesibilidad en Puebla</span>
-            <h2 class="section-title" id="locationHeading">Acceso cómodo en planta baja, pensado para quien llega con dolor.</h2>
-          </div>
+        <header class="section-head">
+          <h2 id="locationHeading">Consultorio en planta baja y atención a domicilio en Puebla</h2>
           <p class="section-lead">
-            Ubicados en zona Col. La Paz / Huexotitla, Puebla, con ingreso directo sin escaleras (dirección ilustrativa de demostración).
+            Si prefiere asistir a consultorio, el acceso está pensado para evitar escalones y facilitar la llegada en vehículo.
           </p>
         </header>
 
-        <div class="location-band">
-          <div class="access-panel">
-            <div>
-              <h3 class="specialist-name">Av. Teziutlán Sur 412, Col. La Paz (Demo)</h3>
-              <p class="specialist-role">Puebla, Pue. · Referencia ilustrativa a 3 minutos de Av. Juárez.</p>
-            </div>
+        <div class="location-grid">
+          <!-- Izquierda: Mapa esquemático SVG estático -->
+          <div class="map-card">
+            <svg
+              class="map-canvas"
+              viewBox="0 0 560 360"
+              role="img"
+              aria-labelledby="mapTitle mapDesc"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <title id="mapTitle">Mapa esquemático de ubicación ficticia de MOVA en Puebla</title>
+              <desc id="mapDesc">Cruce de Avenida Las Fuentes número 214 con Boulevard Los Álamos en Colonia Lomas del Valle Sur, Puebla, con pin del consultorio y referencia de estacionamiento en planta baja.</desc>
 
-            <ul class="access-list">
-              <li>
-                <span class="access-icon" aria-hidden="true">
-                  <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>
-                </span>
-                <span><strong>Acceso 100 % en planta baja:</strong> sin escaleras ni rampas pronunciadas para pacientes con muletas o cirugía reciente.</span>
-              </li>
-              <li>
-                <span class="access-icon" aria-hidden="true">
-                  <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>
-                </span>
-                <span><strong>Estacionamiento frente al consultorio:</strong> descenso directo a pie de puerta para evitar traslados largos.</span>
-              </li>
-              <li>
-                <span class="access-icon" aria-hidden="true">
-                  <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>
-                </span>
-                <span><strong>Facturación médica CFDI:</strong> útil para reembolso de seguro de gastos médicos mayores (según póliza vigente).</span>
-              </li>
-            </ul>
+              <!-- Fondo y manzanas -->
+              <rect width="560" height="360" fill="#F9F8F6" />
+              <rect x="24" y="24" width="160" height="120" rx="8" fill="#F2ECE4" stroke="#DCD6CE" />
+              <rect x="236" y="24" width="144" height="120" rx="8" fill="#F2ECE4" stroke="#DCD6CE" />
+              <rect x="424" y="24" width="112" height="120" rx="8" fill="#F2ECE4" stroke="#DCD6CE" />
+              <rect x="24" y="204" width="160" height="132" rx="8" fill="#F2ECE4" stroke="#DCD6CE" />
+              <rect x="236" y="204" width="300" height="132" rx="8" fill="#F2ECE4" stroke="#DCD6CE" />
 
-            <div>
-              <a
-                href="https://maps.google.com/?q=Colonia+La+Paz+Puebla+Puebla"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-outline-light"
-              >
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                <span>Ver zona en Google Maps</span>
-              </a>
+              <!-- Vialidades principales -->
+              <rect x="0" y="156" width="560" height="36" fill="#FFFFFF" stroke="#DCD6CE" />
+              <rect x="196" y="0" width="28" height="360" fill="#FFFFFF" stroke="#DCD6CE" />
+              <line x1="0" y1="174" x2="560" y2="174" stroke="#DCD6CE" stroke-width="2" stroke-dasharray="10 8" />
+              <line x1="210" y1="0" x2="210" y2="360" stroke="#DCD6CE" stroke-width="2" stroke-dasharray="10 8" />
+
+              <!-- Etiquetas de vialidades (escala legible en móvil 375px, sin roce en cruce) -->
+              <text x="20" y="182" fill="#102A3A" font-family="Atkinson Hyperlegible, sans-serif" font-size="19" font-weight="700">Av. Las Fuentes</text>
+              <text x="180" y="346" fill="#102A3A" font-family="Atkinson Hyperlegible, sans-serif" font-size="18" font-weight="700" transform="rotate(-90 180 346)">Blvd. Los Álamos</text>
+
+              <!-- Referencia de estacionamiento -->
+              <rect x="278" y="216" width="234" height="54" rx="8" fill="#FFFFFF" stroke="#0E5A5E" stroke-width="2.5" />
+              <circle cx="308" cy="243" r="16" fill="#0E5A5E" />
+              <text x="302" y="250" fill="#FFFFFF" font-family="Atkinson Hyperlegible, sans-serif" font-size="20" font-weight="700">E</text>
+              <text x="334" y="250" fill="#102A3A" font-family="Atkinson Hyperlegible, sans-serif" font-size="20" font-weight="700">Estacionamiento</text>
+
+              <!-- Pin del consultorio MOVA -->
+              <circle cx="268" cy="134" r="30" fill="#7CE0C3" opacity="0.45" />
+              <path d="M268 88c-16 0-28 12-28 28 0 21 28 46 28 46s28-25 28-46c0-16-12-28-28-28Z" fill="#0E5A5E" />
+              <circle cx="268" cy="116" r="10" fill="#FFFFFF" />
+
+              <!-- Etiqueta del consultorio -->
+              <rect x="302" y="66" width="238" height="72" rx="8" fill="#102A3A" />
+              <text x="318" y="96" fill="#FFFFFF" font-family="Atkinson Hyperlegible, sans-serif" font-size="21" font-weight="700">Consultorio MOVA</text>
+              <text x="318" y="124" fill="#7CE0C3" font-family="Atkinson Hyperlegible, sans-serif" font-size="19" font-weight="700">Av. Las Fuentes #214</text>
+            </svg>
+
+            <div class="map-footer">
+              <span class="coverage-note">Cobertura a domicilio en zona metropolitana</span>
+              <span class="map-caption-note tabular">Dirección ilustrativa · Puebla</span>
             </div>
           </div>
 
-          <div class="dark-panel on-dark">
-            <h3>Horarios de atención programada</h3>
-            <ul class="hours-list">
-              <li><span>Lunes a Viernes</span><span>8:00 a 20:00 h</span></li>
-              <li><span>Sábados</span><span>8:00 a 14:00 h</span></li>
-              <li><span>Domingos</span><span>Cerrado</span></li>
-            </ul>
-            <p class="dark-note">
-              Trabajamos exclusivamente con agenda previa para respetar su bloque completo de 50 minutos sin empalmes con otros pacientes.
-            </p>
-            <div>
-              <a
-                href="#contacto" data-wa-link data-wa-msg="Hola, estoy probando la Demo 02 (Mova Fisioterapia) y deseo consultar disponibilidad."
-                rel="noopener noreferrer"
-                class="btn btn-bright"
-                data-wa-cta
-              >
-                <span>Preguntar horarios esta semana</span>
-              </a>
+          <!-- Derecha: Ficha de accesibilidad física -->
+          <div class="access-card">
+            <div class="access-card-inner">
+              <h3>Accesibilidad física verificada</h3>
+
+              <div class="address-block">
+                <p class="address-line">Av. Las Fuentes #214, Col. Lomas del Valle Sur, Puebla</p>
+                <p class="schedule-line">Cruce con Blvd. Los Álamos (ubicación ficticia de demostración)</p>
+                <p class="schedule-line tabular"><strong>Horario:</strong> Lunes a Sábado, 08:00 a 19:00 h</p>
+              </div>
+
+              <ul class="access-list">
+                <li>
+                  <span class="access-check" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>
+                  </span>
+                  <span>Planta baja sin escalones</span>
+                </li>
+                <li>
+                  <span class="access-check" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>
+                  </span>
+                  <span>Acceso para silla de ruedas y andadera</span>
+                </li>
+                <li>
+                  <span class="access-check" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>
+                  </span>
+                  <span>Bahía de ascenso y descenso en puerta</span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. FAQ EDITORIAL EN 2 COLUMNAS -->
-    <section id="preguntas" class="section section--white" aria-labelledby="faqHeading">
-      <div class="container faq-layout">
-        <div>
-          <span class="eyebrow">04 · Preguntas frecuentes</span>
-          <h2 class="section-title" id="faqHeading">Lo que conviene saber antes de su primera sesión.</h2>
-          <p class="faq-aside-note">
-            Si tiene una duda específica sobre su cirugía, lesión o indicación médica, puede comentárnosla directamente por WhatsApp antes de agendar.
+    <!-- BLOQUE 7: PREGUNTAS FRECUENTES (FAQ) -->
+    <section id="preguntas" class="section section--surface" aria-labelledby="faqHeading">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="faqHeading">Preguntas frecuentes de los familiares</h2>
+          <p class="section-lead">
+            Respuestas directas antes de solicitar la valoración inicial de su adulto mayor.
           </p>
-        </div>
+        </header>
 
-        <div class="faq-stack">
+        <div class="faq-list">
           <details class="faq-item" open>
             <summary>
-              <span>¿Necesito orden médica o radiografías para acudir?</span>
-              <span class="faq-indicator" aria-hidden="true">
+              <span>¿Cuál es el costo de la valoración inicial y cómo se informa el presupuesto?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
               </span>
             </summary>
-            <div class="faq-body">
-              Para molestias musculares o lesiones deportivas no es obligatorio traer orden médica; iniciamos con una valoración clínica completa. Si acaba de pasar por una cirugía o fractura reciente, sí es recomendable traer la nota de su traumatólogo y sus estudios previos.
+            <div class="faq-answer">
+              <p>
+                Antes de confirmar su cita le indicamos por escrito el costo exacto de la valoración inicial (en planta baja o a domicilio) y el alcance de la sesión. Al terminar, usted recibe un plan claro de sesiones sin cargos ocultos ni compromisos forzosos.
+              </p>
             </div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span>¿Cuánto dura cada sesión y es completamente individual?</span>
-              <span class="faq-indicator" aria-hidden="true">
+              <span>¿Qué pasa si mi familiar siente miedo, cansancio o rechazo a hacer ejercicio?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
               </span>
             </summary>
-            <div class="faq-body">
-              Sí. Cada cita dura 50 minutos completos y se realiza uno a uno con el mismo fisioterapeuta titulado, sin atender a varios pacientes al mismo tiempo.
+            <div class="faq-answer">
+              <p>
+                Es muy frecuente al inicio. Comenzamos escuchando cómo se siente, explicando cada movimiento con calma y avanzando con ejercicios suaves y seguros para generar confianza desde la primera sesión.
+              </p>
             </div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span>¿Qué ropa debo llevar a mi primera valoración?</span>
-              <span class="faq-indicator" aria-hidden="true">
+              <span>¿Cuál es la diferencia entre atención a domicilio y consultorio en planta baja?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
               </span>
             </summary>
-            <div class="faq-body">
-              Le sugerimos acudir con ropa deportiva cómoda y calzado cerrado; si la molestia es en rodilla o tobillo, un short facilita la evaluación visual del movimiento.
+            <div class="faq-answer">
+              <p>
+                A domicilio evitamos traslados y entrenamos directamente en los espacios reales donde su familiar camina o descansa. En consultorio en planta baja contamos con equipo adicional de apoyo y acceso directo sin escalones.
+              </p>
             </div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span>¿Emiten factura médica para seguro de gastos médicos?</span>
-              <span class="faq-indicator" aria-hidden="true">
+              <span>¿Qué incluye el reporte semanal de progreso para la familia?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
               </span>
             </summary>
-            <div class="faq-body">
-              Sí, emitimos factura fiscal (CFDI) por honorarios de fisioterapia y recibos detallados de sesiones para su trámite de reembolso ante aseguradoras.
+            <div class="faq-answer">
+              <p>
+                Incluye un resumen en lenguaje sencillo con los logros de la semana, cómo respondió su familiar al esfuerzo, señales a observar en casa y dos o tres recomendaciones seguras para la rutina diaria.
+              </p>
             </div>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- 6. BANDA FINAL WHATSAPP -->
-    <section id="contacto" class="closing-band on-dark" aria-labelledby="closingHeading">
-      <div class="container closing-inner">
-        <div>
-          <h2 class="closing-title" id="closingHeading">Agende su valoración inicial esta semana directo por WhatsApp.</h2>
-          <p class="closing-sub">
-            Coméntenos brevemente qué zona le molesta y en qué horario le resulta más cómodo acudir en Puebla.
+    <!-- BLOQUE 8: MÓDULO DE AGENDA EN 3 TOQUES -->
+    <section id="agenda" class="section section--warm" aria-labelledby="agendaHeading">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="agendaHeading">Solicite una valoración en 3 toques</h2>
+          <p class="section-lead">
+            Elija modalidad, motivo y horario preferido. Esta demo genera una confirmación simulada sin enviar datos personales.
           </p>
-        </div>
+        </header>
 
-        <div class="closing-cta-wrap">
-          <span class="closing-selected" id="selectedAreaText" aria-live="polite">
-            Área preparada: Dolor de espalda, cuello y ciática
-          </span>
-          <a
-            href="#contacto" data-wa-link data-wa-msg="Hola, estoy probando la Demo 02 (Mova Fisioterapia) y deseo consultar disponibilidad."
-            rel="noopener noreferrer"
-            class="btn btn-bright"
-            data-wa-cta
-          >
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"></path></svg>
-            <span>Agendar valoración</span>
-          </a>
-        </div>
+        <form id="bookingForm" class="agenda-shell" novalidate>
+          <!-- Paso 1: Modalidad -->
+          <fieldset class="agenda-step">
+            <legend>1. ¿Dónde prefiere la valoración?</legend>
+            <div class="agenda-options agenda-options--2">
+              <div class="choice-option">
+                <input class="choice-input" type="radio" name="modalidad" id="modDomicilio" value="A domicilio">
+                <label class="choice-label" for="modDomicilio">
+                  <span>A domicilio</span>
+                  <span class="choice-sub">En casa de su familiar, sin traslados</span>
+                </label>
+              </div>
+              <div class="choice-option">
+                <input class="choice-input" type="radio" name="modalidad" id="modPlantaBaja" value="En planta baja">
+                <label class="choice-label" for="modPlantaBaja">
+                  <span>En planta baja</span>
+                  <span class="choice-sub">Consultorio sin escalones en Lomas del Valle Sur</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Paso 2: Motivo -->
+          <fieldset class="agenda-step">
+            <legend>2. ¿Cuál es el motivo principal?</legend>
+            <div class="agenda-options agenda-options--3">
+              <div class="choice-option">
+                <input class="choice-input" type="radio" name="motivo" id="motPostCaida" value="Post-caída o cirugía">
+                <label class="choice-label" for="motPostCaida">
+                  <span>Post-caída o cirugía</span>
+                  <span class="choice-sub">Cadera, rodilla o pérdida de fuerza</span>
+                </label>
+              </div>
+              <div class="choice-option">
+                <input class="choice-input" type="radio" name="motivo" id="motMovilidad" value="Movilidad y equilibrio">
+                <label class="choice-label" for="motMovilidad">
+                  <span>Movilidad y equilibrio</span>
+                  <span class="choice-sub">Prevención de caídas e independencia</span>
+                </label>
+              </div>
+              <div class="choice-option">
+                <input class="choice-input" type="radio" name="motivo" id="motCuidado" value="Cuidado en casa">
+                <label class="choice-label" for="motCuidado">
+                  <span>Cuidado en casa</span>
+                  <span class="choice-sub">Adulto mayor frágil en cama o sala</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Paso 3: Horario preferido -->
+          <fieldset class="agenda-step">
+            <legend>3. ¿Qué horario le resulta más cómodo?</legend>
+            <div class="agenda-options agenda-options--2">
+              <div class="choice-option">
+                <input class="choice-input" type="radio" name="horario" id="horManana" value="Mañana (09:00–13:00)">
+                <label class="choice-label" for="horManana">
+                  <span>Mañana</span>
+                  <span class="choice-sub tabular">09:00–13:00 h</span>
+                </label>
+              </div>
+              <div class="choice-option">
+                <input class="choice-input" type="radio" name="horario" id="horTarde" value="Tarde (15:00–19:00)">
+                <label class="choice-label" for="horTarde">
+                  <span>Tarde</span>
+                  <span class="choice-sub tabular">15:00–19:00 h</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="agenda-footer">
+            <p id="agendaFeedback" class="agenda-feedback" role="status" aria-live="polite">
+              Elija las 3 opciones para generar su confirmación simulada.
+            </p>
+            <div>
+              <button type="submit" class="btn btn-primary" id="simulateBookingBtn">
+                Simular solicitud de valoración
+              </button>
+            </div>
+            <p class="agenda-note">
+              Simulación interactiva sin envío de datos reales · Demo conceptual · ANTO Studio.
+            </p>
+          </div>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer on-dark">
+  <!-- BLOQUE 9: FOOTER LIMPIO -->
+  <footer class="site-footer">
     <div class="container">
-      <div class="demo-footer-top">
-        <div class="demo-footer-brand">
-          <strong>Mova · Fisioterapia Clínica</strong>
-          <p>Rehabilitación ortopédica y deportiva basada en evidencia en Puebla. Todo plan terapéutico requiere evaluación clínica presencial previa.</p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p class="footer-title">MOVA · Fisioterapia Geriátrica y Cuidado en Casa</p>
+          <p class="footer-meta tabular">
+            Horario: Lunes a Sábado, 08:00 a 19:00 h · Av. Las Fuentes #214, Col. Lomas del Valle Sur, Puebla (dirección ficticia).
+          </p>
+          <p class="footer-meta">
+            Cobertura a domicilio en zona metropolitana de Puebla.
+          </p>
         </div>
-        <div class="demo-footer-cols">
-          <div>
-            <h3>Consultorio</h3>
-            <ul>
-              <li><a href="#areas">Protocolos Clínicos</a></li>
-              <li><a href="#metodo">Cédula y Método</a></li>
-              <li><a href="#ubicacion">Ubicación y Horarios</a></li>
-              <li><a href="#preguntas">Preguntas Frecuentes</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Legal y Demo</h3>
-            <ul>
-              <li><button type="button" id="openPrivacyBtn">Aviso de Privacidad (LFPDPPP)</button></li>
-              <li><a href="../servicios.html">Cotizar una página así</a></li>
-              <li><a href="../index.html">Ver portafolio ANTO</a></li>
-            </ul>
-          </div>
+
+        <div class="footer-actions">
+          <button type="button" class="footer-link" id="openPrivacyBtn">Aviso de Privacidad</button>
+          <a href="../servicios.html#demos" class="footer-link" id="footerBackLink">Volver a demos</a>
         </div>
       </div>
 
-      <div class="footer-inner">
-        <span>Prototipo demostrativo de <a href="../servicios.html" class="footer-studio-link">ANTO Studio</a>.</span>
-        <span>© 2026 Mova Fisioterapia (Demo conceptual)</span>
+      <div class="footer-bottom">
+        <span>Demo conceptual · ANTO Studio (marca y datos clínicos 100 % ficticios).</span>
+        <span>Sin cookies de rastreo ni seguimiento de terceros.</span>
       </div>
-    </div>
-
-    <div class="demo-footer-horizon" aria-hidden="true">
-      <svg class="demo-wave-edge demo-wave-edge--top" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path class="demo-wave-path" d="M0,34 C240,12 460,48 720,28 C980,8 1200,44 1440,22" />
-        <path class="demo-wave-path demo-wave-path--sub" d="M0,44 C280,26 520,54 780,36 C1040,18 1240,48 1440,32" />
-      </svg>
-      <img src="assets/footer-arch-horizon.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
-      <svg class="demo-wave-edge demo-wave-edge--bottom" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path class="demo-wave-path demo-wave-path--sub" d="M0,26 C260,46 500,14 760,34 C1020,54 1220,18 1440,36" />
-      </svg>
     </div>
   </footer>
 
-  <!-- Modal nativo accesible: Aviso de Privacidad -->
-  <dialog class="privacy-dialog" id="privacyDialog" aria-labelledby="privacyTitle">
+  <!-- MODAL NATIVO: CONFIRMACIÓN SIMULADA -->
+  <dialog id="bookingDialog" class="mova-dialog" aria-labelledby="bookingDialogTitle">
     <div class="dialog-head">
-      <h2 id="privacyTitle">Aviso de Privacidad Integral (Demo)</h2>
+      <div class="dialog-title-group">
+        <p class="demo-kicker">Demo conceptual · ANTO Studio</p>
+        <h2 id="bookingDialogTitle">Solicitud simulada registrada</h2>
+      </div>
+      <button type="button" class="dialog-close" id="closeBookingBtn" aria-label="Cerrar confirmación simulada">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <p>
+        Así visualizaría usted la confirmación inmediata tras elegir modalidad, motivo y horario para su familiar:
+      </p>
+
+      <dl class="summary-list">
+        <div class="summary-row">
+          <dt>Folio de referencia</dt>
+          <dd class="tabular" id="summaryFolio">MOVA-2026-084</dd>
+        </div>
+        <div class="summary-row">
+          <dt>Modalidad</dt>
+          <dd id="summaryModalidad">Por seleccionar</dd>
+        </div>
+        <div class="summary-row">
+          <dt>Motivo de atención</dt>
+          <dd id="summaryMotivo">Por seleccionar</dd>
+        </div>
+        <div class="summary-row">
+          <dt>Horario preferido</dt>
+          <dd class="tabular" id="summaryHorario">Por seleccionar</dd>
+        </div>
+      </dl>
+
+      <p class="dialog-sim-note">
+        <strong>Simulación interactiva · Demo conceptual de ANTO Studio (no se envían datos reales).</strong>
+      </p>
+
+      <p id="copyFolioStatus" class="copy-feedback" role="status" aria-live="polite"></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-primary" id="confirmCloseBookingBtn">Entendido</button>
+        <button type="button" class="btn btn-secondary" id="copyFolioBtn">Copiar folio</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL NATIVO: AVISO DE PRIVACIDAD -->
+  <dialog id="privacyDialog" class="mova-dialog" aria-labelledby="privacyDialogTitle">
+    <div class="dialog-head">
+      <h2 id="privacyDialogTitle">Aviso de Privacidad (Demo conceptual)</h2>
       <button type="button" class="dialog-close" id="closePrivacyBtn" aria-label="Cerrar aviso de privacidad">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
       </button>
     </div>
+
     <div class="dialog-body">
       <p>
-        <strong>Nota demostrativa:</strong> Mova · Fisioterapia y Rehabilitación Clínica es una marca 100 % ficticia creada por ANTO Studio para demostrar arquitectura web adaptable al sector salud en México conforme a la LFPDPPP.
+        <strong>MOVA · Fisioterapia Geriátrica y Cuidado en Casa</strong> es una marca 100 % ficticia creada por ANTO Studio con fines demostrativos.
       </p>
       <p>
-        Al implementar este sitio para su consultorio real, incorporamos el nombre del responsable sanitario, domicilio real en Puebla, manejo confidencial del expediente clínico y medio oficial para ejercer derechos ARCO.
+        Este sitio estático <strong>no utiliza cookies de rastreo, no instala píxeles ni realiza seguimiento de terceros</strong>, y no transmite ni almacena datos personales en servidor alguno.
       </p>
       <p>
-        Este prototipo no recopila ni almacena datos personales en servidores externos y no utiliza cookies de rastreo ni rastreo de terceros.
+        En una implementación real para su consultorio en Puebla, este apartado incluye los datos del titular responsable, domicilio fiscal, finalidades del expediente clínico y mecanismo para ejercer derechos ARCO conforme a la LFPDPPP.
       </p>
+      <div>
+        <button type="button" class="btn btn-secondary" id="confirmClosePrivacyBtn">Cerrar</button>
+      </div>
     </div>
   </dialog>
 
-  <script src="../assets/js/anto-ui.js?v=20261227-3" defer></script>
-  <script src="../assets/js/demo-mova.js?v=20261226-3" defer></script>
+  <script src="../assets/js/demo-mova.js?v=20261228-4" defer></script>
 </body>
 </html>
