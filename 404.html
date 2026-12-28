@@ -365,6 +365,16 @@
       opacity: 0;
     }
 
+    @media (prefers-contrast: more) {
+      .void-grain {
+        opacity: 0.06;
+      }
+      .btn-secondary,
+      .theme-toggle {
+        border-color: currentColor;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .vs-twinkle-1,
       .vs-twinkle-2,

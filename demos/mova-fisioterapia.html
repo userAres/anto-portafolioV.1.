@@ -67,6 +67,7 @@
       font-size: 16px;
       -webkit-text-size-adjust: 100%;
       overflow-x: clip;
+      scrollbar-gutter: stable;
     }
 
     body {
@@ -81,6 +82,29 @@
     img, svg {
       display: block;
       max-width: 100%;
+    }
+
+    figure.is-img-broken {
+      position: relative;
+      background-color: var(--bg-dark-elevated, rgba(22, 78, 99, 0.14));
+    }
+
+    figure.is-img-broken img {
+      opacity: 0;
+    }
+
+    figure.is-img-broken::after {
+      content: attr(data-img-fallback);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      text-align: center;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted-dark, #94A3B8);
+      pointer-events: none;
     }
 
     a {
@@ -1664,6 +1688,17 @@
       color: var(--text-secondary);
     }
 
+    @media (forced-colors: active) {
+      .btn,
+      .protocol-tab,
+      .mobile-toggle {
+        border: 1px solid ButtonText;
+      }
+      :focus-visible {
+        outline: 2px solid Highlight;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -2287,7 +2322,7 @@
     </div>
   </dialog>
 
-  <script src="../assets/js/anto-ui.js?v=20261225" defer></script>
+  <script src="../assets/js/anto-ui.js?v=20261227-3" defer></script>
   <script src="../assets/js/demo-mova.js?v=20261226-3" defer></script>
 </body>
 </html>

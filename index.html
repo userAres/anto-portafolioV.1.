@@ -1448,9 +1448,11 @@
       background: rgba(245, 245, 245, 0.82);
     }
 
-    .hero-motion-toggle:hover {
-      border-color: var(--accent);
-      background: rgba(37, 99, 235, 0.16);
+    @media (hover: hover) and (pointer: fine) {
+      .hero-motion-toggle:hover {
+        border-color: var(--accent);
+        background: rgba(37, 99, 235, 0.16);
+      }
     }
 
     .hero-motion-toggle:active {
@@ -1712,6 +1714,9 @@
       width: min(100%, 420px);
       aspect-ratio: 1;
       cursor: pointer;
+      border: 0;
+      padding: 0;
+      background: transparent;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
@@ -2062,6 +2067,27 @@
       transform: none !important;
     }
 
+    .ux-preview-banner.is-img-error img {
+      display: none;
+    }
+
+    .ux-preview-banner.is-img-error::before {
+      content: attr(data-fallback-monogram);
+      width: 68px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--ux-border);
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
     .ux-preview-info {
       min-width: 0;
       flex: 1;
@@ -2071,6 +2097,7 @@
     }
 
     .ux-preview-name {
+      overflow-wrap: anywhere;
       font-family: var(--font-display);
       font-size: 0.9rem;
       font-weight: 700;
@@ -2079,6 +2106,7 @@
     }
 
     .ux-preview-sub {
+      overflow-wrap: anywhere;
       font-size: 0.76rem;
       color: var(--ux-muted);
       line-height: 1.3;
@@ -2126,10 +2154,15 @@
       }
     }
 
+    #uxStepText {
+      font-variant-numeric: tabular-nums;
+    }
+
     .ux-opt-btn {
       min-height: 52px;
       height: auto;
       padding: 6px 8px;
+      overflow-wrap: anywhere;
       border-radius: var(--radius-sm);
       border: 1px solid var(--ux-border);
       background-color: var(--ux-bg);
@@ -2598,6 +2631,38 @@
       transition: opacity 0.25s ease;
     }
 
+    /* Fallback limpio ANTO cuando falla una imagen WebP (sin ícono roto ni layout shift) */
+    .case-media.is-img-broken,
+    .gallery-open.is-img-broken,
+    .lightbox-image-wrap.is-img-broken {
+      background-color: var(--bg-subtle);
+      position: relative;
+    }
+
+    .case-media.is-img-broken img,
+    .gallery-open.is-img-broken img,
+    .lightbox-image-wrap.is-img-broken img {
+      opacity: 0;
+    }
+
+    .case-media.is-img-broken::after,
+    .gallery-open.is-img-broken::after,
+    .lightbox-image-wrap.is-img-broken::after {
+      content: attr(data-img-fallback);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: var(--space-4);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
     /* Note 03 (Mobile): texto DEBAJO de cada foto limpia; en escritorio conserva overlay en hover/focus */
     @media (max-width: 767px) {
       .editorial-gallery .gallery-item {
@@ -2628,6 +2693,11 @@
 
       .gallery-overlay span {
         color: var(--text-secondary);
+      }
+
+      .gallery-open.is-img-broken::after {
+        bottom: auto;
+        height: 220px;
       }
     }
 
@@ -2660,6 +2730,24 @@
       font-family: var(--font-mono);
       font-size: var(--text-xs);
       line-height: 1.4;
+    }
+
+    .gallery-empty {
+      margin-top: var(--space-4);
+      padding: var(--space-6) var(--space-4);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+      text-align: center;
+      display: grid;
+      justify-items: center;
+      gap: var(--space-3);
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+    }
+
+    .gallery-empty[hidden] {
+      display: none;
     }
 
     .gallery-more {
@@ -3942,6 +4030,7 @@
       font-weight: 700;
       line-height: 1.3;
       color: var(--text-primary);
+      overflow-wrap: anywhere;
     }
 
     .anto-toast-desc {
@@ -4622,11 +4711,10 @@
 
           <!-- ANTO Orb: personaje interactivo esmerilado con anillo orbital y física de resortes -->
           <div class="hero-visual-slot">
-            <div
+            <button
+              type="button"
               class="anto-orb"
               id="antoOrb"
-              role="button"
-              tabindex="0"
               aria-label="ANTO Orb: esfera esmerilada interactiva con anillo orbital que sigue su cursor y guiña al hacer clic"
             >
               <svg viewBox="0 0 240 240" aria-hidden="true">
@@ -4725,7 +4813,7 @@
                   </g>
                 </g>
               </svg>
-            </div>
+            </button>
           </div>
         </div>
 
@@ -4850,7 +4938,7 @@
                   </div>
                   <div class="ux-stage-foot">
                     <button type="button" class="ux-text-btn" id="uxBackBtn" hidden>← Cambiar paso</button>
-                    <span id="uxHintText">Prueba real en vivo · 0 formularios largos</span>
+                    <span id="uxHintText">Sandbox interactivo · 0 formularios largos</span>
                   </div>
                 </div>
               </div>
@@ -5061,6 +5149,11 @@
 
         <!-- Paginación táctil para móvil (<768px) -->
         <nav class="gallery-pagination" id="galleryPagination" aria-label="Paginación de galería móvil"></nav>
+
+        <div class="gallery-empty" id="galleryEmpty" role="status" hidden>
+          <p>No hay fotografías en esta categoría por ahora.</p>
+          <button type="button" class="btn-secondary" id="galleryEmptyReset">Ver todas</button>
+        </div>
 
         <div class="gallery-more">
           <p>Fotografía comercial en formato RAW con procesado en Lightroom y Photoshop.</p>
@@ -5503,8 +5596,8 @@
   <!-- Contenedor de Notificaciones Toast (estilo @kobra/toast) -->
   <div class="anto-toaster" id="antoToaster" role="region" aria-label="Notificaciones" aria-live="polite"></div>
 
-  <script src="assets/js/anto-ui.js?v=20261225" defer></script>
+  <script src="assets/js/anto-ui.js?v=20261227-3" defer></script>
   <script src="assets/js/gsap.min.js?v=3.12.5" defer></script>
-  <script src="assets/js/main.js?v=20261227-3" defer></script>
+  <script src="assets/js/main.js?v=20261227-6" defer></script>
 </body>
 </html>

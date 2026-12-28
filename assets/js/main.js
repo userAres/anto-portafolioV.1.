@@ -765,9 +765,17 @@
               ? `Mostrando: ${visibleCount} de ${totalFeatured} destacadas (+150 en archivo)`
               : `Mostrando: ${visibleCount} de ${totalFeatured} destacadas`;
           }
+          const galleryEmpty = document.getElementById('galleryEmpty');
+          if (galleryEmpty) {
+            galleryEmpty.hidden = visibleCount > 0;
+          }
 
           renderGalleryDots();
         });
+      });
+
+      document.getElementById('galleryEmptyReset')?.addEventListener('click', () => {
+        document.querySelector('.filter-pill[data-filter="all"]')?.click();
       });
 
       renderGalleryDots();
@@ -793,6 +801,7 @@
         const img = button?.querySelector('img');
         if (!button || !img) return;
 
+        lightboxImage.closest('.lightbox-image-wrap')?.classList.remove('is-img-broken');
         lightboxImage.src = img.currentSrc || img.src;
         lightboxImage.alt = img.alt || 'Fotografía comercial';
 
@@ -1010,6 +1019,7 @@
         const stepText = document.getElementById('uxStepText');
         const segs = sandbox.querySelectorAll('[data-seg]');
         const brandImg = document.getElementById('uxBrandImg');
+        const previewBanner = brandImg?.closest('.ux-preview-banner') || null;
         const brandName = document.getElementById('uxBrandName');
         const brandSub = document.getElementById('uxBrandSub');
         const stagePrompt = document.getElementById('uxStagePrompt');
@@ -1039,8 +1049,14 @@
           });
 
           if (brandImg) {
-            brandImg.src = b.img;
+            if (brandImg.getAttribute('src') !== b.img) {
+              previewBanner?.classList.remove('is-img-error');
+              brandImg.src = b.img;
+            }
             brandImg.alt = b.alt;
+            if (previewBanner) {
+              previewBanner.setAttribute('data-fallback-monogram', (b.shortName || b.name || 'A').charAt(0).toUpperCase());
+            }
           }
           if (brandName) brandName.textContent = b.name;
           if (brandSub) brandSub.textContent = b.sub;
@@ -1061,7 +1077,7 @@
             if (backBtn) backBtn.hidden = true;
             if (hintText) {
               hintText.hidden = false;
-              hintText.textContent = 'Prueba real en vivo · 0 formularios largos';
+              hintText.textContent = 'Sandbox interactivo · 0 formularios largos';
             }
             optBtns.forEach((btn, i) => {
               btn.textContent = b.services[i] || '';
@@ -1125,6 +1141,14 @@
 
         openDemoLink?.addEventListener('click', () => {
           try { sessionStorage.setItem('anto-demo-origin', 'portafolio'); } catch {}
+        });
+
+        brandImg?.addEventListener('error', () => {
+          previewBanner?.classList.add('is-img-error');
+        });
+
+        brandImg?.addEventListener('load', () => {
+          previewBanner?.classList.remove('is-img-error');
         });
 
         renderSandbox();

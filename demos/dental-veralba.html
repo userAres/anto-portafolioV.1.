@@ -72,6 +72,7 @@
       font-size: 16px;
       -webkit-text-size-adjust: 100%;
       overflow-x: clip;
+      scrollbar-gutter: stable;
     }
 
     body {
@@ -86,6 +87,35 @@
     img, svg {
       display: block;
       max-width: 100%;
+    }
+
+    figure.is-img-broken {
+      position: relative;
+      background-color: var(--bg-subtle, rgba(15, 107, 91, 0.08));
+    }
+
+    figure.is-img-broken img {
+      opacity: 0;
+    }
+
+    figure.is-img-broken::after {
+      content: attr(data-img-fallback);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      text-align: center;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    .service-card,
+    .hero-copy,
+    .specialist-copy {
+      min-width: 0;
     }
 
     a {
@@ -1433,6 +1463,17 @@
       color: var(--text-secondary);
     }
 
+    @media (forced-colors: active) {
+      .btn,
+      .service-select-btn,
+      .mobile-toggle {
+        border: 1px solid ButtonText;
+      }
+      :focus-visible {
+        outline: 2px solid Highlight;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1955,7 +1996,7 @@
     </div>
   </dialog>
 
-  <script src="../assets/js/anto-ui.js?v=20261225" defer></script>
+  <script src="../assets/js/anto-ui.js?v=20261227-3" defer></script>
   <script src="../assets/js/demo-veralba.js?v=20261226" defer></script>
 </body>
 </html>

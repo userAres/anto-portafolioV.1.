@@ -104,7 +104,7 @@
       window.clearTimeout(timerId);
       toast.classList.remove('is-open');
       toast.classList.add('is-closing');
-      window.setTimeout(() => toast.remove(), 240);
+      window.setTimeout(() => toast.remove(), 170);
     };
 
     const startTimer = () => {
@@ -141,6 +141,53 @@
     }, { passive: true });
   }
 
-  window.antoUI = { showToast, hydrateWhatsApp, waUrl, initHeaderScroll };
+  // Fallback minimalista y accesible cuando falla una foto WebP (conserva proporciones, cero innerHTML)
+  function initImageFallbacks(selector) {
+    const query = selector || 'figure img, .case-media img, .gallery-open img, .demo-media img, .lightbox-image-wrap img';
+    document.querySelectorAll(query).forEach((img) => {
+      if (img.id === 'uxBrandImg') return;
+      if (img.getAttribute('alt') === '' && img.id !== 'lightboxImage') return;
+      const host = img.closest('figure, .case-media, .gallery-open, .demo-media, .lightbox-image-wrap');
+      if (!host) return;
+      const markBroken = () => {
+        const fallbackText = img.getAttribute('alt') || 'Vista previa no disponible';
+        host.classList.add('is-img-broken');
+        if (!host.getAttribute('data-img-fallback')) {
+          host.setAttribute('data-img-fallback', 'Imagen no disponible');
+        }
+        host.setAttribute('aria-label', `${fallbackText} (no disponible por el momento)`);
+      };
+      const clearBroken = () => {
+        host.classList.remove('is-img-broken');
+      };
+      img.addEventListener('error', markBroken);
+      img.addEventListener('load', clearBroken);
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) {
+        markBroken();
+      }
+    });
+  }
+
+  // Aviso discreto de conexión (offline / online) reutilizando el toast existente
+  window.addEventListener('offline', () => {
+    showToast({
+      title: 'Sin conexión',
+      description: 'Puede seguir viendo el contenido cargado.',
+      variant: 'info',
+      duration: 4200
+    });
+  });
+
+  window.addEventListener('online', () => {
+    showToast({
+      title: 'Conexión restablecida',
+      variant: 'success',
+      duration: 2400
+    });
+  });
+
+  initImageFallbacks();
+
+  window.antoUI = { showToast, hydrateWhatsApp, waUrl, initHeaderScroll, initImageFallbacks };
   window.antoToast = showToast;
 })();
