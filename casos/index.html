@@ -5,10 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Índice de casos de estudio de UX/UI, sistemas de marca y frontend Vanilla de Jose Antonio Toxqui (ANTO).">
   <link rel="canonical" href="https://antoniotoxqui.com/casos/">
+  <link rel="alternate" hreflang="es-MX" href="https://antoniotoxqui.com/casos/">
+  <link rel="alternate" hreflang="en" href="https://antoniotoxqui.com/en/cases/">
+  <link rel="alternate" hreflang="x-default" href="https://antoniotoxqui.com/casos/">
   <meta property="og:url" content="https://antoniotoxqui.com/casos/">
   <meta property="og:title" content="Casos de Estudio — ANTO">
-  <meta property="og:description" content="Tres casos de estudio de sistemas de marca, UX/UI clínico y frontend limpio en HTML5, CSS3 y JS Vanilla.">
+  <meta property="og:description" content="Tres casos de estudio documentados de sistemas de marca, UX/UI clínico y frontend limpio en HTML5, CSS3 y JS Vanilla.">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
   <meta property="og:image" content="https://antoniotoxqui.com/assets/og-cover.png">
   <meta name="theme-color" content="#F5F5F5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
@@ -18,10 +22,49 @@
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://antoniotoxqui.com/casos/#collection",
+    "url": "https://antoniotoxqui.com/casos/",
+    "name": "Casos de Estudio — ANTO",
+    "description": "Tres casos de estudio de sistemas de marca, UX/UI clínico y frontend limpio en HTML5, CSS3 y JS Vanilla.",
+    "inLanguage": "es-MX",
+    "author": {
+      "@type": "Person",
+      "@id": "https://antoniotoxqui.com/#person",
+      "name": "Jose Antonio Toxqui Oropeza"
+    },
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "url": "https://antoniotoxqui.com/casos/sistemas-marca-uvm",
+          "name": "Sistemas de Marca UVM (-30 % rondas de corrección)"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "url": "https://antoniotoxqui.com/casos/veralba-dental",
+          "name": "Clínica Dental Veralba — Arquitectura UX/UI y Demo"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "url": "https://antoniotoxqui.com/casos/mova-fisioterapia",
+          "name": "Mova Fisioterapia — Frontend Mobile-First y WCAG 2.2 AAA"
+        }
+      ]
+    }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/anto-core.css?v=20261228-2">
+  <link rel="stylesheet" href="/assets/css/anto-core.css?v=20261229-1">
 </head>
 <body>
   <header class="top-nav">
@@ -29,7 +72,10 @@
       <a href="/" class="brand" aria-label="ANTO — Volver al portafolio">
         <img src="/Apoyowhite2.png" alt="ANTO" width="324" height="73" decoding="async">
       </a>
-      <a href="/" class="back-btn">← Volver al inicio</a>
+      <div class="top-nav-actions">
+        <a href="/en/cases/" class="lang-btn" hreflang="en" aria-label="Switch to English case studies">EN</a>
+        <a href="/" class="back-btn">← Portafolio</a>
+      </div>
     </div>
   </header>
 
@@ -38,28 +84,79 @@
       <p class="kicker">Archivo de Casos · UX/UI &amp; Frontend</p>
       <h1 id="casosTitle">Casos de estudio.</h1>
       <p class="lead">
-        Tres proyectos documentados en doble lectura: resumen ejecutivo en 30 segundos y desglose técnico de decisiones de diseño, accesibilidad y código.
+        Tres proyectos documentados en doble lectura para reclutadores y clientes: resumen ejecutivo en 30 segundos y desglose técnico de decisiones de diseño, accesibilidad y código.
       </p>
 
       <div class="case-index-grid">
         <article class="case-index-card">
+          <div class="case-index-thumb">
+            <img
+              src="/assets/uvm_identidades_cover.webp"
+              srcset="/assets/uvm_identidades_cover-480.webp 480w, /assets/uvm_identidades_cover-800.webp 800w, /assets/uvm_identidades_cover.webp 1200w"
+              sizes="(max-width: 640px) calc(100vw - 72px), 280px"
+              alt="Portada de sistemas de marca UVM con cinco emprendimientos estandarizados"
+              width="1200"
+              height="675"
+              loading="eager"
+              decoding="async"
+            >
+          </div>
           <div class="exec-label">01 · Sistemas de Marca</div>
           <h2>Sistemas de Marca UVM</h2>
-          <p class="section-text">Estandarización de 5 emprendimientos reales en la Incubadora UVM Puebla con -30 % rondas de corrección.</p>
+          <p class="section-text">Estandarización de 5 emprendimientos reales en la Incubadora UVM Puebla con manuales claros y archivos base.</p>
+          <ul class="case-meta-list">
+            <li><strong>Rol</strong> Brand Systems &amp; UI</li>
+            <li><strong>Stack</strong> Illustrator · Guías vectoriales</li>
+            <li><strong>Resultado</strong> -30 % rondas de corrección</li>
+          </ul>
           <a href="/casos/sistemas-marca-uvm" class="back-btn">Leer caso →</a>
         </article>
 
         <article class="case-index-card">
+          <div class="case-index-thumb">
+            <img
+              src="/demos/assets/veralba-hero.webp"
+              srcset="/demos/assets/veralba-hero-480.webp 480w, /demos/assets/veralba-hero-800.webp 800w, /demos/assets/veralba-hero.webp 1280w"
+              sizes="(max-width: 640px) calc(100vw - 72px), 280px"
+              alt="Vista principal del caso conceptual Clínica Dental Veralba"
+              width="1280"
+              height="720"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
           <div class="exec-label">02 · UX/UI &amp; Flujo</div>
           <h2>Clínica Dental Veralba</h2>
-          <p class="section-text">Arquitectura de reserva en 3 pasos, dirección mineral-salvia y demo interactiva en vivo.</p>
+          <p class="section-text">Arquitectura de reserva en 3 pasos, dirección mineral-salvia (#0F6B5B) y demo interactiva en producción.</p>
+          <ul class="case-meta-list">
+            <li><strong>Rol</strong> UX/UI &amp; Frontend</li>
+            <li><strong>Stack</strong> HTML5 · CSS3 · JS Vanilla</li>
+            <li><strong>Resultado</strong> Hero 44.6 KB WebP (-92.2 %)</li>
+          </ul>
           <a href="/casos/veralba-dental" class="back-btn">Leer caso →</a>
         </article>
 
         <article class="case-index-card">
+          <div class="case-index-thumb">
+            <img
+              src="/demos/assets/mova-hero.webp"
+              srcset="/demos/assets/mova-hero-480.webp 480w, /demos/assets/mova-hero-800.webp 800w, /demos/assets/mova-hero.webp 1280w"
+              sizes="(max-width: 640px) calc(100vw - 72px), 280px"
+              alt="Vista principal del caso conceptual Mova Fisioterapia Clínica"
+              width="1280"
+              height="720"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
           <div class="exec-label">03 · Frontend &amp; A11y</div>
           <h2>Mova Fisioterapia</h2>
-          <p class="section-text">Sistema claro cálido (#F9F8F6) con acento petróleo (#0E5A5E), Lora + Atkinson Hyperlegible y WebP -90.7 %.</p>
+          <p class="section-text">Sistema claro cálido (#F9F8F6) con acento petróleo (#0E5A5E), Lora + Atkinson Hyperlegible y reserva rápida.</p>
+          <ul class="case-meta-list">
+            <li><strong>Rol</strong> UX/UI · Frontend · A11y</li>
+            <li><strong>Stack</strong> HTML5 · CSS3 · JS Vanilla</li>
+            <li><strong>Resultado</strong> WCAG 2.2 AAA · WebP -90.7 %</li>
+          </ul>
           <a href="/casos/mova-fisioterapia" class="back-btn">Leer caso →</a>
         </article>
       </div>

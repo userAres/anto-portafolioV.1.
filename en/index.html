@@ -80,7 +80,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/assets/css/index.css?v=20261228-6">
+  <link rel="stylesheet" href="/assets/css/index.css?v=20261229-2">
 </head>
 <body>
 
@@ -307,19 +307,19 @@
                     <circle cx="120" cy="120" r="64" fill="#fff" />
                   </mask>
                   <linearGradient id="antoOrbFrost" x1="0" y1="54" x2="0" y2="186" gradientUnits="userSpaceOnUse">
-                    <stop offset="0" style="stop-color: var(--orb-white)" />
-                    <stop offset="1" style="stop-color: var(--orb-frost); stop-opacity: 0.98" />
+                    <stop offset="0" class="orb-stop-white" />
+                    <stop offset="1" class="orb-stop-frost" />
                   </linearGradient>
                   <linearGradient id="antoOrbEyeGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" style="stop-color: var(--orb-eye-1)" />
-                    <stop offset="1" style="stop-color: var(--orb-eye-2)" />
+                    <stop offset="0" class="orb-stop-eye-1" />
+                    <stop offset="1" class="orb-stop-eye-2" />
                   </linearGradient>
                   <linearGradient id="antoOrbRingFrontGrad" x1="28" y1="120" x2="212" y2="120" gradientUnits="userSpaceOnUse">
-                    <stop offset="0" style="stop-color: var(--orb-ring-edge)" />
-                    <stop offset="0.28" style="stop-color: var(--orb-ring)" />
-                    <stop offset="0.5" style="stop-color: var(--orb-ring-peak)" />
-                    <stop offset="0.72" style="stop-color: var(--orb-ring)" />
-                    <stop offset="1" style="stop-color: var(--orb-ring-edge)" />
+                    <stop offset="0" class="orb-stop-ring-edge" />
+                    <stop offset="0.28" class="orb-stop-ring" />
+                    <stop offset="0.5" class="orb-stop-ring-peak" />
+                    <stop offset="0.72" class="orb-stop-ring" />
+                    <stop offset="1" class="orb-stop-ring-edge" />
                   </linearGradient>
                   <linearGradient id="antoOrbRingSheenGrad" x1="28" y1="120" x2="212" y2="120" gradientUnits="userSpaceOnUse">
                     <stop offset="0" stop-color="#FFFFFF" stop-opacity="0" />
@@ -329,14 +329,14 @@
                     <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
                   </linearGradient>
                   <linearGradient id="antoOrbRingBackGrad" x1="28" y1="120" x2="212" y2="120" gradientUnits="userSpaceOnUse">
-                    <stop offset="0" style="stop-color: var(--orb-ring-edge)" stop-opacity="1" />
-                    <stop offset="0.5" style="stop-color: var(--orb-ring-back-mid); stop-opacity: var(--orb-ring-back-op)" />
-                    <stop offset="1" style="stop-color: var(--orb-ring-edge)" stop-opacity="1" />
+                    <stop offset="0" class="orb-stop-ring-edge" stop-opacity="1" />
+                    <stop offset="0.5" class="orb-stop-ring-back-mid" />
+                    <stop offset="1" class="orb-stop-ring-edge" stop-opacity="1" />
                   </linearGradient>
                   <radialGradient id="antoOrbSatGrad" cx="35%" cy="32%" r="68%">
-                    <stop offset="0" style="stop-color: var(--orb-sat-hi)" />
-                    <stop offset="0.52" style="stop-color: var(--orb-sat-mid)" />
-                    <stop offset="1" style="stop-color: var(--orb-sat-lo)" />
+                    <stop offset="0" class="orb-stop-sat-hi" />
+                    <stop offset="0.52" class="orb-stop-sat-mid" />
+                    <stop offset="1" class="orb-stop-sat-lo" />
                   </radialGradient>
                   <clipPath id="antoOrbEyeClipL">
                     <rect x="98" y="106" width="16" height="28" rx="8" />
@@ -419,8 +419,9 @@
     <!-- 01 / CASOS DE ESTUDIO -->
     <section id="proyectos" class="section" tabindex="-1">
       <div class="container">
-        <header class="section-header">
+        <header class="section-header section-header--split">
           <h2 class="section-title">Three case studies in brand systems, UX/UI, and frontend.</h2>
+          <a href="/en/cases/" class="section-header-link">View all cases →</a>
         </header>
 
         <div class="cases-list">
@@ -429,6 +430,8 @@
             <div class="case-media">
               <img
                 src="/assets/uvm_identidades_cover.webp"
+                srcset="/assets/uvm_identidades_cover-480.webp 480w, /assets/uvm_identidades_cover-800.webp 800w, /assets/uvm_identidades_cover.webp 1200w"
+                sizes="(max-width: 899px) calc(100vw - 48px), 560px"
                 alt="UVM visual identities cover: five startups with their brand systems and applications"
                 width="1200"
                 height="675"
@@ -455,8 +458,8 @@
                 </div>
               </div>
               <div class="case-action">
-                <a href="/casos/sistemas-marca-uvm" class="btn-case-cta" aria-label="Read Case Study: 5 Brand Systems Standardized (Spanish)">
-                  <span>Read Case Study (ES) →</span>
+                <a href="/en/cases/sistemas-marca-uvm" class="btn-case-cta" aria-label="Read Case Study: 5 Brand Systems Standardized">
+                  <span>Read Case Study →</span>
                 </a>
                 <a href="https://www.behance.net/joseantoxqui3" target="_blank" rel="noopener noreferrer" class="btn-case-cta" aria-label="Explore Graphic System on Behance (opens in a new tab)">
                   <span>View on Behance</span>
@@ -537,8 +540,8 @@
                 </div>
               </div>
               <div class="case-action">
-                <a href="/casos/veralba-dental" class="btn-case-cta" id="uxCaseStudyLink" aria-label="Read Case Study: Veralba Dental Clinic (Spanish)">
-                  <span>Read Case Study (ES) →</span>
+                <a href="/en/cases/veralba-dental" class="btn-case-cta" id="uxCaseStudyLink" aria-label="Read Case Study: Veralba Dental Clinic">
+                  <span>Read Case Study →</span>
                 </a>
                 <a href="/demos/dental-veralba?from=portafolio" class="btn-case-cta" id="uxOpenDemoLink" aria-label="Open live demo: Veralba Dental Clinic">
                   <svg class="icon icon-sm icon-accent" viewBox="0 0 24 24" aria-hidden="true">
@@ -555,6 +558,8 @@
             <div class="case-media">
               <img
                 src="/demos/assets/mova-hero.webp"
+                srcset="/demos/assets/mova-hero-480.webp 480w, /demos/assets/mova-hero-800.webp 800w, /demos/assets/mova-hero.webp 1280w"
+                sizes="(max-width: 899px) calc(100vw - 48px), 560px"
                 alt="Mova Clinical Physiotherapy preview — mobile-first web architecture"
                 width="1280"
                 height="720"
@@ -581,8 +586,8 @@
                 </div>
               </div>
               <div class="case-action">
-                <a href="/casos/mova-fisioterapia" class="btn-case-cta" aria-label="Read Case Study: Mova Physiotherapy (Spanish)">
-                  <span>Read Case Study (ES) →</span>
+                <a href="/en/cases/mova-fisioterapia" class="btn-case-cta" aria-label="Read Case Study: Mova Physiotherapy">
+                  <span>Read Case Study →</span>
                 </a>
                 <a href="/demos/mova-fisioterapia?from=portafolio" class="btn-case-cta" aria-label="Open live demo: Mova Physiotherapy">
                   <svg class="icon icon-sm icon-accent" viewBox="0 0 24 24" aria-hidden="true">
@@ -848,7 +853,7 @@
                 <h3 class="editorial-col-title">Portfolio</h3>
                 <ul class="editorial-col-list">
                   <li><a href="#metodo" class="editorial-col-link">Approach</a></li>
-                  <li><a href="#proyectos" class="editorial-col-link">Case Studies</a></li>
+                  <li><a href="/en/cases/" class="editorial-col-link">Case Studies</a></li>
                   <li><a href="#formacion" class="editorial-col-link">Background</a></li>
                   <li><a href="https://www.behance.net/joseantoxqui3" target="_blank" rel="noopener noreferrer" class="editorial-col-link">Photography (Behance) ↗</a></li>
                 </ul>
@@ -1014,6 +1019,6 @@
   <div class="anto-toaster" id="antoToaster" role="region" aria-label="Notifications" aria-live="polite"></div>
 
   <script src="/assets/js/anto-ui.js?v=20261227-3" defer></script>
-  <script src="/assets/js/main.js?v=20261228-8" defer></script>
+  <script src="/assets/js/main.js?v=20261229-1" defer></script>
 </body>
 </html>
