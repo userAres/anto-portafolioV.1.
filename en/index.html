@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-type="service">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="page-type" content="service">
+  <meta name="site-kind" content="portfolio">
+  <meta name="description" content="Antonio Toxqui (ANTO). Product UI/UX, brand systems, and clean frontend in HTML5, CSS3, and Vanilla JavaScript.">
+  <link rel="canonical" href="https://antoniotoxqui.com/en/">
+  <link rel="alternate" hreflang="es-MX" href="https://antoniotoxqui.com/">
+  <link rel="alternate" hreflang="en" href="https://antoniotoxqui.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://antoniotoxqui.com/">
+  <meta property="og:url" content="https://antoniotoxqui.com/en/">
+  <meta property="og:title" content="ANTO — Antonio Toxqui | UI/UX &amp; Frontend Portfolio">
+  <meta property="og:description" content="Product UI/UX, brand systems, and clean Vanilla frontend built for clarity and measurable results.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://antoniotoxqui.com/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Portafolio ANTO — Antonio Toxqui: Sistemas de Marca, UX/UI y Fotografía Comercial">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ANTO — Antonio Toxqui | UI/UX &amp; Frontend Portfolio">
+  <meta name="twitter:description" content="Diseño de sistemas de marca, prototipado UX/UI y fotografía comercial con enfoque en resultados medibles.">
+  <meta name="twitter:image" content="https://antoniotoxqui.com/assets/og-cover.png">
+  <meta name="theme-color" content="#F5F5F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+
+  <script src="/assets/js/theme-init.js?v=20261228-1"></script>
+
+  <title>ANTO — Antonio Toxqui | UI/UX &amp; Frontend Portfolio</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://antoniotoxqui.com/#website",
+        "url": "https://antoniotoxqui.com/en/",
+        "name": "ANTO — Antonio Toxqui",
+        "inLanguage": ["en", "es-MX"],
+        "publisher": { "@id": "https://antoniotoxqui.com/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://antoniotoxqui.com/#person",
+        "name": "Jose Antonio Toxqui Oropeza",
+        "alternateName": "ANTO",
+        "url": "https://antoniotoxqui.com/en/",
+        "image": "https://antoniotoxqui.com/assets/og-cover.png",
+        "email": "mailto:hola@antoniotoxqui.com",
+        "jobTitle": "UI/UX & Web Designer",
+        "knowsLanguage": ["en", "es-MX"],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Puebla",
+          "addressRegion": "Puebla",
+          "addressCountry": "MX"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Universidad del Valle de México (UVM), Puebla Campus"
+        },
+        "sameAs": [
+          "https://linkedin.com/in/antotoxqui",
+          "https://www.behance.net/joseantoxqui3",
+          "https://github.com/userAres",
+          "https://www.instagram.com/anto_phos/"
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/index.css?v=20261228-3">
+</head>
+<body>
+
+  <a href="#inicio" class="skip-link">Skip to main content</a>
+
+  <!-- 1. NAV BAR (HEADER): STICKY CON BACKDROP-BLUR, 44PX Y MICRO-ACENTO COBALTO -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/en/" class="brand-mark" aria-label="ANTO — Antonio Toxqui, Home">
+        <img src="/Apoyowhite2.png" alt="ANTO" class="brand-wordmark-img" width="324" height="73" decoding="async">
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-sub">Antonio Toxqui</span>
+      </a>
+
+      <div class="nav-actions">
+        <nav aria-label="Navegación principal">
+          <ul class="nav-links" id="desktopNavLinks">
+            <li><a href="#proyectos">Cases</a></li>
+            <li><a href="#formacion">Background</a></li>
+            <li><a href="/servicios">Services</a></li>
+          </ul>
+
+          <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileNavMenu" aria-label="Abrir menú de navegación">
+            <svg class="icon icon-md morph-menu" viewBox="0 0 24 24" aria-hidden="true">
+              <line class="bar-top" x1="4" y1="6" x2="20" y2="6"></line>
+              <line class="bar-mid" x1="4" y1="12" x2="20" y2="12"></line>
+              <line class="bar-bot" x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+          </button>
+
+          <ul class="mobile-nav-menu" id="mobileNavMenu" hidden>
+            <li><a href="#proyectos">Case Studies</a></li>
+            <li><a href="#formacion">Background &amp; Certificates</a></li>
+            <li><a href="/servicios">Services (MX)</a></li>
+            <li><a href="/" data-lang-switch hreflang="es-MX" lang="es">Versión en Español (ES)</a></li>
+            <li><a href="#contacto">Contact</a></li>
+          </ul>
+        </nav>
+
+        <a href="/" class="nav-theme-btn nav-lang-btn" data-lang-switch hreflang="es-MX" lang="es" aria-label="Cambiar a versión en Español" title="Versión en Español">ES</a>
+
+        <button type="button" class="nav-theme-btn" id="themeToggleBtn" aria-label="Cambiar entre modo día mineral y modo oscuro OLED" aria-pressed="true" title="Cambiar tema">
+          <svg class="icon-solid icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm0-16a1 1 0 0 1 1 1v1.5a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 16.5a1 1 0 0 1 1 1V21a1 1 0 1 1-2 0v-1.5a1 1 0 0 1 1-1ZM4.22 5.64a1 1 0 0 1 1.42-1.42l1.06 1.06a1 1 0 1 1-1.42 1.42L4.22 5.64Zm13.08 13.08a1 1 0 0 1 1.42-1.42l1.06 1.06a1 1 0 1 1-1.42 1.42l-1.06-1.06ZM2 12a1 1 0 0 1 1-1h1.5a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm16.5 0a1 1 0 0 1 1-1H21a1 1 0 1 1 0 2h-1.5a1 1 0 0 1-1-1ZM5.64 19.78a1 1 0 0 1-1.42-1.42l1.06-1.06a1 1 0 1 1 1.42 1.42l-1.06 1.06ZM18.72 6.7a1 1 0 0 1-1.42-1.42l1.06-1.06a1 1 0 1 1 1.42 1.42L18.72 6.7Z"></path></svg>
+          <svg class="icon-solid icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.74 13.05a1 1 0 0 0-1.2-.22 7.5 7.5 0 0 1-8.37-8.37 1 1 0 0 0-1.15-1.15A9.5 9.5 0 1 0 20.96 14.2a1 1 0 0 0-.22-1.15Z"></path></svg>
+        </button>
+
+        <a href="#contacto" class="header-cta">Let&rsquo;s talk</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio" tabindex="-1">
+    <!-- HERO SECTION: FOCO NARRATIVO Y RESULTADOS -->
+    <section id="metodo" class="hero" tabindex="-1">
+      <div class="hero-crossing" aria-hidden="true">
+        <div class="hc-px hc-px-field" data-hc-px="field"><div class="hc-field"></div></div>
+        <div class="hc-px hc-px-nebula-a" data-hc-px="nebulaA"><div class="hc-nebula-a"></div></div>
+        <div class="hc-px hc-px-nebula-b" data-hc-px="nebulaB"><div class="hc-nebula-b"></div></div>
+        <div class="hc-px hc-px-orb-glow" data-hc-px="orbGlow"><div class="hc-orb-glow"></div></div>
+        <svg class="hc-arc-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="hcStarHalo">
+              <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.95" />
+              <stop offset="32%" stop-color="#93C5FD" stop-opacity="0.38" />
+              <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="hcStarHaloWarm">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+              <stop offset="38%" stop-color="#BFDBFE" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#60A5FA" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Plano lejano: polvo estelar fino con deriva muy lenta -->
+          <g class="hc-px-stars-far" data-hc-px="starsFar">
+          <g class="hc-stars-far" fill="#CBD5E1">
+            <circle cx="148" cy="112" r="0.65" opacity="0.24" />
+            <circle cx="312" cy="186" r="0.55" opacity="0.20" />
+            <circle cx="484" cy="94" r="0.7" opacity="0.28" />
+            <circle cx="628" cy="142" r="0.6" opacity="0.22" />
+            <circle cx="742" cy="64" r="0.75" opacity="0.30" />
+            <circle cx="848" cy="138" r="0.6" opacity="0.28" />
+            <circle cx="964" cy="52" r="0.7" opacity="0.34" />
+            <circle cx="1018" cy="182" r="0.55" opacity="0.26" />
+            <circle cx="1116" cy="96" r="0.75" opacity="0.32" />
+            <circle cx="1234" cy="68" r="0.65" opacity="0.36" />
+            <circle cx="1318" cy="162" r="0.6" opacity="0.30" />
+            <circle cx="1442" cy="88" r="0.75" opacity="0.34" />
+            <circle cx="1526" cy="154" r="0.6" opacity="0.26" />
+            <circle cx="1478" cy="276" r="0.7" opacity="0.30" />
+            <circle cx="1364" cy="312" r="0.55" opacity="0.26" />
+            <circle cx="1548" cy="408" r="0.65" opacity="0.28" />
+            <circle cx="1418" cy="482" r="0.6" opacity="0.28" />
+            <circle cx="1492" cy="618" r="0.75" opacity="0.34" />
+            <circle cx="1346" cy="674" r="0.6" opacity="0.26" />
+            <circle cx="1218" cy="624" r="0.7" opacity="0.32" />
+            <circle cx="1092" cy="708" r="0.6" opacity="0.28" />
+            <circle cx="944" cy="662" r="0.75" opacity="0.30" />
+            <circle cx="806" cy="744" r="0.6" opacity="0.24" />
+            <circle cx="662" cy="688" r="0.65" opacity="0.22" />
+            <circle cx="498" cy="756" r="0.55" opacity="0.18" />
+            <circle cx="242" cy="712" r="0.6" opacity="0.18" />
+          </g>
+          </g>
+
+          <!-- Plano medio: estrellas más densas alrededor de la nebulosa cobalto -->
+          <g class="hc-px-stars-mid" data-hc-px="starsMid">
+          <g class="hc-stars-mid" fill="#E0F2FE">
+            <circle cx="694" cy="204" r="0.9" opacity="0.34" />
+            <circle cx="792" cy="116" r="1.05" opacity="0.46" />
+            <circle cx="888" cy="238" r="0.85" opacity="0.36" />
+            <circle cx="954" cy="128" r="1.15" opacity="0.54" />
+            <circle cx="1058" cy="84" r="0.95" opacity="0.44" />
+            <circle cx="1148" cy="196" r="0.85" opacity="0.38" />
+            <circle cx="1218" cy="144" r="1.2" opacity="0.58" />
+            <circle cx="1348" cy="112" r="0.95" opacity="0.46" />
+            <circle cx="1464" cy="198" r="1.1" opacity="0.52" />
+            <circle cx="1518" cy="316" r="0.95" opacity="0.44" />
+            <circle cx="1426" cy="382" r="1.05" opacity="0.46" />
+            <circle cx="1508" cy="528" r="0.9" opacity="0.42" />
+            <circle cx="1392" cy="586" r="1.15" opacity="0.50" />
+            <circle cx="1282" cy="716" r="0.95" opacity="0.42" />
+            <circle cx="1156" cy="656" r="1.05" opacity="0.48" />
+            <circle cx="1014" cy="598" r="0.85" opacity="0.34" />
+            <circle cx="868" cy="618" r="0.9" opacity="0.36" />
+            <circle cx="564" cy="722" r="0.85" opacity="0.28" />
+          </g>
+          </g>
+
+          <!-- Plano cercano: estrellas focales con halo óptico suave (cero líneas duras) -->
+          <g class="hc-px-stars-near" data-hc-px="starsNear">
+          <g class="hc-stars-near">
+            <circle cx="912" cy="108" r="4.8" fill="url(#hcStarHalo)" opacity="0.72" />
+            <circle cx="912" cy="108" r="1.1" fill="#F8FAFC" opacity="0.92" />
+
+            <circle cx="1194" cy="138" r="5.6" fill="url(#hcStarHaloWarm)" opacity="0.68" />
+            <circle cx="1194" cy="138" r="1.25" fill="#FFFFFF" opacity="0.9" />
+
+            <circle cx="1408" cy="156" r="4.6" fill="url(#hcStarHalo)" opacity="0.62" />
+            <circle cx="1408" cy="156" r="1.05" fill="#E0F2FE" opacity="0.86" />
+
+            <circle cx="1496" cy="346" r="5.2" fill="url(#hcStarHalo)" opacity="0.58" />
+            <circle cx="1496" cy="346" r="1.1" fill="#F1F5F9" opacity="0.84" />
+
+            <circle cx="1328" cy="614" r="5.4" fill="url(#hcStarHaloWarm)" opacity="0.64" />
+            <circle cx="1328" cy="614" r="1.15" fill="#FFFFFF" opacity="0.88" />
+
+            <circle cx="1044" cy="686" r="4.4" fill="url(#hcStarHalo)" opacity="0.52" />
+            <circle cx="1044" cy="686" r="0.95" fill="#E0F2FE" opacity="0.78" />
+
+            <circle cx="776" cy="158" r="4.2" fill="url(#hcStarHalo)" opacity="0.48" />
+            <circle cx="776" cy="158" r="0.9" fill="#E0F2FE" opacity="0.74" />
+
+            <circle cx="884" cy="564" r="4" fill="url(#hcStarHaloWarm)" opacity="0.44" />
+            <circle cx="884" cy="564" r="0.9" fill="#FFFFFF" opacity="0.72" />
+          </g>
+          </g>
+        </svg>
+        <div class="hc-grain"></div>
+        <div class="hc-readability-scrim"></div>
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-top-grid">
+          <div class="hero-copy-col">
+            <h1 class="hero-title hero-kinetic-title" id="heroKineticTitle">
+              <span class="sr-only">Clear interfaces, fast clean code.</span>
+              <span class="hero-line" aria-hidden="true"><span class="hero-line-inner" data-kinetic-line="0">Clear interfaces,</span></span>
+              <span class="hero-line" aria-hidden="true"><span class="hero-line-inner" data-kinetic-line="1">fast clean code<span class="hero-period">.</span></span></span>
+            </h1>
+
+            <p class="hero-lead">
+              Product UI/UX, brand systems, and Vanilla HTML5, CSS3 &amp; JS frontend. Direct and async-first: clear decisions and verifiable work.
+            </p>
+
+            <div class="hero-actions">
+              <div class="hero-action-group">
+                <a href="#proyectos" class="btn-hero-primary hero-btn-primary">
+                  <span>View Case Studies</span>
+                  <svg class="icon icon-sm morph-arrow-down" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14"></path>
+                    <path class="arrow-head" d="M19 12l-7 7-7-7"></path>
+                  </svg>
+                </a>
+              </div>
+
+              <div class="hero-action-group">
+                <button type="button" class="btn-hero-secondary hero-btn-secondary" id="copyEmailHeroBtn" data-email="hola@antoniotoxqui.com" aria-label="Copiar correo hola@antoniotoxqui.com">
+                  <span id="copyHeroStatus">hola@antoniotoxqui.com</span>
+                  <svg class="icon icon-xs morph-copy" viewBox="0 0 24 24" aria-hidden="true">
+                    <g class="copy-body">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </g>
+                    <path class="copy-check" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ANTO Orb: personaje interactivo esmerilado con anillo orbital y física de resortes -->
+          <div class="hero-visual-slot">
+            <button
+              type="button"
+              class="anto-orb"
+              id="antoOrb"
+              aria-label="ANTO Orb: esfera esmerilada interactiva con anillo orbital que sigue su cursor y guiña al hacer clic"
+            >
+              <svg viewBox="0 0 240 240" aria-hidden="true">
+                <defs>
+                  <filter id="antoOrbSoft" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="11" />
+                  </filter>
+                  <filter id="antoOrbHalo" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="12" />
+                  </filter>
+                  <filter id="antoOrbEdge" x="-10%" y="-10%" width="120%" height="120%">
+                    <feGaussianBlur stdDeviation="1.4" />
+                  </filter>
+                  <filter id="antoOrbShade" x="-25%" y="-25%" width="150%" height="150%">
+                    <feGaussianBlur stdDeviation="5" />
+                  </filter>
+                  <mask id="antoOrbMask" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
+                    <circle cx="120" cy="120" r="64" fill="#fff" />
+                  </mask>
+                  <linearGradient id="antoOrbFrost" x1="0" y1="54" x2="0" y2="186" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" style="stop-color: var(--orb-white)" />
+                    <stop offset="1" style="stop-color: var(--orb-frost); stop-opacity: 0.98" />
+                  </linearGradient>
+                  <linearGradient id="antoOrbEyeGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" style="stop-color: var(--orb-eye-1)" />
+                    <stop offset="1" style="stop-color: var(--orb-eye-2)" />
+                  </linearGradient>
+                  <linearGradient id="antoOrbRingFrontGrad" x1="28" y1="120" x2="212" y2="120" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" style="stop-color: var(--orb-ring-edge)" />
+                    <stop offset="0.28" style="stop-color: var(--orb-ring)" />
+                    <stop offset="0.5" style="stop-color: var(--orb-ring-peak)" />
+                    <stop offset="0.72" style="stop-color: var(--orb-ring)" />
+                    <stop offset="1" style="stop-color: var(--orb-ring-edge)" />
+                  </linearGradient>
+                  <linearGradient id="antoOrbRingSheenGrad" x1="28" y1="120" x2="212" y2="120" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0" />
+                    <stop offset="0.32" stop-color="#FFFFFF" stop-opacity="0.35" />
+                    <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.9" />
+                    <stop offset="0.68" stop-color="#FFFFFF" stop-opacity="0.35" />
+                    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+                  </linearGradient>
+                  <linearGradient id="antoOrbRingBackGrad" x1="28" y1="120" x2="212" y2="120" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" style="stop-color: var(--orb-ring-edge)" stop-opacity="1" />
+                    <stop offset="0.5" style="stop-color: var(--orb-ring-back-mid); stop-opacity: var(--orb-ring-back-op)" />
+                    <stop offset="1" style="stop-color: var(--orb-ring-edge)" stop-opacity="1" />
+                  </linearGradient>
+                  <radialGradient id="antoOrbSatGrad" cx="35%" cy="32%" r="68%">
+                    <stop offset="0" style="stop-color: var(--orb-sat-hi)" />
+                    <stop offset="0.52" style="stop-color: var(--orb-sat-mid)" />
+                    <stop offset="1" style="stop-color: var(--orb-sat-lo)" />
+                  </radialGradient>
+                  <clipPath id="antoOrbEyeClipL">
+                    <rect x="98" y="106" width="16" height="28" rx="8" />
+                  </clipPath>
+                  <clipPath id="antoOrbEyeClipR">
+                    <rect x="126" y="106" width="16" height="28" rx="8" />
+                  </clipPath>
+                </defs>
+
+                <ellipse id="antoOrbShadow" class="anto-orb__shadow" cx="120" cy="212" rx="48" ry="6.5" filter="url(#antoOrbShade)" />
+
+                <g id="antoOrbFloat">
+                  <g id="antoOrbRingBack" transform="rotate(-18 120 120)">
+                    <path class="anto-orb__ring-back" d="M 28 120 A 92 26 0 0 1 212 120" />
+                    <circle id="antoOrbSatBack" class="anto-orb__sat" cx="36" cy="112" r="3.4" opacity="0" />
+                  </g>
+
+                  <g id="antoOrbTurn">
+                    <circle cx="120" cy="120" r="64" class="anto-orb__halo" filter="url(#antoOrbHalo)" />
+                    <circle cx="120" cy="120" r="64.5" class="anto-orb__edge" filter="url(#antoOrbEdge)" />
+
+                    <g mask="url(#antoOrbMask)">
+                      <rect width="240" height="240" fill="url(#antoOrbFrost)" />
+                      <circle cx="106" cy="144" r="54" class="anto-orb__tint" filter="url(#antoOrbSoft)" />
+                      <ellipse id="antoOrbShine" cx="102" cy="82" rx="30" ry="13" fill="#fff" opacity="0.82" filter="url(#antoOrbShade)" />
+                    </g>
+
+                    <g id="antoOrbEyes">
+                      <g id="antoOrbLeftEye">
+                        <rect x="96.5" y="105" width="19" height="31" rx="9.5" class="anto-orb__eye-drop" filter="url(#antoOrbEdge)" />
+                        <rect x="98" y="106" width="16" height="28" rx="8" fill="url(#antoOrbEyeGrad)" />
+                        <rect x="98" y="108.5" width="16" height="28" rx="8" class="anto-orb__eye-shade" fill="none" stroke-width="4.5" filter="url(#antoOrbEdge)" clip-path="url(#antoOrbEyeClipL)" />
+                      </g>
+                      <g id="antoOrbRightEye">
+                        <rect x="124.5" y="105" width="19" height="31" rx="9.5" class="anto-orb__eye-drop" filter="url(#antoOrbEdge)" />
+                        <rect x="126" y="106" width="16" height="28" rx="8" fill="url(#antoOrbEyeGrad)" />
+                        <rect x="126" y="108.5" width="16" height="28" rx="8" class="anto-orb__eye-shade" fill="none" stroke-width="4.5" filter="url(#antoOrbEdge)" clip-path="url(#antoOrbEyeClipR)" />
+                      </g>
+                    </g>
+                  </g>
+
+                  <g id="antoOrbRingFront" transform="rotate(-18 120 120)">
+                    <path class="anto-orb__ring-front" d="M 212 120 A 92 26 0 0 1 28 120" />
+                    <path class="anto-orb__ring-sheen" d="M 212 120 A 92 26 0 0 1 28 120" />
+                    <circle id="antoOrbSatFront" class="anto-orb__sat anto-orb__sat--front" cx="204" cy="128" r="4.8" />
+                  </g>
+                </g>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-proof-line" role="region" aria-label="Resultados verificables">
+          <div class="hero-proof-item">
+            <span class="hero-proof-metric">-30% revision rounds</span>
+            <span class="hero-proof-desc">5 brand systems standardized at UVM Incubator</span>
+          </div>
+          <div class="hero-proof-item">
+            <span class="hero-proof-metric">0 heavy frameworks</span>
+            <span class="hero-proof-desc">HTML5, CSS3 &amp; Vanilla JS straight to production</span>
+          </div>
+          <div class="hero-proof-item">
+            <span class="hero-proof-metric">WCAG 2.2 AAA · Custom code</span>
+            <span class="hero-proof-desc">Accessible interfaces on mobile and desktop</span>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="hero-motion-toggle" id="heroMotionToggle" aria-pressed="false" aria-label="Pausar animaciones de fondo">
+        <svg class="icon icon-xs icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+          <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+        </svg>
+        <svg class="icon icon-xs icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="6 4 20 12 6 20 6 4"></polygon>
+        </svg>
+      </button>
+    </section>
+
+    <!-- 01 / CASOS DE ESTUDIO -->
+    <section id="proyectos" class="section" tabindex="-1">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">Three case studies in brand systems, UX/UI, and frontend.</h2>
+        </header>
+
+        <div class="cases-list">
+          <!-- CASO 1 -->
+          <article class="case-article" data-project="0">
+            <div class="case-media">
+              <img
+                src="/assets/uvm_identidades_cover.webp"
+                alt="Portada de identidades visuales UVM: cinco emprendimientos con sus sistemas de marca y aplicaciones"
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+
+            <div class="case-content">
+              <div class="case-info">
+                <div class="tag-row">
+                  <span class="tag anto-badge anto-badge--neutral">BRAND SYSTEMS</span>
+                  <span class="metric-badge anto-badge anto-badge--accent">-30% REVISION ROUNDS</span>
+                </div>
+                <h3 class="case-heading">
+                  5 Brand Systems Standardized (-30% revision rounds)
+                </h3>
+                <p class="case-copy">
+                  Replaced fragmented identities with clear brand manuals and production-ready vector assets, cutting back-and-forth revisions.
+                </p>
+                <div class="case-metric-highlight">
+                  <span class="case-metric-icon" aria-hidden="true">✓</span>
+                  <span><strong>Measured impact:</strong> 5 real startups standardized at the UVM Puebla Business Incubator with -30% revision rounds.</span>
+                </div>
+              </div>
+              <div class="case-action">
+                <a href="/casos/sistemas-marca-uvm" class="btn-case-cta">
+                  <span>Read Case Study →</span>
+                </a>
+                <a href="https://www.behance.net/joseantoxqui3" target="_blank" rel="noopener noreferrer" class="btn-case-cta" aria-label="Explorar Sistema Gráfico en Behance (abre en una pestaña nueva)">
+                  <span>View on Behance</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASO 2 -->
+          <article class="case-article" id="caso-ux" data-project="1">
+            <div class="case-media">
+              <div class="ux-sandbox" id="uxSandbox" data-brand="veralba" role="region" aria-label="Mini-prototipo interactivo de 3 pasos">
+                <div class="ux-sandbox-top">
+                  <div class="ux-brand-switch" role="group" aria-label="Cambiar sistema visual de ejemplo">
+                    <button type="button" class="ux-brand-tab" data-sandbox-brand="veralba" aria-pressed="true">Veralba Dental</button>
+                    <button type="button" class="ux-brand-tab" data-sandbox-brand="mova" aria-pressed="false">Mova Fisio</button>
+                  </div>
+                  <div class="ux-step-indicator" aria-live="polite">
+                    <span id="uxStepText">Paso 1 / 3</span>
+                    <span class="ux-progress-bars" aria-hidden="true">
+                      <span class="ux-progress-seg is-filled" data-seg="1"></span>
+                      <span class="ux-progress-seg" data-seg="2"></span>
+                      <span class="ux-progress-seg" data-seg="3"></span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="ux-preview-banner">
+                  <img
+                    id="uxBrandImg"
+                    src="/demos/assets/veralba-thumb.webp"
+                    alt="Veralba Dental Clinic preview"
+                    width="160"
+                    height="108"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <div class="ux-preview-info">
+                    <span class="ux-preview-name" id="uxBrandName">Clínica Dental Veralba</span>
+                    <span class="ux-preview-sub" id="uxBrandSub">Mineral-salvia · Angelópolis, Puebla</span>
+                  </div>
+                </div>
+
+                <div class="ux-stage" id="uxStage" aria-live="polite">
+                  <div class="ux-stage-prompt" id="uxStagePrompt">1. Toque un motivo de consulta para probar el flujo:</div>
+                  <div class="ux-options-grid" id="uxOptionsGrid">
+                    <button type="button" class="ux-opt-btn" data-opt-idx="0">Valoración</button>
+                    <button type="button" class="ux-opt-btn" data-opt-idx="1">Endodoncia</button>
+                    <button type="button" class="ux-opt-btn" data-opt-idx="2">Limpieza</button>
+                  </div>
+                  <div class="ux-confirm-box" id="uxConfirmBox" hidden>
+                    <span class="ux-confirm-title" id="uxConfirmTitle">✓ Flujo completado en 3 toques</span>
+                    <span class="ux-confirm-meta" id="uxConfirmMeta">Clínica Dental Veralba · Valoración · Mar · 10:00 h</span>
+                  </div>
+                  <div class="ux-stage-foot">
+                    <button type="button" class="ux-text-btn" id="uxBackBtn" hidden>← Cambiar paso</button>
+                    <span id="uxHintText">Sandbox interactivo · 0 formularios largos</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="case-content">
+              <div class="case-info">
+                <div class="tag-row">
+                  <span class="tag anto-badge anto-badge--neutral">UI/UX DESIGN</span>
+                  <span class="metric-badge anto-badge anto-badge--accent">UX/UI CONCEPT</span>
+                </div>
+                <h3 class="case-heading">
+                  Responsive UX/UI architecture (from concept to code)
+                </h3>
+                <p class="case-copy">
+                  Conceptual booking redesign for mobile and desktop, removing friction steps before confirmation.
+                </p>
+                <div class="case-metric-highlight">
+                  <span class="case-metric-icon" aria-hidden="true">✓</span>
+                  <span><strong>Execution:</strong> From Figma to clean HTML5 &amp; CSS3 — fast scanning, high contrast, and zero long forms.</span>
+                </div>
+              </div>
+              <div class="case-action">
+                <a href="/casos/veralba-dental" class="btn-case-cta" id="uxCaseStudyLink">
+                  <span>Read Case Study →</span>
+                </a>
+                <a href="/demos/dental-veralba?from=portafolio" class="btn-case-cta" id="uxOpenDemoLink" aria-label="Abrir demo en vivo: Clínica Dental Veralba">
+                  <svg class="icon icon-sm icon-accent" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10"></path>
+                  </svg>
+                  <span id="uxOpenDemoLabel">Open live demo</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASO 3 -->
+          <article class="case-article" data-project="2">
+            <div class="case-media">
+              <img
+                src="/demos/assets/mova-hero.webp"
+                alt="Vista previa de Mova Fisioterapia Clínica — arquitectura web mobile-first"
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+
+            <div class="case-content">
+              <div class="case-info">
+                <div class="tag-row">
+                  <span class="tag anto-badge anto-badge--neutral">FRONTEND &amp; A11Y</span>
+                  <span class="metric-badge anto-badge anto-badge--accent">WCAG 2.2 AAA · WEBP -90.7%</span>
+                </div>
+                <h3 class="case-heading">
+                  Mova Physiotherapy: mobile-first clinical architecture in clean code
+                </h3>
+                <p class="case-copy">
+                  High-contrast dark visual system built for quick mobile scanning, clear injury categories, and direct booking without long forms.
+                </p>
+                <div class="case-metric-highlight">
+                  <span class="case-metric-icon" aria-hidden="true">✓</span>
+                  <span><strong>Engineering:</strong> Vanilla HTML5/CSS3/JS, hero optimized to 57.2 KB WebP, full keyboard navigation, and privacy by default.</span>
+                </div>
+              </div>
+              <div class="case-action">
+                <a href="/casos/mova-fisioterapia" class="btn-case-cta">
+                  <span>Read Case Study →</span>
+                </a>
+                <a href="/demos/mova-fisioterapia?from=portafolio" class="btn-case-cta" aria-label="Abrir demo en vivo de Mova Fisioterapia">
+                  <svg class="icon icon-sm icon-accent" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10"></path>
+                  </svg>
+                  <span>Open live demo</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / GALERÍA DE FOTOGRAFÍA INTERACTIVA (RÍTMICA 8PT: py-16 md:py-24 EXACTOS) -->
+    <section id="archivo" class="section" tabindex="-1">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">Fotografía de producto, retratos de fisioterapia y eventos.</h2>
+        </header>
+
+        <!-- Barra de filtros con Fitts 44px (Todas, Producto, Eventos, Estudio) -->
+        <div class="archive-toolbar">
+          <div class="filter-row" role="group" aria-label="Filtrar fotografías por categoría">
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">Todas (6)</button>
+            <button type="button" class="filter-pill" data-filter="producto" aria-pressed="false">Producto</button>
+            <button type="button" class="filter-pill" data-filter="eventos" aria-pressed="false">Eventos &amp; Ponencias</button>
+            <button type="button" class="filter-pill" data-filter="estudio" aria-pressed="false">Retrato / Estudio</button>
+          </div>
+          <p class="gallery-filter-status" id="galleryFilterStatus" role="status" aria-live="polite">Mostrando: 6 de 6 destacadas (+150 en archivo)</p>
+        </div>
+
+        <!-- Galería responsive: Carrusel con Scroll Snap en móvil (<768px) y Grilla Asimétrica en desktop (≥768px) -->
+        <div class="editorial-gallery" id="editorialGallery" data-filter="all" data-count="6">
+          <!-- Activo 1: Producto (Feature en desktop) -->
+          <article class="gallery-item" data-category="producto" data-slot="feature">
+            <button type="button" class="gallery-open" data-title="Empaque y Producto Comercial" data-exif="Fotografía de producto y línea de empaques para catálogo" aria-label="Abrir fotografía en visor: Empaque y Producto Comercial (Producto)">
+              <img
+                src="/assets/uvm_fotografias_producto.webp"
+                alt="Caja comercial con empaques de snacks naturales para mascotas fotografiados con luz difusa sobre fondo neutro"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="gallery-overlay">
+                <strong>Producto / Empaque Comercial</strong>
+                <span>Fotografía de catálogo y línea de empaques</span>
+              </span>
+            </button>
+          </article>
+
+          <!-- Activo 2: Eventos (Lateral superior en desktop) -->
+          <article class="gallery-item" data-category="eventos" data-slot="side-1">
+            <button type="button" class="gallery-open" data-title="Cobertura de Evento · Suma T21" data-exif="Fotografía grupal y cobertura en auditorio" aria-label="Abrir fotografía en visor: Cobertura grupal en el escenario del evento Suma T21">
+              <img
+                src="/assets/fotografias_evento.webp"
+                alt="Fotografía grupal de participantes y equipo organizador en el escenario del evento Suma T21"
+                width="900"
+                height="500"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="gallery-overlay">
+                <strong>Eventos / Cobertura Suma T21</strong>
+                <span>Registro grupal y cobertura en auditorio</span>
+              </span>
+            </button>
+          </article>
+
+          <!-- Activo 3: Estudio (Lateral inferior en desktop) -->
+          <article class="gallery-item" data-category="estudio" data-slot="side-2">
+            <button type="button" class="gallery-open" data-title="Retrato de Fisioterapia en Estudio" data-exif="Retrato profesional para equipo de fisioterapia" aria-label="Abrir fotografía en visor: Retrato en estudio de equipo de fisioterapia">
+              <img
+                src="/assets/fotografias_estudio2.webp"
+                alt="Retrato en estudio sobre fondo blanco de dos fisioterapeutas con uniforme clínico negro"
+                width="900"
+                height="500"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="gallery-overlay">
+                <strong>Estudio / Equipo de Fisioterapia</strong>
+                <span>Retrato profesional para consultorios</span>
+              </span>
+            </button>
+          </article>
+
+          <!-- Activo 4: Producto (Fila inferior, col 1) -->
+          <article class="gallery-item" data-category="producto" data-slot="row-1">
+            <button type="button" class="gallery-open" data-title="Joyería Artesanal · Detalle" data-exif="Fotografía de producto en estudio sobre fondo limpio" aria-label="Abrir fotografía en visor: Pulsera y arete artesanal rojo sobre fondo blanco">
+              <img
+                src="/assets/uvm_fotografias_producto2.webp"
+                alt="Fotografía de estudio de pulsera y arete artesanal rojo sostenidos en mano sobre fondo blanco"
+                width="900"
+                height="500"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="gallery-overlay">
+                <strong>Producto / Joyería Artesanal</strong>
+                <span>Fotografía de detalle sobre fondo limpio</span>
+              </span>
+            </button>
+          </article>
+
+          <!-- Activo 5: Eventos (Fila inferior, col 2) -->
+          <article class="gallery-item" data-category="eventos" data-slot="row-2">
+            <button type="button" class="gallery-open" data-title="Ponencia · Incubadora UVM" data-exif="Cobertura fotográfica de conferencia y evento institucional" aria-label="Abrir fotografía en visor: Ponencia en auditorio de la Incubadora de Empresas UVM">
+              <img
+                src="/assets/fotografias_evento2.webp"
+                alt="Ponente con micrófono durante conferencia en auditorio de la Incubadora de Empresas UVM"
+                width="900"
+                height="500"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="gallery-overlay">
+                <strong>Eventos / Ponencia UVM</strong>
+                <span>Cobertura de conferencia en auditorio</span>
+              </span>
+            </button>
+          </article>
+
+          <!-- Activo 6: Estudio (Fila inferior, col 3) -->
+          <article class="gallery-item" data-category="estudio" data-slot="row-3">
+            <button type="button" class="gallery-open" data-title="Retrato de Fisioterapeutas" data-exif="Sesión en estudio para marca personal y consultorios de fisioterapia" aria-label="Abrir fotografía en visor: Retrato en estudio de fisioterapeutas">
+              <img
+                src="/assets/fotografias_estudio.webp"
+                alt="Retrato corporativo en estudio de fisioterapeutas de frente sobre fondo neutro para marca personal clínica"
+                width="900"
+                height="500"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="gallery-overlay">
+                <strong>Estudio / Retrato de Fisioterapeutas</strong>
+                <span>Sesión en estudio para consultorios</span>
+              </span>
+            </button>
+          </article>
+        </div>
+
+        <!-- Paginación táctil para móvil (<768px) -->
+        <nav class="gallery-pagination" id="galleryPagination" aria-label="Paginación de galería móvil"></nav>
+
+        <div class="gallery-empty" id="galleryEmpty" role="status" hidden>
+          <p>No hay fotografías en esta categoría por ahora.</p>
+          <button type="button" class="btn-secondary" id="galleryEmptyReset">Ver todas</button>
+        </div>
+
+        <div class="gallery-more">
+          <p>Fotografía comercial en formato RAW con procesado en Lightroom y Photoshop.</p>
+          <a href="https://www.behance.net/joseantoxqui3" target="_blank" rel="noopener noreferrer" class="btn-secondary" aria-label="Ver portafolio extendido en Behance (abre en una pestaña nueva)">
+            <span>Ver más trabajos en Behance</span>
+            <svg class="icon icon-sm morph-arrow-up-right" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path class="arrow-head" d="M7 7h10v10"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / FORMACIÓN & CREDENCIALES (RÍTMICA 8PT: py-16 md:py-24 & PADDINGS INTERNOS P-6 = 24PX EXACTOS) -->
+    <section id="formacion" class="section" tabindex="-1">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">Background in multimedia design, UX, and digital product.</h2>
+        </header>
+
+        <div class="education-grid">
+          <div class="education-content">
+            <!-- Tarjeta de Grado con p-6 (24px) exactos -->
+            <div class="degree-card">
+              <div class="degree-info">
+                <h3 class="degree-title">B.A. in Multimedia Design</h3>
+                <p class="degree-sub">Universidad del Valle de México (UVM), Puebla Campus</p>
+              </div>
+              <div class="degree-status-badge anto-badge anto-badge--accent">
+                <span class="degree-status-dot anto-badge-dot" aria-hidden="true"></span>
+                <span>2021–2026 · 100% credits completed</span>
+              </div>
+            </div>
+
+            <!-- Acordeón con p-6 (24px) exactos en summary y contenido para evitar choques con bordes -->
+            <div class="accordion-stack">
+              <details class="cred-item" open>
+                <summary>
+                  <span>UX &amp; Digital Product</span>
+                  <span class="acc-plus" aria-hidden="true">
+                    <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 12h14"></path>
+                      <path d="M12 5v14"></path>
+                    </svg>
+                  </span>
+                </summary>
+                <div class="cred-body">
+                  <ul class="cred-list">
+                    <li>
+                      <strong>Aspectos básicos del diseño UX</strong>
+                      <a class="verify-link" href="/assets/certificados/certificado-ux-basico.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir certificado de Aspectos básicos del diseño UX (PDF)">
+                        <span>Open PDF</span>
+                        <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M7 17 17 7"></path>
+                          <path d="M7 7h10v10"></path>
+                        </svg>
+                      </a>
+                    </li>
+                    <li>
+                      <strong>Empatizar, definir e idear</strong>
+                      <a class="verify-link" href="/assets/certificados/certificado-ux-edi.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir certificado de Empatizar, definir e idear (PDF)">
+                        <span>Open PDF</span>
+                        <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M7 17 17 7"></path>
+                          <path d="M7 7h10v10"></path>
+                        </svg>
+                      </a>
+                    </li>
+                    <li>
+                      <strong>Esquemas de página y prototipos de baja fidelidad</strong>
+                      <a class="verify-link" href="/assets/certificados/certificado-esquemas-baja-fidelidad.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir certificado de esquemas y prototipos de baja fidelidad (PDF)">
+                        <span>Open PDF</span>
+                        <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M7 17 17 7"></path>
+                          <path d="M7 7h10v10"></path>
+                        </svg>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </details>
+
+              <details class="cred-item">
+                <summary>
+                  <span>AI &amp; Personal Brand</span>
+                  <span class="acc-plus" aria-hidden="true">
+                    <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 12h14"></path>
+                      <path d="M12 5v14"></path>
+                    </svg>
+                  </span>
+                </summary>
+                <div class="cred-body">
+                  <ul class="cred-list">
+                    <li>
+                      <strong>AI For Everyone</strong>
+                      <a class="verify-link" href="/assets/certificados/coursera-ai-for-everyone-se5woyf9dfol.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir certificado de AI For Everyone de DeepLearning.AI (PDF)">
+                        <span>Open PDF</span>
+                        <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M7 17 17 7"></path>
+                          <path d="M7 7h10v10"></path>
+                        </svg>
+                      </a>
+                    </li>
+                    <li>
+                      <strong>Domina la IA con Gemini</strong>
+                      <a class="verify-link" href="/assets/certificados/certificado-gemini-ia.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir certificado de Domina la IA con Gemini (PDF)">
+                        <span>Open PDF</span>
+                        <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M7 17 17 7"></path>
+                          <path d="M7 7h10v10"></path>
+                        </svg>
+                      </a>
+                    </li>
+                    <li>
+                      <strong>Fundamentos de ChatGPT y Marca Personal 360°</strong>
+                      <span class="cred-org">Santander Open Academy</span>
+                    </li>
+                    <li>
+                      <strong>Computación en la nube y ciencia de datos</strong>
+                      <span class="cred-org">LearnQuest · UniAndes</span>
+                    </li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Showcase de Certificado y Credencial Verificada -->
+          <aside class="certificate-showcase" aria-label="Credencial destacada y certificado verificado">
+            <div class="certificate-header">
+              <div class="cert-header-badge">
+                <span class="cert-status-dot" aria-hidden="true"></span>
+                <span>VERIFIED CREDENTIAL</span>
+              </div>
+              <span class="cert-header-meta">DeepLearning.AI &middot; Coursera</span>
+            </div>
+
+            <div class="certificate-card">
+              <div class="cert-card-inner">
+                <div class="cert-top-row">
+                  <div class="cert-brand-group">
+                    <svg class="cert-logo-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div>
+                      <div class="cert-issuer">DeepLearning.AI &middot; Coursera</div>
+                      <div class="cert-name">Course Certificate &middot; Dec 2026</div>
+                    </div>
+                  </div>
+                  <span class="cert-verified-pill anto-badge anto-badge--success">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg>
+                    <span>Verified</span>
+                  </span>
+                </div>
+
+                <div class="cert-body">
+                  <h3 class="cert-course-title">AI For Everyone</h3>
+                  <p class="cert-recipient">Awarded to <strong>Jose Antonio Toxqui Oropeza</strong></p>
+                  <p class="cert-description">
+                    Course authorized by DeepLearning.AI (Andrew Ng) covering AI fundamentals, practical workflows, and product strategy.
+                  </p>
+                </div>
+
+                <div class="cert-footer-row">
+                  <div class="cert-id-group">
+                    <span class="cert-id-label">Credential ID</span>
+                    <code class="cert-id-code">SE5WOYF9DFOL</code>
+                  </div>
+                  <a href="https://coursera.org/verify/SE5WOYF9DFOL" target="_blank" rel="noopener noreferrer" class="btn-cert-verify" aria-label="Verificar credencial oficial de AI For Everyone en Coursera (abre en una pestaña nueva)">
+                    <span>Verify on Coursera</span>
+                    <svg class="icon icon-xs morph-arrow-up-right" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17 17 7"></path>
+                      <path class="arrow-head" d="M7 7h10v10"></path>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="cert-bottom-info">
+              <p>7 courses &amp; certificates listed &middot; 5 verifiable PDFs (UVM, Google &amp; DeepLearning.AI)</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CIERRE TERMINAL Y CONTACTO -->
+  <footer id="contacto" class="section" tabindex="-1">
+    <div class="container">
+      <div class="closing-card">
+        <div class="closing-grid">
+          <div class="closing-message">
+            <h2 class="closing-headline">
+              Hiring a UI/UX &amp; Frontend Designer or planning a web project?
+            </h2>
+            <p class="closing-lead">
+              Available for remote UI/UX &amp; Frontend roles (UTC-6, English B2+) and focused web projects. Async-first: reach out by email or WhatsApp.
+            </p>
+          </div>
+
+          <div class="action-stack">
+            <div class="closing-cta-row">
+              <a href="#contacto" data-wa-link data-wa-msg="Hola Antonio, vi tu portafolio ANTO y me interesa conversar." target="_blank" rel="noopener noreferrer" class="cta-whatsapp" aria-label="Platicar por WhatsApp (abre en una pestaña nueva)">
+                <svg class="icon-solid icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.95 9.95 0 0 0-8.6 14.94L2 22l5.2-1.36A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.14.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"></path></svg>
+                <span>Chat on WhatsApp</span>
+              </a>
+
+              <button type="button" class="cta-copy" id="copyEmailBtn" data-email="hola@antoniotoxqui.com" aria-label="Copiar correo electrónico hola@antoniotoxqui.com">
+                <span id="copyStatus" aria-live="polite">hola@antoniotoxqui.com</span>
+                <svg class="icon icon-xs morph-copy" viewBox="0 0 24 24" aria-hidden="true">
+                  <g class="copy-body">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </g>
+                  <path class="copy-check" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-footer">
+          <div class="editorial-footer-top">
+            <div class="editorial-brand">
+              <a href="#metodo" class="editorial-brand-lockup" aria-label="Volver al inicio — ANTO">
+                <img src="/Principal.png" alt="ANTO" width="349" height="213" loading="lazy" decoding="async">
+              </a>
+              <p class="editorial-brand-copy">
+                Digital product design, UX/UI, and clean Vanilla frontend from Puebla, Mexico (UTC-6).
+              </p>
+              <div class="editorial-socials" role="group" aria-label="Redes y contacto">
+                <a href="https://www.instagram.com/anto_phos/" target="_blank" rel="noopener noreferrer" class="editorial-social-link" aria-label="Instagram (@anto_phos)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm9.6 1.7a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"></path></svg>
+                </a>
+                <a href="https://linkedin.com/in/antotoxqui" target="_blank" rel="noopener noreferrer" class="editorial-social-link" aria-label="LinkedIn (antotoxqui)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.25 2.25 0 1 1 0 4.5 2.25 2.25 0 0 1 0-4.5ZM3 9h3.95v12H3V9Zm6.75 0h3.79v1.64h.05c.53-1 1.82-2.05 3.74-2.05 4 0 4.74 2.63 4.74 6.06V21h-3.95v-5.63c0-1.34-.03-3.07-1.87-3.07-1.88 0-2.16 1.46-2.16 2.97V21H9.75V9Z"></path></svg>
+                </a>
+                <a href="https://www.behance.net/joseantoxqui3" target="_blank" rel="noopener noreferrer" class="editorial-social-link" aria-label="Behance (joseantoxqui3)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.5h6.1c2.4 0 3.95 1.12 3.95 3.05 0 1.32-.66 2.24-1.8 2.68 1.5.4 2.3 1.52 2.3 3.12 0 2.32-1.78 3.65-4.5 3.65H2V6.5Zm2.55 4.85h3.15c1.1 0 1.78-.48 1.78-1.42 0-.9-.65-1.35-1.78-1.35H4.55v2.77Zm0 5.55h3.4c1.28 0 2-.52 2-1.56 0-1.08-.78-1.58-2.08-1.58H4.55v3.14Zm10.05-9.8h5.35v1.55H14.6V7.1Zm2.7 2.55c2.95 0 4.7 2.02 4.7 5.05v.55h-6.95c.16 1.38 1.05 2.15 2.45 2.15 1.02 0 1.76-.42 2.15-1.15h2.15c-.58 1.85-2.2 2.98-4.35 2.98-2.95 0-4.8-2-4.8-4.8 0-2.82 1.85-4.78 4.65-4.78Zm-2.2 3.85h4.45c-.14-1.28-.95-2.05-2.2-2.05-1.24 0-2.06.76-2.25 2.05Z"></path></svg>
+                </a>
+                <a href="https://github.com/userAres" target="_blank" rel="noopener noreferrer" class="editorial-social-link" aria-label="GitHub (userAres)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path></svg>
+                </a>
+                <a href="https://letterboxd.com/AntherAnton/" target="_blank" rel="noopener noreferrer" class="editorial-social-link" aria-label="Letterboxd (AntherAnton)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.2" cy="12" r="3.4"></circle><circle cx="12" cy="12" r="3.4" opacity="0.72"></circle><circle cx="17.8" cy="12" r="3.4" opacity="0.45"></circle></svg>
+                </a>
+                <a href="mailto:hola@antoniotoxqui.com" class="editorial-social-link" aria-label="Enviar correo a hola@antoniotoxqui.com">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2v.4l8 5.1 8-5.1V7H4Zm16 10V9.55l-7.46 4.76a1 1 0 0 1-1.08 0L4 9.55V17h16Z"></path></svg>
+                </a>
+                <a href="#contacto" data-wa-link data-wa-msg="Hola Antonio, revisé tu portafolio y me gustaría platicar contigo." target="_blank" rel="noopener noreferrer" class="editorial-social-link" aria-label="Escribir por WhatsApp">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.95 9.95 0 0 0-8.6 14.94L2 22l5.2-1.36A9.96 9.96 0 1 0 12.04 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.8-4.18-4.95-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.14.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"></path></svg>
+                </a>
+              </div>
+            </div>
+
+            <nav class="editorial-cols" aria-label="Navegación de pie de página">
+              <div>
+                <h3 class="editorial-col-title">Portfolio</h3>
+                <ul class="editorial-col-list">
+                  <li><a href="#metodo" class="editorial-col-link">Approach</a></li>
+                  <li><a href="#proyectos" class="editorial-col-link">Case Studies</a></li>
+                  <li><a href="#formacion" class="editorial-col-link">Background</a></li>
+                  <li><a href="https://www.behance.net/joseantoxqui3" target="_blank" rel="noopener noreferrer" class="editorial-col-link">Photography (Behance) ↗</a></li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="editorial-col-title">Services</h3>
+                <ul class="editorial-col-list">
+                  <li><a href="/servicios" class="editorial-col-link">ANTO Studio</a></li>
+                  <li><a href="/servicios#demos" class="editorial-col-link">Live Demos</a></li>
+                  <li><a href="/servicios#cotizador" class="editorial-col-link">Packages &amp; Estimator</a></li>
+                  <li><a href="/servicios#faq" class="editorial-col-link">FAQ</a></li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="editorial-col-title">Availability</h3>
+                <ul class="editorial-col-list">
+                  <li><span class="editorial-col-text">Puebla, México</span></li>
+                  <li><span class="editorial-col-text">Remote · US / International (UTC-6)</span></li>
+                  <li><span class="editorial-col-text">Same business-day reply</span></li>
+                </ul>
+              </div>
+            </nav>
+          </div>
+
+          <div class="editorial-meta">
+            <p>Designed &amp; built by ANTO Studio</p>
+            <div class="editorial-meta-right">
+              <p>© 2026 Antonio Toxqui. All rights reserved.</p>
+              <a href="#metodo" class="terminal-back">
+                <span>Back to top</span>
+                <svg class="icon icon-xs morph-arrow-up" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 19V5"></path>
+                  <path class="arrow-head" d="M5 12l7-7 7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+      </div>
+    </div>
+
+    <div class="editorial-horizon blue-crossing" id="footerGalaxy" aria-hidden="true">
+      <div class="bc-px" data-bc-px="sky"><div class="bc-sky"></div></div>
+      <div class="bc-px" data-bc-px="nebulaA"><div class="bc-nebula-a"></div></div>
+      <div class="bc-px" data-bc-px="nebulaB"><div class="bc-nebula-b"></div></div>
+      <div class="bc-px bc-px-core" data-bc-px="core"><div class="bc-core-glow"></div></div>
+
+      <svg class="bc-scene" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bcStarHalo">
+            <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.95" />
+            <stop offset="32%" stop-color="#93C5FD" stop-opacity="0.38" />
+            <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="bcStarHaloWarm">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="38%" stop-color="#BFDBFE" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#60A5FA" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Plano lejano: polvo estelar sutil -->
+        <g class="bc-px-stars-far" data-bc-px="starsFar">
+          <g class="bc-stars-far" fill="#CBD5E1">
+            <circle cx="88" cy="118" r="0.6" opacity="0.26" />
+            <circle cx="196" cy="84" r="0.65" opacity="0.30" />
+            <circle cx="318" cy="152" r="0.55" opacity="0.22" />
+            <circle cx="446" cy="96" r="0.7" opacity="0.32" />
+            <circle cx="578" cy="142" r="0.6" opacity="0.24" />
+            <circle cx="712" cy="78" r="0.75" opacity="0.34" />
+            <circle cx="844" cy="134" r="0.6" opacity="0.26" />
+            <circle cx="988" cy="88" r="0.7" opacity="0.32" />
+            <circle cx="1126" cy="148" r="0.55" opacity="0.24" />
+            <circle cx="1268" cy="94" r="0.7" opacity="0.34" />
+            <circle cx="1376" cy="164" r="0.6" opacity="0.26" />
+            <circle cx="156" cy="248" r="0.65" opacity="0.28" />
+            <circle cx="364" cy="284" r="0.6" opacity="0.26" />
+            <circle cx="524" cy="256" r="0.7" opacity="0.30" />
+            <circle cx="696" cy="292" r="0.55" opacity="0.24" />
+            <circle cx="886" cy="264" r="0.65" opacity="0.28" />
+            <circle cx="1058" cy="298" r="0.6" opacity="0.26" />
+            <circle cx="1214" cy="242" r="0.7" opacity="0.30" />
+            <circle cx="1352" cy="294" r="0.55" opacity="0.22" />
+            <circle cx="242" cy="348" r="0.6" opacity="0.24" />
+            <circle cx="614" cy="362" r="0.65" opacity="0.28" />
+            <circle cx="952" cy="354" r="0.6" opacity="0.26" />
+            <circle cx="1178" cy="366" r="0.7" opacity="0.30" />
+          </g>
+        </g>
+
+        <!-- Plano medio: constelación suave sobre la nebulosa -->
+        <g class="bc-px-stars-mid" data-bc-px="starsMid">
+          <g class="bc-stars-mid" fill="#E0F2FE">
+            <circle cx="128" cy="168" r="0.9" opacity="0.42" />
+            <circle cx="274" cy="126" r="1.05" opacity="0.48" />
+            <circle cx="398" cy="204" r="0.95" opacity="0.44" />
+            <circle cx="546" cy="182" r="1.15" opacity="0.54" />
+            <circle cx="662" cy="218" r="0.85" opacity="0.38" />
+            <circle cx="786" cy="176" r="1.0" opacity="0.46" />
+            <circle cx="912" cy="208" r="1.1" opacity="0.52" />
+            <circle cx="1064" cy="164" r="0.9" opacity="0.44" />
+            <circle cx="1194" cy="198" r="1.15" opacity="0.56" />
+            <circle cx="1324" cy="142" r="0.95" opacity="0.46" />
+            <circle cx="186" cy="312" r="1.0" opacity="0.46" />
+            <circle cx="468" cy="326" r="1.05" opacity="0.50" />
+            <circle cx="748" cy="338" r="0.95" opacity="0.46" />
+            <circle cx="1008" cy="318" r="1.1" opacity="0.52" />
+            <circle cx="1286" cy="324" r="0.95" opacity="0.44" />
+          </g>
+        </g>
+
+        <!-- Plano cercano: estrellas focales con halo óptico suave (cero trazos rígidos) -->
+        <g class="bc-px-stars-near" data-bc-px="starsNear">
+          <g class="bc-stars-near">
+            <circle cx="236" cy="198" r="4.8" fill="url(#bcStarHalo)" opacity="0.64" />
+            <circle cx="236" cy="198" r="1.1" fill="#F8FAFC" opacity="0.88" />
+
+            <circle cx="494" cy="264" r="5.4" fill="url(#bcStarHaloWarm)" opacity="0.66" />
+            <circle cx="494" cy="264" r="1.2" fill="#FFFFFF" opacity="0.90" />
+
+            <circle cx="724" cy="236" r="5.0" fill="url(#bcStarHalo)" opacity="0.62" />
+            <circle cx="724" cy="236" r="1.05" fill="#E0F2FE" opacity="0.86" />
+
+            <circle cx="964" cy="272" r="5.6" fill="url(#bcStarHaloWarm)" opacity="0.68" />
+            <circle cx="964" cy="272" r="1.2" fill="#FFFFFF" opacity="0.90" />
+
+            <circle cx="1164" cy="222" r="4.8" fill="url(#bcStarHalo)" opacity="0.60" />
+            <circle cx="1164" cy="222" r="1.05" fill="#E0F2FE" opacity="0.84" />
+
+            <circle cx="1312" cy="284" r="4.4" fill="url(#bcStarHaloWarm)" opacity="0.54" />
+            <circle cx="1312" cy="284" r="0.95" fill="#FFFFFF" opacity="0.80" />
+          </g>
+        </g>
+      </svg>
+
+      <div class="bc-grain"></div>
+      <div class="bc-vignette"></div>
+    </div>
+  </footer>
+
+  <!-- VISOR LIGHTBOX (<dialog>) -->
+  <dialog class="gallery-lightbox" id="galleryLightbox" aria-label="Visor de fotografía en alta resolución">
+    <div class="lightbox-shell">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar visor de fotografía">
+        <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Fotografía anterior">
+        <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+      </button>
+      <div class="lightbox-image-wrap">
+        <img id="lightboxImage" alt="" width="1200" height="800" draggable="false">
+      </div>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Fotografía siguiente">
+        <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 18l6-6-6-6"></path>
+        </svg>
+      </button>
+      <div class="lightbox-meta" id="lightboxMeta" aria-live="polite"></div>
+      <div class="lightbox-mobile-controls">
+        <button type="button" class="lightbox-mobile-btn" id="lightboxPrevMobile" aria-label="Fotografía anterior">
+          <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+        </button>
+        <span class="lightbox-counter" id="lightboxCounter" aria-hidden="true">1 / 1</span>
+        <button type="button" class="lightbox-mobile-btn" id="lightboxNextMobile" aria-label="Fotografía siguiente">
+          <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Contenedor de Notificaciones Toast (estilo @kobra/toast) -->
+  <div class="anto-toaster" id="antoToaster" role="region" aria-label="Notificaciones" aria-live="polite"></div>
+
+  <script src="/assets/js/anto-ui.js?v=20261227-3" defer></script>
+  <script src="/assets/js/main.js?v=20261228-5" defer></script>
+</body>
+</html>

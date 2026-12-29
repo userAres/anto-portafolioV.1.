@@ -33,6 +33,14 @@
         applyTheme(htmlEl.dataset.theme === 'dark' ? 'mineral' : 'dark', true);
       });
 
+      const colorSchemeQuery = window.matchMedia?.('(prefers-color-scheme: light)');
+      colorSchemeQuery?.addEventListener?.('change', (e) => {
+        try {
+          if (localStorage.getItem('anto-theme')) return;
+        } catch {}
+        applyTheme(e.matches ? 'mineral' : 'dark', false);
+      });
+
       // 2. Mecánica click-anywhere en lienzo libre -> transición limpia a index.html
       const shell = document.getElementById('canvasShell');
       const hasGSAP = typeof gsap !== 'undefined';
