@@ -1596,7 +1596,8 @@
 
     .hero-period {
       display: inline-block;
-      margin-left: -0.02em;
+      margin-left: -0.045em;
+      letter-spacing: 0;
       color: var(--accent);
       transition: transform 0.28s var(--morph-spring);
     }
@@ -1765,17 +1766,27 @@
       stroke-width: 2.4;
       stroke-linecap: round;
     }
+    .anto-orb__ring-glow {
+      fill: none;
+      stroke: var(--orb-ring-glow);
+      stroke-width: 7.5;
+      stroke-linecap: round;
+      opacity: 0.55;
+      transition: stroke-width 0.25s ease, opacity 0.25s ease;
+    }
+    .anto-orb.is-pulsing .anto-orb__ring-glow {
+      stroke-width: 11.5;
+      opacity: 0.85;
+    }
     .anto-orb__ring-front {
       fill: none;
       stroke: url(#antoOrbRingFrontGrad);
       stroke-width: 3;
       stroke-linecap: round;
-      filter: drop-shadow(0 0 4px var(--orb-ring-glow));
-      transition: stroke-width 0.25s ease, filter 0.25s ease;
+      transition: stroke-width 0.25s ease;
     }
     .anto-orb.is-pulsing .anto-orb__ring-front {
       stroke-width: 4.2;
-      filter: drop-shadow(0 0 10px var(--orb-ring-glow));
     }
     .anto-orb__ring-sheen {
       fill: none;
@@ -1788,7 +1799,9 @@
       fill: url(#antoOrbSatGrad);
     }
     .anto-orb__sat--front {
-      filter: drop-shadow(0 0 6px var(--orb-ring-glow));
+      stroke: var(--orb-ring-glow);
+      stroke-width: 3;
+      paint-order: stroke;
     }
 
     /* Banda editorial suiza de pruebas verificables (1 sola línea limpia) */
@@ -3577,7 +3590,8 @@
       display: inline-flex;
       align-items: center;
       min-height: 44px;
-      padding-inline: 2px;
+      min-width: 44px;
+      padding-inline: 4px;
       font-size: 0.88rem;
       color: var(--text-secondary);
       text-decoration: none;
@@ -3604,6 +3618,83 @@
       min-height: 38px;
       font-size: 0.88rem;
       color: var(--text-muted);
+    }
+
+    .privacy-trigger {
+      background: transparent;
+      border: 0;
+      font: inherit;
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    dialog.privacy-dialog {
+      margin: auto;
+      width: min(92vw, 560px);
+      max-height: 85dvh;
+      overflow-y: auto;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      padding: var(--space-4);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+    }
+
+    dialog.privacy-dialog::backdrop {
+      background-color: rgba(10, 11, 15, 0.68);
+      backdrop-filter: blur(4px);
+    }
+
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+    }
+
+    .dialog-head h2 {
+      text-wrap: balance;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .dialog-close {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .dialog-close:hover {
+        background-color: var(--bg-surface-elevated);
+      }
+    }
+
+    .dialog-body {
+      display: grid;
+      gap: var(--space-3);
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .dialog-body strong {
+      color: var(--text-primary);
     }
 
     .editorial-meta {

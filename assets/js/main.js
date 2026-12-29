@@ -41,8 +41,12 @@
         const isDark = normalized === 'dark';
         if (themeToggleBtn) {
           themeToggleBtn.setAttribute('aria-pressed', String(isDark));
-          themeToggleBtn.setAttribute('aria-label', isDark ? 'Cambiar a modo día mineral' : 'Cambiar a modo oscuro OLED');
-          themeToggleBtn.setAttribute('title', isDark ? 'Cambiar a Modo Día Mineral' : 'Cambiar a Modo Oscuro OLED');
+          themeToggleBtn.setAttribute('aria-label', isEn
+            ? (isDark ? 'Switch to light mineral mode' : 'Switch to dark OLED mode')
+            : (isDark ? 'Cambiar a modo día mineral' : 'Cambiar a modo oscuro OLED'));
+          themeToggleBtn.setAttribute('title', isEn
+            ? (isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode')
+            : (isDark ? 'Cambiar a Modo Día Mineral' : 'Cambiar a Modo Oscuro OLED'));
         }
 
         document.querySelector('meta[name="theme-color"][media*="light"]')?.setAttribute('content', isDark ? '#151515' : '#F5F5F5');
@@ -64,8 +68,10 @@
         const nextTheme = htmlEl.getAttribute('data-theme') === 'dark' ? 'mineral' : 'dark';
         applyTheme(nextTheme, true);
         showToast({
-          title: nextTheme === 'dark' ? 'Modo Oscuro OLED' : 'Modo Día Mineral',
-          description: 'Preferencia visual guardada en este navegador.',
+          title: isEn
+            ? (nextTheme === 'dark' ? 'Dark OLED Mode' : 'Light Mineral Mode')
+            : (nextTheme === 'dark' ? 'Modo Oscuro OLED' : 'Modo Día Mineral'),
+          description: isEn ? 'Theme preference saved in this browser.' : 'Preferencia visual guardada en este navegador.',
           variant: 'info',
           duration: 2400
         });
@@ -747,183 +753,7 @@
         window.requestAnimationFrame(updateNavFromScroll);
       }
 
-      // 4. Galería Interactiva y Filtros con conteo real y dots de paginación en móvil
-      const filterButtons = document.querySelectorAll('.filter-pill');
-      const galleryItems = document.querySelectorAll('.gallery-item');
-      const galleryFilterStatus = document.getElementById('galleryFilterStatus');
-      const editorialGallery = document.getElementById('editorialGallery');
-      const galleryPagination = document.getElementById('galleryPagination');
-      const totalFeatured = galleryItems.length;
-      let dotObserver = null;
-
-      const getVisibleGalleryItems = () => [...galleryItems].filter((item) => !item.classList.contains('is-hidden'));
-
-      function renderGalleryDots() {
-        if (!galleryPagination || !editorialGallery) return;
-        dotObserver?.disconnect();
-        dotObserver = null;
-
-        const visibleItems = getVisibleGalleryItems();
-        galleryPagination.replaceChildren();
-
-        visibleItems.forEach((item, index) => {
-          const dot = document.createElement('button');
-          dot.type = 'button';
-          dot.className = 'gallery-dot';
-          dot.setAttribute('aria-label', `Ir a fotografía ${index + 1}`);
-          dot.setAttribute('aria-current', index === 0 ? 'true' : 'false');
-          dot.addEventListener('click', () => {
-            const behavior = !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto';
-            item.scrollIntoView({ behavior, inline: 'center', block: 'nearest' });
-          });
-          galleryPagination.append(dot);
-        });
-
-        if ('IntersectionObserver' in window && window.matchMedia('(max-width: 767px)').matches) {
-          dotObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                const activeIndex = visibleItems.indexOf(entry.target);
-                galleryPagination.querySelectorAll('.gallery-dot').forEach((dot, idx) => {
-                  dot.setAttribute('aria-current', idx === activeIndex ? 'true' : 'false');
-                });
-              }
-            });
-          }, { root: editorialGallery, threshold: 0.6 });
-
-          visibleItems.forEach((item) => dotObserver.observe(item));
-        }
-      }
-
-      filterButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const selected = btn.getAttribute('data-filter') || 'all';
-
-          filterButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
-          btn.setAttribute('aria-pressed', 'true');
-
-          galleryItems.forEach((item) => {
-            const category = item.getAttribute('data-category');
-            const shouldShow = (selected === 'all' || category === selected);
-            item.classList.toggle('is-hidden', !shouldShow);
-          });
-
-          const visibleCount = getVisibleGalleryItems().length;
-          if (editorialGallery) {
-            editorialGallery.setAttribute('data-filter', selected);
-            editorialGallery.dataset.count = String(visibleCount);
-            const behavior = !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto';
-            editorialGallery.scrollTo({ left: 0, behavior });
-          }
-          if (galleryFilterStatus) {
-            galleryFilterStatus.textContent = selected === 'all'
-              ? `Mostrando: ${visibleCount} de ${totalFeatured} destacadas (+150 en archivo)`
-              : `Mostrando: ${visibleCount} de ${totalFeatured} destacadas`;
-          }
-          const galleryEmpty = document.getElementById('galleryEmpty');
-          if (galleryEmpty) {
-            galleryEmpty.hidden = visibleCount > 0;
-          }
-
-          renderGalleryDots();
-        });
-      });
-
-      document.getElementById('galleryEmptyReset')?.addEventListener('click', () => {
-        document.querySelector('.filter-pill[data-filter="all"]')?.click();
-      });
-
-      renderGalleryDots();
-
-      // 5. Visor Lightbox (<dialog>) con navegación por teclado y swipe táctil
-      const lightbox = document.getElementById('galleryLightbox');
-      const lightboxImage = document.getElementById('lightboxImage');
-      const lightboxMeta = document.getElementById('lightboxMeta');
-      const lightboxClose = document.getElementById('lightboxClose');
-      const lightboxPrev = document.getElementById('lightboxPrev');
-      const lightboxNext = document.getElementById('lightboxNext');
-      let lightboxIndex = 0;
-      let touchStartX = 0;
-      let lastFocusedElement = null;
-
-      function showLightboxImage(index) {
-        if (!lightboxImage || !lightboxMeta) return;
-        const visibleItems = getVisibleGalleryItems();
-        if (!visibleItems.length) return;
-        lightboxIndex = (index + visibleItems.length) % visibleItems.length;
-
-        const button = visibleItems[lightboxIndex].querySelector('.gallery-open');
-        const img = button?.querySelector('img');
-        if (!button || !img) return;
-
-        lightboxImage.closest('.lightbox-image-wrap')?.classList.remove('is-img-broken');
-        lightboxImage.src = img.currentSrc || img.src;
-        lightboxImage.alt = img.alt || 'Fotografía comercial';
-
-        const title = button.dataset.title || '';
-        const exif = button.dataset.exif || '';
-        const currentNum = lightboxIndex + 1;
-        const totalNum = visibleItems.length;
-
-        const strong = document.createElement('strong');
-        strong.textContent = `${title} (${currentNum}/${totalNum})`;
-        const span = document.createElement('span');
-        span.textContent = exif;
-        lightboxMeta.replaceChildren(strong, span);
-
-        const counter = document.getElementById('lightboxCounter');
-        if (counter) counter.textContent = `${currentNum} / ${totalNum}`;
-      }
-
-      if (lightbox && lightboxClose && lightboxPrev && lightboxNext) {
-        document.querySelectorAll('.gallery-open').forEach((button) => {
-          button.addEventListener('click', () => {
-            const visibleItems = getVisibleGalleryItems();
-            lightboxIndex = visibleItems.indexOf(button.closest('.gallery-item'));
-            lastFocusedElement = button;
-            showLightboxImage(lightboxIndex);
-            lightbox.showModal();
-            lightboxClose.focus();
-          });
-        });
-
-        function closeLightbox() {
-          if (lightbox.open) lightbox.close();
-        }
-
-        lightbox.addEventListener('close', () => {
-          lastFocusedElement?.focus();
-        });
-
-        lightboxClose.addEventListener('click', closeLightbox);
-        lightboxPrev.addEventListener('click', () => showLightboxImage(lightboxIndex - 1));
-        lightboxNext.addEventListener('click', () => showLightboxImage(lightboxIndex + 1));
-        document.getElementById('lightboxPrevMobile')?.addEventListener('click', () => showLightboxImage(lightboxIndex - 1));
-        document.getElementById('lightboxNextMobile')?.addEventListener('click', () => showLightboxImage(lightboxIndex + 1));
-
-        lightbox.addEventListener('click', (event) => {
-          if (event.target === lightbox) closeLightbox();
-        });
-
-        lightbox.addEventListener('touchstart', (event) => {
-          touchStartX = event.changedTouches[0].clientX;
-        }, { passive: true });
-
-        lightbox.addEventListener('touchend', (event) => {
-          const deltaX = event.changedTouches[0].clientX - touchStartX;
-          if (Math.abs(deltaX) > 44) {
-            showLightboxImage(lightboxIndex + (deltaX < 0 ? 1 : -1));
-          }
-        }, { passive: true });
-
-        document.addEventListener('keydown', (event) => {
-          if (!lightbox.open) return;
-          if (event.key === 'ArrowLeft') showLightboxImage(lightboxIndex - 1);
-          if (event.key === 'ArrowRight') showLightboxImage(lightboxIndex + 1);
-        });
-      }
-
-      // 6. Copiado de Correo con Morphing CopyIcon + Toast compartido (Hero y Footer)
+      // 4. Copiado de Correo con Morphing CopyIcon + Toast compartido (Hero y Footer)
       const bindEmailCopy = (btnId, statusId) => {
         const copyBtn = document.getElementById(btnId);
         const copyStatus = document.getElementById(statusId);
@@ -1013,7 +843,7 @@
           mova: {
             name: isEn ? 'Mova · Clinical Physiotherapy' : 'Mova · Fisioterapia Clínica',
             shortName: 'Mova',
-            sub: isEn ? 'Dark architectural · La Paz, Puebla' : 'Arquitectónico oscuro · Col. La Paz, Puebla',
+            sub: isEn ? 'Warm light #F9F8F6 · Teal #0E5A5E · Puebla' : 'Claro cálido #F9F8F6 · Petróleo #0E5A5E · Puebla',
             img: '/demos/assets/mova-thumb.webp',
             alt: isEn ? 'Mova Clinical Physiotherapy preview' : 'Vista previa de Mova Fisioterapia Clínica',
             href: '/demos/mova-fisioterapia?from=portafolio',
@@ -1044,8 +874,8 @@
         const state = {
           brand: 'veralba',
           step: 1,
-          service: 'Valoración',
-          slot: 'Mar · 10:00 h'
+          service: isEn ? 'Check-up' : 'Valoración',
+          slot: isEn ? 'Tue · 10:00 AM' : 'Mar · 10:00 h'
         };
 
         function renderSandbox() {
@@ -1165,6 +995,25 @@
 
         renderSandbox();
       })();
+
+      // Modal nativo de Aviso de Privacidad
+      (function () {
+        const openBtn = document.getElementById('openPrivacyBtn');
+        const closeBtn = document.getElementById('closePrivacyBtn');
+        const dialog = document.getElementById('privacyDialog');
+        if (!openBtn || !dialog) return;
+
+        openBtn.addEventListener('click', () => {
+          dialog.showModal();
+          closeBtn?.focus();
+        });
+        closeBtn?.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', (e) => {
+          if (e.target === dialog) dialog.close();
+        });
+        dialog.addEventListener('close', () => openBtn.focus());
+      })();
+
       window.antoUI?.hydrateWhatsApp();
     })();
 

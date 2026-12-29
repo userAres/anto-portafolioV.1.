@@ -80,7 +80,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/index.css?v=20261228-3">
+  <link rel="stylesheet" href="assets/css/index.css?v=20261228-6">
 </head>
 <body>
 
@@ -291,16 +291,16 @@
             >
               <svg viewBox="0 0 240 240" aria-hidden="true">
                 <defs>
-                  <filter id="antoOrbSoft" x="-20%" y="-20%" width="140%" height="140%">
+                  <filter id="antoOrbSoft" filterUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
                     <feGaussianBlur stdDeviation="11" />
                   </filter>
-                  <filter id="antoOrbHalo" x="-30%" y="-30%" width="160%" height="160%">
+                  <filter id="antoOrbHalo" filterUnits="userSpaceOnUse" x="-40" y="-40" width="320" height="320">
                     <feGaussianBlur stdDeviation="12" />
                   </filter>
-                  <filter id="antoOrbEdge" x="-10%" y="-10%" width="120%" height="120%">
+                  <filter id="antoOrbEdge" filterUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
                     <feGaussianBlur stdDeviation="1.4" />
                   </filter>
-                  <filter id="antoOrbShade" x="-25%" y="-25%" width="150%" height="150%">
+                  <filter id="antoOrbShade" filterUnits="userSpaceOnUse" x="0" y="0" width="240" height="260">
                     <feGaussianBlur stdDeviation="5" />
                   </filter>
                   <mask id="antoOrbMask" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
@@ -379,6 +379,7 @@
                   </g>
 
                   <g id="antoOrbRingFront" transform="rotate(-18 120 120)">
+                    <path class="anto-orb__ring-glow" d="M 212 120 A 92 26 0 0 1 28 120" />
                     <path class="anto-orb__ring-front" d="M 212 120 A 92 26 0 0 1 28 120" />
                     <path class="anto-orb__ring-sheen" d="M 212 120 A 92 26 0 0 1 28 120" />
                     <circle id="antoOrbSatFront" class="anto-orb__sat anto-orb__sat--front" cx="204" cy="128" r="4.8" />
@@ -572,7 +573,7 @@
                   Mova Fisioterapia: arquitectura clínica mobile-first en código limpio
                 </h3>
                 <p class="case-copy">
-                  Sistema oscuro de alto contraste diseñado para lectura rápida en móvil, acceso en planta baja y reserva por tipo de lesión sin formularios largos.
+                  Sistema claro cálido (<code>#F9F8F6</code>) con acento petróleo (<code>#0E5A5E</code>), tipografía <em>Lora</em> + <em>Atkinson Hyperlegible</em>, acceso en planta baja y reserva por tipo de lesión sin formularios largos.
                 </p>
                 <div class="case-metric-highlight">
                   <span class="case-metric-icon" aria-hidden="true">✓</span>
@@ -596,157 +597,7 @@
       </div>
     </section>
 
-    <!-- 02 / GALERÍA DE FOTOGRAFÍA INTERACTIVA (RÍTMICA 8PT: py-16 md:py-24 EXACTOS) -->
-    <section id="archivo" class="section" tabindex="-1">
-      <div class="container">
-        <header class="section-header">
-          <h2 class="section-title">Fotografía de producto, retratos de fisioterapia y eventos.</h2>
-        </header>
-
-        <!-- Barra de filtros con Fitts 44px (Todas, Producto, Eventos, Estudio) -->
-        <div class="archive-toolbar">
-          <div class="filter-row" role="group" aria-label="Filtrar fotografías por categoría">
-            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">Todas (6)</button>
-            <button type="button" class="filter-pill" data-filter="producto" aria-pressed="false">Producto</button>
-            <button type="button" class="filter-pill" data-filter="eventos" aria-pressed="false">Eventos &amp; Ponencias</button>
-            <button type="button" class="filter-pill" data-filter="estudio" aria-pressed="false">Retrato / Estudio</button>
-          </div>
-          <p class="gallery-filter-status" id="galleryFilterStatus" role="status" aria-live="polite">Mostrando: 6 de 6 destacadas (+150 en archivo)</p>
-        </div>
-
-        <!-- Galería responsive: Carrusel con Scroll Snap en móvil (<768px) y Grilla Asimétrica en desktop (≥768px) -->
-        <div class="editorial-gallery" id="editorialGallery" data-filter="all" data-count="6">
-          <!-- Activo 1: Producto (Feature en desktop) -->
-          <article class="gallery-item" data-category="producto" data-slot="feature">
-            <button type="button" class="gallery-open" data-title="Empaque y Producto Comercial" data-exif="Fotografía de producto y línea de empaques para catálogo" aria-label="Abrir fotografía en visor: Empaque y Producto Comercial (Producto)">
-              <img
-                src="assets/uvm_fotografias_producto.webp"
-                alt="Caja comercial con empaques de snacks naturales para mascotas fotografiados con luz difusa sobre fondo neutro"
-                width="1200"
-                height="800"
-                loading="lazy"
-                decoding="async"
-              >
-              <span class="gallery-overlay">
-                <strong>Producto / Empaque Comercial</strong>
-                <span>Fotografía de catálogo y línea de empaques</span>
-              </span>
-            </button>
-          </article>
-
-          <!-- Activo 2: Eventos (Lateral superior en desktop) -->
-          <article class="gallery-item" data-category="eventos" data-slot="side-1">
-            <button type="button" class="gallery-open" data-title="Cobertura de Evento · Suma T21" data-exif="Fotografía grupal y cobertura en auditorio" aria-label="Abrir fotografía en visor: Cobertura grupal en el escenario del evento Suma T21">
-              <img
-                src="assets/fotografias_evento.webp"
-                alt="Fotografía grupal de participantes y equipo organizador en el escenario del evento Suma T21"
-                width="900"
-                height="500"
-                loading="lazy"
-                decoding="async"
-              >
-              <span class="gallery-overlay">
-                <strong>Eventos / Cobertura Suma T21</strong>
-                <span>Registro grupal y cobertura en auditorio</span>
-              </span>
-            </button>
-          </article>
-
-          <!-- Activo 3: Estudio (Lateral inferior en desktop) -->
-          <article class="gallery-item" data-category="estudio" data-slot="side-2">
-            <button type="button" class="gallery-open" data-title="Retrato de Fisioterapia en Estudio" data-exif="Retrato profesional para equipo de fisioterapia" aria-label="Abrir fotografía en visor: Retrato en estudio de equipo de fisioterapia">
-              <img
-                src="assets/fotografias_estudio2.webp"
-                alt="Retrato en estudio sobre fondo blanco de dos fisioterapeutas con uniforme clínico negro"
-                width="900"
-                height="500"
-                loading="lazy"
-                decoding="async"
-              >
-              <span class="gallery-overlay">
-                <strong>Estudio / Equipo de Fisioterapia</strong>
-                <span>Retrato profesional para consultorios</span>
-              </span>
-            </button>
-          </article>
-
-          <!-- Activo 4: Producto (Fila inferior, col 1) -->
-          <article class="gallery-item" data-category="producto" data-slot="row-1">
-            <button type="button" class="gallery-open" data-title="Joyería Artesanal · Detalle" data-exif="Fotografía de producto en estudio sobre fondo limpio" aria-label="Abrir fotografía en visor: Pulsera y arete artesanal rojo sobre fondo blanco">
-              <img
-                src="assets/uvm_fotografias_producto2.webp"
-                alt="Fotografía de estudio de pulsera y arete artesanal rojo sostenidos en mano sobre fondo blanco"
-                width="900"
-                height="500"
-                loading="lazy"
-                decoding="async"
-              >
-              <span class="gallery-overlay">
-                <strong>Producto / Joyería Artesanal</strong>
-                <span>Fotografía de detalle sobre fondo limpio</span>
-              </span>
-            </button>
-          </article>
-
-          <!-- Activo 5: Eventos (Fila inferior, col 2) -->
-          <article class="gallery-item" data-category="eventos" data-slot="row-2">
-            <button type="button" class="gallery-open" data-title="Ponencia · Incubadora UVM" data-exif="Cobertura fotográfica de conferencia y evento institucional" aria-label="Abrir fotografía en visor: Ponencia en auditorio de la Incubadora de Empresas UVM">
-              <img
-                src="assets/fotografias_evento2.webp"
-                alt="Ponente con micrófono durante conferencia en auditorio de la Incubadora de Empresas UVM"
-                width="900"
-                height="500"
-                loading="lazy"
-                decoding="async"
-              >
-              <span class="gallery-overlay">
-                <strong>Eventos / Ponencia UVM</strong>
-                <span>Cobertura de conferencia en auditorio</span>
-              </span>
-            </button>
-          </article>
-
-          <!-- Activo 6: Estudio (Fila inferior, col 3) -->
-          <article class="gallery-item" data-category="estudio" data-slot="row-3">
-            <button type="button" class="gallery-open" data-title="Retrato de Fisioterapeutas" data-exif="Sesión en estudio para marca personal y consultorios de fisioterapia" aria-label="Abrir fotografía en visor: Retrato en estudio de fisioterapeutas">
-              <img
-                src="assets/fotografias_estudio.webp"
-                alt="Retrato corporativo en estudio de fisioterapeutas de frente sobre fondo neutro para marca personal clínica"
-                width="900"
-                height="500"
-                loading="lazy"
-                decoding="async"
-              >
-              <span class="gallery-overlay">
-                <strong>Estudio / Retrato de Fisioterapeutas</strong>
-                <span>Sesión en estudio para consultorios</span>
-              </span>
-            </button>
-          </article>
-        </div>
-
-        <!-- Paginación táctil para móvil (<768px) -->
-        <nav class="gallery-pagination" id="galleryPagination" aria-label="Paginación de galería móvil"></nav>
-
-        <div class="gallery-empty" id="galleryEmpty" role="status" hidden>
-          <p>No hay fotografías en esta categoría por ahora.</p>
-          <button type="button" class="btn-secondary" id="galleryEmptyReset">Ver todas</button>
-        </div>
-
-        <div class="gallery-more">
-          <p>Fotografía comercial en formato RAW con procesado en Lightroom y Photoshop.</p>
-          <a href="https://www.behance.net/joseantoxqui3" target="_blank" rel="noopener noreferrer" class="btn-secondary" aria-label="Ver portafolio extendido en Behance (abre en una pestaña nueva)">
-            <span>Ver más trabajos en Behance</span>
-            <svg class="icon icon-sm morph-arrow-up-right" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7 17 17 7"></path>
-              <path class="arrow-head" d="M7 7h10v10"></path>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 / FORMACIÓN & CREDENCIALES (RÍTMICA 8PT: py-16 md:py-24 & PADDINGS INTERNOS P-6 = 24PX EXACTOS) -->
+    <!-- 02 / FORMACIÓN & CREDENCIALES (RÍTMICA 8PT: py-16 md:py-24 & PADDINGS INTERNOS P-6 = 24PX EXACTOS) -->
     <section id="formacion" class="section" tabindex="-1">
       <div class="container">
         <header class="section-header">
@@ -961,7 +812,7 @@
       <div class="editorial-footer">
           <div class="editorial-footer-top">
             <div class="editorial-brand">
-              <a href="#metodo" class="editorial-brand-lockup" aria-label="Volver al inicio — ANTO">
+              <a href="/" class="editorial-brand-lockup" aria-label="Volver al inicio — ANTO">
                 <img src="Principal.png" alt="ANTO" width="349" height="213" loading="lazy" decoding="async">
               </a>
               <p class="editorial-brand-copy">
@@ -1026,6 +877,7 @@
             <p>Diseñado y desarrollado por ANTO Studio</p>
             <div class="editorial-meta-right">
               <p>© 2026 Antonio Toxqui. Todos los derechos reservados.</p>
+              <button type="button" class="terminal-back privacy-trigger" id="openPrivacyBtn">Aviso de Privacidad</button>
               <a href="#metodo" class="terminal-back">
                 <span>Volver al inicio</span>
                 <svg class="icon icon-xs morph-arrow-up" viewBox="0 0 24 24" aria-hidden="true">
@@ -1137,37 +989,24 @@
     </div>
   </footer>
 
-  <!-- VISOR LIGHTBOX (<dialog>) -->
-  <dialog class="gallery-lightbox" id="galleryLightbox" aria-label="Visor de fotografía en alta resolución">
-    <div class="lightbox-shell">
-      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar visor de fotografía">
-        <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M18 6L6 18M6 6l12 12"></path>
-        </svg>
+  <!-- Modal nativo accesible: Aviso de Privacidad -->
+  <dialog class="privacy-dialog" id="privacyDialog" aria-labelledby="privacyTitle">
+    <div class="dialog-head">
+      <h2 id="privacyTitle">Aviso de Privacidad — ANTO</h2>
+      <button type="button" class="dialog-close" id="closePrivacyBtn" aria-label="Cerrar aviso de privacidad">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
       </button>
-      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Fotografía anterior">
-        <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M15 18l-6-6 6-6"></path>
-        </svg>
-      </button>
-      <div class="lightbox-image-wrap">
-        <img id="lightboxImage" alt="" width="1200" height="800" draggable="false">
-      </div>
-      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Fotografía siguiente">
-        <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M9 18l6-6-6-6"></path>
-        </svg>
-      </button>
-      <div class="lightbox-meta" id="lightboxMeta" aria-live="polite"></div>
-      <div class="lightbox-mobile-controls">
-        <button type="button" class="lightbox-mobile-btn" id="lightboxPrevMobile" aria-label="Fotografía anterior">
-          <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
-        </button>
-        <span class="lightbox-counter" id="lightboxCounter" aria-hidden="true">1 / 1</span>
-        <button type="button" class="lightbox-mobile-btn" id="lightboxNextMobile" aria-label="Fotografía siguiente">
-          <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
-        </button>
-      </div>
+    </div>
+    <div class="dialog-body">
+      <p>
+        <strong>Responsable:</strong> Jose Antonio Toxqui Oropeza (ANTO), con operación en Puebla, México. Contacto: <strong>hola@antoniotoxqui.com</strong>.
+      </p>
+      <p>
+        <strong>Privacidad por defecto:</strong> Este sitio estático no usa cookies de rastreo ni seguimiento de terceros. El tema visual y la posición al cambiar idioma se guardan únicamente en tu navegador.
+      </p>
+      <p>
+        <strong>Contacto voluntario:</strong> Solo recibo la información que decides compartir al escribir por correo o WhatsApp. Puedes solicitar acceso, rectificación o eliminación de tus datos escribiendo a hola@antoniotoxqui.com.
+      </p>
     </div>
   </dialog>
 
@@ -1175,6 +1014,6 @@
   <div class="anto-toaster" id="antoToaster" role="region" aria-label="Notificaciones" aria-live="polite"></div>
 
   <script src="assets/js/anto-ui.js?v=20261227-3" defer></script>
-  <script src="assets/js/main.js?v=20261228-5" defer></script>
+  <script src="assets/js/main.js?v=20261228-8" defer></script>
 </body>
 </html>

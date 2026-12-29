@@ -1,213 +1,155 @@
 (function () {
-      'use strict';
+  'use strict';
 
-      // 1. Sincronización de tema Mineral / OLED con localStorage ('anto-theme')
-      const htmlEl = document.documentElement;
-      const themeBtn = document.getElementById('themeSwitchBtn');
-      const themeBtnLabel = document.getElementById('themeBtnLabel');
+  // 1. Sincronización de tema Mineral / OLED con localStorage ('anto-theme')
+  const htmlEl = document.documentElement;
+  const themeBtn = document.getElementById('themeSwitchBtn');
 
-      function applyTheme(theme, persist = true) {
-        const normalized = theme === 'mineral' ? 'mineral' : 'dark';
-        htmlEl.setAttribute('data-theme', normalized);
-        if (persist) {
-          try {
-            localStorage.setItem('anto-theme', normalized);
-          } catch {
-            // Fallback silencioso
-          }
-        }
-        const isDark = normalized === 'dark';
-        if (themeBtnLabel) themeBtnLabel.textContent = isDark ? 'Mineral' : 'OLED';
-        if (themeBtn) {
-          themeBtn.setAttribute('aria-pressed', String(isDark));
-          themeBtn.setAttribute('aria-label', isDark ? 'Cambiar a modo día mineral' : 'Cambiar a modo oscuro OLED');
-        }
-        document.querySelector('meta[name="theme-color"][media*="light"]')?.setAttribute('content', isDark ? '#151515' : '#F5F5F5');
-        document.querySelector('meta[name="theme-color"][media*="dark"]')?.setAttribute('content', isDark ? '#151515' : '#F5F5F5');
+  function applyTheme(theme, persist = true) {
+    const normalized = theme === 'mineral' ? 'mineral' : 'dark';
+    htmlEl.setAttribute('data-theme', normalized);
+    if (persist) {
+      try {
+        localStorage.setItem('anto-theme', normalized);
+      } catch {
+        // Fallback silencioso
       }
+    }
+    const isDark = normalized === 'dark';
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-pressed', String(isDark));
+      themeBtn.setAttribute('aria-label', isDark ? 'Cambiar a modo día mineral' : 'Cambiar a modo oscuro OLED');
+      themeBtn.setAttribute('title', isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    }
+    const bgHex = isDark ? '#151515' : '#F5F5F5';
+    document.querySelector('meta[name="theme-color"][media*="light"]')?.setAttribute('content', bgHex);
+    document.querySelector('meta[name="theme-color"][media*="dark"]')?.setAttribute('content', bgHex);
+  }
 
-      applyTheme(htmlEl.dataset.theme, false);
+  applyTheme(htmlEl.dataset.theme, false);
 
-      themeBtn?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        applyTheme(htmlEl.dataset.theme === 'dark' ? 'mineral' : 'dark', true);
-      });
+  themeBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    applyTheme(htmlEl.dataset.theme === 'dark' ? 'mineral' : 'dark', true);
+  });
 
-      const colorSchemeQuery = window.matchMedia?.('(prefers-color-scheme: light)');
-      colorSchemeQuery?.addEventListener?.('change', (e) => {
-        try {
-          if (localStorage.getItem('anto-theme')) return;
-        } catch {}
-        applyTheme(e.matches ? 'mineral' : 'dark', false);
-      });
+  const colorSchemeQuery = window.matchMedia?.('(prefers-color-scheme: light)');
+  colorSchemeQuery?.addEventListener?.('change', (e) => {
+    try {
+      if (localStorage.getItem('anto-theme')) return;
+    } catch {}
+    applyTheme(e.matches ? 'mineral' : 'dark', false);
+  });
 
-      // 2. Mecánica click-anywhere en lienzo libre -> transición limpia a index.html
-      const shell = document.getElementById('canvasShell');
-      const hasGSAP = typeof gsap !== 'undefined';
-      const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-      let downX = 0;
-      let downY = 0;
-      let isExiting = false;
+  // 2. Mecánica click-anywhere en lienzo libre -> transición CSS limpia a inicio
+  const shell = document.getElementById('canvasShell');
+  const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let downX = 0;
+  let downY = 0;
+  let isExiting = false;
 
-      function exitToHome(clientX, clientY) {
-        if (isExiting) return;
-        isExiting = true;
+  function exitToHome(clientX, clientY) {
+    if (isExiting) return;
+    isExiting = true;
 
-        if (!hasGSAP || reduceMotionQuery.matches) {
-          window.location.href = '/';
-          return;
-        }
+    if (reduceMotionQuery.matches || !shell) {
+      window.location.href = '/';
+      return;
+    }
 
-        const ripple = document.createElement('span');
-        ripple.className = 'canvas-ripple';
-        document.body.appendChild(ripple);
-        gsap.set(ripple, { x: clientX, y: clientY, scale: 0.4, opacity: 0.85 });
-        gsap.to(ripple, {
-          scale: 3.2,
-          opacity: 0,
-          duration: 0.4,
-          ease: 'power2.out',
-          onComplete: () => ripple.remove()
-        });
+    const ripple = document.createElement('span');
+    ripple.className = 'canvas-ripple';
+    ripple.style.left = `${clientX}px`;
+    ripple.style.top = `${clientY}px`;
+    document.body.appendChild(ripple);
+    shell.classList.add('is-exiting');
 
-        gsap.to(shell, {
-          opacity: 0,
-          scale: 0.985,
-          duration: 0.36,
-          ease: 'power2.inOut',
-          onComplete: () => {
-            window.location.href = '/';
-          }
-        });
-      }
+    window.setTimeout(() => {
+      ripple.remove();
+      window.location.href = '/';
+    }, 280);
+  }
 
-      shell?.addEventListener('pointerdown', (e) => {
-        downX = e.clientX;
-        downY = e.clientY;
-      }, { passive: true });
+  shell?.addEventListener('pointerdown', (e) => {
+    downX = e.clientX;
+    downY = e.clientY;
+  }, { passive: true });
 
-      shell?.addEventListener('click', (e) => {
-        if (e.target instanceof Element && e.target.closest('[data-no-exit], a, button')) return;
-        if (Math.hypot(e.clientX - downX, e.clientY - downY) > 10) return;
-        exitToHome(e.clientX, e.clientY);
-      });
+  shell?.addEventListener('click', (e) => {
+    if (e.target instanceof Element && e.target.closest('[data-no-exit], a, button')) return;
+    if (Math.hypot(e.clientX - downX, e.clientY - downY) > 10) return;
+    exitToHome(e.clientX, e.clientY);
+  });
 
-      // 3. Animaciones GSAP 3 (GPU-only: transform & opacity, con matchMedia)
-      if (hasGSAP) {
-        const mm = gsap.matchMedia();
+  // 3. Inclinación 3D y paralaje estelar en JS Vanilla puro (cero GSAP, 60 fps GPU)
+  if (reduceMotionQuery.matches) return;
 
-        mm.add({
-          reduceMotion: '(prefers-reduced-motion: reduce)',
-          isDesktopFine: '(hover: hover) and (pointer: fine)'
-        }, (context) => {
-          const { reduceMotion, isDesktopFine } = context.conditions;
-          if (reduceMotion) return;
+  const lockup = document.getElementById('lockup3d');
+  const blobPointer = document.getElementById('blobPointer');
+  const starsFar = document.getElementById('voidStarsFar');
+  const starsNear = document.getElementById('voidStarsNear');
+  if (!lockup || !blobPointer) return;
 
-          // Entrada coreografiada
-          gsap.from('[data-reveal]', {
-            y: 20,
-            opacity: 0,
-            duration: 0.78,
-            ease: 'expo.out',
-            stagger: 0.08,
-            clearProps: 'transform,opacity'
-          });
+  const isDesktopFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const maxTilt = isDesktopFine ? 11 : 7;
+  const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
 
-          // Deriva suave de la luz cobalto
-          gsap.to('#blobTL', {
-            x: 64,
-            y: 42,
-            scale: 1.08,
-            duration: 14,
-            ease: 'sine.inOut',
-            repeat: -1,
-            yoyo: true
-          });
+  let tx = 0, ty = 0;
+  let cx = 0, cy = 0;
+  let rafId = 0;
 
-          gsap.to('#blobBR', {
-            x: -60,
-            y: -44,
-            scale: 1.1,
-            duration: 16,
-            ease: 'sine.inOut',
-            repeat: -1,
-            yoyo: true
-          });
+  function tick() {
+    cx += (tx - cx) * 0.14;
+    cy += (ty - cy) * 0.14;
 
-          // Inclinación 3D sedosa pero ágil + luz y paralaje estelar en 2 planos (estilo Apple Systems)
-          const lockup = document.getElementById('lockup3d');
-          const blobPointer = document.getElementById('blobPointer');
-          const starsFar = document.getElementById('voidStarsFar');
-          const starsNear = document.getElementById('voidStarsNear');
-          if (!lockup || !blobPointer) return;
+    const w = window.innerWidth || 1;
+    const h = window.innerHeight || 1;
+    const rotY = clamp((cx / (w * 0.5)) * maxTilt, -maxTilt, maxTilt);
+    const rotX = clamp(-(cy / (h * 0.5)) * maxTilt, -maxTilt, maxTilt);
 
-          const rotX = gsap.quickTo(lockup, 'rotationX', { duration: 0.34, ease: 'power2.out' });
-          const rotY = gsap.quickTo(lockup, 'rotationY', { duration: 0.34, ease: 'power2.out' });
-          const lightX = gsap.quickTo(blobPointer, 'x', { duration: 0.52, ease: 'power2.out' });
-          const lightY = gsap.quickTo(blobPointer, 'y', { duration: 0.52, ease: 'power2.out' });
-          const farX = starsFar ? gsap.quickTo(starsFar, 'x', { duration: 0.68, ease: 'power2.out' }) : null;
-          const farY = starsFar ? gsap.quickTo(starsFar, 'y', { duration: 0.68, ease: 'power2.out' }) : null;
-          const nearX = starsNear ? gsap.quickTo(starsNear, 'x', { duration: 0.56, ease: 'power2.out' }) : null;
-          const nearY = starsNear ? gsap.quickTo(starsNear, 'y', { duration: 0.56, ease: 'power2.out' }) : null;
-          const maxTilt = isDesktopFine ? 11 : 7;
+    lockup.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+    blobPointer.style.transform = `translate3d(${(cx * 0.46).toFixed(1)}px, ${(cy * 0.46).toFixed(1)}px, 0)`;
+    if (starsFar) {
+      starsFar.style.transform = `translate3d(${(-cx * 0.022).toFixed(1)}px, ${(-cy * 0.022).toFixed(1)}px, 0)`;
+    }
+    if (starsNear) {
+      starsNear.style.transform = `translate3d(${(-cx * 0.052).toFixed(1)}px, ${(-cy * 0.052).toFixed(1)}px, 0)`;
+    }
 
-          const updatePoint = (clientX, clientY) => {
-            const w = window.innerWidth || 1;
-            const h = window.innerHeight || 1;
-            const dx = clientX - w * 0.5;
-            const dy = clientY - h * 0.5;
-            lightX(dx * 0.46);
-            lightY(dy * 0.46);
-            if (farX && farY) {
-              farX(-dx * 0.022);
-              farY(-dy * 0.022);
-            }
-            if (nearX && nearY) {
-              nearX(-dx * 0.052);
-              nearY(-dy * 0.052);
-            }
-            rotY(gsap.utils.clamp(-maxTilt, maxTilt, (dx / (w * 0.5)) * maxTilt));
-            rotX(gsap.utils.clamp(-maxTilt, maxTilt, -(dy / (h * 0.5)) * maxTilt));
-          };
+    if (Math.abs(tx - cx) > 0.25 || Math.abs(ty - cy) > 0.25) {
+      rafId = window.requestAnimationFrame(tick);
+    } else {
+      rafId = 0;
+    }
+  }
 
-          const resetPoint = () => {
-            rotX(0);
-            rotY(0);
-            lightX(0);
-            lightY(0);
-            if (farX && farY) {
-              farX(0);
-              farY(0);
-            }
-            if (nearX && nearY) {
-              nearX(0);
-              nearY(0);
-            }
-          };
+  function schedule() {
+    if (!rafId) rafId = window.requestAnimationFrame(tick);
+  }
 
-          const onPointerMove = (e) => {
-            if (isDesktopFine && e.pointerType !== 'mouse') return;
-            updatePoint(e.clientX, e.clientY);
-          };
+  function updatePoint(clientX, clientY) {
+    tx = clientX - (window.innerWidth || 1) * 0.5;
+    ty = clientY - (window.innerHeight || 1) * 0.5;
+    schedule();
+  }
 
-          const onTouchMove = (e) => {
-            if (!e.touches.length) return;
-            // Si la página necesita scroll vertical (pantallas bajas / landscape), no seguir el dedo para evitar tirones
-            if (document.documentElement.scrollHeight > window.innerHeight + 2) return;
-            updatePoint(e.touches[0].clientX, e.touches[0].clientY);
-          };
+  function resetPoint() {
+    tx = 0;
+    ty = 0;
+    schedule();
+  }
 
-          window.addEventListener('pointermove', onPointerMove, { passive: true });
-          window.addEventListener('touchmove', onTouchMove, { passive: true });
-          document.addEventListener('mouseleave', resetPoint, { passive: true });
-          window.addEventListener('touchend', resetPoint, { passive: true });
+  window.addEventListener('pointermove', (e) => {
+    if (isDesktopFine && e.pointerType !== 'mouse') return;
+    updatePoint(e.clientX, e.clientY);
+  }, { passive: true });
 
-          return () => {
-            window.removeEventListener('pointermove', onPointerMove);
-            window.removeEventListener('touchmove', onTouchMove);
-            document.removeEventListener('mouseleave', resetPoint);
-            window.removeEventListener('touchend', resetPoint);
-          };
-        });
-      }
-    })();
+  window.addEventListener('touchmove', (e) => {
+    if (!e.touches.length) return;
+    if (document.documentElement.scrollHeight > window.innerHeight + 2) return;
+    updatePoint(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+
+  document.addEventListener('mouseleave', resetPoint, { passive: true });
+  window.addEventListener('touchend', resetPoint, { passive: true });
+})();
