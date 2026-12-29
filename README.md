@@ -8,6 +8,7 @@ Portafolio personal de **UX/UI, Producto Digital y Frontend Vanilla** (ES / EN) 
   - `/` (`index.html`) y `/en/` (`en/index.html`) — Portafolio ES / EN con switch instantáneo que preserva la posición de scroll y tema (`OLED #151515` / `Mineral #F5F5F5`), respetando `prefers-color-scheme` en la primera visita.
   - `/casos/` (`casos/index.html`) — Índice con los 3 Case Studies estáticos en formato de doble lectura (`mova-fisioterapia`, `veralba-dental`, `sistemas-marca-uvm`).
   - `/servicios` (`servicios.html`) — ANTO Studio para clínicas en México (MXN) con cotizador interactivo sin backend y barra inferior móvil.
+  - `/links` (`links.html`) — Página propia tipo *link in bio* mobile-first para Instagram y X con propagación UTM sin cookies.
   - `/demos/` — 2 prototipos conceptuales ficticios con `noindex` (`dental-veralba.html` y `mova-fisioterapia.html`).
   - `/404.html` — Página de error configurada vía `wrangler.jsonc` (`not_found_handling: "404-page"`).
 
