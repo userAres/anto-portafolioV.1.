@@ -32,13 +32,13 @@
     }
   }
 
-  let backHref = '../servicios.html#demos';
+  let backHref = '/servicios#demos';
   let backText = 'Volver a demos';
   if (demoOrigin === 'portafolio') {
-    backHref = '../index.html#caso-ux';
+    backHref = '/#caso-ux';
     backText = 'Volver al portafolio';
   } else if (demoOrigin === 'servicios') {
-    backHref = '../servicios.html#demos';
+    backHref = '/servicios#demos';
     backText = 'Volver a servicios';
   }
 

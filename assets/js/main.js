@@ -1,6 +1,26 @@
 (function () {
       'use strict';
 
+      const isEn = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+
+      // 0. Restaurar posición de scroll tras cambiar idioma ES <-> EN (transición instantánea)
+      try {
+        const savedScroll = sessionStorage.getItem('anto-lang-scroll');
+        if (savedScroll !== null) {
+          sessionStorage.removeItem('anto-lang-scroll');
+          const y = Number(savedScroll);
+          if (Number.isFinite(y) && y > 0) {
+            window.requestAnimationFrame(() => window.scrollTo(0, y));
+          }
+        }
+      } catch {}
+
+      document.querySelectorAll('[data-lang-switch]').forEach((link) => {
+        link.addEventListener('click', () => {
+          try { sessionStorage.setItem('anto-lang-scroll', String(Math.round(window.scrollY))); } catch {}
+        });
+      });
+
       // 1. Selector Modo Oscuro OLED / Modo Día Mineral integrado en Nav Bar + scroll chrome
       const htmlEl = document.documentElement;
       const themeToggleBtn = document.getElementById('themeToggleBtn');
@@ -52,6 +72,15 @@
       }
 
       themeToggleBtn?.addEventListener('click', toggleThemeWithToast);
+
+      const colorSchemeQuery = window.matchMedia?.('(prefers-color-scheme: light)');
+      colorSchemeQuery?.addEventListener?.('change', (e) => {
+        try {
+          if (localStorage.getItem('anto-theme')) return;
+        } catch {}
+        applyTheme(e.matches ? 'mineral' : 'dark', false);
+      });
+
       window.antoUI?.initHeaderScroll('.site-header');
 
       // 1B. ANTO Orb — física de resortes, seguimiento ocular, parpadeo y guiño al clic
@@ -401,12 +430,9 @@
         }, { passive: true });
       })();
 
-      // 1D. Parallax galáctico GSAP (quickTo) desacoplado de las @keyframes CSS y de la tipografía del Hero
+      // 1D. Parallax galáctico en JS Vanilla puro (0 KB de GSAP, 0 warnings, 60fps GPU)
       (function () {
-        if (typeof window.gsap === 'undefined') return;
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduced) return;
-
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const hero = document.getElementById('metodo');
         if (!hero) return;
 
@@ -420,62 +446,50 @@
         const starsNear = get('starsNear');
         if (!field && !nebulaA && !starsFar) return;
 
-        const easeCfg = { duration: 0.9, ease: 'power3.out' };
-        const q = [];
-        const bind = (el, prop, factor, base = 0, opts = easeCfg) => {
-          if (!el) return;
-          q.push({ fn: window.gsap.quickTo(el, prop, opts), factor, base });
-        };
-
-        // Planos profundos → se hunden despacio; estrellas cercanas → avanzan más rápido hacia #proyectos
-        bind(field, 'y', 34);
-        bind(field, 'scale', 0.045, 1, { duration: 1.05, ease: 'power2.out' });
-        bind(nebulaA, 'y', 68);
-        bind(nebulaA, 'x', -18);
-        bind(nebulaB, 'y', 94);
-        bind(nebulaB, 'x', 20);
-        bind(orbGlow, 'y', 82);
-        bind(orbGlow, 'scale', 0.12, 1, { duration: 1, ease: 'power2.out' });
-        bind(orbGlow, 'opacity', -0.42, 1, { duration: 0.85, ease: 'power2.out' });
-        bind(starsFar, 'y', 24);
-        bind(starsMid, 'y', 58);
-        bind(starsNear, 'y', 108);
-
-        let lastProgress = -1;
+        let target = 0;
+        let current = 0;
         let rafId = 0;
 
-        const applyParallax = () => {
-          rafId = 0;
+        const measure = () => {
           const heroHeight = Math.max(hero.offsetHeight, 560);
-          const progress = Math.max(0, Math.min(1, window.scrollY / heroHeight));
-          if (Math.abs(progress - lastProgress) < 0.001) return;
-          lastProgress = progress;
+          target = Math.max(0, Math.min(1, window.scrollY / heroHeight));
+        };
 
-          q.forEach(({ fn, factor, base }) => {
-            fn(base + progress * factor);
-          });
+        const tick = () => {
+          rafId = 0;
+          if (document.documentElement.dataset.motion === 'paused') return;
+          current += (target - current) * 0.14;
+          if (Math.abs(target - current) < 0.0008) current = target;
+
+          if (field) field.style.transform = `translate3d(0, ${(34 * current).toFixed(2)}px, 0) scale(${(1 + 0.045 * current).toFixed(4)})`;
+          if (nebulaA) nebulaA.style.transform = `translate3d(${(-18 * current).toFixed(2)}px, ${(68 * current).toFixed(2)}px, 0)`;
+          if (nebulaB) nebulaB.style.transform = `translate3d(${(20 * current).toFixed(2)}px, ${(94 * current).toFixed(2)}px, 0)`;
+          if (orbGlow) {
+            orbGlow.style.transform = `translate3d(0, ${(82 * current).toFixed(2)}px, 0) scale(${(1 + 0.12 * current).toFixed(4)})`;
+            orbGlow.style.opacity = (1 - 0.42 * current).toFixed(3);
+          }
+          if (starsFar) starsFar.setAttribute('transform', `translate(0 ${(24 * current).toFixed(2)})`);
+          if (starsMid) starsMid.setAttribute('transform', `translate(0 ${(58 * current).toFixed(2)})`);
+          if (starsNear) starsNear.setAttribute('transform', `translate(0 ${(108 * current).toFixed(2)})`);
+
+          if (Math.abs(target - current) > 0.0008) {
+            rafId = window.requestAnimationFrame(tick);
+          }
         };
 
         const schedule = () => {
-          if (!rafId) rafId = window.requestAnimationFrame(applyParallax);
+          measure();
+          if (!rafId) rafId = window.requestAnimationFrame(tick);
         };
 
         window.addEventListener('scroll', schedule, { passive: true });
-        window.addEventListener('resize', () => {
-          lastProgress = -1;
-          schedule();
-        }, { passive: true });
-
-        // Estado inicial limpio en carga
-        applyParallax();
+        window.addEventListener('resize', schedule, { passive: true });
+        schedule();
       })();
 
-      // 1E. Parallax galáctico GSAP del Footer (mismo universo Deep Cobalt Nebula: aterrizaje cinematográfico al cierre)
+      // 1E. Parallax galáctico del Footer en JS Vanilla puro (aterrizaje cinematográfico 60fps)
       (function () {
-        if (typeof window.gsap === 'undefined') return;
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduced) return;
-
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const footerGalaxy = document.getElementById('footerGalaxy');
         const footer = document.getElementById('contacto');
         if (!footerGalaxy || !footer) return;
@@ -490,56 +504,48 @@
         const starsNear = get('starsNear');
         if (!sky && !nebulaA && !starsFar) return;
 
-        const easeCfg = { duration: 0.95, ease: 'power3.out' };
-        const q = [];
-        const bind = (el, prop, from, to, opts = easeCfg) => {
-          if (!el) return;
-          q.push({ fn: window.gsap.quickTo(el, prop, opts), from, to });
-        };
-
-        // Al entrar en el footer (progress 0 → 1), la galaxia asciende y se asienta como cierre del recorrido
-        bind(sky, 'y', 48, 0);
-        bind(sky, 'scale', 1.06, 1, { duration: 1.1, ease: 'power2.out' });
-        bind(nebulaA, 'y', 62, 0);
-        bind(nebulaA, 'x', -24, 0);
-        bind(nebulaB, 'y', 74, 0);
-        bind(nebulaB, 'x', 24, 0);
-        bind(core, 'y', 36, 0);
-        bind(core, 'scale', 0.92, 1.04, { duration: 1.05, ease: 'power2.out' });
-        bind(core, 'opacity', 0.52, 1, { duration: 0.9, ease: 'power2.out' });
-        bind(starsFar, 'y', 22, 0);
-        bind(starsMid, 'y', 46, 0);
-        bind(starsNear, 'y', 76, 0);
-
-        let lastProgress = -1;
+        let target = 0;
+        let current = 0;
         let rafId = 0;
 
-        const applyFooterParallax = () => {
-          rafId = 0;
+        const measure = () => {
           const rect = footer.getBoundingClientRect();
           const vh = window.innerHeight || 800;
-          // 0 cuando el borde superior del footer asoma abajo; 1 cuando el cierre queda encuadrado
           const raw = (vh - rect.top) / Math.max(rect.height + vh * 0.25, 480);
-          const progress = Math.max(0, Math.min(1, raw));
-          if (Math.abs(progress - lastProgress) < 0.001) return;
-          lastProgress = progress;
+          target = Math.max(0, Math.min(1, raw));
+        };
 
-          q.forEach(({ fn, from, to }) => {
-            fn(from + (to - from) * progress);
-          });
+        const tick = () => {
+          rafId = 0;
+          if (document.documentElement.dataset.motion === 'paused') return;
+          current += (target - current) * 0.14;
+          if (Math.abs(target - current) < 0.0008) current = target;
+          const inv = 1 - current;
+
+          if (sky) sky.style.transform = `translate3d(0, ${(48 * inv).toFixed(2)}px, 0) scale(${(1 + 0.06 * inv).toFixed(4)})`;
+          if (nebulaA) nebulaA.style.transform = `translate3d(${(-24 * inv).toFixed(2)}px, ${(62 * inv).toFixed(2)}px, 0)`;
+          if (nebulaB) nebulaB.style.transform = `translate3d(${(24 * inv).toFixed(2)}px, ${(74 * inv).toFixed(2)}px, 0)`;
+          if (core) {
+            core.style.transform = `translate3d(0, ${(36 * inv).toFixed(2)}px, 0) scale(${(0.92 + 0.12 * current).toFixed(4)})`;
+            core.style.opacity = (0.52 + 0.48 * current).toFixed(3);
+          }
+          if (starsFar) starsFar.setAttribute('transform', `translate(0 ${(22 * inv).toFixed(2)})`);
+          if (starsMid) starsMid.setAttribute('transform', `translate(0 ${(46 * inv).toFixed(2)})`);
+          if (starsNear) starsNear.setAttribute('transform', `translate(0 ${(76 * inv).toFixed(2)})`);
+
+          if (Math.abs(target - current) > 0.0008) {
+            rafId = window.requestAnimationFrame(tick);
+          }
         };
 
         const schedule = () => {
-          if (!rafId) rafId = window.requestAnimationFrame(applyFooterParallax);
+          measure();
+          if (!rafId) rafId = window.requestAnimationFrame(tick);
         };
 
         window.addEventListener('scroll', schedule, { passive: true });
-        window.addEventListener('resize', () => {
-          lastProgress = -1;
-          schedule();
-        }, { passive: true });
-
-        applyFooterParallax();
+        window.addEventListener('resize', schedule, { passive: true });
+        schedule();
       })();
 
       // 1F. Control accesible Pause/Play para animaciones ambientales (WCAG 2.2.2)
@@ -607,11 +613,18 @@
         });
       }
 
-      // 3. Navegación activa estilo @kobra/tabs (píldora deslizante + IntersectionObserver)
+      // 3. Navegación activa estilo @kobra/tabs (ScrollSpy determinista, sin saltos ni desapariciones)
       const desktopNavList = document.getElementById('desktopNavLinks');
-      const navLinks = document.querySelectorAll('#desktopNavLinks a');
-      const observedSections = document.querySelectorAll('section[id], footer[id]');
+      const navLinks = [...document.querySelectorAll('#desktopNavLinks a')];
+      const sectionLinks = navLinks.filter((link) => (link.getAttribute('href') || '').startsWith('#'));
+      const trackedSections = sectionLinks
+        .map((link) => ({
+          id: (link.getAttribute('href') || '').slice(1),
+          el: document.getElementById((link.getAttribute('href') || '').slice(1))
+        }))
+        .filter((item) => item.el);
       let navIndicator = null;
+      let isHoveringNav = false;
 
       if (desktopNavList && navLinks.length) {
         navIndicator = document.createElement('li');
@@ -634,6 +647,7 @@
       }
 
       function syncActiveNavIndicator() {
+        if (isHoveringNav) return;
         const activeLink = desktopNavList?.querySelector('a[aria-current="location"]');
         if (activeLink) {
           moveNavIndicator(activeLink);
@@ -644,7 +658,7 @@
 
       function setActiveNavById(id) {
         let matched = null;
-        navLinks.forEach((link) => {
+        sectionLinks.forEach((link) => {
           if (link.getAttribute('href') === `#${id}`) {
             link.setAttribute('aria-current', 'location');
             matched = link;
@@ -652,44 +666,85 @@
             link.removeAttribute('aria-current');
           }
         });
-        if (matched) {
-          moveNavIndicator(matched);
-        } else if (navIndicator) {
-          navIndicator.classList.remove('is-ready');
+        if (!isHoveringNav) {
+          if (matched) {
+            moveNavIndicator(matched);
+          } else if (navIndicator) {
+            navIndicator.classList.remove('is-ready');
+          }
         }
+      }
+
+      function updateNavFromScroll() {
+        if (!trackedSections.length) return;
+        const scrollY = window.scrollY;
+        const firstTop = trackedSections[0].el.getBoundingClientRect().top + scrollY;
+        if (scrollY + 180 < firstTop) {
+          setActiveNavById('');
+          return;
+        }
+        const nearBottom = window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
+        if (nearBottom) {
+          setActiveNavById(trackedSections[trackedSections.length - 1].id);
+          return;
+        }
+        let activeId = trackedSections[0].id;
+        for (const item of trackedSections) {
+          const top = item.el.getBoundingClientRect().top + scrollY;
+          if (scrollY + 180 >= top) activeId = item.id;
+        }
+        setActiveNavById(activeId);
       }
 
       if (navLinks.length) {
         navLinks.forEach((link) => {
-          link.addEventListener('pointerenter', () => moveNavIndicator(link));
-          link.addEventListener('focus', () => moveNavIndicator(link));
+          link.addEventListener('pointerenter', () => {
+            isHoveringNav = true;
+            moveNavIndicator(link);
+          });
+          link.addEventListener('focus', () => {
+            isHoveringNav = true;
+            moveNavIndicator(link);
+          });
           link.addEventListener('click', () => {
-            const hashId = link.getAttribute('href')?.replace('#', '');
-            if (hashId) setActiveNavById(hashId);
+            const href = link.getAttribute('href') || '';
+            if (href.startsWith('#')) {
+              isHoveringNav = false;
+              setActiveNavById(href.slice(1));
+            }
           });
         });
 
-        desktopNavList?.addEventListener('pointerleave', syncActiveNavIndicator);
+        desktopNavList?.addEventListener('pointerleave', () => {
+          isHoveringNav = false;
+          syncActiveNavIndicator();
+        });
         desktopNavList?.addEventListener('focusout', (e) => {
-          if (!desktopNavList.contains(e.relatedTarget)) syncActiveNavIndicator();
+          if (!desktopNavList.contains(e.relatedTarget)) {
+            isHoveringNav = false;
+            syncActiveNavIndicator();
+          }
         });
-        window.addEventListener('resize', syncActiveNavIndicator, { passive: true });
+
+        let navRaf = 0;
+        const scheduleNavSync = () => {
+          if (!navRaf) {
+            navRaf = window.requestAnimationFrame(() => {
+              navRaf = 0;
+              updateNavFromScroll();
+            });
+          }
+        };
+
+        window.addEventListener('scroll', scheduleNavSync, { passive: true });
+        window.addEventListener('resize', () => {
+          updateNavFromScroll();
+          syncActiveNavIndicator();
+        }, { passive: true });
         if (document.fonts?.ready) {
-          document.fonts.ready.then(syncActiveNavIndicator);
+          document.fonts.ready.then(updateNavFromScroll);
         }
-        window.requestAnimationFrame(syncActiveNavIndicator);
-      }
-
-      if ('IntersectionObserver' in window && navLinks.length && observedSections.length) {
-        const sectionObserver = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const id = entry.target.getAttribute('id');
-            if (id) setActiveNavById(id);
-          });
-        }, { threshold: 0, rootMargin: '-20% 0px -60% 0px' });
-
-        observedSections.forEach((section) => sectionObserver.observe(section));
+        window.requestAnimationFrame(updateNavFromScroll);
       }
 
       // 4. Galería Interactiva y Filtros con conteo real y dots de paginación en móvil
@@ -868,12 +923,13 @@
         });
       }
 
-      // 6. Copiado de Correo con Morphing CopyIcon + Toast compartido (anto-ui.js)
-      const copyBtn = document.getElementById('copyEmailBtn');
-      const copyStatus = document.getElementById('copyStatus');
-      let resetTimer;
+      // 6. Copiado de Correo con Morphing CopyIcon + Toast compartido (Hero y Footer)
+      const bindEmailCopy = (btnId, statusId) => {
+        const copyBtn = document.getElementById(btnId);
+        const copyStatus = document.getElementById(statusId);
+        if (!copyBtn || !copyStatus) return;
+        let resetTimer;
 
-      if (copyBtn && copyStatus) {
         copyBtn.addEventListener('click', async () => {
           const email = copyBtn.getAttribute('data-email') || 'hola@antoniotoxqui.com';
           window.clearTimeout(resetTimer);
@@ -893,97 +949,49 @@
               document.body.removeChild(temp);
             }
             copyBtn.classList.add('is-copied');
-            copyStatus.textContent = '✓ ¡Correo copiado!';
+            copyStatus.textContent = isEn ? '✓ Email copied!' : '✓ ¡Correo copiado!';
             showToast({
-              title: 'Correo copiado',
-              description: `${email} listo en su portapapeles.`,
+              title: isEn ? 'Email copied' : 'Correo copiado',
+              description: isEn ? `${email} is ready to paste.` : `${email} listo en tu portapapeles.`,
               variant: 'success',
-              duration: 3500
+              duration: 3200
             });
           } catch {
             copyStatus.textContent = email;
             showToast({
-              title: 'Contacto directo',
-              description: `Escriba a ${email}`,
+              title: isEn ? 'Direct contact' : 'Contacto directo',
+              description: isEn ? `Write to ${email}` : `Escribe a ${email}`,
               variant: 'info',
-              duration: 4000
+              duration: 3800
             });
           }
 
           resetTimer = window.setTimeout(() => {
             copyBtn.classList.remove('is-copied');
             copyStatus.textContent = email;
-          }, 3000);
+          }, 2600);
         });
-      }
+      };
 
-      // 7. Micro-interacción GSAP ligera en Nav Bar (solo escritorio; el fondo del Hero anima de forma autónoma en CSS)
-      if (typeof gsap !== 'undefined') {
-        const mm = gsap.matchMedia();
+      bindEmailCopy('copyEmailBtn', 'copyStatus');
+      bindEmailCopy('copyEmailHeroBtn', 'copyHeroStatus');
 
-        // D. Efecto magnético táctil en enlaces y botón del Nav Bar (solo escritorio)
-        mm.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
-          const cleanups = [];
-          const magneticTargets = document.querySelectorAll('#desktopNavLinks a, .site-header .header-cta');
-
-          magneticTargets.forEach((el) => {
-            const isCta = el.classList.contains('header-cta');
-            const maxOffset = isCta ? 6 : 4;
-            el.style.transitionProperty = 'background-color, color, border-color, box-shadow';
-
-            const moveX = gsap.quickTo(el, 'x', { duration: 0.35, ease: 'power3.out' });
-            const moveY = gsap.quickTo(el, 'y', { duration: 0.35, ease: 'power3.out' });
-            const scaleTo = isCta ? gsap.quickTo(el, 'scale', { duration: 0.25, ease: 'power3.out' }) : null;
-
-            const onMove = (e) => {
-              const rect = el.getBoundingClientRect();
-              if (!rect.width || !rect.height) return;
-              const relX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-              const relY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-              moveX(gsap.utils.clamp(-maxOffset, maxOffset, relX * maxOffset));
-              moveY(gsap.utils.clamp(-maxOffset, maxOffset, relY * maxOffset));
-            };
-
-            const onEnter = () => {
-              if (scaleTo) scaleTo(1.03);
-            };
-
-            const onLeave = () => {
-              moveX(0);
-              moveY(0);
-              if (scaleTo) scaleTo(1);
-            };
-
-            const onDown = () => {
-              if (scaleTo) scaleTo(0.97);
-            };
-
-            const onUp = () => {
-              if (scaleTo) scaleTo(1.03);
-            };
-
-            el.addEventListener('pointermove', onMove, { passive: true });
-            el.addEventListener('pointerenter', onEnter);
-            el.addEventListener('pointerleave', onLeave);
-            if (isCta) {
-              el.addEventListener('pointerdown', onDown);
-              el.addEventListener('pointerup', onUp);
-            }
-
-            cleanups.push(() => {
-              el.removeEventListener('pointermove', onMove);
-              el.removeEventListener('pointerenter', onEnter);
-              el.removeEventListener('pointerleave', onLeave);
-              if (isCta) {
-                el.removeEventListener('pointerdown', onDown);
-                el.removeEventListener('pointerup', onUp);
-              }
-            });
-          });
-
-          return () => {
-            cleanups.forEach((fn) => fn());
-          };
+      // 7. Micro-interacción magnética ligera en Nav Bar en JS Vanilla puro (solo escritorio)
+      if (window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+        const magneticTargets = document.querySelectorAll('#desktopNavLinks a, .site-header .header-cta');
+        magneticTargets.forEach((el) => {
+          const isCta = el.classList.contains('header-cta');
+          const maxOffset = isCta ? 5 : 3;
+          el.addEventListener('pointermove', (e) => {
+            const rect = el.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const dx = Math.max(-maxOffset, Math.min(maxOffset, ((e.clientX - rect.left) / rect.width - 0.5) * 2 * maxOffset));
+            const dy = Math.max(-maxOffset, Math.min(maxOffset, ((e.clientY - rect.top) / rect.height - 0.5) * 2 * maxOffset));
+            el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+          }, { passive: true });
+          el.addEventListener('pointerleave', () => {
+            el.style.transform = '';
+          }, { passive: true });
         });
       }
 
@@ -994,26 +1002,26 @@
 
         const BRANDS = {
           veralba: {
-            name: 'Clínica Dental Veralba',
+            name: isEn ? 'Veralba Dental Clinic' : 'Clínica Dental Veralba',
             shortName: 'Veralba',
-            sub: 'Mineral-salvia · Angelópolis, Puebla',
-            img: 'demos/assets/veralba-hero.webp',
-            alt: 'Vista previa de Clínica Dental Veralba',
-            href: 'demos/dental-veralba.html?from=portafolio',
-            services: ['Valoración', 'Endodoncia', 'Limpieza']
+            sub: isEn ? 'Mineral-sage · Angelópolis, Puebla' : 'Mineral-salvia · Angelópolis, Puebla',
+            img: '/demos/assets/veralba-thumb.webp',
+            alt: isEn ? 'Veralba Dental Clinic preview' : 'Vista previa de Clínica Dental Veralba',
+            href: '/demos/dental-veralba?from=portafolio',
+            services: isEn ? ['Check-up', 'Endodontics', 'Cleaning'] : ['Valoración', 'Endodoncia', 'Limpieza']
           },
           mova: {
-            name: 'Mova · Fisioterapia Clínica',
+            name: isEn ? 'Mova · Clinical Physiotherapy' : 'Mova · Fisioterapia Clínica',
             shortName: 'Mova',
-            sub: 'Arquitectónico oscuro · Col. La Paz, Puebla',
-            img: 'demos/assets/mova-hero.webp',
-            alt: 'Vista previa de Mova Fisioterapia Clínica',
-            href: 'demos/mova-fisioterapia.html?from=portafolio',
-            services: ['Espalda / ciática', 'Postoperatorio', 'Lesión deportiva']
+            sub: isEn ? 'Dark architectural · La Paz, Puebla' : 'Arquitectónico oscuro · Col. La Paz, Puebla',
+            img: '/demos/assets/mova-thumb.webp',
+            alt: isEn ? 'Mova Clinical Physiotherapy preview' : 'Vista previa de Mova Fisioterapia Clínica',
+            href: '/demos/mova-fisioterapia?from=portafolio',
+            services: isEn ? ['Back / sciatica', 'Post-op', 'Sports injury'] : ['Espalda / ciática', 'Postoperatorio', 'Lesión deportiva']
           }
         };
 
-        const SLOTS = ['Mar · 10:00 h', 'Jue · 16:00 h', 'Sáb · 11:00 h'];
+        const SLOTS = isEn ? ['Tue · 10:00 AM', 'Thu · 4:00 PM', 'Sat · 11:00 AM'] : ['Mar · 10:00 h', 'Jue · 16:00 h', 'Sáb · 11:00 h'];
 
         const brandTabs = sandbox.querySelectorAll('[data-sandbox-brand]');
         const stepText = document.getElementById('uxStepText');
@@ -1062,47 +1070,51 @@
           if (brandSub) brandSub.textContent = b.sub;
           if (openDemoLink) {
             openDemoLink.href = b.href;
-            openDemoLink.setAttribute('aria-label', `Abrir demo en vivo: ${b.name}`);
+            openDemoLink.setAttribute('aria-label', isEn ? `Open live demo: ${b.name}` : `Abrir demo en vivo: ${b.name}`);
+          }
+          const caseStudyLink = document.getElementById('uxCaseStudyLink');
+          if (caseStudyLink) {
+            caseStudyLink.href = state.brand === 'mova' ? '/casos/mova-fisioterapia' : '/casos/veralba-dental';
           }
 
-          if (stepText) stepText.textContent = `Paso ${state.step} / 3`;
+          if (stepText) stepText.textContent = isEn ? `Step ${state.step} / 3` : `Paso ${state.step} / 3`;
           segs.forEach((seg) => {
             seg.classList.toggle('is-filled', Number(seg.dataset.seg) <= state.step);
           });
 
           if (state.step === 1) {
-            if (stagePrompt) stagePrompt.textContent = '1. Toque un motivo de consulta para probar el flujo:';
+            if (stagePrompt) stagePrompt.textContent = isEn ? '1. Pick a reason to test the booking flow:' : '1. Toque un motivo de consulta para probar el flujo:';
             if (optionsGrid) optionsGrid.hidden = false;
             if (confirmBox) confirmBox.hidden = true;
             if (backBtn) backBtn.hidden = true;
             if (hintText) {
               hintText.hidden = false;
-              hintText.textContent = 'Sandbox interactivo · 0 formularios largos';
+              hintText.textContent = isEn ? 'Interactive sandbox · 0 long forms' : 'Sandbox interactivo · 0 formularios largos';
             }
             optBtns.forEach((btn, i) => {
               btn.textContent = b.services[i] || '';
             });
           } else if (state.step === 2) {
-            if (stagePrompt) stagePrompt.textContent = `2. Elija horario para ${state.service}:`;
+            if (stagePrompt) stagePrompt.textContent = isEn ? `2. Choose a slot for ${state.service}:` : `2. Elija horario para ${state.service}:`;
             if (optionsGrid) optionsGrid.hidden = false;
             if (confirmBox) confirmBox.hidden = true;
             if (backBtn) {
               backBtn.hidden = false;
-              backBtn.textContent = '← Cambiar motivo';
+              backBtn.textContent = isEn ? '← Change service' : '← Cambiar motivo';
             }
             if (hintText) hintText.hidden = true;
             optBtns.forEach((btn, i) => {
               btn.textContent = SLOTS[i] || '';
             });
           } else {
-            if (stagePrompt) stagePrompt.textContent = '3. Cita lista para enviar directo a WhatsApp:';
+            if (stagePrompt) stagePrompt.textContent = isEn ? '3. Appointment ready to send via WhatsApp:' : '3. Cita lista para enviar directo a WhatsApp:';
             if (optionsGrid) optionsGrid.hidden = true;
             if (confirmBox) confirmBox.hidden = false;
-            if (confirmTitle) confirmTitle.textContent = '✓ Flujo completado en 3 toques';
+            if (confirmTitle) confirmTitle.textContent = isEn ? '✓ Flow completed in 3 taps' : '✓ Flujo completado en 3 toques';
             if (confirmMeta) confirmMeta.textContent = `${b.name} · ${state.service} · ${state.slot}`;
             if (backBtn) {
               backBtn.hidden = false;
-              backBtn.textContent = '↻ Probar de nuevo';
+              backBtn.textContent = isEn ? '↻ Try again' : '↻ Probar de nuevo';
             }
             if (hintText) hintText.hidden = true;
           }

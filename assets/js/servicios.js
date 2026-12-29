@@ -4,14 +4,18 @@
   const ui = window.antoUI;
   const showToast = (opts) => ui?.showToast(opts);
 
-  // 1. Sincronización de tema OLED / Mineral con localStorage ('anto-theme')
+  // 1. Sincronización de tema (botón compacto sol/luna unificado con index.html)
   const htmlEl = document.documentElement;
-  const themeRadios = document.querySelectorAll('input[name="theme"]');
+  const themeBtn = document.getElementById('themeToggleBtn');
 
   function applyTheme(theme, persist) {
     const mode = (theme === 'dark' || theme === 'mineral') ? theme : 'dark';
     htmlEl.setAttribute('data-theme', mode);
-    themeRadios.forEach((r) => { r.checked = r.value === mode; });
+    if (themeBtn) {
+      const isDark = mode === 'dark';
+      themeBtn.setAttribute('aria-pressed', String(isDark));
+      themeBtn.setAttribute('aria-label', isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    }
     if (persist) {
       try {
         localStorage.setItem('anto-theme', mode);
@@ -26,18 +30,23 @@
 
   applyTheme(htmlEl.dataset.theme || 'dark', false);
 
-  themeRadios.forEach((radio) => {
-    radio.addEventListener('change', (e) => {
-      if (!e.target.checked) return;
-      const mode = e.target.value;
-      applyTheme(mode, true);
-      showToast({
-        title: mode === 'dark' ? 'Modo Oscuro OLED' : 'Modo Día Mineral',
-        description: 'Preferencia visual guardada en este navegador.',
-        variant: 'info',
-        duration: 2000
-      });
+  themeBtn?.addEventListener('click', () => {
+    const mode = htmlEl.dataset.theme === 'dark' ? 'mineral' : 'dark';
+    applyTheme(mode, true);
+    showToast({
+      title: mode === 'dark' ? 'Modo oscuro' : 'Modo claro',
+      description: 'Preferencia visual guardada.',
+      variant: 'info',
+      duration: 2000
     });
+  });
+
+  const colorSchemeQuery = window.matchMedia?.('(prefers-color-scheme: light)');
+  colorSchemeQuery?.addEventListener?.('change', (e) => {
+    try {
+      if (localStorage.getItem('anto-theme')) return;
+    } catch {}
+    applyTheme(e.matches ? 'mineral' : 'dark', false);
   });
 
   ui?.initHeaderScroll('#siteHeader');
@@ -230,12 +239,35 @@
   let currentPkgKey = 'esencial';
   const formatMXN = (amount) => `$${amount.toLocaleString('es-MX')}`;
 
+  const mobileBar = document.getElementById('mobileQuoteBar');
+  const mobileBarTotal = document.getElementById('mobileBarTotal');
+
   function bumpTotal(text) {
+    if (mobileBarTotal && mobileBarTotal.textContent !== text) {
+      mobileBarTotal.textContent = text;
+    }
     if (!summaryTotal || summaryTotal.textContent === text) return;
     summaryTotal.textContent = text;
     summaryTotal.classList.remove('is-updated');
     void summaryTotal.offsetWidth;
     summaryTotal.classList.add('is-updated');
+  }
+
+  if (mobileBar) {
+    const quoteSection = document.getElementById('cotizador');
+    let quoteInView = false;
+    const syncMobileBar = () => {
+      const show = window.scrollY > 360 && !quoteInView;
+      mobileBar.classList.toggle('is-visible', show);
+    };
+    if (quoteSection && 'IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        quoteInView = entries.some((entry) => entry.isIntersecting);
+        syncMobileBar();
+      }, { threshold: 0.15 }).observe(quoteSection);
+    }
+    window.addEventListener('scroll', syncMobileBar, { passive: true });
+    syncMobileBar();
   }
 
   function renderQuote() {
@@ -385,9 +417,8 @@
   // Hidratación anti-scraping de enlaces WhatsApp restantes (módulo compartido anto-ui.js)
   ui?.hydrateWhatsApp();
 
-  // Parallax arquitectónico GSAP (quickTo) para el horizonte del footer en servicios.html
+  // Parallax arquitectónico en JS Vanilla puro (0 KB de GSAP en /servicios · 60fps GPU)
   (function initFooterParallax() {
-    if (typeof window.gsap === 'undefined') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const horizon = document.getElementById('servicesFooterHorizon');
@@ -399,44 +430,46 @@
     const glow = horizon.querySelector('[data-st-px="glow"]');
     if (!cobalt && !grid && !glow) return;
 
-    const q = [];
-    const bind = (el, prop, from, to, opts = { duration: 0.95, ease: 'power3.out' }) => {
-      if (!el) return;
-      q.push({ fn: window.gsap.quickTo(el, prop, opts), from, to });
-    };
-
-    bind(cobalt, 'y', 56, 0);
-    bind(cobalt, 'opacity', 0.55, 1, { duration: 0.9, ease: 'power2.out' });
-    bind(grid, 'y', 38, 0);
-    bind(grid, 'scale', 1.05, 1, { duration: 1.05, ease: 'power2.out' });
-    bind(glow, 'y', 28, 0);
-    bind(glow, 'scale', 0.94, 1.04, { duration: 1, ease: 'power2.out' });
-
-    let lastProgress = -1;
+    let target = 0;
+    let current = 0;
     let rafId = 0;
 
-    const apply = () => {
-      rafId = 0;
+    const measure = () => {
       const rect = footer.getBoundingClientRect();
       const vh = window.innerHeight || 800;
       const raw = (vh - rect.top) / Math.max(rect.height + vh * 0.25, 480);
-      const progress = Math.max(0, Math.min(1, raw));
-      if (Math.abs(progress - lastProgress) < 0.001) return;
-      lastProgress = progress;
-      q.forEach(({ fn, from, to }) => fn(from + (to - from) * progress));
+      target = Math.max(0, Math.min(1, raw));
+    };
+
+    const tick = () => {
+      rafId = 0;
+      current += (target - current) * 0.14;
+      if (Math.abs(target - current) < 0.0008) current = target;
+
+      if (cobalt) {
+        cobalt.style.transform = `translate3d(0, ${(56 * (1 - current)).toFixed(2)}px, 0)`;
+        cobalt.style.opacity = (0.55 + 0.45 * current).toFixed(3);
+      }
+      if (grid) {
+        grid.style.transform = `translate3d(0, ${(38 * (1 - current)).toFixed(2)}px, 0) scale(${(1.05 - 0.05 * current).toFixed(4)})`;
+      }
+      if (glow) {
+        glow.style.transform = `translate3d(0, ${(28 * (1 - current)).toFixed(2)}px, 0) scale(${(0.94 + 0.10 * current).toFixed(4)})`;
+      }
+
+      if (Math.abs(target - current) > 0.0008) {
+        rafId = window.requestAnimationFrame(tick);
+      }
     };
 
     const schedule = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(apply);
+      measure();
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
     };
 
     window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', () => {
-      lastProgress = -1;
-      schedule();
-    }, { passive: true });
-
-    apply();
+    window.addEventListener('resize', schedule, { passive: true });
+    schedule();
   })();
 
   renderQuote();

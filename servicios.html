@@ -21,1859 +21,87 @@
   <meta name="theme-color" content="#F5F5F5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
 
-  <script src="assets/js/theme-init.js?v=20261225"></script>
+  <script src="assets/js/theme-init.js?v=20261228-1"></script>
 
   <title>Servicios — ANTO Studio | Páginas Web para Clínicas y Consultorios</title>
-  <link rel="icon" type="image/png" href="Apoyowhite.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://antoniotoxqui.com/servicios#service",
+        "name": "ANTO Studio",
+        "url": "https://antoniotoxqui.com/servicios",
+        "image": "https://antoniotoxqui.com/assets/og-cover.png",
+        "email": "mailto:hola@antoniotoxqui.com",
+        "priceRange": "$5,500–$8,900 MXN",
+        "description": "Páginas web rápidas y claras para clínicas y consultorios privados en Puebla y México. Entrega en máximo 2 semanas, citas directo a WhatsApp y sin renta mensual.",
+        "founder": {
+          "@type": "Person",
+          "@id": "https://antoniotoxqui.com/#person",
+          "name": "Jose Antonio Toxqui Oropeza"
+        },
+        "areaServed": ["Puebla, México", "México", "LATAM"]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://antoniotoxqui.com/servicios#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿De verdad no tendré que pagar renta mensual por mi página?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Correcto. Su página queda publicada sin renta mensual. Usted solo renueva su dominio una vez al año (entre $250 y $400 MXN), el cual siempre queda registrado a su nombre."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué necesito entregarle para comenzar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Solo su lista de servicios principales, dirección, horarios, número de WhatsApp para citas, cédula profesional (si aplica) y su logotipo o fotos si ya cuenta con ellas."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo funciona el pago y en cuánto tiempo me entrega?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Se inicia con un anticipo del 50 % al 60 % y el resto se liquida contra entrega. El plazo estándar es de 7 a 10 días hábiles para Landing Esencial y de 10 a 14 días hábiles para Landing Completa."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué pasa si después necesito cambiar un horario, teléfono o servicio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Puede solicitar cambios puntuales cuando los necesite sin pagar pólizas mensuales fijas; únicamente se cotiza el ajuste que usted pida y se actualiza en el mismo día."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <style>
-    /* ==========================================================================
-       1. SISTEMA DE DISEÑO ANTO v2 (Editorial DemoLab + Paridad con index.html)
-       Retícula 8pt/4pt · 60/30/10 · 2 familias · 3 tamaños en cuerpo · AAA
-       ========================================================================== */
-    :root {
-      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-data: 'Lexend', 'Plus Jakarta Sans', sans-serif;
-
-      /* Disciplina de 3 tamaños en cuerpo (H1 y wordmark exentos) */
-      --text-h2: clamp(1.625rem, 3vw, 2.25rem);
-      --text-body: 1.0625rem;  /* 17px — párrafos, listas y descripciones */
-      --text-sm: 0.875rem;     /* 14px — mínimo global (> 13px) */
-
-      /* Retícula espacial estricta 8pt / 4pt */
-      --space-1: 0.25rem;  /* 4px */
-      --space-2: 0.5rem;   /* 8px */
-      --space-3: 1rem;     /* 16px */
-      --space-4: 1.5rem;   /* 24px */
-      --space-5: 2rem;     /* 32px */
-      --space-6: 3rem;     /* 48px */
-      --space-8: 4rem;     /* 64px */
-      --space-10: 6rem;    /* 96px */
-
-      --radius-sm: 8px;
-      --radius-control: 12px;
-      --radius-media: 16px;
-      --radius-pill: 9999px;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --morph-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-
-      /* Único acento interactivo: Azul Cobalto */
-      --accent: #2563EB;
-      --accent-hover: #1D4ED8;
-      --on-accent: #FFFFFF;
-
-      --cursor-apple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 2.5L16.4 13.4L11.3 13.4L13.8 19L11.6 20L9.1 14.4L5.5 17.7Z' fill='%23FFFFFF' stroke='%23FFFFFF' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M5.5 2.5L16.4 13.4L11.3 13.4L13.8 19L11.6 20L9.1 14.4L5.5 17.7Z' fill='%230B0B0D'/%3E%3C/svg%3E") 5 2, default;
-    }
-
-    /* MODO OSCURO OLED (Predeterminado en primera visita) — WCAG 2.2 AAA */
-    [data-theme="dark"] {
-      --bg-canvas: #151515;
-      --bg-surface: #1E1E1E;
-      --bg-subtle: #1D1D1D;
-      --bg-surface-elevated: #262626;
-      --text-primary: #F5F5F5;     /* 16.7:1 vs #151515 */
-      --text-secondary: #D4D4D4;   /* 12.1:1 vs #151515 */
-      --text-muted: #B5B5B5;       /* 8.9:1 vs #151515 · 7.35:1 vs #262626 */
-      --hairline: #333333;
-      --border-strong: #404040;
-      --accent-soft: rgba(37, 99, 235, 0.20);
-      --accent-ink: #93C5FD;       /* 10.7:1 vs #151515, 9.7:1 vs #1D1D1D */
-      --focus-ring: #60A5FA;       /* 7.18:1 vs #151515 */
-      --verified-ink: #34D399;
-      --verified-bg: rgba(16, 185, 129, 0.14);
-      --selection-bg: rgba(96, 165, 250, 0.34);
-      --selection-ink: #FFFFFF;
-      --logo-filter: none;
-      --hero-wash: radial-gradient(70% 55% at 50% 0%, rgba(37, 99, 235, 0.16), transparent 72%);
-    }
-
-    /* MODO DÍA MINERAL — WCAG 2.2 AAA */
-    [data-theme="mineral"] {
-      --bg-canvas: #F5F5F5;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #EAEAEA;
-      --bg-surface-elevated: #EFEFEF;
-      --text-primary: #151515;     /* 16.7:1 vs #F5F5F5 */
-      --text-secondary: #2E2E2E;   /* 12.3:1 vs #F5F5F5 */
-      --text-muted: #4A4A4A;       /* 8.1:1 vs #F5F5F5 */
-      --hairline: #E5E5E5;
-      --border-strong: #BDBDBD;
-      --accent-soft: #DBEAFE;
-      --accent-ink: #1E40AF;       /* 8.59:1 vs #F5F5F5, 7.77:1 vs #EAEAEA */
-      --focus-ring: #2563EB;       /* 4.74:1 vs #F5F5F5 */
-      --verified-ink: #047857;
-      --verified-bg: rgba(4, 120, 87, 0.10);
-      --selection-bg: rgba(37, 99, 235, 0.20);
-      --selection-ink: #151515;
-      --logo-filter: brightness(0) saturate(100%) invert(7%) sepia(6%) saturate(465%) hue-rotate(110deg) brightness(95%) contrast(95%);
-      --hero-wash: radial-gradient(70% 55% at 50% 0%, rgba(37, 99, 235, 0.10), transparent 72%);
-    }
-
-    /* ==========================================================================
-       2. RESET, FUNDAMENTOS, CURSOR APPLE Y ACCESIBILIDAD
-       ========================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 84px;
-      overflow-x: clip;
-      scrollbar-gutter: stable;
-      color-scheme: dark;
-    }
-
-    section[id],
-    footer[id],
-    .field-group[id],
-    .field-select[id] {
-      scroll-margin-top: 84px;
-    }
-
-    html[data-theme="mineral"] {
-      color-scheme: light;
-    }
-
-    body {
-      font-family: var(--font-display);
-      font-size: var(--text-body);
-      line-height: 1.55;
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: clip;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      html { cursor: var(--cursor-apple); }
-      a, button, summary, label[for], select { cursor: pointer; }
-      @media (forced-colors: active) {
-        html { cursor: default; }
-      }
-    }
-
-    :focus-visible {
-      outline: 3px solid var(--focus-ring);
-      outline-offset: 3px;
-    }
-
-    ::selection {
-      background-color: var(--selection-bg);
-      color: var(--selection-ink);
-    }
-
-    input, select, textarea {
-      font-family: inherit;
-      caret-color: var(--focus-ring);
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-      border: none;
-      background: none;
-      color: inherit;
-    }
-
-    a, button, summary, label, select {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    img, svg {
-      display: block;
-      max-width: 100%;
-    }
-
-    img {
-      height: auto;
-    }
-
-    .icon {
-      flex-shrink: 0;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      fill: none;
-    }
-
-    .icon-solid {
-      flex-shrink: 0;
-      fill: currentColor;
-    }
-
-    .icon-xs { width: 16px; height: 16px; }
-    .icon-sm { width: 18px; height: 18px; }
-    .icon-md { width: 20px; height: 20px; }
-
-    .skip-link {
-      position: fixed;
-      top: var(--space-2);
-      left: var(--space-2);
-      z-index: 300;
-      min-height: 44px;
-      padding: 10px 20px;
-      display: inline-flex;
-      align-items: center;
-      border-radius: var(--radius-control);
-      background-color: var(--accent);
-      color: var(--on-accent);
-      font-size: var(--text-sm);
-      font-weight: 600;
-      transform: translateY(-160%);
-      transition: transform 180ms var(--ease-out);
-    }
-
-    .skip-link:focus {
-      transform: translateY(0);
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .extras-fieldset {
-      border: 0;
-      min-width: 0;
-    }
-
-    .container {
-      width: min(calc(100% - var(--space-5)), 1160px);
-      margin-inline: auto;
-    }
-
-    @media (max-width: 479px) {
-      .container {
-        width: calc(100% - var(--space-4));
-      }
-    }
-
-    /* ==========================================================================
-       3. HEADER TRANSLÚCIDO (BORDE CERO EN REPOSO · CONGRUENTE CON index.html)
-       ========================================================================== */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background-color: transparent;
-      border-bottom: 1px solid transparent;
-      transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
-    }
-
-    .site-header.is-scrolled {
-      background-color: color-mix(in srgb, var(--bg-canvas) 86%, transparent);
-      backdrop-filter: blur(20px) saturate(170%);
-      -webkit-backdrop-filter: blur(20px) saturate(170%);
-      border-bottom-color: var(--hairline);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.10);
-    }
-
-    [data-theme="dark"] .site-header.is-scrolled {
-      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.36);
-    }
-
-    @media (prefers-reduced-transparency: reduce) {
-      .site-header.is-scrolled {
-        background-color: var(--bg-canvas);
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-      }
-    }
-
-    @media (prefers-contrast: more) {
-      .site-header.is-scrolled {
-        background-color: var(--bg-canvas);
-        border-bottom-color: var(--text-primary);
-      }
-    }
-
-    .header-inner {
-      min-height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-3);
-    }
-
-    .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      min-height: 44px;
-      min-width: 44px;
-      flex-shrink: 0;
-    }
-
-    .brand-wordmark-img {
-      height: 22px;
-      width: auto;
-      display: block;
-      filter: var(--logo-filter);
-    }
-
-    .brand-divider {
-      width: 1px;
-      height: 16px;
-      background-color: var(--hairline);
-      display: none;
-    }
-
-    .brand-sub {
-      font-size: var(--text-sm);
-      font-weight: 500;
-      color: var(--text-muted);
-      display: none;
-      white-space: nowrap;
-    }
-
-    @media (min-width: 520px) {
-      .brand-divider,
-      .brand-sub {
-        display: inline-block;
-      }
-    }
-
-    .nav-actions {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-    }
-
-    .nav-links {
-      display: none;
-      position: relative;
-      list-style: none;
-      align-items: center;
-      gap: 4px;
-    }
-
-    @media (min-width: 920px) {
-      .nav-links {
-        display: flex;
-      }
-    }
-
-    .nav-tab-indicator {
-      position: absolute;
-      left: 0;
-      top: 50%;
-      height: 36px;
-      border-radius: var(--radius-pill);
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--hairline);
-      transform: translate3d(0, -50%, 0);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 240ms var(--morph-spring), opacity 160ms ease;
-    }
-
-    .nav-tab-indicator.is-ready {
-      opacity: 1;
-    }
-
-    .nav-links a {
-      position: relative;
-      z-index: 1;
-      min-height: 44px;
-      padding-inline: 14px;
-      display: inline-flex;
-      align-items: center;
-      font-size: var(--text-sm);
-      font-weight: 500;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      transition: color 160ms var(--ease-out);
-    }
-
-    .nav-links a[aria-current="location"] {
-      color: var(--text-primary);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .nav-links a:hover {
-        color: var(--text-primary);
-      }
-    }
-
-    /* Selector segmentado OLED | Mineral (control de selección no-botón) */
-    .theme-switch {
-      position: relative;
-      display: inline-grid;
-      grid-template-columns: 1fr 1fr;
-      padding: 3px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--hairline);
-      background-color: var(--bg-subtle);
-      flex-shrink: 0;
-    }
-
-    .theme-switch input {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .theme-switch label {
-      min-height: 44px;
-      min-width: 58px;
-      padding-inline: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: var(--radius-pill);
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
-      user-select: none;
-    }
-
-    @media (pointer: coarse), (max-width: 919px) {
-      .theme-switch label {
-        min-height: 44px;
-        min-width: 58px;
-        padding-inline: 9px;
-      }
-    }
-
-    @media (max-width: 359px) {
-      .brand-wordmark-img { height: 18px; }
-      .theme-switch label { min-width: 50px; padding-inline: 6px; }
-    }
-
-    .theme-switch input:checked + label {
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
-    }
-
-    .theme-switch input:focus-visible + label {
-      outline: 3px solid var(--focus-ring);
-      outline-offset: 2px;
-    }
-
-    /* Menú móvil accesible */
-    .mobile-menu-toggle {
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: var(--radius-control);
-      border: 1px solid var(--hairline);
-      background-color: var(--bg-subtle);
-      color: var(--text-primary);
-      flex-shrink: 0;
-    }
-
-    @media (min-width: 920px) {
-      .mobile-menu-toggle {
-        display: none;
-      }
-    }
-
-    .mobile-nav-menu {
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      min-width: 240px;
-      list-style: none;
-      padding: var(--space-2);
-      border-radius: var(--radius-media);
-      border: 1px solid var(--border-strong);
-      background-color: var(--bg-surface);
-      box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.35);
-      z-index: 120;
-    }
-
-    [data-theme="dark"] .mobile-nav-menu {
-      background-color: var(--bg-surface-elevated);
-      box-shadow: 0 20px 48px -10px rgba(0, 0, 0, 0.65);
-    }
-
-    .mobile-nav-menu[hidden] {
-      display: none;
-    }
-
-    .mobile-nav-menu a {
-      display: flex;
-      align-items: center;
-      min-height: 44px;
-      padding-inline: var(--space-3);
-      border-radius: var(--radius-sm);
-      font-size: var(--text-sm);
-      font-weight: 500;
-      color: var(--text-primary);
-    }
-
-    .mobile-nav-menu a:focus-visible {
-      background-color: var(--bg-subtle);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .mobile-nav-menu a:hover {
-        background-color: var(--bg-subtle);
-      }
-    }
-
-    .morph-menu .bar-top,
-    .morph-menu .bar-mid,
-    .morph-menu .bar-bot {
-      transform-origin: 12px 12px;
-      transition: transform 220ms var(--ease-out), opacity 160ms ease;
-    }
-
-    .mobile-menu-toggle[aria-expanded="true"] .bar-top {
-      transform: translateY(6px) rotate(45deg);
-    }
-
-    .mobile-menu-toggle[aria-expanded="true"] .bar-mid {
-      opacity: 0;
-    }
-
-    .mobile-menu-toggle[aria-expanded="true"] .bar-bot {
-      transform: translateY(-6px) rotate(-45deg);
-    }
-
-    /* ==========================================================================
-       4. HERO MONUMENTAL (CENTRADO, SANGRA DESDE y = 0, CERO RUIDO)
-       ========================================================================== */
-    .hero {
-      position: relative;
-      margin-top: -64px;
-      padding-top: calc(64px + var(--space-10));
-      padding-bottom: var(--space-10);
-      background-image: var(--hero-wash);
-    }
-
-    @media (max-width: 719px) {
-      .hero {
-        padding-top: calc(64px + var(--space-8));
-        padding-bottom: var(--space-8);
-      }
-    }
-
-    .hero-inner {
-      max-width: 980px;
-      margin-inline: auto;
-      text-align: center;
-    }
-
-    .hero-title {
-      font-size: clamp(2.25rem, 6vw, 4.9rem);
-      font-weight: 800;
-      line-height: 0.99;
-      letter-spacing: -0.04em;
-      color: var(--text-primary);
-      text-wrap: balance;
-      margin-bottom: var(--space-4);
-      opacity: 1;
-    }
-
-    .hero-lead {
-      max-width: 48ch;
-      margin-inline: auto;
-      font-size: var(--text-body);
-      color: var(--text-secondary);
-      line-height: 1.6;
-      margin-bottom: var(--space-5);
-      text-wrap: pretty;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 48px;
-      padding-inline: 28px;
-      border-radius: var(--radius-control);
-      background-color: var(--accent);
-      color: var(--on-accent);
-      font-size: var(--text-body);
-      font-weight: 600;
-      transition: background-color 160ms var(--ease-out), transform 140ms var(--ease-out);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .btn-primary:hover {
-        background-color: var(--accent-hover);
-      }
-    }
-
-    .btn-primary:active {
-      transform: scale(0.98);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 48px;
-      padding-inline: 24px;
-      border-radius: var(--radius-control);
-      border: 1px solid var(--hairline);
-      background-color: var(--bg-subtle);
-      color: var(--text-primary);
-      font-size: var(--text-body);
-      font-weight: 600;
-      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 140ms var(--ease-out);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .btn-secondary:hover {
-        border-color: var(--border-strong);
-        background-color: var(--bg-surface);
-      }
-    }
-
-    .btn-secondary:active {
-      transform: scale(0.98);
-    }
-
-    .stage-figure {
-      margin-top: var(--space-8);
-      border-radius: var(--radius-media);
-      overflow: hidden;
-      border: 1px solid var(--hairline);
-      background-color: var(--bg-subtle);
-    }
-
-    .stage-figure img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-    }
-
-    .stage-caption {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-2);
-      padding: var(--space-3) var(--space-4);
-      border-top: 1px solid var(--hairline);
-      font-size: var(--text-sm);
-      color: var(--text-secondary);
-    }
-
-    .text-link {
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--accent-ink);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    /* ==========================================================================
-       5. SECCIONES EDITORIALES CON AIRE Y LÍNEAS DE 1px (CERO CAJAS ANIDADAS)
-       ========================================================================== */
-    .section {
-      padding-block: var(--space-10);
-      border-top: 1px solid var(--hairline);
-    }
-
-    @media (max-width: 719px) {
-      .section {
-        padding-block: var(--space-8);
-      }
-    }
-
-    .section-title {
-      font-size: var(--text-h2);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.14;
-      max-width: 24ch;
-      margin-bottom: var(--space-4);
-      text-wrap: balance;
-    }
-
-    .section-copy {
-      max-width: 62ch;
-      color: var(--text-secondary);
-      margin-bottom: var(--space-6);
-    }
-
-    /* Evidencia real en lista tabular limpia */
-    .evidence-list {
-      list-style: none;
-      border-top: 1px solid var(--hairline);
-    }
-
-    .evidence-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-2);
-      padding-block: var(--space-4);
-      border-bottom: 1px solid var(--hairline);
-      align-items: baseline;
-    }
-
-    @media (min-width: 720px) {
-      .evidence-row {
-        grid-template-columns: 220px minmax(0, 1fr);
-        gap: var(--space-5);
-      }
-    }
-
-    .evidence-figure {
-      font-family: var(--font-data);
-      font-size: var(--text-h2);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-
-    .evidence-text {
-      color: var(--text-secondary);
-      max-width: 60ch;
-    }
-
-    .evidence-text strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    /* ==========================================================================
-       6. COTIZADOR OFICIAL (EDITORIAL · CONTROLES NATIVOS · CERO MURO DE BOTONES)
-       ========================================================================== */
-    .package-tabs {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      padding: 4px;
-      margin-bottom: var(--space-6);
-      border-radius: var(--radius-control);
-      border: 1px solid var(--hairline);
-      background-color: var(--bg-subtle);
-      max-width: 560px;
-    }
-
-    .package-tabs input {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .package-tabs label {
-      min-height: 44px;
-      padding-inline: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: var(--radius-sm);
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--text-secondary);
-      text-align: center;
-      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
-      user-select: none;
-    }
-
-    .package-tabs input:checked + label {
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
-    }
-
-    .package-tabs input:focus-visible + label {
-      outline: 3px solid var(--focus-ring);
-      outline-offset: 2px;
-    }
-
-    .quote-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-6);
-      padding-top: var(--space-5);
-      border-top: 1px solid var(--hairline);
-    }
-
-    @media (min-width: 860px) {
-      .quote-layout {
-        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-        gap: var(--space-8);
-        align-items: start;
-      }
-    }
-
-    .quote-controls {
-      display: grid;
-      gap: var(--space-5);
-    }
-
-    .field-group {
-      display: grid;
-      gap: var(--space-2);
-    }
-
-    .field-label {
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .field-select {
-      width: 100%;
-      min-height: 48px;
-      padding: 0 var(--space-3);
-      border-radius: var(--radius-control);
-      border: 1px solid var(--hairline);
-      background-color: var(--bg-subtle);
-      color: var(--text-primary);
-      font-size: var(--text-body);
-      appearance: auto;
-    }
-
-    .field-select:focus-visible {
-      border-color: var(--focus-ring);
-    }
-
-    .package-items {
-      list-style: none;
-      display: grid;
-      gap: var(--space-2);
-      padding-top: var(--space-2);
-      color: var(--text-secondary);
-    }
-
-    .package-items li {
-      min-width: 0;
-      overflow-wrap: anywhere;
-      position: relative;
-      padding-left: var(--space-4);
-      max-width: 58ch;
-    }
-
-    .package-items li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.62em;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: var(--focus-ring);
-    }
-
-    /* Extras en lista limpia con checkboxes nativos y filas >= 48px */
-    .extras-list {
-      border-top: 1px solid var(--hairline);
-    }
-
-    .extra-row {
-      display: flex;
-      align-items: flex-start;
-      gap: var(--space-3);
-      padding-block: var(--space-3);
-      border-bottom: 1px solid var(--hairline);
-      min-height: 48px;
-    }
-
-    .extra-row.is-disabled {
-      opacity: 0.72;
-    }
-
-    .extra-row input[type="checkbox"] {
-      width: 22px;
-      height: 22px;
-      min-width: 22px;
-      margin-top: 2px;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    .extra-row.is-disabled input[type="checkbox"] {
-      cursor: not-allowed;
-    }
-
-    .extra-label-body {
-      flex: 1;
-      min-width: 0;
-      display: grid;
-      gap: 2px;
-    }
-
-    .extra-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: var(--space-2);
-    }
-
-    .extra-name {
-      min-width: 0;
-      overflow-wrap: anywhere;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .extra-price {
-      font-family: var(--font-data);
-      font-size: var(--text-sm);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-primary);
-    }
-
-    .extra-desc {
-      min-width: 0;
-      overflow-wrap: anywhere;
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-    }
-
-    /* Resumen de cotización sin caja dentro de caja */
-    .quote-summary {
-      padding-top: var(--space-4);
-      border-top: 2px solid var(--hairline);
-    }
-
-    @media (min-width: 860px) {
-      .quote-summary {
-        position: sticky;
-        top: 88px;
-        padding-top: 0;
-        padding-left: var(--space-6);
-        border-top: none;
-        border-left: 1px solid var(--hairline);
-      }
-    }
-
-    .summary-label {
-      font-size: var(--text-sm);
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-bottom: var(--space-1);
-    }
-
-    .summary-total {
-      font-family: var(--font-data);
-      font-size: clamp(2rem, 4vw, 2.75rem);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.025em;
-      line-height: 1.1;
-      color: var(--text-primary);
-      margin-bottom: var(--space-2);
-    }
-
-    .summary-total.is-updated {
-      animation: total-pop 130ms var(--ease-out);
-    }
-
-    @keyframes total-pop {
-      0% { opacity: 0.72; }
-      100% { opacity: 1; }
-    }
-
-    .summary-days {
-      font-size: var(--text-sm);
-      color: var(--text-secondary);
-      margin-bottom: var(--space-4);
-    }
-
-    .summary-list {
-      list-style: none;
-      border-top: 1px solid var(--hairline);
-      margin-bottom: var(--space-5);
-    }
-
-    .summary-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: var(--space-3);
-      padding-block: 12px;
-      border-bottom: 1px solid var(--hairline);
-      font-size: var(--text-sm);
-    }
-
-    .summary-key {
-      flex-shrink: 0;
-      color: var(--text-muted);
-    }
-
-    .summary-val {
-      min-width: 0;
-      overflow-wrap: anywhere;
-      color: var(--text-primary);
-      font-weight: 600;
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .summary-cta {
-      width: 100%;
-    }
-
-    .summary-secondary-row {
-      margin-top: var(--space-2);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-2);
-    }
-
-    .summary-note {
-      margin-top: var(--space-3);
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-      line-height: 1.55;
-      max-width: 48ch;
-    }
-
-    /* ==========================================================================
-       7. ALCANCE, PROCESO (1–4) Y DEMOS EN VIVO
-       ========================================================================== */
-    .scope-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-6);
-      margin-bottom: var(--space-8);
-    }
-
-    @media (min-width: 768px) {
-      .scope-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--space-8);
-      }
-    }
-
-    .scope-col {
-      padding-top: var(--space-4);
-      border-top: 1px solid var(--hairline);
-    }
-
-    .scope-col h3 {
-      font-size: var(--text-body);
-      font-weight: 700;
-      margin-bottom: var(--space-3);
-      color: var(--text-primary);
-    }
-
-    .clean-list {
-      list-style: none;
-      display: grid;
-      gap: var(--space-3);
-      color: var(--text-secondary);
-    }
-
-    .clean-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      max-width: 56ch;
-    }
-
-    .clean-list .icon {
-      margin-top: 4px;
-      color: var(--verified-ink);
-    }
-
-    .clean-list--no .icon {
-      color: var(--text-muted);
-    }
-
-    .process-list {
-      list-style: none;
-      border-top: 1px solid var(--hairline);
-      margin-bottom: var(--space-8);
-    }
-
-    .process-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-2);
-      padding-block: var(--space-4);
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    @media (min-width: 720px) {
-      .process-row {
-        grid-template-columns: 72px 240px minmax(0, 1fr);
-        gap: var(--space-4);
-        align-items: baseline;
-      }
-    }
-
-    .process-num {
-      font-family: var(--font-data);
-      font-size: var(--text-sm);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--accent-ink);
-    }
-
-    .process-name {
-      font-size: var(--text-body);
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .process-desc {
-      color: var(--text-secondary);
-      max-width: 60ch;
-    }
-
-    .demos-block {
-      padding-top: var(--space-6);
-      border-top: 1px solid var(--hairline);
-      scroll-margin-top: 84px;
-    }
-
-    .demos-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-6);
-    }
-
-    @media (min-width: 768px) {
-      .demos-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--space-5);
-      }
-    }
-
-    .demo-figure {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-    }
-
-    .demo-media {
-      display: block;
-      border-radius: var(--radius-media);
-      overflow: hidden;
-      border: 1px solid var(--hairline);
-      background-color: var(--bg-subtle);
-    }
-
-    .demo-media img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      transition: transform 280ms var(--ease-out);
-    }
-
-    .demo-media:focus-visible img {
-      transform: scale(1.025);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .demo-media:hover img {
-        transform: scale(1.025);
-      }
-    }
-
-    .demo-figure h3 {
-      font-size: var(--text-body);
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .demo-figure p {
-      color: var(--text-secondary);
-      max-width: 52ch;
-    }
-
-    /* ==========================================================================
-       8. FAQ NATIVO (<details>) CON LÍNEAS DE 1px
-       ========================================================================== */
-    .faq-stack {
-      border-top: 1px solid var(--hairline);
-      max-width: 78ch;
-    }
-
-    details.faq-item {
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    details.faq-item summary {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-4);
-      min-height: 60px;
-      padding-block: var(--space-3);
-      font-size: var(--text-body);
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    details.faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details.faq-item summary:focus-visible {
-      outline: 3px solid var(--focus-ring);
-      outline-offset: -3px;
-    }
-
-    .acc-plus {
-      width: 24px;
-      height: 24px;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      transition: transform 200ms var(--ease-out), color 160ms ease;
-    }
-
-    details.faq-item[open] .acc-plus {
-      transform: rotate(45deg);
-      color: var(--focus-ring);
-    }
-
-    .faq-body {
-      padding-bottom: var(--space-4);
-      color: var(--text-secondary);
-      max-width: 65ch;
-      line-height: 1.65;
-    }
-
-    /* ==========================================================================
-       9. CIERRE + FOOTER EDITORIAL Y HORIZONTE 3D (CONGRUENTE CON index.html)
-       ========================================================================== */
-    footer#contacto.section {
-      padding-bottom: 0;
-    }
-
-    .closing-block {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-5);
-      align-items: end;
-      padding-bottom: var(--space-8);
-    }
-
-    @media (min-width: 860px) {
-      .closing-block {
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-        gap: var(--space-6);
-      }
-    }
-
-    .closing-title {
-      font-size: var(--text-h2);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.14;
-      max-width: 22ch;
-      margin-bottom: var(--space-3);
-      text-wrap: balance;
-    }
-
-    .closing-lead {
-      color: var(--text-secondary);
-      max-width: 50ch;
-    }
-
-    .closing-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-3);
-      align-items: center;
-    }
-
-    @media (min-width: 860px) {
-      .closing-actions {
-        justify-content: flex-end;
-      }
-    }
-
-    @media (max-width: 539px) {
-      .closing-actions .btn-primary,
-      .closing-actions .btn-secondary {
-        width: 100%;
-      }
-    }
-
-    .editorial-footer {
-      position: relative;
-      z-index: 2;
-      padding-top: var(--space-6);
-      border-top: 1px solid var(--hairline);
-    }
-
-    .editorial-footer-top {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-6);
-      padding-bottom: var(--space-5);
-    }
-
-    @media (min-width: 860px) {
-      .editorial-footer-top {
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.45fr);
-        gap: var(--space-8);
-        align-items: start;
-      }
-    }
-
-    .editorial-brand-lockup {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      min-width: 44px;
-      padding-block: 5px;
-      margin-bottom: var(--space-3);
-    }
-
-    .editorial-brand-lockup img {
-      height: 34px;
-      width: auto;
-      filter: var(--logo-filter);
-    }
-
-    .editorial-brand-copy {
-      max-width: 34ch;
-      color: var(--text-secondary);
-      font-size: var(--text-sm);
-      line-height: 1.65;
-      margin-bottom: var(--space-4);
-    }
-
-    .editorial-socials {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .editorial-social-link {
-      width: 44px;
-      height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: var(--radius-control);
-      color: var(--text-primary);
-      transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
-    }
-
-    .editorial-social-link:focus-visible {
-      color: var(--focus-ring);
-      background-color: var(--accent-soft);
-      transform: translateY(-2px);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .editorial-social-link:hover {
-        color: var(--focus-ring);
-        background-color: var(--accent-soft);
-        transform: translateY(-2px);
-      }
-    }
-
-    .editorial-social-link svg {
-      width: 20px;
-      height: 20px;
-      fill: currentColor;
-    }
-
-    .editorial-cols {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-5) var(--space-4);
-    }
-
-    @media (min-width: 600px) {
-      .editorial-cols {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: var(--space-5);
-      }
-    }
-
-    .editorial-col-title {
-      font-size: var(--text-sm);
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: var(--space-2);
-    }
-
-    .editorial-col-list {
-      list-style: none;
-      display: grid;
-      gap: 2px;
-    }
-
-    .editorial-col-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding-inline: 2px;
-      font-size: var(--text-sm);
-      color: var(--text-secondary);
-      transition: color 160ms ease;
-    }
-
-    .editorial-col-link:focus-visible {
-      color: var(--text-primary);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .editorial-col-link:hover {
-        color: var(--text-primary);
-        text-decoration: underline;
-        text-underline-offset: 4px;
-      }
-    }
-
-    .editorial-col-text {
-      display: inline-flex;
-      align-items: center;
-      min-height: 40px;
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-    }
-
-    .editorial-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-3);
-      padding-block: var(--space-4);
-      border-top: 1px solid var(--hairline);
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-    }
-
-    .editorial-meta-right {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-4);
-    }
-
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 44px;
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .back-link:hover {
-        color: var(--accent-ink);
-      }
-    }
-
-    .privacy-trigger {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      color: var(--accent-ink);
-    }
-
-    /* Dialog nativo Aviso de Privacidad (congruente con OLED / Mineral y demos) */
-    dialog.privacy-dialog {
-      margin: auto;
-      width: min(92vw, 560px);
-      max-height: 85dvh;
-      overflow-y: auto;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-media);
-      background-color: var(--bg-surface);
-      color: var(--text-primary);
-      padding: var(--space-4);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
-    }
-
-    dialog.privacy-dialog::backdrop {
-      background-color: rgba(10, 11, 15, 0.68);
-      backdrop-filter: blur(4px);
-    }
-
-    .dialog-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-3);
-      margin-bottom: var(--space-3);
-    }
-
-    .dialog-head h2 {
-      text-wrap: balance;
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .dialog-close {
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
-      min-height: 44px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--hairline);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-primary);
-      flex-shrink: 0;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .dialog-close:hover {
-        background-color: var(--bg-subtle);
-      }
-    }
-
-    .dialog-body {
-      display: grid;
-      gap: var(--space-3);
-      font-size: var(--text-sm);
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-
-    .dialog-body strong {
-      color: var(--text-primary);
-    }
-
-    /* Fallback limpio ANTO Studio cuando falla una imagen WebP (conserva 16:9, cero layout shift) */
-    .stage-figure.is-img-broken,
-    .demo-media.is-img-broken {
-      position: relative;
-      background-color: var(--bg-subtle);
-    }
-
-    .stage-figure.is-img-broken img,
-    .demo-media.is-img-broken img {
-      opacity: 0;
-    }
-
-    .stage-figure.is-img-broken::after,
-    .demo-media.is-img-broken::after {
-      content: attr(data-img-fallback);
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      padding: var(--space-4);
-      text-align: center;
-      font-family: var(--font-data);
-      font-size: var(--text-sm);
-      font-weight: 500;
-      color: var(--text-secondary);
-      pointer-events: none;
-    }
-
-    .editorial-horizon {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      height: clamp(240px, 28vw, 380px);
-      overflow: hidden;
-      pointer-events: none;
-      user-select: none;
-      -webkit-mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgba(0, 0, 0, 0.08) 16%,
-        rgba(0, 0, 0, 0.36) 36%,
-        rgba(0, 0, 0, 0.78) 60%,
-        #000 80%
-      );
-      mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgba(0, 0, 0, 0.08) 16%,
-        rgba(0, 0, 0, 0.36) 36%,
-        rgba(0, 0, 0, 0.78) 60%,
-        #000 80%
-      );
-    }
-
-    .st-px {
-      position: absolute;
-      inset: 0;
-      will-change: transform;
-      transform: translate3d(0, 0, 0);
-    }
-
-    .st-px-cobalt,
-    .st-px-glow {
-      will-change: transform, opacity;
-    }
-
-    /* Retícula de precisión 56px que refleja el rigor del cotizador y la página */
-    .st-grid {
-      position: absolute;
-      inset: -12% -6% -8% -6%;
-      background-image:
-        linear-gradient(to right, rgba(96, 165, 250, 0.12) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(96, 165, 250, 0.12) 1px, transparent 1px);
-      background-size: 56px 56px;
-      -webkit-mask-image: radial-gradient(66% 86% at 50% 92%, #000 18%, rgba(0, 0, 0, 0.4) 56%, transparent 88%);
-      mask-image: radial-gradient(66% 86% at 50% 92%, #000 18%, rgba(0, 0, 0, 0.4) 56%, transparent 88%);
-    }
-
-    [data-theme="mineral"] .st-grid {
-      background-image:
-        linear-gradient(to right, rgba(37, 99, 235, 0.13) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(37, 99, 235, 0.13) 1px, transparent 1px);
-    }
-
-    /* Atmósfera cobalto editorial contenida (sin adorno ruidoso) */
-    .st-cobalt-field {
-      position: absolute;
-      inset: -20% -14% -10% -14%;
-      background:
-        radial-gradient(58% 68% at 50% 96%, rgba(37, 99, 235, 0.34) 0%, rgba(26, 66, 172, 0.22) 38%, rgba(19, 52, 149, 0.10) 64%, transparent 84%),
-        radial-gradient(38% 46% at 24% 82%, rgba(29, 78, 216, 0.18) 0%, transparent 74%),
-        radial-gradient(40% 48% at 78% 78%, rgba(96, 165, 250, 0.16) 0%, transparent 74%);
-      filter: blur(28px);
-      animation: st-field-breathe 20s ease-in-out infinite alternate;
-      will-change: transform, opacity;
-    }
-
-    [data-theme="mineral"] .st-cobalt-field {
-      background:
-        radial-gradient(58% 68% at 50% 96%, rgba(59, 130, 246, 0.20) 0%, rgba(147, 197, 253, 0.26) 42%, transparent 82%),
-        radial-gradient(38% 46% at 26% 82%, rgba(191, 219, 254, 0.34) 0%, transparent 74%),
-        radial-gradient(40% 48% at 76% 78%, rgba(96, 165, 250, 0.16) 0%, transparent 74%);
-    }
-
-    /* Resplandor inferior de cierre (estable, limpio y sereno) */
-    .st-horizon-glow {
-      position: absolute;
-      left: 50%;
-      bottom: -36%;
-      width: min(1100px, 120%);
-      height: 110%;
-      transform: translateX(-50%);
-      background: radial-gradient(
-        ellipse at 50% 50%,
-        rgba(147, 197, 253, 0.28) 0%,
-        rgba(37, 99, 235, 0.22) 32%,
-        rgba(19, 52, 149, 0.06) 62%,
-        transparent 80%
-      );
-      filter: blur(24px);
-      animation: st-glow-pulse 14s ease-in-out infinite alternate;
-      will-change: transform, opacity;
-    }
-
-    [data-theme="mineral"] .st-horizon-glow {
-      background: radial-gradient(
-        ellipse at 50% 50%,
-        rgba(96, 165, 250, 0.24) 0%,
-        rgba(191, 219, 254, 0.34) 38%,
-        transparent 76%
-      );
-    }
-
-    /* Grano muy fino para evitar banding (100% CSP data:) */
-    .st-grain {
-      position: absolute;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-      background-size: 180px 180px;
-      mix-blend-mode: soft-light;
-      opacity: 0.20;
-      pointer-events: none;
-    }
-
-    [data-theme="mineral"] .st-grain {
-      opacity: 0.10;
-      mix-blend-mode: overlay;
-    }
-
-    @keyframes st-field-breathe {
-      0% { transform: translate3d(-1.2%, 0.8%, 0) scale(0.98); opacity: 0.86; }
-      100% { transform: translate3d(1.2%, -1%, 0) scale(1.05); opacity: 1; }
-    }
-
-    @keyframes st-glow-pulse {
-      0% { transform: translateX(-50%) scale(0.94); opacity: 0.78; }
-      100% { transform: translateX(-50%) scale(1.08); opacity: 1; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .st-px,
-      .st-px-cobalt,
-      .st-px-glow,
-      .st-cobalt-field,
-      .st-horizon-glow {
-        animation: none;
-        transform: none;
-        will-change: auto;
-      }
-      .st-horizon-glow {
-        transform: translateX(-50%);
-      }
-    }
-
-    /* Sistema de notificaciones Toast (bajo header, superficie opaca AAA) */
-    .anto-toaster {
-      position: fixed;
-      z-index: 250;
-      top: calc(72px + env(safe-area-inset-top, 0px));
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(calc(100vw - 24px), 380px);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      pointer-events: none;
-    }
-
-    @media (min-width: 768px) {
-      .anto-toaster {
-        top: calc(76px + env(safe-area-inset-top, 0px));
-        right: calc(var(--space-4) + env(safe-area-inset-right, 0px));
-        left: auto;
-        transform: none;
-        width: 360px;
-      }
-    }
-
-    .anto-toast {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 12px 12px 12px 14px;
-      border-radius: var(--radius-control);
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 18px 42px -10px rgba(21, 21, 21, 0.24);
-      color: var(--text-primary);
-      pointer-events: auto;
-      opacity: 0;
-      transform: translate3d(0, -12px, 0) scale(0.96);
-      transition: transform 260ms var(--morph-spring), opacity 180ms ease;
-    }
-
-    [data-theme="dark"] .anto-toast {
-      background-color: var(--bg-surface-elevated);
-      box-shadow: 0 18px 44px -10px rgba(0, 0, 0, 0.68);
-    }
-
-    .anto-toast.is-open { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    .anto-toast.is-closing { opacity: 0; transform: translate3d(0, -10px, 0) scale(0.96); }
-
-    .anto-toast-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: var(--radius-pill);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background-color: var(--accent-soft);
-      color: var(--focus-ring);
-    }
-
-    .anto-toast[data-variant="success"] .anto-toast-icon {
-      background-color: var(--verified-bg);
-      color: var(--verified-ink);
-    }
-
-    .anto-toast-body {
-      flex: 1;
-      min-width: 0;
-      display: grid;
-      gap: 2px;
-    }
-
-    .anto-toast-title {
-      font-size: var(--text-sm);
-      font-weight: 700;
-      overflow-wrap: anywhere;
-    }
-
-    .anto-toast-desc {
-      font-size: var(--text-sm);
-      color: var(--text-secondary);
-      overflow-wrap: anywhere;
-    }
-
-    .anto-toast-close {
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
-      min-height: 44px;
-      margin: -6px -6px -6px 0;
-      border-radius: var(--radius-sm);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .anto-toast-close:hover {
-        background-color: var(--bg-subtle);
-        color: var(--text-primary);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-      .editorial-horizon img,
-      .editorial-wave-path,
-      .editorial-wave-path--sub {
-        animation: none;
-        transform: none;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/servicios.css?v=20261228-4">
 </head>
 <body>
-  <a href="#cotizador" class="skip-link">Ir directo al cotizador</a>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="index.html" class="brand-mark" aria-label="ANTO — Volver al portafolio principal">
+      <a href="/" class="brand-mark" aria-label="ANTO — Volver al portafolio principal">
         <img src="Apoyowhite2.png" alt="ANTO" class="brand-wordmark-img" width="324" height="73" decoding="async">
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-sub">Servicios Web</span>
@@ -1882,7 +110,7 @@
       <div class="nav-actions">
         <nav aria-label="Navegación de servicios">
           <ul class="nav-links" id="desktopNavLinks">
-            <li><a href="index.html">Portafolio</a></li>
+            <li><a href="/">Portafolio</a></li>
             <li><a href="#resultados">Resultados</a></li>
             <li><a href="#cotizador" aria-current="location">Cotizador</a></li>
             <li><a href="#demos">Demos</a></li>
@@ -1890,7 +118,7 @@
           </ul>
 
           <ul class="mobile-nav-menu" id="mobileNavMenu" hidden>
-            <li><a href="index.html">Volver al portafolio</a></li>
+            <li><a href="/">Volver al portafolio</a></li>
             <li><a href="#resultados">Resultados reales</a></li>
             <li><a href="#cotizador">Cotizador y paquetes</a></li>
             <li><a href="#alcance">Alcance y proceso</a></li>
@@ -1899,13 +127,12 @@
           </ul>
         </nav>
 
-        <fieldset class="theme-switch" aria-label="Seleccionar tema visual">
-          <legend class="sr-only">Seleccionar tema visual</legend>
-          <input type="radio" name="theme" id="themeDark" value="dark" checked>
-          <label for="themeDark">OLED</label>
-          <input type="radio" name="theme" id="themeMineral" value="mineral">
-          <label for="themeMineral">Mineral</label>
-        </fieldset>
+        <button type="button" class="nav-theme-btn" id="themeToggleBtn" aria-label="Cambiar entre modo claro y modo oscuro" aria-pressed="true" title="Cambiar tema">
+          <svg class="icon-solid icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm0-16a1 1 0 0 1 1 1v1.5a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 16.5a1 1 0 0 1 1 1V21a1 1 0 1 1-2 0v-1.5a1 1 0 0 1 1-1ZM4.22 5.64a1 1 0 0 1 1.42-1.42l1.06 1.06a1 1 0 1 1-1.42 1.42L4.22 5.64Zm13.08 13.08a1 1 0 0 1 1.42-1.42l1.06 1.06a1 1 0 1 1-1.42 1.42l-1.06-1.06ZM2 12a1 1 0 0 1 1-1h1.5a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm16.5 0a1 1 0 0 1 1-1H21a1 1 0 1 1 0 2h-1.5a1 1 0 0 1-1-1ZM5.64 19.78a1 1 0 0 1-1.42-1.42l1.06-1.06a1 1 0 1 1 1.42 1.42l-1.06 1.06ZM18.72 6.7a1 1 0 0 1-1.42-1.42l1.06-1.06a1 1 0 1 1 1.42 1.42L18.72 6.7Z"></path></svg>
+          <svg class="icon-solid icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.74 13.05a1 1 0 0 0-1.2-.22 7.5 7.5 0 0 1-8.37-8.37 1 1 0 0 0-1.15-1.15A9.5 9.5 0 1 0 20.96 14.2a1 1 0 0 0-.22-1.15Z"></path></svg>
+        </button>
+
+        <a href="#cotizador" class="header-cta">Cotizar</a>
 
         <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileNavMenu" aria-label="Abrir menú de navegación">
           <svg class="icon icon-md morph-menu" viewBox="0 0 24 24" aria-hidden="true">
@@ -1918,7 +145,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="hero" aria-labelledby="heroTitle">
       <div class="container">
         <div class="hero-inner">
@@ -1931,20 +158,23 @@
           <a href="#cotizador" class="btn-primary">Ver precio y cotizar</a>
         </div>
 
-        <figure class="stage-figure">
-          <img
-            src="demos/assets/veralba-hero.webp"
-            alt="Vista principal de la demo conceptual Clínica Dental Veralba diseñada por ANTO Studio"
-            width="1280"
-            height="720"
-            fetchpriority="high"
-            decoding="async"
-          >
-          <figcaption class="stage-caption">
-            <span>Demo conceptual para clínica dental: servicios claros, aviso de privacidad y cita directa a WhatsApp.</span>
-            <a href="demos/dental-veralba.html" class="text-link" data-demo-origin="servicios">Abrir demo dental</a>
-          </figcaption>
-        </figure>
+        <div class="stage-flow" aria-label="Cómo convierte la página de su consultorio en 3 pasos">
+          <div class="stage-step">
+            <span class="stage-step-num">01</span>
+            <strong class="stage-step-title">El paciente entra desde Google Maps o Instagram</strong>
+            <span class="stage-step-desc">Carga rápido en celular con servicios, ubicación y cédula profesional visibles.</span>
+          </div>
+          <div class="stage-step">
+            <span class="stage-step-num">02</span>
+            <strong class="stage-step-title">Elige el tratamiento que necesita</strong>
+            <span class="stage-step-desc">Sin formularios largos ni cuentas; todo claro en menos de un minuto.</span>
+          </div>
+          <div class="stage-step">
+            <span class="stage-step-num">03</span>
+            <strong class="stage-step-title">Envía su cita directo a su WhatsApp</strong>
+            <span class="stage-step-desc">Mensaje prellenado con el motivo de consulta listo para confirmar horario.</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1991,8 +221,6 @@
           <label for="pkgEsencial">Esencial</label>
           <input type="radio" name="package" id="pkgCompleta" value="completa">
           <label for="pkgCompleta">Completa</label>
-          <input type="radio" name="package" id="pkgRemoto" value="remoto">
-          <label for="pkgRemoto">Remoto</label>
         </fieldset>
 
         <div class="quote-layout">
@@ -2013,7 +241,7 @@
                 <option value="Fisioterapia y Rehabilitación">Fisioterapia y Rehabilitación</option>
                 <option value="Estética Médica / Dermatología">Estética Médica / Dermatología</option>
                 <option value="Nutrición / Psicología">Nutrición / Psicología</option>
-                <option value="Otro consultorio o equipo remoto">Otro consultorio o equipo remoto</option>
+                <option value="Otro consultorio o clínica privada">Otro consultorio o clínica privada</option>
               </select>
             </div>
 
@@ -2184,7 +412,7 @@
 
           <div class="demos-grid">
             <article class="demo-figure">
-              <a href="demos/dental-veralba.html" class="demo-media" data-demo-origin="servicios" aria-label="Abrir demo en vivo de Clínica Dental Veralba">
+              <a href="/demos/dental-veralba" class="demo-media" data-demo-origin="servicios" aria-label="Abrir demo en vivo de Clínica Dental Veralba">
                 <img
                   src="demos/assets/veralba-hero.webp"
                   alt="Clínica Dental Veralba — vista previa de demo en vivo"
@@ -2196,11 +424,11 @@
               </a>
               <h3>Clínica Dental Veralba</h3>
               <p>Servicios claros, cédula profesional visible, aviso de privacidad y botón de cita a WhatsApp que funciona en celular.</p>
-              <a href="demos/dental-veralba.html" class="text-link" data-demo-origin="servicios">Abrir demo dental →</a>
+              <a href="/demos/dental-veralba" class="text-link" data-demo-origin="servicios">Abrir demo dental →</a>
             </article>
 
             <article class="demo-figure">
-              <a href="demos/mova-fisioterapia.html" class="demo-media" data-demo-origin="servicios" aria-label="Abrir demo en vivo de Mova Fisioterapia Clínica">
+              <a href="/demos/mova-fisioterapia" class="demo-media" data-demo-origin="servicios" aria-label="Abrir demo en vivo de Mova Fisioterapia Clínica">
                 <img
                   src="demos/assets/mova-hero.webp"
                   alt="Mova Fisioterapia Clínica — vista previa de demo en vivo"
@@ -2212,7 +440,7 @@
               </a>
               <h3>Mova · Fisioterapia Clínica</h3>
               <p>Tratamientos por tipo de lesión, horarios claros, acceso en planta baja y cita directa a WhatsApp.</p>
-              <a href="demos/mova-fisioterapia.html" class="text-link" data-demo-origin="servicios">Abrir demo fisioterapia →</a>
+              <a href="/demos/mova-fisioterapia" class="text-link" data-demo-origin="servicios">Abrir demo fisioterapia →</a>
             </article>
           </div>
         </div>
@@ -2300,7 +528,7 @@
       <div class="editorial-footer">
         <div class="editorial-footer-top">
           <div>
-            <a href="index.html" class="editorial-brand-lockup" aria-label="Ir al portafolio — ANTO Studio">
+            <a href="/" class="editorial-brand-lockup" aria-label="Ir al portafolio — ANTO Studio">
               <img src="Principal.png" alt="ANTO Studio" width="349" height="213" loading="lazy" decoding="async">
             </a>
             <p class="editorial-brand-copy">
@@ -2338,10 +566,10 @@
             <div>
               <h3 class="editorial-col-title">Portafolio</h3>
               <ul class="editorial-col-list">
-                <li><a href="index.html" class="editorial-col-link">Inicio · ANTO</a></li>
-                <li><a href="index.html#proyectos" class="editorial-col-link">Casos UX/UI</a></li>
-                <li><a href="demos/dental-veralba.html" class="editorial-col-link" data-demo-origin="servicios">Demo Dental</a></li>
-                <li><a href="demos/mova-fisioterapia.html" class="editorial-col-link" data-demo-origin="servicios">Demo Fisioterapia</a></li>
+                <li><a href="/" class="editorial-col-link">Inicio · ANTO</a></li>
+                <li><a href="/#proyectos" class="editorial-col-link">Casos UX/UI</a></li>
+                <li><a href="/demos/dental-veralba" class="editorial-col-link" data-demo-origin="servicios">Demo Dental</a></li>
+                <li><a href="/demos/mova-fisioterapia" class="editorial-col-link" data-demo-origin="servicios">Demo Fisioterapia</a></li>
               </ul>
             </div>
             <div>
@@ -2360,7 +588,7 @@
           <div class="editorial-meta-right">
             <p>© 2026 Antonio Toxqui. Todos los derechos reservados.</p>
             <button type="button" class="back-link privacy-trigger" id="openPrivacyBtn">Aviso de Privacidad</button>
-            <a href="index.html" class="back-link">
+            <a href="/" class="back-link">
               <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
               <span>Ir a anto / portafolio</span>
             </a>
@@ -2398,10 +626,17 @@
     </div>
   </dialog>
 
+  <div class="mobile-quote-bar" id="mobileQuoteBar" role="region" aria-label="Resumen rápido de cotización">
+    <div class="mobile-quote-bar-meta">
+      <span class="mobile-quote-bar-label">Total estimado</span>
+      <span class="mobile-quote-bar-total" id="mobileBarTotal">$5,500 MXN</span>
+    </div>
+    <a href="#cotizador" class="mobile-quote-bar-cta">Ir al cotizador</a>
+  </div>
+
   <div class="anto-toaster" id="antoToaster" role="region" aria-label="Notificaciones" aria-live="polite"></div>
 
-  <script src="assets/js/gsap.min.js?v=3.12.5" defer></script>
   <script src="assets/js/anto-ui.js?v=20261227-3" defer></script>
-  <script src="assets/js/servicios.js?v=20261227-1" defer></script>
+  <script src="assets/js/servicios.js?v=20261228-3" defer></script>
 </body>
 </html>

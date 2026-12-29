@@ -15,7 +15,7 @@
         } catch {}
       }
       if (backLink && demoOrigin === 'portafolio') {
-        backLink.href = '../index.html#caso-ux';
+        backLink.href = '/#caso-ux';
         if (backLabel) backLabel.textContent = 'Volver al Portafolio';
       }
 

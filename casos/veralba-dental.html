@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Caso de estudio UX/UI y Frontend: Clínica Dental Veralba. Diseño mineral-salvia, confianza clínica y reserva directa en móvil.">
+  <link rel="canonical" href="https://antoniotoxqui.com/casos/veralba-dental">
+  <meta property="og:url" content="https://antoniotoxqui.com/casos/veralba-dental">
+  <meta property="og:title" content="Caso de Estudio: Clínica Dental Veralba — ANTO">
+  <meta property="og:description" content="Sistema visual mineral-salvia, transparencia de procesos dentales y reserva sin fricción en HTML5, CSS3 y JS Vanilla.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://antoniotoxqui.com/demos/assets/veralba-hero.webp">
+  <meta name="theme-color" content="#F5F5F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js?v=20261228-1"></script>
+  <title>Caso de Estudio: Clínica Dental Veralba — ANTO</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/anto-core.css?v=20261228-1">
+</head>
+<body>
+  <header class="top-nav">
+    <div class="container top-nav-inner">
+      <a href="/" class="brand" aria-label="ANTO — Volver al portafolio">
+        <img src="/Apoyowhite2.png" alt="ANTO" width="324" height="73" decoding="async">
+      </a>
+      <a href="/#proyectos" class="back-btn">← Volver a proyectos</a>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <article class="container">
+      <p class="kicker">Caso de estudio · Arquitectura Clínica &amp; UI</p>
+      <h1>Clínica Dental Veralba: diseño sereno que reduce ansiedad antes de agendar.</h1>
+      <p class="lead">
+        Propuesta conceptual para una clínica dental en Puebla. El objetivo fue alejarse de los sitios médicos saturados y ofrecer calma visual, transparencia de tratamientos y cita directa a WhatsApp desde el primer vistazo.
+      </p>
+
+      <figure class="hero-shot">
+        <img src="/demos/assets/veralba-hero.webp" alt="Vista principal del caso conceptual Clínica Dental Veralba" width="1280" height="720" fetchpriority="high" decoding="async">
+      </figure>
+
+      <section class="exec-grid" aria-label="Resumen ejecutivo en 30 segundos">
+        <div class="exec-item">
+          <div class="exec-label">Problema</div>
+          <div class="exec-val">Muchos pacientes evitan escribir cuando no ven precios claros, especialidad ni respaldo profesional.</div>
+        </div>
+        <div class="exec-item">
+          <div class="exec-label">Solución</div>
+          <div class="exec-val">Selector interactivo de motivo de consulta, cédula visible, aviso LFPDPPP y WhatsApp prellenado.</div>
+        </div>
+        <div class="exec-item">
+          <div class="exec-label">Sistema visual</div>
+          <div class="exec-val">Verde salvia mineral (#0F6B5B) + Manrope e IBM Plex Sans, sin fotos con texto encima.</div>
+        </div>
+        <div class="exec-item">
+          <div class="exec-label">Rendimiento</div>
+          <div class="exec-val">Hero optimizado a 44.6 KB WebP (-92.2 %), 0 frameworks y 0 cookies.</div>
+        </div>
+      </section>
+
+      <div class="cta-row">
+        <a href="/demos/dental-veralba?from=portafolio" class="btn-primary">Abrir demo en vivo →</a>
+        <a href="/#proyectos" class="btn-secondary">Ver más casos</a>
+      </div>
+
+      <h2>Decisiones de diseño y producto</h2>
+      <p class="section-text">
+        En odontología privada la decisión es emocional y de confianza. Organicé la página para responder cuatro dudas en orden: qué especialidad atienden, quién es la doctora titular (perfil ficticio de demostración), cómo funciona la valoración inicial y cómo llegar o agendar en un toque.
+      </p>
+
+      <div class="deep-dive">
+        <details open>
+          <summary>1. Selección de tratamiento conectada al mensaje <span aria-hidden="true">+</span></summary>
+          <div class="details-body">
+            <p>Al seleccionar una especialidad en las tarjetas, el mensaje de WhatsApp se actualiza automáticamente con el motivo elegido, evitando que el paciente tenga que redactar desde cero en el celular.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>2. Accesibilidad, teclado y privacidad LFPDPPP <span aria-hidden="true">+</span></summary>
+          <div class="details-body">
+            <ul>
+              <li>Todos los CTAs principales mantienen la misma etiqueta <strong>Agendar valoración</strong> y 48 px de altura táctil.</li>
+              <li>Aviso de Privacidad en <code>&lt;dialog&gt;</code> nativo con retorno de foco y declaración explícita de cero cookies de rastreo.</li>
+              <li>Soporte completo de <code>prefers-reduced-motion</code>, <code>prefers-contrast: more</code> y <code>forced-colors: active</code>.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <a href="/casos/mova-fisioterapia">← Caso anterior: Mova Fisioterapia</a>
+      <a href="/casos/sistemas-marca-uvm">Siguiente caso: Sistemas de Marca UVM →</a>
+    </div>
+  </footer>
+  <script src="/assets/js/anto-ui.js?v=20261227-3" defer></script>
+</body>
+</html>
