@@ -18,7 +18,9 @@
       --space-4: 1.5rem;   /* 24px */
       --space-5: 2rem;     /* 32px */
       --space-6: 3rem;     /* 48px */
+      --space-7: 3.5rem;   /* 56px */
       --space-8: 4rem;     /* 64px */
+      --space-9: 5rem;     /* 80px */
       --space-10: 6rem;    /* 96px */
 
       --radius-sm: 8px;
@@ -334,27 +336,47 @@
       position: relative;
       list-style: none;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
+      margin: 0;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
     }
 
     @media (min-width: 920px) {
       .nav-links {
-        display: flex;
+        display: inline-flex;
       }
+    }
+
+    [data-theme="mineral"] .nav-links {
+      background-color: #EFEFEF;
+      border-color: #CFCFCF;
+    }
+
+    [data-theme="mineral"] .nav-links a {
+      color: #2E2E2E;
+    }
+
+    [data-theme="mineral"] .nav-links a[aria-current="location"],
+    [data-theme="mineral"] .nav-links a:focus-visible {
+      color: #151515;
     }
 
     .nav-tab-indicator {
       position: absolute;
       left: 0;
-      top: 50%;
-      height: 36px;
+      top: 4px;
+      bottom: 4px;
       border-radius: var(--radius-pill);
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--hairline);
-      transform: translate3d(0, -50%, 0);
+      background-color: var(--bg-surface);
+      border: 1px solid rgba(37, 99, 235, 0.30);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      transform: translate3d(0, 0, 0);
       opacity: 0;
       pointer-events: none;
-      transition: transform 240ms var(--morph-spring), opacity 160ms ease;
+      transition: transform 240ms var(--morph-spring), width 240ms var(--morph-spring), opacity 160ms ease;
     }
 
     .nav-tab-indicator.is-ready {
@@ -540,20 +562,21 @@
     }
 
     /* ==========================================================================
-       4. HERO MONUMENTAL (CENTRADO, SANGRA DESDE y = 0, CERO RUIDO)
+       4. HERO MONUMENTAL (CENTRADO, SIEMPRE DEBAJO DEL HEADER STICKY)
        ========================================================================== */
     .hero {
       position: relative;
-      margin-top: -64px;
-      padding-top: calc(64px + var(--space-10));
-      padding-bottom: var(--space-10);
+      margin-top: 0;
+      padding-top: var(--space-9);
+      padding-bottom: var(--space-9);
       background-image: var(--hero-wash);
     }
 
-    @media (max-width: 719px) {
+    @media (max-width: 767px) {
       .hero {
-        padding-top: calc(64px + var(--space-8));
-        padding-bottom: var(--space-8);
+        margin-top: 0;
+        padding-top: var(--space-6);
+        padding-bottom: var(--space-7);
       }
     }
 
@@ -851,13 +874,13 @@
     .package-tabs {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       padding: 4px;
-      margin-bottom: var(--space-6);
+      margin-bottom: var(--space-2);
       border-radius: var(--radius-control);
       border: 1px solid var(--hairline);
       background-color: var(--bg-subtle);
-      max-width: 560px;
+      max-width: 400px;
     }
 
     .package-tabs input {
@@ -891,6 +914,18 @@
     .package-tabs input:focus-visible + label {
       outline: 3px solid var(--focus-ring);
       outline-offset: 2px;
+    }
+
+    .package-rec-note {
+      margin-top: var(--space-2);
+      margin-bottom: var(--space-4);
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      max-width: 62ch;
+    }
+
+    .package-rec-note strong {
+      color: var(--accent-ink);
     }
 
     .quote-layout {
@@ -1101,7 +1136,8 @@
       }
 
       .hero {
-        padding-block: var(--space-6) var(--space-5);
+        padding-top: var(--space-6);
+        padding-bottom: var(--space-5);
       }
 
       .stage-flow {
@@ -1956,7 +1992,7 @@
     /* Ritmo vertical móvil más ágil (evita páginas excesivamente largas en celular) */
     @media (max-width: 767px) {
       .hero {
-        padding-top: var(--space-5);
+        padding-top: var(--space-6);
         padding-bottom: var(--space-6);
       }
       .section {

@@ -529,20 +529,69 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      width: 44px;
+      height: 44px;
       min-width: 44px;
       min-height: 44px;
-      padding: 0 14px;
+      padding: 0;
       border-radius: var(--radius-pill);
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       transition: var(--btn-transition);
+    }
+
+    @keyframes void-reveal {
+      from {
+        opacity: 1;
+        transform: translate3d(0, 12px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes blob-drift-tl {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(64px, 42px, 0) scale(1.08); }
+    }
+
+    @keyframes blob-drift-br {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-60px, -44px, 0) scale(1.1); }
+    }
+
+    @keyframes ripple-pop {
+      from {
+        opacity: 0.85;
+        transform: scale(0.4);
+      }
+      to {
+        opacity: 0;
+        transform: scale(3.2);
+      }
+    }
+
+    [data-reveal] {
+      animation: void-reveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .lockup-stage[data-reveal] { animation-delay: 60ms; }
+    .subcopy[data-reveal] { animation-delay: 120ms; }
+    .actions[data-reveal] { animation-delay: 180ms; }
+    .bottom-prompt[data-reveal] { animation-delay: 240ms; }
+
+    #blobTL { animation: blob-drift-tl 28s ease-in-out infinite; }
+    #blobBR { animation: blob-drift-br 32s ease-in-out infinite; }
+
+    .canvas-ripple {
+      animation: ripple-pop 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .shell.is-exiting {
+      opacity: 0;
+      transform: scale(0.985);
+      transition: opacity 0.28s ease, transform 0.28s ease;
     }
 
     @media (hover: hover) and (pointer: fine) {
