@@ -56,6 +56,9 @@
     }
   }
 
+  const yearEl = document.getElementById('linksYear');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
   syncThemeUI(htmlEl.dataset.theme, false);
   propagateUtm();
 
