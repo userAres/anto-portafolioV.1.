@@ -4,9 +4,15 @@
   const canvas = document.getElementById('linksGodRays');
   if (!canvas) return;
 
+  // Respeta ahorro de datos o dispositivos con muy pocos núcleos usando el degradado CSS de respaldo
+  const conn = navigator.connection;
+  if (conn?.saveData || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2)) {
+    return;
+  }
+
   const gl = canvas.getContext('webgl', {
     alpha: false,
-    antialias: true,
+    antialias: false,
     depth: false,
     stencil: false,
     powerPreference: 'low-power'
@@ -46,7 +52,8 @@
     }
   `;
 
-  // Shader volumétrico GodRays en WebGL1 (60fps, cero dependencias, CSP 'self')
+  // Shader dual WebGL1: GodRays cobalto (modo oscuro) + HalftoneDots gooey hex (modo claro)
+  // Cero dependencias, cero imágenes externas, CSP 'self'
   const FRAG_SRC = `
     precision mediump float;
     varying vec2 v_uv;
@@ -95,7 +102,97 @@
       );
     }
 
-    // Bandas angulares suaves para los haces de luz
+    float fbm(vec2 p) {
+      float v = 0.0;
+      float a = 0.5;
+      mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+      for (int i = 0; i < 3; i++) {
+        v += a * noise2(p);
+        p = rot * p * 2.02;
+        a *= 0.5;
+      }
+      return v;
+    }
+
+    // Campo orgánico de luminancia para el HalftoneDots de modo claro (sin imágenes externas)
+    float halftoneField(vec2 p, float t) {
+      vec2 m = (u_mouse - 0.5) * 0.22;
+      float wave1 = fbm(p * 1.45 + vec2(t * 0.14, -t * 0.11) + m);
+      float wave2 = fbm(p * 2.2 - vec2(t * 0.09, t * 0.13));
+      float d = length(p * vec2(0.88, 0.92) - vec2(0.0, -0.05));
+      // Forma editorial suave con aire limpio cerca del centro superior (logo ANTO)
+      float arch = smoothstep(0.18, 0.95, d) * 0.72 + (1.0 - smoothstep(0.35, 1.45, d)) * 0.28;
+      float lum = (wave1 * 0.62 + wave2 * 0.38) * 0.88 + arch * 0.24;
+      // Contraste calibrado (contrast = 0.4)
+      return clamp((lum - 0.5) * 1.42 + 0.48, 0.0, 1.0);
+    }
+
+    // Celda hexagonal micro-fina + blending "gooey" y zona despejada real detrás del logo ANTO
+    vec3 renderHalftone(vec2 fragCoord) {
+      float cellPx = mix(5.2, 6.2, smoothstep(420.0, 1280.0, u_res.x));
+      vec2 q = fragCoord / cellPx;
+      float t = u_time * 0.50;
+
+      // Retícula hexagonal real (dos sub-rejillas desplazadas media celda)
+      vec2 r = vec2(1.0, 1.7320508);
+      vec2 h = r * 0.5;
+      vec2 a = mod(q, r) - h;
+      vec2 b = mod(q - h, r) - h;
+      vec2 gv = (dot(a, a) < dot(b, b)) ? a : b;
+      vec2 cellCenter = (q - gv) * cellPx;
+
+      // UV centrado para evaluar densidad orgánica en el centro de cada celda
+      float minDim = min(u_res.x, u_res.y);
+      vec2 centerP = (cellCenter - u_res * 0.5) / max(minDim, 1.0);
+      float lum = halftoneField(centerP, t);
+
+      // WebGL tiene origen abajo-izquierda: el logo ANTO vive en y ~ 0.82 (arriba)
+      vec2 uvNorm = cellCenter / max(u_res, vec2(1.0));
+      float aspect = u_res.x / max(u_res.y, 1.0);
+      float logoDist = length(vec2((uvNorm.x - 0.5) * aspect * 1.15, (uvNorm.y - 0.82) * 1.65));
+      float logoClear = smoothstep(0.11, 0.38, logoDist);
+      float val = lum * logoClear;
+
+      // Micro-punto de textura halftone editorial (delicado, sin parecer lunares)
+      float dotR = pow(clamp(val, 0.0, 1.0), 1.16) * 0.49;
+      float dMain = length(gv) - dotR;
+
+      // Vecino más cercano para unión orgánica sutil ("gooey")
+      vec2 dir = normalize(gv + vec2(0.0001));
+      vec2 nCenter = cellCenter + dir * cellPx;
+      vec2 nNorm = nCenter / max(u_res, vec2(1.0));
+      float nLogoClear = smoothstep(0.11, 0.38, length(vec2((nNorm.x - 0.5) * aspect * 1.15, (nNorm.y - 0.82) * 1.65)));
+      vec2 nP = (nCenter - u_res * 0.5) / max(minDim, 1.0);
+      float nLum = halftoneField(nP, t) * nLogoClear;
+      float nR = pow(clamp(nLum, 0.0, 1.0), 1.16) * 0.49;
+      float dNeigh = length(gv - dir * 1.0) - nR;
+
+      float k = 0.16;
+      float hh = clamp(0.5 + 0.5 * (dNeigh - dMain) / k, 0.0, 1.0);
+      float dGooey = mix(dNeigh, dMain, hh) - k * hh * (1.0 - hh);
+
+      // Anti-aliasing suave calibrado para micro-trama sin moiré
+      float aa = 1.25 / cellPx;
+      float ink = 1.0 - smoothstep(-aa, aa, dGooey);
+
+      // Paleta papel mineral #F2F4F8 + tinta carbón-cobalto ANTO
+      vec3 paper = vec3(0.949, 0.957, 0.973);       // #F2F4F8 papel editorial
+      vec3 inkCharcoal = vec3(0.135, 0.155, 0.195); // #222732 tinta editorial
+      vec3 inkCobalt = vec3(0.145, 0.388, 0.922);   // #2563EB acento ANTO
+
+      // Matiz cobalto en las crestas orgánicas del patrón
+      float cobaltMix = smoothstep(0.45, 0.85, lum) * 0.80;
+      vec3 frontCol = mix(inkCharcoal, inkCobalt, cobaltMix);
+
+      // Granulado fino tipo impresión en papel (acerca la textura al halftone real)
+      float g = hash(floor(fragCoord) + fract(u_time * 0.02)) - 0.5;
+      float paperGrain = g * 0.045;
+      vec3 col = mix(paper, frontCol, ink * 0.48);
+      col += paperGrain;
+      return clamp(col, 0.0, 1.0);
+    }
+
+    // Bandas angulares suaves para los haces de luz (modo oscuro)
     float rayField(float angle, float dist, float t, float freq, float phase) {
       float a = angle * freq;
       float n1 = noise2(vec2(a + phase, t * 0.28 + dist * 0.35));
@@ -107,6 +204,11 @@
     }
 
     void main() {
+      if (u_lightMode > 0.5) {
+        gl_FragColor = vec4(renderHalftone(gl_FragCoord.xy), 1.0);
+        return;
+      }
+
       float aspect = u_res.x / max(u_res.y, 1.0);
       vec2 p = v_uv - 0.5;
       p.x *= aspect;
@@ -157,36 +259,12 @@
       // Sutil arco de apertura en el borde superior (fuente limpia sobre el logo ANTO)
       float topSource = exp(-dist * 7.5) * 0.36;
       darkCol += mix(u_c2.rgb, u_c3.rgb, 0.35) * topSource;
-      darkCol = 1.0 - exp(-darkCol * 1.12); // tone-map fílmico suave sin quemar blancos
-
-      // En modo claro (Mineral): base gris-hielo #DCE6F4 con haces cobalto/marino esculpidos
-      // para que los rayos sean visibles y las tarjetas blancas destaquen con contraste real
-      float beamLight = clamp(
-        (r0 * 0.42 + r1 * 0.46 + r3 * 0.34) * rayGlow * 1.18 + bloomHalo * 0.42 + midHalo * 0.24,
-        0.0,
-        0.92
-      );
-      float topBright = exp(-dist * 2.15) * 0.45;
-      float edgeVignette = smoothstep(0.32, 1.38, length(p * vec2(0.88, 0.85)));
-
-      vec3 mineralBase = mix(vec3(0.955, 0.968, 0.988), vec3(0.835, 0.878, 0.945), edgeVignette * 0.85);
-      vec3 deepRay = mix(vec3(0.055, 0.145, 0.400), u_bloomCol, 0.58);      // Navy -> Cobalt #2563EB
-      vec3 brightRay = mix(u_c3.rgb, vec3(0.985, 0.992, 1.0), 0.62);        // Sky -> Ice highlight
-      vec3 lightRays = mix(deepRay, brightRay, smoothstep(0.18, 0.92, r2 * 0.65 + r3 * 0.45));
-
-      vec3 lightCol = mix(mineralBase, lightRays, beamLight * 0.58);
-      // Halo luminoso limpio justo detrás del logo ANTO oscuro
-      lightCol = mix(lightCol, vec3(0.985, 0.992, 1.0), topBright * 0.72);
-      // Bandas de contraste cobalto suaves para dar volumen de shader real
-      float contrastRibs = smoothstep(0.36, 0.86, r1 * 0.65 + r0 * 0.45) * rayGlow;
-      lightCol = mix(lightCol, vec3(0.114, 0.306, 0.847), contrastRibs * 0.24);
-
-      vec3 color = mix(darkCol, lightCol, u_lightMode);
+      darkCol = 1.0 - exp(-darkCol * 1.12);
 
       // Dither mínimo anti-banding en degradados profundos
-      color += (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) * 0.008;
+      darkCol += (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) * 0.008;
 
-      gl_FragColor = vec4(color, 1.0);
+      gl_FragColor = vec4(darkCol, 1.0);
     }
   `;
 
@@ -263,8 +341,11 @@
     }
   }
 
+  const isMobilePointer = window.matchMedia('(pointer: coarse)').matches;
+
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    // En móvil / in-app WebViews usa DPR 1.0 para ahorrar GPU y batería sin pérdida visual en rayos suaves
+    const dpr = isMobilePointer ? 1.0 : Math.min(window.devicePixelRatio || 1, 1.5);
     const w = Math.max(1, Math.floor(window.innerWidth * dpr));
     const h = Math.max(1, Math.floor(window.innerHeight * dpr));
     if (canvas.width !== w || canvas.height !== h) {
@@ -281,14 +362,17 @@
     targetX: 0.5,
     targetY: 0.5,
     start: performance.now(),
+    lastDraw: 0,
     raf: 0
   };
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const minFrameMs = isMobilePointer ? 33 : 0; // ~30fps en móvil / 60fps en escritorio
   const controller = new AbortController();
   const { signal } = controller;
 
   function renderFrame(now) {
+    state.lastDraw = now;
     state.mouseX += (state.targetX - state.mouseX) * 0.04;
     state.mouseY += (state.targetY - state.mouseY) * 0.04;
     const elapsed = ((now - state.start) / 1000) * CONFIG.speed;
@@ -298,8 +382,10 @@
   }
 
   function loop(now) {
-    renderFrame(now);
     if (!reduced && !document.hidden) {
+      if (!minFrameMs || now - state.lastDraw >= minFrameMs) {
+        renderFrame(now);
+      }
       state.raf = window.requestAnimationFrame(loop);
     } else {
       state.raf = 0;
