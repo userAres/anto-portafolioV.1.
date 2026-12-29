@@ -562,11 +562,11 @@
           if (paused) {
             document.documentElement.dataset.motion = 'paused';
             btn.setAttribute('aria-pressed', 'true');
-            btn.setAttribute('aria-label', 'Reanudar animaciones de fondo');
+            btn.setAttribute('aria-label', isEn ? 'Resume background animations' : 'Reanudar animaciones de fondo');
           } else {
             delete document.documentElement.dataset.motion;
             btn.setAttribute('aria-pressed', 'false');
-            btn.setAttribute('aria-label', 'Pausar animaciones de fondo');
+            btn.setAttribute('aria-label', isEn ? 'Pause background animations' : 'Pausar animaciones de fondo');
           }
         };
         try {
@@ -584,7 +584,7 @@
         if (mobileNavMenu && mobileMenuToggle && !mobileNavMenu.hidden) {
           mobileNavMenu.hidden = true;
           mobileMenuToggle.setAttribute('aria-expanded', 'false');
-          mobileMenuToggle.setAttribute('aria-label', 'Abrir menú de navegación');
+          mobileMenuToggle.setAttribute('aria-label', isEn ? 'Open navigation menu' : 'Abrir menú de navegación');
         }
       }
 
@@ -596,7 +596,7 @@
           } else {
             mobileNavMenu.hidden = false;
             mobileMenuToggle.setAttribute('aria-expanded', 'true');
-            mobileMenuToggle.setAttribute('aria-label', 'Cerrar menú de navegación');
+            mobileMenuToggle.setAttribute('aria-label', isEn ? 'Close navigation menu' : 'Cerrar menú de navegación');
             mobileNavMenu.querySelector('a')?.focus();
           }
         });
@@ -904,7 +904,9 @@
           }
           const caseStudyLink = document.getElementById('uxCaseStudyLink');
           if (caseStudyLink) {
-            caseStudyLink.href = state.brand === 'mova' ? '/casos/mova-fisioterapia' : '/casos/veralba-dental';
+            const caseBase = isEn ? '/en/cases' : '/casos';
+            caseStudyLink.href = state.brand === 'mova' ? `${caseBase}/mova-fisioterapia` : `${caseBase}/veralba-dental`;
+            caseStudyLink.setAttribute('aria-label', isEn ? `Read Case Study: ${b.name}` : `Leer caso de estudio: ${b.name}`);
           }
 
           if (stepText) stepText.textContent = isEn ? `Step ${state.step} / 3` : `Paso ${state.step} / 3`;

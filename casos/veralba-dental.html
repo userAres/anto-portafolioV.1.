@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Caso de estudio UX/UI y Frontend: Clínica Dental Veralba. Diseño mineral-salvia, confianza clínica y reserva directa en móvil.">
   <link rel="canonical" href="https://antoniotoxqui.com/casos/veralba-dental">
+  <link rel="alternate" hreflang="es-MX" href="https://antoniotoxqui.com/casos/veralba-dental">
+  <link rel="alternate" hreflang="en" href="https://antoniotoxqui.com/en/cases/veralba-dental">
+  <link rel="alternate" hreflang="x-default" href="https://antoniotoxqui.com/casos/veralba-dental">
   <meta property="og:url" content="https://antoniotoxqui.com/casos/veralba-dental">
   <meta property="og:title" content="Caso de Estudio: Clínica Dental Veralba — ANTO">
   <meta property="og:description" content="Sistema visual mineral-salvia, transparencia de procesos dentales y reserva sin fricción en HTML5, CSS3 y JS Vanilla.">
@@ -21,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/anto-core.css?v=20261228-2">
+  <link rel="stylesheet" href="/assets/css/anto-core.css?v=20261229-1">
 </head>
 <body>
   <header class="top-nav">
@@ -29,7 +32,10 @@
       <a href="/" class="brand" aria-label="ANTO — Volver al portafolio">
         <img src="/Apoyowhite2.png" alt="ANTO" width="324" height="73" decoding="async">
       </a>
-      <a href="/#proyectos" class="back-btn">← Volver a proyectos</a>
+      <div class="top-nav-actions">
+        <a href="/en/cases/veralba-dental" class="lang-btn" hreflang="en" aria-label="Read this case study in English">EN</a>
+        <a href="/casos/" class="back-btn">← Todos los casos</a>
+      </div>
     </div>
   </header>
 
@@ -42,7 +48,16 @@
       </p>
 
       <figure class="hero-shot">
-        <img src="/demos/assets/veralba-hero.webp" alt="Vista principal del caso conceptual Clínica Dental Veralba" width="1280" height="720" fetchpriority="high" decoding="async">
+        <img
+          src="/demos/assets/veralba-hero.webp"
+          srcset="/demos/assets/veralba-hero-480.webp 480w, /demos/assets/veralba-hero-800.webp 800w, /demos/assets/veralba-hero.webp 1280w"
+          sizes="(max-width: 960px) calc(100vw - 32px), 920px"
+          alt="Vista principal del caso conceptual Clínica Dental Veralba"
+          width="1280"
+          height="720"
+          fetchpriority="high"
+          decoding="async"
+        >
       </figure>
 
       <section class="exec-grid" aria-label="Resumen ejecutivo en 30 segundos">
@@ -66,7 +81,7 @@
 
       <div class="cta-row">
         <a href="/demos/dental-veralba?from=portafolio" class="btn-primary">Abrir demo en vivo →</a>
-        <a href="/#proyectos" class="btn-secondary">Ver más casos</a>
+        <a href="/casos/" class="btn-secondary">Ver todos los casos</a>
       </div>
 
       <h2>Decisiones de diseño y producto</h2>

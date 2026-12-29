@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UI/UX & Frontend case study: Veralba Dental Clinic. Mineral-sage visual direction, clinical trust, and frictionless mobile booking.">
+  <link rel="canonical" href="https://antoniotoxqui.com/en/cases/veralba-dental">
+  <link rel="alternate" hreflang="en" href="https://antoniotoxqui.com/en/cases/veralba-dental">
+  <link rel="alternate" hreflang="es-MX" href="https://antoniotoxqui.com/casos/veralba-dental">
+  <link rel="alternate" hreflang="x-default" href="https://antoniotoxqui.com/casos/veralba-dental">
+  <meta property="og:url" content="https://antoniotoxqui.com/en/cases/veralba-dental">
+  <meta property="og:title" content="Case Study: Veralba Dental Clinic — ANTO">
+  <meta property="og:description" content="Mineral-sage visual system, treatment transparency, and frictionless booking built with HTML5, CSS3, and Vanilla JS.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://antoniotoxqui.com/demos/assets/veralba-hero.webp">
+  <meta name="theme-color" content="#F5F5F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js?v=20261228-1"></script>
+  <title>Case Study: Veralba Dental Clinic — ANTO</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/anto-core.css?v=20261229-1">
+</head>
+<body>
+  <header class="top-nav">
+    <div class="container top-nav-inner">
+      <a href="/en/" class="brand" aria-label="ANTO — Back to portfolio">
+        <img src="/Apoyowhite2.png" alt="ANTO" width="324" height="73" decoding="async">
+      </a>
+      <div class="top-nav-actions">
+        <a href="/casos/veralba-dental" class="lang-btn" hreflang="es-MX" aria-label="Leer este caso en español">ES</a>
+        <a href="/en/cases/" class="back-btn">← All cases</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <article class="container">
+      <p class="kicker">Case Study · Clinical Architecture &amp; UI</p>
+      <h1>Veralba Dental Clinic: calm interface design that lowers friction before booking.</h1>
+      <p class="lead">
+        Conceptual web architecture for a private dental clinic in Puebla. The goal was to move away from cluttered medical templates and provide visual calm, transparent treatment explanations, and direct WhatsApp booking from the first screen.
+      </p>
+
+      <figure class="hero-shot">
+        <img
+          src="/demos/assets/veralba-hero.webp"
+          srcset="/demos/assets/veralba-hero-480.webp 480w, /demos/assets/veralba-hero-800.webp 800w, /demos/assets/veralba-hero.webp 1280w"
+          sizes="(max-width: 960px) calc(100vw - 32px), 920px"
+          alt="Main view of the Veralba Dental Clinic conceptual case study"
+          width="1280"
+          height="720"
+          fetchpriority="high"
+          decoding="async"
+        >
+      </figure>
+
+      <section class="exec-grid" aria-label="30-second executive summary">
+        <div class="exec-item">
+          <div class="exec-label">Problem</div>
+          <div class="exec-val">Patients hesitate to reach out when specialties, credentials, and next steps are unclear.</div>
+        </div>
+        <div class="exec-item">
+          <div class="exec-label">Solution</div>
+          <div class="exec-val">Interactive reason selector, visible license details, privacy modal, and prefilled WhatsApp booking.</div>
+        </div>
+        <div class="exec-item">
+          <div class="exec-label">Visual system</div>
+          <div class="exec-val">Mineral-sage green (#0F6B5B) + Manrope &amp; IBM Plex Sans, with zero text over busy photos.</div>
+        </div>
+        <div class="exec-item">
+          <div class="exec-label">Performance</div>
+          <div class="exec-val">Hero compressed to 44.6 KB WebP (-92.2%), 0 frameworks, and 0 tracking cookies.</div>
+        </div>
+      </section>
+
+      <div class="cta-row">
+        <a href="/demos/dental-veralba?from=portafolio" class="btn-primary">Open live demo →</a>
+        <a href="/en/cases/" class="btn-secondary">Browse all cases</a>
+      </div>
+
+      <h2>Product and UI decisions</h2>
+      <p class="section-text">
+        In private dental care, trust is decisive. I organized the layout to answer four patient questions in order: which specialties are covered, who leads the clinic (fictional demo profile), what happens in the initial check-up, and how to book in one tap.
+      </p>
+
+      <div class="deep-dive">
+        <details open>
+          <summary>1. Treatment selection wired to the booking message <span aria-hidden="true">+</span></summary>
+          <div class="details-body">
+            <p>Selecting a specialty card automatically updates the WhatsApp booking payload via <code>encodeURIComponent</code>, so patients never have to compose a long message from scratch on mobile.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>2. Accessibility, keyboard flow, and privacy by default <span aria-hidden="true">+</span></summary>
+          <div class="details-body">
+            <ul>
+              <li>Every primary CTA keeps one consistent label and a 48 px touch target height.</li>
+              <li>Privacy Notice runs in a native <code>&lt;dialog&gt;</code> with focus return and an explicit zero-tracking-cookie statement.</li>
+              <li>Full support for <code>prefers-reduced-motion</code>, <code>prefers-contrast: more</code>, and <code>forced-colors: active</code>.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <a href="/en/cases/mova-fisioterapia">← Previous case: Mova Physiotherapy</a>
+      <a href="/en/cases/sistemas-marca-uvm">Next case: UVM Brand Systems →</a>
+    </div>
+  </footer>
+  <script src="/assets/js/anto-ui.js?v=20261227-3" defer></script>
+</body>
+</html>
