@@ -1206,7 +1206,7 @@
         radial-gradient(62% 44% at 50% 80%, rgba(29, 78, 216, 0.26) 0%, rgba(15, 30, 84, 0.14) 50%, transparent 80%);
       will-change: transform, opacity;
       transform: translate3d(0, 0, 0);
-      animation: hc-field-drift 28s ease-in-out infinite alternate;
+      animation: hc-field-drift 28s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
     }
 
     [data-theme="mineral"] .hc-field {
@@ -1231,7 +1231,7 @@
       filter: blur(44px);
       will-change: transform, opacity;
       transform: translate3d(0, 0, 0);
-      animation: hc-nebula-drift-a 19s ease-in-out infinite alternate;
+      animation: hc-nebula-drift-a 19s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
     }
 
     [data-theme="mineral"] .hc-nebula-a {
@@ -1254,7 +1254,7 @@
       filter: blur(54px);
       will-change: transform, opacity;
       transform: translate3d(0, 0, 0);
-      animation: hc-nebula-drift-b 23s ease-in-out infinite alternate;
+      animation: hc-nebula-drift-b 23s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
     }
 
     [data-theme="mineral"] .hc-nebula-b {
@@ -1281,7 +1281,7 @@
       filter: blur(30px);
       will-change: transform, opacity;
       transform: translate3d(0, 0, 0);
-      animation: hc-orb-breathe 13s ease-in-out infinite alternate;
+      animation: hc-orb-breathe 13s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
     }
 
     [data-theme="mineral"] .hc-orb-glow {
@@ -1308,24 +1308,24 @@
       transform-origin: 50% 50%;
       will-change: transform, opacity;
       animation:
-        hc-stars-drift-far 42s ease-in-out infinite alternate,
-        hc-twinkle-far 11s ease-in-out infinite alternate;
+        hc-stars-drift-far 42s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate,
+        hc-twinkle-far 11s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
     }
 
     .hc-stars-mid {
       transform-origin: 50% 50%;
       will-change: transform, opacity;
       animation:
-        hc-stars-drift-mid 32s ease-in-out infinite alternate,
-        hc-twinkle-mid 8.5s ease-in-out infinite alternate;
+        hc-stars-drift-mid 32s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate,
+        hc-twinkle-mid 8.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
     }
 
     .hc-stars-near {
       transform-origin: 50% 50%;
       will-change: transform, opacity;
       animation:
-        hc-stars-drift-near 26s ease-in-out infinite alternate,
-        hc-twinkle-near 6.5s ease-in-out infinite alternate;
+        hc-stars-drift-near 26s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate,
+        hc-twinkle-near 6.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
     }
 
     [data-theme="mineral"] .hc-arc-svg {
@@ -1580,10 +1580,16 @@
       }
     }
 
+    /* Sin flash de contraste invertido al alternar OLED ↔ Mineral */
+    html.is-theming *,
+    html.is-theming *::before,
+    html.is-theming *::after {
+      transition: none !important;
+    }
+
     .hero-inner {
       position: relative;
       z-index: 1;
-      width: 100%;
     }
 
     .hero-header-stack {
@@ -1830,170 +1836,7 @@
     .hero-stage-body {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      align-items: center;
-    }
-
-    @media (min-width: 860px) {
-      .hero-stage-body {
-        grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
-      }
-    }
-
-    /* ==========================================================================
-       8B. ANTO ORB — PERSONAJE INTERACTIVO CON FÍSICA DE RESORTES
-       ========================================================================== */
-    .hero-visual-slot {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--space-4) var(--space-4) var(--space-2);
-      border-bottom: 1px solid var(--border-subtle);
-      min-width: 0;
-    }
-
-    @media (min-width: 860px) {
-      .hero-visual-slot {
-        padding: var(--space-5);
-        border-bottom: none;
-        border-right: 1px solid var(--border-subtle);
-        min-height: 248px;
-      }
-    }
-
-    .anto-orb {
-      --orb-white: #FFFFFF;
-      --orb-frost: #E7F0FF;
-      --orb-tint: rgba(37, 99, 235, 0.16);
-      --orb-eye-1: #1D4ED8;
-      --orb-eye-2: #3B82F6;
-      --orb-eye-drop: rgba(29, 78, 216, 0.12);
-      --orb-eye-shade: rgba(15, 45, 135, 0.28);
-      --orb-halo: rgba(37, 99, 235, 0.22);
-      --orb-edge: rgba(37, 99, 235, 0.34);
-      --orb-ring: #2563EB;
-      --orb-ring-edge: #1E40AF;
-      --orb-ring-peak: #3B82F6;
-      --orb-ring-back-mid: #1D4ED8;
-      --orb-ring-back-op: 0.72;
-      --orb-ring-glow: rgba(37, 99, 235, 0.30);
-      --orb-sat-hi: #93C5FD;
-      --orb-sat-mid: #2563EB;
-      --orb-sat-lo: #1E3A8A;
-      --orb-shadow: rgba(21, 35, 75, 0.26);
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: min(100%, 168px);
-      aspect-ratio: 1;
-      cursor: pointer;
-      border: 0;
-      padding: 0;
-      background: transparent;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-      border-radius: 50%;
-    }
-
-    @media (min-width: 860px) {
-      .anto-orb {
-        width: min(100%, 212px);
-      }
-    }
-
-    [data-theme="dark"] .anto-orb {
-      --orb-white: #F8FAFF;
-      --orb-frost: #DCE8FF;
-      --orb-tint: rgba(59, 130, 246, 0.24);
-      --orb-eye-1: #2563EB;
-      --orb-eye-2: #60A5FA;
-      --orb-eye-drop: rgba(59, 130, 246, 0.18);
-      --orb-eye-shade: rgba(15, 35, 110, 0.34);
-      --orb-halo: rgba(59, 130, 246, 0.36);
-      --orb-edge: rgba(147, 197, 253, 0.42);
-      --orb-ring: #60A5FA;
-      --orb-ring-edge: #2563EB;
-      --orb-ring-peak: #DBEAFE;
-      --orb-ring-back-mid: #1D4ED8;
-      --orb-ring-back-op: 0.78;
-      --orb-ring-glow: rgba(96, 165, 250, 0.55);
-      --orb-sat-hi: #EFF6FF;
-      --orb-sat-mid: #60A5FA;
-      --orb-sat-lo: #1D4ED8;
-      --orb-shadow: rgba(0, 0, 0, 0.58);
-    }
-
-    .anto-orb:focus-visible {
-      outline: 3px solid var(--focus-ring);
-      outline-offset: 6px;
-    }
-
-    .anto-orb svg {
-      display: block;
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
-
-    .anto-orb__halo { fill: var(--orb-halo); }
-    .anto-orb__edge { fill: var(--orb-edge); }
-    .anto-orb__shadow { fill: var(--orb-shadow); }
-    .anto-orb__tint { fill: var(--orb-tint); }
-    .anto-orb__eye-drop { fill: var(--orb-eye-drop); }
-    .anto-orb__eye-shade { stroke: var(--orb-eye-shade); }
-    .orb-stop-white { stop-color: var(--orb-white); }
-    .orb-stop-frost { stop-color: var(--orb-frost); stop-opacity: 0.98; }
-    .orb-stop-eye-1 { stop-color: var(--orb-eye-1); }
-    .orb-stop-eye-2 { stop-color: var(--orb-eye-2); }
-    .orb-stop-ring-edge { stop-color: var(--orb-ring-edge); }
-    .orb-stop-ring { stop-color: var(--orb-ring); }
-    .orb-stop-ring-peak { stop-color: var(--orb-ring-peak); }
-    .orb-stop-ring-back-mid { stop-color: var(--orb-ring-back-mid); stop-opacity: var(--orb-ring-back-op); }
-    .orb-stop-sat-hi { stop-color: var(--orb-sat-hi); }
-    .orb-stop-sat-mid { stop-color: var(--orb-sat-mid); }
-    .orb-stop-sat-lo { stop-color: var(--orb-sat-lo); }
-    .anto-orb__ring-back {
-      fill: none;
-      stroke: url(#antoOrbRingBackGrad);
-      stroke-width: 2.4;
-      stroke-linecap: round;
-    }
-    .anto-orb__ring-glow {
-      fill: none;
-      stroke: var(--orb-ring-glow);
-      stroke-width: 7.5;
-      stroke-linecap: round;
-      opacity: 0.55;
-      transition: stroke-width 0.25s ease, opacity 0.25s ease;
-    }
-    .anto-orb.is-pulsing .anto-orb__ring-glow {
-      stroke-width: 11.5;
-      opacity: 0.85;
-    }
-    .anto-orb__ring-front {
-      fill: none;
-      stroke: url(#antoOrbRingFrontGrad);
-      stroke-width: 3;
-      stroke-linecap: round;
-      transition: stroke-width 0.25s ease;
-    }
-    .anto-orb.is-pulsing .anto-orb__ring-front {
-      stroke-width: 4.2;
-    }
-    .anto-orb__ring-sheen {
-      fill: none;
-      stroke: url(#antoOrbRingSheenGrad);
-      stroke-width: 1;
-      stroke-linecap: round;
-      opacity: 0.78;
-    }
-    .anto-orb__sat {
-      fill: url(#antoOrbSatGrad);
-    }
-    .anto-orb__sat--front {
-      stroke: var(--orb-ring-glow);
-      stroke-width: 3;
-      paint-order: stroke;
+      align-items: stretch;
     }
 
     /* Banda editorial de pruebas verificables dentro de la vitrina hairline */
@@ -3596,7 +3439,7 @@
         radial-gradient(48% 54% at 78% 72%, rgba(96, 165, 250, 0.16) 0%, rgba(19, 52, 149, 0.14) 44%, transparent 78%);
       will-change: transform, opacity;
       transform: translate3d(0, 0, 0);
-      animation: bc-sky-breathe 26s ease-in-out infinite alternate;
+      animation: bc-sky-breathe 26s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
     }
 
     [data-theme="mineral"] .bc-sky {
@@ -3615,7 +3458,7 @@
       filter: blur(46px);
       will-change: transform, opacity;
       transform: translate3d(0, 0, 0);
-      animation: bc-nebula-drift-a 21s ease-in-out infinite alternate;
+      animation: bc-nebula-drift-a 21s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
     }
 
     [data-theme="mineral"] .bc-nebula-a {
@@ -3635,7 +3478,7 @@
       filter: blur(54px);
       will-change: transform, opacity;
       transform: translate3d(0, 0, 0);
-      animation: bc-nebula-drift-b 24s ease-in-out infinite alternate;
+      animation: bc-nebula-drift-b 24s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
     }
 
     [data-theme="mineral"] .bc-nebula-b {
@@ -3661,7 +3504,7 @@
       filter: blur(30px);
       transform: translate3d(0, 0, 0);
       will-change: transform, opacity;
-      animation: bc-core-breathe 15s ease-in-out infinite alternate;
+      animation: bc-core-breathe 15s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
     }
 
     [data-theme="mineral"] .bc-core-glow {
@@ -3688,24 +3531,24 @@
       transform-origin: 50% 50%;
       will-change: transform, opacity;
       animation:
-        bc-stars-drift-far 44s ease-in-out infinite alternate,
-        bc-twinkle-far 11s ease-in-out infinite alternate;
+        bc-stars-drift-far 44s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate,
+        bc-twinkle-far 11s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
     }
 
     .bc-stars-mid {
       transform-origin: 50% 50%;
       will-change: transform, opacity;
       animation:
-        bc-stars-drift-mid 33s ease-in-out infinite alternate,
-        bc-twinkle-mid 8.5s ease-in-out infinite alternate;
+        bc-stars-drift-mid 33s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate,
+        bc-twinkle-mid 8.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
     }
 
     .bc-stars-near {
       transform-origin: 50% 50%;
       will-change: transform, opacity;
       animation:
-        bc-stars-drift-near 26s ease-in-out infinite alternate,
-        bc-twinkle-near 6.5s ease-in-out infinite alternate;
+        bc-stars-drift-near 26s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate,
+        bc-twinkle-near 6.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
     }
 
     [data-theme="mineral"] .bc-scene {
@@ -4074,7 +3917,6 @@
       button,
       summary,
       label[for],
-      .anto-orb,
       .anto-switch-label {
         cursor: pointer;
       }
@@ -4132,22 +3974,61 @@
       overscroll-behavior: contain;
     }
 
-    @media (max-width: 379px) {
+    @media (max-width: 419px) {
       .header-inner {
         gap: var(--space-2);
       }
 
       .nav-actions {
-        gap: var(--space-2);
+        gap: 6px;
       }
 
+      .header-cta {
+        padding: 0 12px;
+        min-height: 44px;
+        font-size: 0.875rem;
+      }
+    }
+
+    @media (max-width: 379px) {
       .brand-wordmark-img {
         height: 18px;
       }
 
-      .header-cta {
-        padding: 12px 14px;
-        min-height: 44px;
+      /* EN/ES permanece accesible en el menú móvil para evitar recorte en 320px */
+      .nav-lang-btn {
+        display: none;
+      }
+    }
+
+    @media (max-height: 480px) and (orientation: landscape) {
+      .hero {
+        min-height: auto;
+        padding-top: calc(var(--space-3) + 61px);
+        padding-bottom: var(--space-5);
+      }
+
+      .hero-header-stack {
+        margin-bottom: var(--space-4);
+      }
+
+      .hero-eyebrow {
+        margin-bottom: var(--space-2);
+      }
+
+      .hero-title {
+        font-size: clamp(1.9rem, 6vw, 2.5rem);
+        margin-bottom: 10px;
+      }
+
+      .hero-lead {
+        font-size: 0.9375rem;
+        margin-bottom: var(--space-4);
+      }
+
+      .hero-actions {
+        flex-direction: row;
+        width: auto;
       }
     }
 
@@ -4166,6 +4047,7 @@
         font-size: 0.6875rem;
         padding: 6px 12px;
         margin-bottom: var(--space-3);
+        text-wrap: balance;
       }
 
       .hero-title {

@@ -81,7 +81,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/tokens.css?v=20261230-1">
-  <link rel="stylesheet" href="assets/css/index.css?v=20261230-13">
+  <link rel="stylesheet" href="assets/css/index.css?v=20261231-3">
   <link rel="stylesheet" href="assets/css/anto-pet.css?v=20261230-5">
 </head>
 <body>
@@ -279,7 +279,7 @@
         <div class="hero-header-stack">
           <p class="hero-eyebrow">
             <span class="hero-eyebrow-dot" aria-hidden="true"></span>
-            <span>UX/UI &amp; Frontend · Disponible remoto · UTC-6</span>
+            <span>UX/UI &amp; Frontend · Disponible remoto · UTC&#8209;6</span>
           </p>
 
           <h1 class="hero-title hero-kinetic-title" id="heroKineticTitle">
@@ -325,119 +325,11 @@
           </div>
 
           <div class="hero-stage-body">
-            <!-- ANTO Orb: personaje interactivo esmerilado con anillo orbital y física de resortes -->
-            <div class="hero-visual-slot">
-              <button
-                type="button"
-                class="anto-orb"
-                id="antoOrb"
-                aria-label="ANTO Orb: esfera esmerilada interactiva con anillo orbital que sigue tu cursor y guiña al hacer clic"
-              >
-                <svg viewBox="0 0 240 240" aria-hidden="true">
-                  <defs>
-                    <filter id="antoOrbSoft" filterUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
-                      <feGaussianBlur stdDeviation="11" />
-                    </filter>
-                    <filter id="antoOrbHalo" filterUnits="userSpaceOnUse" x="-40" y="-40" width="320" height="320">
-                      <feGaussianBlur stdDeviation="12" />
-                    </filter>
-                    <filter id="antoOrbEdge" filterUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
-                      <feGaussianBlur stdDeviation="1.4" />
-                    </filter>
-                    <filter id="antoOrbShade" filterUnits="userSpaceOnUse" x="0" y="0" width="240" height="260">
-                      <feGaussianBlur stdDeviation="5" />
-                    </filter>
-                    <mask id="antoOrbMask" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
-                      <circle cx="120" cy="120" r="64" fill="#fff" />
-                    </mask>
-                    <linearGradient id="antoOrbFrost" x1="0" y1="54" x2="0" y2="186" gradientUnits="userSpaceOnUse">
-                      <stop offset="0" stop-color="#F8FAFF" class="orb-stop-white" />
-                      <stop offset="1" stop-color="#DCE8FF" stop-opacity="0.98" class="orb-stop-frost" />
-                    </linearGradient>
-                    <linearGradient id="antoOrbEyeGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stop-color="#2563EB" class="orb-stop-eye-1" />
-                      <stop offset="1" stop-color="#60A5FA" class="orb-stop-eye-2" />
-                    </linearGradient>
-                    <linearGradient id="antoOrbRingFrontGrad" x1="28" y1="120" x2="212" y2="120" gradientUnits="userSpaceOnUse">
-                      <stop offset="0" stop-color="#2563EB" class="orb-stop-ring-edge" />
-                      <stop offset="0.28" stop-color="#60A5FA" class="orb-stop-ring" />
-                      <stop offset="0.5" stop-color="#DBEAFE" class="orb-stop-ring-peak" />
-                      <stop offset="0.72" stop-color="#60A5FA" class="orb-stop-ring" />
-                      <stop offset="1" stop-color="#2563EB" class="orb-stop-ring-edge" />
-                    </linearGradient>
-                    <linearGradient id="antoOrbRingSheenGrad" x1="28" y1="120" x2="212" y2="120" gradientUnits="userSpaceOnUse">
-                      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0" />
-                      <stop offset="0.32" stop-color="#FFFFFF" stop-opacity="0.35" />
-                      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.9" />
-                      <stop offset="0.68" stop-color="#FFFFFF" stop-opacity="0.35" />
-                      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
-                    </linearGradient>
-                    <linearGradient id="antoOrbRingBackGrad" x1="28" y1="120" x2="212" y2="120" gradientUnits="userSpaceOnUse">
-                      <stop offset="0" stop-color="#2563EB" stop-opacity="1" class="orb-stop-ring-edge" />
-                      <stop offset="0.5" stop-color="#1D4ED8" stop-opacity="0.78" class="orb-stop-ring-back-mid" />
-                      <stop offset="1" stop-color="#2563EB" stop-opacity="1" class="orb-stop-ring-edge" />
-                    </linearGradient>
-                    <radialGradient id="antoOrbSatGrad" cx="35%" cy="32%" r="68%">
-                      <stop offset="0" stop-color="#EFF6FF" class="orb-stop-sat-hi" />
-                      <stop offset="0.52" stop-color="#60A5FA" class="orb-stop-sat-mid" />
-                      <stop offset="1" stop-color="#1D4ED8" class="orb-stop-sat-lo" />
-                    </radialGradient>
-                    <clipPath id="antoOrbEyeClipL">
-                      <rect x="98" y="106" width="16" height="28" rx="8" />
-                    </clipPath>
-                    <clipPath id="antoOrbEyeClipR">
-                      <rect x="126" y="106" width="16" height="28" rx="8" />
-                    </clipPath>
-                  </defs>
-
-                  <ellipse id="antoOrbShadow" class="anto-orb__shadow" cx="120" cy="212" rx="48" ry="6.5" filter="url(#antoOrbShade)" />
-
-                  <g id="antoOrbFloat">
-                    <g id="antoOrbRingBack" transform="rotate(-18 120 120)">
-                      <path class="anto-orb__ring-back" d="M 28 120 A 92 26 0 0 1 212 120" />
-                      <circle id="antoOrbSatBack" class="anto-orb__sat" cx="36" cy="112" r="3.4" opacity="0" />
-                    </g>
-
-                    <g id="antoOrbTurn">
-                      <circle cx="120" cy="120" r="64" class="anto-orb__halo" filter="url(#antoOrbHalo)" />
-                      <circle cx="120" cy="120" r="64.5" class="anto-orb__edge" filter="url(#antoOrbEdge)" />
-
-                      <g mask="url(#antoOrbMask)">
-                        <rect width="240" height="240" fill="url(#antoOrbFrost)" />
-                        <circle cx="106" cy="144" r="54" class="anto-orb__tint" filter="url(#antoOrbSoft)" />
-                        <ellipse id="antoOrbShine" cx="102" cy="82" rx="30" ry="13" fill="#fff" opacity="0.82" filter="url(#antoOrbShade)" />
-                      </g>
-
-                      <g id="antoOrbEyes">
-                        <g id="antoOrbLeftEye">
-                          <rect x="96.5" y="105" width="19" height="31" rx="9.5" class="anto-orb__eye-drop" filter="url(#antoOrbEdge)" />
-                          <rect x="98" y="106" width="16" height="28" rx="8" fill="url(#antoOrbEyeGrad)" />
-                          <rect x="98" y="108.5" width="16" height="28" rx="8" class="anto-orb__eye-shade" fill="none" stroke-width="4.5" filter="url(#antoOrbEdge)" clip-path="url(#antoOrbEyeClipL)" />
-                        </g>
-                        <g id="antoOrbRightEye">
-                          <rect x="124.5" y="105" width="19" height="31" rx="9.5" class="anto-orb__eye-drop" filter="url(#antoOrbEdge)" />
-                          <rect x="126" y="106" width="16" height="28" rx="8" fill="url(#antoOrbEyeGrad)" />
-                          <rect x="126" y="108.5" width="16" height="28" rx="8" class="anto-orb__eye-shade" fill="none" stroke-width="4.5" filter="url(#antoOrbEdge)" clip-path="url(#antoOrbEyeClipR)" />
-                        </g>
-                      </g>
-                    </g>
-
-                    <g id="antoOrbRingFront" transform="rotate(-18 120 120)">
-                      <path class="anto-orb__ring-glow" d="M 212 120 A 92 26 0 0 1 28 120" />
-                      <path class="anto-orb__ring-front" d="M 212 120 A 92 26 0 0 1 28 120" />
-                      <path class="anto-orb__ring-sheen" d="M 212 120 A 92 26 0 0 1 28 120" />
-                      <circle id="antoOrbSatFront" class="anto-orb__sat anto-orb__sat--front" cx="204" cy="128" r="4.8" />
-                    </g>
-                  </g>
-                </svg>
-              </button>
-            </div>
-
             <div class="hero-proof-line">
               <div class="hero-proof-item">
                 <span class="hero-proof-kicker">01 · Sistemas de marca</span>
                 <span class="hero-proof-metric">-30 % rondas de corrección</span>
-                <span class="hero-proof-desc">5 marcas estandarizadas en Incubadora UVM</span>
+                <span class="hero-proof-desc">6 identidades del proyecto Incubadora UVM</span>
               </div>
               <div class="hero-proof-item">
                 <span class="hero-proof-kicker">02 · Rendimiento real</span>
@@ -571,7 +463,7 @@
                       alt="Identidad visual de Raíz Ámbar: gota con raíces internas sobre fondo ámbar"
                       width="1000"
                       height="1000"
-                      loading="lazy"
+                      loading="eager" fetchpriority="low"
                       decoding="async"
                     >
                   </div>
@@ -593,7 +485,7 @@
                       alt="Identidad visual de Zona Negocios: monograma modular con micrófono integrado"
                       width="1000"
                       height="1000"
-                      loading="lazy"
+                      loading="eager" fetchpriority="low"
                       decoding="async"
                     >
                   </div>
@@ -625,7 +517,7 @@
                     alt="Identidad visual de KEOH Especialistas: carpeta, tarjeta y envase clínico"
                     width="960"
                     height="604"
-                    loading="lazy"
+                    loading="eager" fetchpriority="low"
                     decoding="async"
                   >
                 </div>
@@ -647,7 +539,7 @@
                     alt="Identidad visual de Edenza: frasco esmerilado con emblema botánico y tapa de madera"
                     width="960"
                     height="600"
-                    loading="lazy"
+                    loading="eager" fetchpriority="low"
                     decoding="async"
                   >
                 </div>
@@ -672,7 +564,7 @@
                     alt="Identidad visual de Belliora: logotipo editorial con gota integrada en la letra O"
                     width="1000"
                     height="1000"
-                    loading="lazy"
+                    loading="eager" fetchpriority="low"
                     decoding="async"
                   >
                 </div>
@@ -694,7 +586,7 @@
                     alt="Identidad visual de Casa de Todos: símbolo geométrico que une figuras humanas, hogar y corazón"
                     width="1000"
                     height="1000"
-                    loading="lazy"
+                    loading="eager" fetchpriority="low"
                     decoding="async"
                   >
                 </div>
@@ -1324,7 +1216,7 @@
   <div class="anto-toaster" id="antoToaster" role="region" aria-label="Notificaciones" aria-live="polite"></div>
 
   <script src="assets/js/anto-ui.js?v=20261227-3" defer></script>
-  <script src="assets/js/main.js?v=20261230-6" defer></script>
+  <script src="assets/js/main.js?v=20261231-2" defer></script>
   <script src="assets/js/anto-pet.js?v=20261230-4" defer></script>
 </body>
 </html>

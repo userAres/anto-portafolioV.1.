@@ -1,24 +1,30 @@
 /* ==========================================================================
    SISTEMA VISUAL — MOVA FISIOTERAPIA GERIÁTRICA (60 / 30 / 10 · WCAG 2.2 AAA)
-   60% Lienzo: #F9F8F6 | 30% Superficie: #FFFFFF / #F2ECE4 | 10% Acento: #0E5A5E
-   Aislamiento total de marca: sin azul cobalto de ANTO Studio. Cero texto blanco sobre #7CE0C3.
+   60% Lienzo: #F6F9FB | 30% Superficie: #FFFFFF / #EBF3F7 / #E6F5F3 | 10% Acento: #034D8C
+   Secundario calibrado: #11544F (Hue 175°) | Señal/foco oscuro: #35F1D0 (nunca texto blanco).
+   Aislamiento total de marca: sin azul cobalto de ANTO Studio. Solo tema claro.
    ========================================================================== */
 :root {
   /* Paleta oficial 60 / 30 / 10 */
-  --mova-bg: #F9F8F6;
+  --mova-bg: #F6F9FB;
   --mova-surface: #FFFFFF;
-  --mova-surface-warm: #F2ECE4;
-  --mova-ink: #102A3A;            /* 13.99:1 en #F9F8F6 · 14.85:1 en #FFFFFF (AAA) */
-  --mova-ink-muted: #3E4C54;      /* 8.36:1 en #F9F8F6 · 7.56:1 en #F2ECE4 (AAA) */
-  --mova-border: #DCD6CE;         /* solo divisores decorativos 1px */
-  --mova-border-ui: #5C6B6E;      /* 5.23:1 en #F9F8F6 (WCAG UI >= 3:1) */
-  --mova-accent: #0E5A5E;         /* 7.95:1 con #FFFFFF · 7.49:1 en #F9F8F6 (AAA) */
-  --mova-accent-hover: #094346;
-  --mova-mint: #7CE0C3;           /* 9.41:1 sobre/bajo #102A3A (AAA · nunca texto blanco) */
+  --mova-surface-warm: #EBF3F7;
+  --mova-surface-teal: #E6F5F3;
+  --mova-ink: #0C161F;            /* 17.27:1 en #F6F9FB · 18.26:1 en #FFFFFF (AAA) */
+  --mova-ink-muted: #394B59;      /* 8.54:1 en #F6F9FB · 8.04:1 en #EBF3F7 (AAA) */
+  --mova-ink-on-dark: #F6F9FB;    /* 17.27:1 en #0C161F (AAA) */
+  --mova-ink-muted-dark: #B9CAD6; /* 10.85:1 en #0C161F (AAA) */
+  --mova-border: #D3E0E9;         /* solo divisores decorativos 1px */
+  --mova-border-ui: #516575;      /* 5.73:1 en #F6F9FB (WCAG UI >= 3:1) */
+  --mova-accent: #034D8C;         /* 8.59:1 con #FFFFFF · 8.13:1 en #F6F9FB (AAA) */
+  --mova-accent-hover: #023A6B;   /* 11.54:1 con #FFFFFF (AAA) */
+  --mova-teal: #29A59A;           /* Swatch 3 exacto — gráficos/iconos sobre oscuro (6.04:1) */
+  --mova-teal-ink: #11544F;       /* Swatch 3 calibrado AAA (8.26:1 en bg · 7.78:1 en teal suave) */
+  --mova-mint: #35F1D0;           /* Swatch 4 exacto — foco/señales en oscuro (12.73:1 · nunca texto blanco) */
 
   /* Tipografía (Skip a Weight: 400 y 700 únicamente en cuerpo; 700 en titulares) */
-  --font-display: 'Lora', Georgia, 'Times New Roman', serif;
-  --font-body: 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Escala modular Perfect Fourth */
   --text-sm: 0.9375rem;           /* 15px (nunca < 14px) */
@@ -95,14 +101,14 @@ h1, h2, h3 {
 
 h1 {
   font-size: var(--text-h1);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 
 h2 {
   font-size: var(--text-h2);
-  line-height: 1.18;
-  letter-spacing: -0.018em;
+  line-height: 1.16;
+  letter-spacing: -0.022em;
 }
 
 h3 {
@@ -345,7 +351,7 @@ figure.is-img-broken::after {
    ========================================================================== */
 .demo-bar {
   background-color: var(--mova-ink);
-  color: var(--mova-surface-warm);
+  color: var(--mova-ink-muted-dark);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   padding-top: env(safe-area-inset-top, 0px);
 }
@@ -361,7 +367,7 @@ figure.is-img-broken::after {
 }
 
 .demo-bar-label {
-  color: var(--mova-surface-warm);
+  color: var(--mova-ink-muted-dark);
   padding-block: var(--space-1);
   white-space: nowrap;
 }
@@ -407,7 +413,7 @@ figure.is-img-broken::after {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(249, 248, 246, 0.96);
+  background-color: rgba(246, 249, 251, 0.96);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--mova-border);
@@ -486,7 +492,7 @@ figure.is-img-broken::after {
 }
 
 .demo-kicker {
-  border-left: 3px solid var(--mova-accent);
+  border-left: 3px solid var(--mova-teal-ink);
   padding-left: var(--space-2);
   color: var(--mova-ink);
   font-size: var(--text-sm);
@@ -568,8 +574,8 @@ figure.is-img-broken::after {
   width: 40px;
   height: 40px;
   border-radius: var(--radius-inner);
-  border: 1px solid rgba(124, 224, 195, 0.55);
-  background-color: rgba(124, 224, 195, 0.14);
+  border: 1px solid rgba(53, 241, 208, 0.45);
+  background-color: rgba(41, 165, 154, 0.16);
   color: var(--mova-mint);
   display: inline-flex;
   align-items: center;
@@ -581,13 +587,13 @@ figure.is-img-broken::after {
   display: block;
   font-weight: 700;
   font-size: var(--text-body);
-  color: var(--mova-surface);
+  color: var(--mova-ink-on-dark);
 }
 
 .trust-note {
   display: block;
   font-size: var(--text-sm);
-  color: var(--mova-surface-warm);
+  color: var(--mova-ink-muted-dark);
 }
 
 /* ==========================================================================
@@ -633,7 +639,7 @@ figure.is-img-broken::after {
 
 .service-card[aria-pressed="true"] {
   border-color: var(--mova-accent);
-  background-color: var(--mova-surface-warm);
+  background-color: var(--mova-surface-teal);
 }
 
 .service-card-body {
@@ -775,7 +781,7 @@ figure.is-img-broken::after {
   align-items: center;
   gap: var(--space-1);
   padding-left: var(--space-2);
-  border-left: 3px solid var(--mova-accent);
+  border-left: 3px solid var(--mova-teal-ink);
   color: var(--mova-ink);
   font-size: var(--text-sm);
   font-weight: 700;
@@ -827,7 +833,7 @@ figure.is-img-broken::after {
   width: 24px;
   height: 24px;
   border-radius: var(--radius-sm);
-  background-color: var(--mova-accent);
+  background-color: var(--mova-teal-ink);
   color: var(--mova-surface);
   display: inline-flex;
   align-items: center;
@@ -1029,7 +1035,7 @@ details.faq-item[open] .faq-toggle-icon {
 }
 
 .agenda-feedback.is-ready {
-  color: var(--mova-accent);
+  color: var(--mova-teal-ink);
 }
 
 .agenda-feedback.is-error {
@@ -1049,7 +1055,7 @@ details.faq-item[open] .faq-toggle-icon {
    ========================================================================== */
 .site-footer {
   background-color: var(--mova-ink);
-  color: var(--mova-surface);
+  color: var(--mova-ink-on-dark);
   padding-block: var(--space-6) calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
 }
 
@@ -1082,7 +1088,7 @@ details.faq-item[open] .faq-toggle-icon {
 
 .footer-meta {
   font-size: var(--text-sm);
-  color: var(--mova-surface-warm);
+  color: var(--mova-ink-muted-dark);
 }
 
 .footer-actions {
@@ -1123,7 +1129,7 @@ details.faq-item[open] .faq-toggle-icon {
   justify-content: space-between;
   gap: var(--space-2);
   font-size: var(--text-sm);
-  color: var(--mova-surface-warm);
+  color: var(--mova-ink-muted-dark);
 }
 
 /* ==========================================================================
@@ -1152,7 +1158,7 @@ dialog.mova-dialog {
 }
 
 dialog.mova-dialog::backdrop {
-  background-color: rgba(16, 42, 58, 0.68);
+  background-color: rgba(12, 22, 31, 0.68);
   backdrop-filter: blur(4px);
 }
 
@@ -1243,7 +1249,7 @@ dialog.mova-dialog::backdrop {
   min-height: 20px;
   font-size: var(--text-sm);
   font-weight: 700;
-  color: var(--mova-accent);
+  color: var(--mova-teal-ink);
 }
 
 .dialog-sim-note {
@@ -1303,9 +1309,9 @@ dialog.mova-dialog::backdrop {
 
 @media (prefers-contrast: more) {
   :root {
-    --mova-border: #102A3A;
-    --mova-border-ui: #102A3A;
-    --mova-ink-muted: #102A3A;
+    --mova-border: #0C161F;
+    --mova-border-ui: #0C161F;
+    --mova-ink-muted: #0C161F;
   }
   .site-header {
     background-color: var(--mova-bg);
