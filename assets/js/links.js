@@ -86,5 +86,7 @@
     syncThemeUI(e.matches ? 'mineral' : 'dark', false);
   }, { signal });
 
-  window.addEventListener('pagehide', () => controller.abort(), { once: true });
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) syncThemeUI(htmlEl.dataset.theme, false);
+  }, { signal });
 })();
