@@ -30,55 +30,18 @@
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --morph-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-      /* Único acento interactivo: Azul Cobalto */
-      --accent: #2563EB;
-      --accent-hover: #1D4ED8;
-      --on-accent: #FFFFFF;
+      /* Único acento y colores base heredados de assets/css/tokens.css */
 
       --cursor-apple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 2.5L16.4 13.4L11.3 13.4L13.8 19L11.6 20L9.1 14.4L5.5 17.7Z' fill='%23FFFFFF' stroke='%23FFFFFF' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M5.5 2.5L16.4 13.4L11.3 13.4L13.8 19L11.6 20L9.1 14.4L5.5 17.7Z' fill='%230B0B0D'/%3E%3C/svg%3E") 5 2, default;
     }
 
-    /* MODO OSCURO OLED (Predeterminado en primera visita) — WCAG 2.2 AAA */
+    /* MODO OSCURO OLED — variables de escena (paleta central en tokens.css) */
     [data-theme="dark"] {
-      --bg-canvas: #151515;
-      --bg-surface: #1E1E1E;
-      --bg-subtle: #1D1D1D;
-      --bg-surface-elevated: #262626;
-      --text-primary: #F5F5F5;     /* 16.7:1 vs #151515 */
-      --text-secondary: #D4D4D4;   /* 12.1:1 vs #151515 */
-      --text-muted: #B5B5B5;       /* 8.9:1 vs #151515 · 7.35:1 vs #262626 */
-      --hairline: #333333;
-      --border-strong: #404040;
-      --accent-soft: rgba(37, 99, 235, 0.20);
-      --accent-ink: #93C5FD;       /* 10.7:1 vs #151515, 9.7:1 vs #1D1D1D */
-      --focus-ring: #60A5FA;       /* 7.18:1 vs #151515 */
-      --verified-ink: #34D399;
-      --verified-bg: rgba(16, 185, 129, 0.14);
-      --selection-bg: rgba(96, 165, 250, 0.34);
-      --selection-ink: #FFFFFF;
-      --logo-filter: none;
       --hero-wash: radial-gradient(70% 55% at 50% 0%, rgba(37, 99, 235, 0.16), transparent 72%);
     }
 
-    /* MODO DÍA MINERAL — WCAG 2.2 AAA */
+    /* MODO DÍA MINERAL — variables de escena (paleta central en tokens.css) */
     [data-theme="mineral"] {
-      --bg-canvas: #F5F5F5;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #EAEAEA;
-      --bg-surface-elevated: #EFEFEF;
-      --text-primary: #151515;     /* 16.7:1 vs #F5F5F5 */
-      --text-secondary: #2E2E2E;   /* 12.3:1 vs #F5F5F5 */
-      --text-muted: #4A4A4A;       /* 8.1:1 vs #F5F5F5 */
-      --hairline: #E5E5E5;
-      --border-strong: #BDBDBD;
-      --accent-soft: #DBEAFE;
-      --accent-ink: #1E40AF;       /* 8.59:1 vs #F5F5F5, 7.77:1 vs #EAEAEA */
-      --focus-ring: #2563EB;       /* 4.74:1 vs #F5F5F5 */
-      --verified-ink: #047857;
-      --verified-bg: rgba(4, 120, 87, 0.10);
-      --selection-bg: rgba(37, 99, 235, 0.20);
-      --selection-ink: #151515;
-      --logo-filter: brightness(0) saturate(100%) invert(7%) sepia(6%) saturate(465%) hue-rotate(110deg) brightness(95%) contrast(95%);
       --hero-wash: radial-gradient(70% 55% at 50% 0%, rgba(37, 99, 235, 0.10), transparent 72%);
     }
 
@@ -2062,12 +2025,22 @@
       justify-content: center;
       flex-shrink: 0;
       background-color: var(--accent-soft);
-      color: var(--focus-ring);
+      color: var(--ink-accent);
     }
 
     .anto-toast[data-variant="success"] .anto-toast-icon {
-      background-color: var(--verified-bg);
-      color: var(--verified-ink);
+      background-color: var(--success-bg);
+      color: var(--success-ink);
+    }
+
+    .anto-toast[data-variant="warning"] .anto-toast-icon {
+      background-color: var(--warning-bg);
+      color: var(--warning-ink);
+    }
+
+    .anto-toast[data-variant="error"] .anto-toast-icon {
+      background-color: var(--error-bg);
+      color: var(--error-ink);
     }
 
     .anto-toast-body {

@@ -184,10 +184,10 @@
       float cobaltMix = smoothstep(0.45, 0.85, lum) * 0.80;
       vec3 frontCol = mix(inkCharcoal, inkCobalt, cobaltMix);
 
-      // Granulado fino tipo impresión en papel (acerca la textura al halftone real)
+      // Granulado mínimo tipo papel fino + opacidad muy sutil para no competir con las tarjetas
       float g = hash(floor(fragCoord) + fract(u_time * 0.02)) - 0.5;
-      float paperGrain = g * 0.045;
-      vec3 col = mix(paper, frontCol, ink * 0.48);
+      float paperGrain = g * 0.018;
+      vec3 col = mix(paper, frontCol, ink * 0.16);
       col += paperGrain;
       return clamp(col, 0.0, 1.0);
     }
@@ -433,11 +433,19 @@
     state.raf = 0;
   }, { signal });
 
-  window.addEventListener('pagehide', () => {
-    controller.abort();
-    themeObserver.disconnect();
-    if (state.raf) window.cancelAnimationFrame(state.raf);
-  }, { once: true });
+  window.addEventListener('pagehide', (e) => {
+    if (e.persisted && state.raf) {
+      window.cancelAnimationFrame(state.raf);
+      state.raf = 0;
+    }
+  });
+
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      syncTheme();
+      startLoop();
+    }
+  });
 
   syncTheme();
   resize();

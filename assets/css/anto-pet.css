@@ -1,0 +1,314 @@
+/* ==========================================================================
+   ANTO PET — IMAX CINEMA SIGNATURE COMPANION (100% Vanilla SVG/CSS)
+   REGLA DE MARCA: Versión única MINERAL (blanco porcelana + azules ANTO
+   #2563EB / #1D4ED8 / #60A5FA) en TODAS las aplicaciones y ambos temas.
+   Prohibida la versión negra/oscura. Anima solo transform y opacity.
+   Variantes: signature (44px footer) · 404 (48px esquina) · links (44px).
+   ========================================================================== */
+
+.anto-pet {
+  /* Paleta única MINERAL + ANTO Cobalt (inmutable en OLED y Mineral) */
+  --pet-size: 44px;
+  --pet-aura: #60A5FA;
+  --pet-body-top: #FFFFFF;
+  --pet-body-mid: #F4F7FC;
+  --pet-body-bot: #DCE7FA;
+  --pet-rim: #2563EB;
+  --pet-flare-core: #FFFFFF;
+  --pet-flare-mid: #60A5FA;
+  --pet-ring-a: #2563EB;
+  --pet-ring-b: #60A5FA;
+  --pet-ring-c: #2563EB;
+  --pet-sat-stroke: #FFFFFF;
+  --pet-eye-hi: #2563EB;
+  --pet-eye-lo: #1D4ED8;
+  --pet-shadow: rgba(15, 23, 42, 0.16);
+  --pet-aura-op: 0.34;
+
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--pet-size);
+  height: var(--pet-size);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 0.24s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+/* Sobre fondo oscuro OLED el pet sigue siendo 100% Mineral; solo afina el halo sutil */
+[data-theme="dark"] .anto-pet {
+  --pet-shadow: rgba(96, 165, 250, 0.22);
+  --pet-aura-op: 0.28;
+}
+
+.anto-pet--signature { --pet-size: 44px; }
+.anto-pet--404 { --pet-size: 44px; }
+.anto-pet--links {
+  --pet-size: 44px;
+  border-radius: var(--radius-control, 12px);
+}
+
+@media (min-width: 640px) {
+  .anto-pet--404 { --pet-size: 48px; }
+}
+
+.anto-pet:focus-visible {
+  outline: 3px solid var(--border-focus, #60A5FA);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .anto-pet:hover {
+    transform: translateY(-2px) scale(1.05);
+  }
+
+  .anto-pet:hover .ap-flare {
+    opacity: 0.96;
+    transform: scaleX(1.14);
+  }
+}
+
+.anto-pet:active {
+  transform: scale(0.94);
+}
+
+.anto-pet svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Capas IMAX animadas por GPU (solo transform y opacity) */
+.ap-float {
+  transform-origin: 110px 110px;
+  animation: ap-imax-float 5.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+}
+
+.ap-ring-a {
+  transform-origin: 110px 110px;
+  animation: ap-ring-sway-a 9.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+}
+
+.ap-ring-b {
+  transform-origin: 110px 110px;
+  animation: ap-ring-sway-b 12s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+}
+
+.ap-ring-c {
+  transform-origin: 110px 110px;
+  animation: ap-ring-sway-c 7.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+}
+
+.ap-flare {
+  transform-origin: 110px 110px;
+  opacity: 0.56;
+  transition: opacity 0.28s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 0.34s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+  animation: ap-flare-breathe 4.6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+}
+
+.ap-shadow {
+  transform-origin: 110px 192px;
+  animation: ap-shadow-breathe 5.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+}
+
+.ap-aura {
+  opacity: var(--pet-aura-op);
+}
+
+.ap-eyes {
+  transform-origin: 110px 110px;
+  transition: transform 0.16s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.ap-eye-l,
+.ap-eye-r {
+  transform-origin: center;
+  transform-box: fill-box;
+  transition: transform 0.12s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.anto-pet.is-blinking .ap-eye-l,
+.anto-pet.is-blinking .ap-eye-r {
+  transform: scaleY(0.12);
+}
+
+.ap-third-eye {
+  transform-origin: 110px 83px;
+  opacity: 0.9;
+  transition: opacity 0.22s ease, transform 0.26s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+/* Estado IMAX Jump / Rack-Focus al clic o toque */
+.anto-pet.is-jumping .ap-float {
+  animation: ap-imax-jump 0.56s var(--morph-spring, cubic-bezier(0.34, 1.56, 0.64, 1)) 1;
+}
+
+.anto-pet.is-jumping .ap-flare {
+  opacity: 1;
+  transform: scaleX(1.3);
+}
+
+.anto-pet.is-jumping .ap-third-eye {
+  opacity: 1;
+  transform: scale(1.35);
+}
+
+/* Variante 404: escaneo suave buscando ruta */
+.anto-pet--404 .ap-eyes {
+  animation: ap-scan-404 6.4s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+}
+
+/* 1. Firma silenciosa en el cierre del footer (sin competir con Principal.png) */
+.editorial-signature {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* 2. Esquina discreta en 404 (alineada al riel de 1200px sin invadir el 4 ANTO 4) */
+.bottom-prompt--with-pet {
+  width: min(100%, 1200px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+}
+
+.bottom-prompt--with-pet p {
+  margin: 0;
+  min-width: 0;
+}
+
+.pet-404-spacer {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .bottom-prompt--with-pet {
+    display: grid;
+    grid-template-columns: 48px 1fr 48px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .pet-404-spacer {
+    display: block;
+    width: 48px;
+    height: 1px;
+  }
+
+  .bottom-prompt--with-pet .anto-pet--404 {
+    justify-self: end;
+  }
+}
+
+/* 3. Links header con pet compacto a la izquierda y tema a la derecha */
+.links-header--with-pet {
+  justify-content: space-between;
+}
+
+@keyframes ap-imax-float {
+  from { transform: translate3d(0, 2px, 0); }
+  to { transform: translate3d(0, -4px, 0); }
+}
+
+@keyframes ap-shadow-breathe {
+  from { transform: scaleX(1.04); opacity: 0.56; }
+  to { transform: scaleX(0.86); opacity: 0.32; }
+}
+
+@keyframes ap-ring-sway-a {
+  from { transform: rotate(-22deg) scale(1); }
+  to { transform: rotate(-14deg) scale(1.02); }
+}
+
+@keyframes ap-ring-sway-b {
+  from { transform: rotate(16deg) scale(0.98); }
+  to { transform: rotate(24deg) scale(1.02); }
+}
+
+@keyframes ap-ring-sway-c {
+  from { transform: rotate(-6deg); opacity: 0.72; }
+  to { transform: rotate(6deg); opacity: 1; }
+}
+
+@keyframes ap-flare-breathe {
+  from { opacity: 0.44; transform: scaleX(0.92); }
+  to { opacity: 0.78; transform: scaleX(1.08); }
+}
+
+@keyframes ap-imax-jump {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  36% { transform: translate3d(0, -14px, 0) scale(1.06, 0.96); }
+  72% { transform: translate3d(0, 2px, 0) scale(0.98, 1.03); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes ap-scan-404 {
+  0%, 18% { transform: translate3d(-5px, -1px, 0); }
+  45%, 55% { transform: translate3d(0, -2px, 0); }
+  82%, 100% { transform: translate3d(5px, -1px, 0); }
+}
+
+/* Pausa global del sitio o preferencia de movimiento reducido */
+html[data-motion="paused"] .ap-float,
+html[data-motion="paused"] .ap-ring-a,
+html[data-motion="paused"] .ap-ring-b,
+html[data-motion="paused"] .ap-ring-c,
+html[data-motion="paused"] .ap-flare,
+html[data-motion="paused"] .ap-shadow,
+html[data-motion="paused"] .ap-eyes,
+.anto-pet.is-offscreen .ap-float,
+.anto-pet.is-offscreen .ap-ring-a,
+.anto-pet.is-offscreen .ap-ring-b,
+.anto-pet.is-offscreen .ap-ring-c,
+.anto-pet.is-offscreen .ap-flare,
+.anto-pet.is-offscreen .ap-shadow,
+.anto-pet.is-offscreen .ap-eyes {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anto-pet,
+  .ap-float,
+  .ap-ring-a,
+  .ap-ring-b,
+  .ap-ring-c,
+  .ap-flare,
+  .ap-shadow,
+  .ap-eyes,
+  .ap-eye-l,
+  .ap-eye-r,
+  .ap-third-eye {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .ap-flare {
+    opacity: 0.28;
+  }
+}
+
+@media (forced-colors: active) {
+  .ap-flare,
+  .ap-shadow,
+  .ap-aura {
+    display: none;
+  }
+}

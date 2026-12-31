@@ -1,0 +1,224 @@
+/* ==========================================================================
+   ANTO STUDIO — DESIGN TOKENS (Radix Colors 12-Step Methodology · ANTO Palette)
+   Única fuente de verdad para index, en/index, servicios, links, 404 y casos/.
+   Aislado de demos/ (dental-veralba #0F6B5B y mova-fisioterapia #0E5A5E).
+   Escala: 1-2 Fondos · 3-5 Interactivos · 6-8 Bordes/Foco · 9-10 Sólidos · 11-12 Texto
+   WCAG 2.2 AA/AAA verificado matemáticamente. Logotipo 100% monocromático.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ------------------------------------------------------------------------
+     1. ESCALAS BASE DE 12 PASOS — MODO OSCURO OLED (Por defecto)
+     ------------------------------------------------------------------------ */
+  /* Neutrales OLED */
+  --neutral-1: #151515;   /* Lienzo principal (60%) */
+  --neutral-2: #1E1E1E;   /* Superficie / card (30%) */
+  --neutral-3: #262626;   /* UI interactiva normal / elevada */
+  --neutral-4: #2A2A2A;   /* UI interactiva hover */
+  --neutral-5: #2F2F2F;   /* UI interactiva active / seleccionada */
+  --neutral-6: #333333;   /* Borde sutil decorativo (hairline 1px) */
+  --neutral-7: #404040;   /* Borde énfasis / hover de card */
+  --neutral-8: #737373;   /* Borde control UI (SC 1.4.11 >= 3:1: 3.52 vs #1E1E1E) */
+  --neutral-9: #525252;   /* Relleno sólido neutro */
+  --neutral-10: #666666;  /* Relleno sólido neutro hover */
+  --neutral-11: #B5B5B5;  /* Texto muted (8.91:1 #151515 · 8.13:1 #1E1E1E · 7.38:1 #262626) */
+  --neutral-12: #F5F5F5;  /* Texto principal (16.75:1 #151515 · 15.29:1 #1E1E1E) */
+  --neutral-ink-soft: #D4D4D4; /* Texto secundario (12.32:1 #151515 · 11.25:1 #1E1E1E) */
+
+  /* Cobalto OLED (Único acento 10%) */
+  --cobalt-1: #101A33;    /* Tinte de fondo sutil */
+  --cobalt-2: #132040;    /* Superficie tintada */
+  --cobalt-3: #172554;    /* Badge / estado interactivo normal */
+  --cobalt-4: #1E3A8A;    /* Estado interactivo hover */
+  --cobalt-5: #1E40AF;    /* Estado interactivo active / seleccionado */
+  --cobalt-6: #1D4ED8;    /* Borde cobalto sutil */
+  --cobalt-7: #2563EB;    /* Borde cobalto énfasis */
+  --cobalt-8: #60A5FA;    /* Focus ring (7.18:1 #151515 · 6.56:1 #1E1E1E) */
+  --cobalt-9: #2563EB;    /* Botón sólido primario (5.17:1 vs #FFFFFF) */
+  --cobalt-10: #1D4ED8;   /* Botón sólido hover (6.70:1 vs #FFFFFF) */
+  --cobalt-11: #60A5FA;   /* Enlace / icono sobre lienzo #151515 (7.18:1 AAA) */
+  --cobalt-12: #93C5FD;   /* Texto acento sobre cards #1E1E1E/#262626 (9.24:1 / 8.39:1 AAA) */
+
+  /* ------------------------------------------------------------------------
+     2. ALIAS SEMÁNTICOS (Capa Radix: surface · border · interactive · solid · ink)
+     ------------------------------------------------------------------------ */
+  --surface-canvas: var(--neutral-1);
+  --surface-card: var(--neutral-2);
+  --surface-elevated: var(--neutral-3);
+
+  --border-hairline: var(--neutral-6);
+  --border-emphasis: var(--neutral-7);
+  --border-control: var(--neutral-8);
+  --border-focus: var(--cobalt-8);
+
+  --interactive-bg: var(--neutral-3);
+  --interactive-bg-hover: var(--neutral-4);
+  --interactive-bg-active: var(--neutral-5);
+  --interactive-accent-bg: rgba(37, 99, 235, 0.20);
+  --interactive-accent-hover: rgba(37, 99, 235, 0.30);
+
+  --solid-accent: var(--cobalt-9);
+  --solid-accent-hover: var(--cobalt-10);
+  --solid-on-accent: #FFFFFF;
+
+  --ink-primary: var(--neutral-12);
+  --ink-secondary: var(--neutral-ink-soft);
+  --ink-muted: var(--neutral-11);
+  --ink-accent: var(--cobalt-12);     /* AAA sobre #151515, #1E1E1E y #262626 */
+  --ink-accent-ui: var(--cobalt-11);  /* Iconos / focus / texto sobre #151515 */
+
+  /* Estados semánticos AAA (OLED) */
+  --success-bg: rgba(16, 185, 129, 0.14);
+  --success-border: rgba(52, 211, 153, 0.38);
+  --success-ink: #34D399;             /* 8.67:1 vs #1E1E1E */
+
+  --warning-bg: rgba(245, 158, 11, 0.14);
+  --warning-border: rgba(252, 211, 77, 0.38);
+  --warning-ink: #FCD34D;             /* 11.56:1 vs #1E1E1E */
+
+  --error-bg: rgba(239, 68, 68, 0.14);
+  --error-border: rgba(252, 165, 165, 0.40);
+  --error-ink: #FCA5A5;               /* 8.78:1 vs #1E1E1E */
+
+  /* ------------------------------------------------------------------------
+     3. ALIAS RETROCOMPATIBLES (ANTO Legacy · Cero regresiones)
+     ------------------------------------------------------------------------ */
+  --accent: var(--solid-accent);
+  --accent-hover: var(--solid-accent-hover);
+  --on-accent: var(--solid-on-accent);
+  --accent-glow: rgba(37, 99, 235, 0.20);
+  --accent-soft: var(--interactive-accent-bg);
+  --accent-soft-ink: var(--ink-accent);
+  --accent-ink: var(--ink-accent);
+
+  --bg-canvas: var(--surface-canvas);
+  --bg-surface: var(--surface-card);
+  --bg-surface-elevated: var(--surface-elevated);
+  --bg-subtle: var(--surface-elevated);
+
+  --text-primary: var(--ink-primary);
+  --text-secondary: var(--ink-secondary);
+  --text-muted: var(--ink-muted);
+
+  --border-subtle: var(--border-hairline);
+  --border-strong: var(--border-emphasis);
+  --hairline: var(--border-hairline);
+  --border: var(--border-hairline);
+  --focus-ring: var(--border-focus);
+
+  --verified-ink: var(--success-ink);
+  --verified-bg: var(--success-bg);
+  --verified-border: var(--success-border);
+
+  --selection-bg: rgba(96, 165, 250, 0.34);
+  --selection-ink: #FFFFFF;
+  --logo-filter: none;
+}
+
+/* ==========================================================================
+   MODO DÍA MINERAL ([data-theme="mineral"]) — 12-Step Scale + Semantic Aliases
+   ========================================================================== */
+[data-theme="mineral"] {
+  color-scheme: light;
+
+  /* Neutrales Mineral */
+  --neutral-1: #F5F5F5;   /* Lienzo principal (60%) */
+  --neutral-2: #FFFFFF;   /* Superficie / card (30%) */
+  --neutral-3: #EFEFEF;   /* UI interactiva normal / elevada */
+  --neutral-4: #EAEAEA;   /* UI interactiva hover */
+  --neutral-5: #E0E0E0;   /* UI interactiva active / seleccionada */
+  --neutral-6: #E5E5E5;   /* Borde sutil decorativo (hairline 1px) */
+  --neutral-7: #CFCFCF;   /* Borde énfasis / hover de card */
+  --neutral-8: #848484;   /* Borde control UI (SC 1.4.11 >= 3:1: 3.25 vs #EFEFEF) */
+  --neutral-9: #848484;   /* Relleno sólido neutro */
+  --neutral-10: #6E6E6E;  /* Relleno sólido neutro hover */
+  --neutral-11: #4A4A4A;  /* Texto muted (8.13:1 #F5F5F5 · 7.71:1 #EFEFEF) */
+  --neutral-12: #151515;  /* Texto principal (16.75:1 #F5F5F5 · 18.26:1 #FFFFFF) */
+  --neutral-ink-soft: #2E2E2E; /* Texto secundario (12.46:1 #F5F5F5) */
+
+  /* Cobalto Mineral (Único acento 10%) */
+  --cobalt-1: #F8FBFF;    /* Tinte de fondo sutil */
+  --cobalt-2: #F0F6FF;    /* Superficie tintada */
+  --cobalt-3: #DBEAFE;    /* Badge / estado interactivo normal */
+  --cobalt-4: #BFDBFE;    /* Estado interactivo hover */
+  --cobalt-5: #93C5FD;    /* Estado interactivo active / seleccionado */
+  --cobalt-6: #93C5FD;    /* Borde cobalto sutil */
+  --cobalt-7: #60A5FA;    /* Borde cobalto énfasis */
+  --cobalt-8: #2563EB;    /* Focus ring (4.74:1 #F5F5F5 · 5.17:1 #FFFFFF) */
+  --cobalt-9: #2563EB;    /* Botón sólido primario (5.17:1 vs #FFFFFF) */
+  --cobalt-10: #1D4ED8;   /* Botón sólido hover (6.70:1 vs #FFFFFF) */
+  --cobalt-11: #1E40AF;   /* Enlace / badge AAA (8.00:1 #F5F5F5 · 7.15:1 #DBEAFE) */
+  --cobalt-12: #172554;   /* Texto cobalto máximo contraste (13.48:1 #F5F5F5) */
+
+  /* Alias interactivos / estados semánticos AAA (Mineral) */
+  --interactive-accent-bg: var(--cobalt-3);
+  --interactive-accent-hover: var(--cobalt-4);
+  --ink-accent: var(--cobalt-11);     /* #1E40AF: 8.00:1 #F5F5F5 · 8.72:1 #FFFFFF */
+  --ink-accent-ui: var(--cobalt-11);
+
+  --success-bg: rgba(6, 95, 70, 0.08);
+  --success-border: rgba(6, 95, 70, 0.34);
+  --success-ink: #065F46;             /* 7.68:1 #FFFFFF · 7.05:1 #F5F5F5 (AAA) */
+
+  --warning-bg: rgba(146, 64, 14, 0.08);
+  --warning-border: rgba(146, 64, 14, 0.34);
+  --warning-ink: #92400E;             /* 7.09:1 #FFFFFF · 6.50:1 #F5F5F5 */
+
+  --error-bg: rgba(153, 27, 27, 0.08);
+  --error-border: rgba(153, 27, 27, 0.34);
+  --error-ink: #991B1B;               /* 8.31:1 #FFFFFF · 7.62:1 #F5F5F5 (AAA) */
+
+  --selection-bg: rgba(37, 99, 235, 0.20);
+  --selection-ink: #151515;
+  --logo-filter: brightness(0) saturate(100%) invert(7%) sepia(6%) saturate(465%) hue-rotate(110deg) brightness(95%) contrast(95%);
+}
+
+/* ==========================================================================
+   PREFERS-CONTRAST: MORE — Elevación automática a bordes paso 8 y texto paso 12
+   ========================================================================== */
+@media (prefers-contrast: more) {
+  :root,
+  [data-theme="dark"] {
+    --border-hairline: var(--neutral-8);
+    --border-emphasis: var(--neutral-11);
+    --ink-accent: var(--cobalt-12);
+    --ink-accent-ui: var(--cobalt-12);
+  }
+
+  [data-theme="mineral"] {
+    --border-hairline: var(--neutral-8);
+    --border-emphasis: var(--neutral-12);
+    --ink-accent: var(--cobalt-12);
+    --ink-accent-ui: var(--cobalt-12);
+  }
+}
+
+/* ==========================================================================
+   FORCED-COLORS: ACTIVE (Windows High Contrast) — Mapeo nativo del SO
+   ========================================================================== */
+@media (forced-colors: active) {
+  :root,
+  [data-theme="dark"],
+  [data-theme="mineral"] {
+    --surface-canvas: Canvas;
+    --surface-card: Canvas;
+    --surface-elevated: Canvas;
+    --border-hairline: CanvasText;
+    --border-emphasis: CanvasText;
+    --border-control: CanvasText;
+    --border-focus: Highlight;
+    --solid-accent: Highlight;
+    --solid-accent-hover: Highlight;
+    --solid-on-accent: HighlightText;
+    --ink-primary: CanvasText;
+    --ink-secondary: CanvasText;
+    --ink-muted: CanvasText;
+    --ink-accent: LinkText;
+    --ink-accent-ui: LinkText;
+    --success-ink: CanvasText;
+    --warning-ink: CanvasText;
+    --error-ink: CanvasText;
+  }
+}

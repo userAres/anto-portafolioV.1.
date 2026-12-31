@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ANTO Studio — Design System y Arquitectura UX/UI. Presentación editorial interactiva y láminas listas para Behance del sistema web principal antoniotoxqui.com.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#F5F5F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+
+  <script src="/assets/js/theme-init.js?v=20261228-1"></script>
+
+  <title>ANTO Studio — Design System &amp; UX/UI Architecture</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/design-system-behance.css?v=20261229-2">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Barra de control interactiva (se oculta en Modo Exportación Behance) -->
+  <header class="ds-toolbar">
+    <div class="ds-toolbar-inner">
+      <a href="#lamina-01" class="ds-brand" aria-label="ANTO Studio — Ir a la portada del Design System">
+        <img src="/Apoyowhite2.png" alt="ANTO" width="324" height="73" decoding="async">
+        <span class="ds-brand-sep" aria-hidden="true"></span>
+        <span class="ds-brand-label">Design System · Behance 1400px</span>
+      </a>
+
+      <nav aria-label="Secciones del Design System">
+        <ul class="ds-nav-pills">
+          <li><a href="#lamina-01">01 Portada</a></li>
+          <li><a href="#lamina-02">02–04 Logotipo</a></li>
+          <li><a href="#lamina-05">05–08 Sistema Web</a></li>
+          <li><a href="#lamina-09">09–12 Proceso &amp; Cierre</a></li>
+        </ul>
+      </nav>
+
+      <div class="ds-controls">
+        <button type="button" class="ctrl-btn ctrl-btn--icon" id="dsThemeToggle" aria-pressed="true" aria-label="Cambiar entre Modo Oscuro OLED y Modo Día Mineral" title="Cambiar tema">
+          <svg class="icon-solid icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm0-16a1 1 0 0 1 1 1v1.5a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 16.5a1 1 0 0 1 1 1V21a1 1 0 1 1-2 0v-1.5a1 1 0 0 1 1-1ZM4.22 5.64a1 1 0 0 1 1.42-1.42l1.06 1.06a1 1 0 1 1-1.42 1.42L4.22 5.64Zm13.08 13.08a1 1 0 0 1 1.42-1.42l1.06 1.06a1 1 0 1 1-1.42 1.42l-1.06-1.06ZM2 12a1 1 0 0 1 1-1h1.5a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm16.5 0a1 1 0 0 1 1-1H21a1 1 0 1 1 0 2h-1.5a1 1 0 0 1-1-1ZM5.64 19.78a1 1 0 0 1-1.42-1.42l1.06-1.06a1 1 0 1 1 1.42 1.42l-1.06 1.06ZM18.72 6.7a1 1 0 0 1-1.42-1.42l1.06-1.06a1 1 0 1 1 1.42 1.42L18.72 6.7Z"></path></svg>
+          <svg class="icon-solid icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.74 13.05a1 1 0 0 0-1.2-.22 7.5 7.5 0 0 1-8.37-8.37 1 1 0 0 0-1.15-1.15A9.5 9.5 0 1 0 20.96 14.2a1 1 0 0 0-.22-1.15Z"></path></svg>
+        </button>
+
+        <button type="button" class="ctrl-btn ctrl-btn--primary" id="dsExportToggle" aria-pressed="false" aria-label="Activar Modo Exportación Behance">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18M15 3v18"></path></svg>
+          <span class="ctrl-label-desktop">Modo Exportación Behance</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="deck" tabindex="-1">
+
+    <!-- =====================================================================
+         SECCIÓN 1 · PORTADA Y ESENCIA DE MARCA (LÁMINA 01)
+         ===================================================================== -->
+    <section id="lamina-01" class="slide slide--cover" aria-labelledby="coverTitle">
+      <div class="slide-meta">
+        <span class="slide-num">Lámina 01 / 12 · Portada</span>
+        <span>antoniotoxqui.com · Solo Web Principal</span>
+      </div>
+
+      <div class="cover-hero">
+        <div class="cover-brand-row">
+          <img src="/Principal.png" alt="Logotipo principal ANTO" class="cover-logo" width="349" height="213" decoding="async">
+        </div>
+
+        <h1 id="coverTitle" class="cover-title">
+          ANTO Studio — Design System &amp; UX/UI Architecture<span class="cover-dot">.</span>
+        </h1>
+
+        <blockquote class="cover-quote">
+          «Claridad sobre adorno: el diseño es 60 % comunicación y 40 % creatividad.»
+        </blockquote>
+
+        <p class="cover-author">
+          Jose Antonio Toxqui Oropeza · Puebla, México · hola@antoniotoxqui.com · antoniotoxqui.com
+        </p>
+      </div>
+
+      <nav class="cover-index" aria-label="Índice visual de las 3 partes del documento">
+        <a href="#lamina-02" class="index-card">
+          <span class="index-card-num">PARTE 01 · LÁMINAS 02–04</span>
+          <h2>Identidad Visual del Logotipo</h2>
+          <p>Plano gráfico estrictamente monocromático, signos oficiales, retícula modular, área de respeto 1x y reglas Do / Don't.</p>
+        </a>
+
+        <a href="#lamina-05" class="index-card">
+          <span class="index-card-num">PARTE 02 · LÁMINAS 05–08</span>
+          <h2>Sistema de Diseño Web</h2>
+          <p>Tokens reales de index.html, servicios.html y 404.html: paleta dual OLED/Mineral AAA, tipografía, escala 8pt y componentes Fitts ≥ 44px.</p>
+        </a>
+
+        <a href="#lamina-09" class="index-card">
+          <span class="index-card-num">PARTE 03 · LÁMINAS 09–12</span>
+          <h2>Proceso UX/UI, Evidencia y Cierre</h2>
+          <p>Arquitectura de 3 rutas conectadas, metodología en 4 fases, métricas verificables y oferta transparente para clientes y reclutadores.</p>
+        </a>
+      </nav>
+
+      <div class="slide-foot">
+        <span>HTML5 Semántico · CSS3 Tokens · JavaScript Vanilla · Cero Rastreo</span>
+        <span>Escala Dual OLED (#151515) / Mineral (#F5F5F5)</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 2 · IDENTIDAD VISUAL DEL LOGOTIPO (LÁMINAS 02–04)
+         Plano gráfico monocromático aislado (cero acentos cobalto sobre la marca)
+         ===================================================================== -->
+    <section id="lamina-02" class="slide slide--mono" aria-labelledby="l02Title">
+      <div class="slide-meta">
+        <span class="slide-num">Lámina 02 / 12 · Identidad del Logotipo</span>
+        <span>Plano Gráfico Monocromático</span>
+      </div>
+
+      <header class="slide-header">
+        <span class="slide-kicker">Sección 02 · Signos Oficiales y Regla Cromática</span>
+        <h2 id="l02Title" class="slide-title">Tres versiones del signo bajo una regla monocromática absoluta.</h2>
+        <p class="slide-lead">
+          El logotipo vive en su propio plano gráfico, independiente del color de acento de la interfaz web. Se conecta con la UI mediante geometría limpia y espacio negativo.
+        </p>
+      </header>
+
+      <div class="logo-versions-grid">
+        <article class="logo-card">
+          <div class="logo-stage logo-stage--dark">
+            <img src="/Principal.png" alt="Logotipo Principal ANTO con arco orbital abierto" class="logo-principal" width="349" height="213" loading="lazy" decoding="async">
+          </div>
+          <div class="logo-card-body">
+            <h3>Logotipo Principal (<code>Principal.png</code>)</h3>
+            <p>Wordmark geométrico <code>ANTO</code> envuelto por el arco orbital abierto. Uso principal en portada, footer editorial y composición escultórica <code>404.html</code>.</p>
+          </div>
+        </article>
+
+        <article class="logo-card">
+          <div class="logo-stage logo-stage--light">
+            <img src="/Apoyowhite.png" alt="Isotipo angular A abierta de ANTO" class="logo-iso" width="393" height="332" loading="lazy" decoding="async">
+          </div>
+          <div class="logo-card-body">
+            <h3>Isotipo / Símbolo (<code>Apoyowhite.png</code>)</h3>
+            <p>Monograma angular <code>A</code> abierta de dos trazos diagonales asimétricos. Uso en favicons, avatares y espacios cuadrados reducidos.</p>
+          </div>
+        </article>
+
+        <article class="logo-card">
+          <div class="logo-stage logo-stage--dark">
+            <img src="/Apoyowhite2.png" alt="Wordmark compacto ANTO para barra de navegación" class="logo-wordmark" width="324" height="73" loading="lazy" decoding="async">
+          </div>
+          <div class="logo-card-body">
+            <h3>Wordmark de navegación (<code>Apoyowhite2.png</code>)</h3>
+            <p>Versión horizontal compacta diseñada para lectura inmediata en encabezados sticky a <code>height: 20px</code> sin competir con los enlaces.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="mono-rule-bar">
+        <div class="mono-rule-card">
+          <strong>Sobre fondos claros (#F5F5F5 / #FFFFFF)</strong>
+          <div class="mono-swatch-row">
+            <span class="mono-chip"><span class="mono-dot mono-dot--ink" aria-hidden="true"></span>Logo #151515</span>
+            <span class="mono-chip"><span class="mono-dot mono-dot--paper" aria-hidden="true"></span>#F5F5F5</span>
+            <span class="mono-chip"><span class="mono-dot mono-dot--white" aria-hidden="true"></span>#FFFFFF</span>
+          </div>
+        </div>
+
+        <div class="mono-rule-card">
+          <strong>Sobre fondos oscuros (#151515 / #1E1E1E)</strong>
+          <div class="mono-swatch-row">
+            <span class="mono-chip"><span class="mono-dot mono-dot--paper" aria-hidden="true"></span>Logo #F5F5F5</span>
+            <span class="mono-chip"><span class="mono-dot mono-dot--ink" aria-hidden="true"></span>#151515</span>
+            <span class="mono-chip"><span class="mono-dot mono-dot--surface-dark" aria-hidden="true"></span>#1E1E1E</span>
+          </div>
+        </div>
+
+        <div class="mono-rule-card mono-rule-card--forbidden">
+          <strong>Prohibición cromática absoluta</strong>
+          <p>Nunca aplicar Azul Cobalto (<code>#2563EB</code>) ni degradados sobre ninguna versión del logotipo.</p>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Archivos fuente del repositorio: Principal.png · Apoyowhite.png · Apoyowhite2.png</span>
+        <span>Regla 100 % Monocromática</span>
+      </div>
+    </section>
+
+    <section id="lamina-03" class="slide slide--mono" aria-labelledby="l03Title">
+      <div class="slide-meta">
+        <span class="slide-num">Lámina 03 / 12 · Identidad del Logotipo</span>
+        <span>Construcción, Retícula y Área de Respeto</span>
+      </div>
+
+      <header class="slide-header">
+        <span class="slide-kicker">Sección 02 · Proporción y Escala Digital</span>
+        <h2 id="l03Title" class="slide-title">Retícula modular, zona de protección 1x y tamaños mínimos.</h2>
+        <p class="slide-lead">
+          La zona de respeto mínima alrededor del signo equivale a <code>1x</code> (altura del trazo base de la letra <code>A</code>), garantizando aire limpio en encabezados, pies de página y pantalla 404.
+        </p>
+      </header>
+
+      <div class="blueprint-layout">
+        <div class="blueprint-board" aria-label="Diagrama visual de retícula modular y área de respeto 1x del logotipo ANTO">
+          <div class="clearspace-box">
+            <span class="clearspace-tag clearspace-tag--top">1x</span>
+            <span class="clearspace-tag clearspace-tag--bottom">1x</span>
+            <span class="clearspace-tag clearspace-tag--left">1x</span>
+            <span class="clearspace-tag clearspace-tag--right">1x</span>
+            <div class="clearspace-inner">
+              <img src="/Principal.png" alt="Logotipo ANTO centrado dentro de su retícula y zona de protección 1x" width="349" height="213" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+
+        <div class="minsize-stack">
+          <div class="minsize-card">
+            <img src="/Apoyowhite2.png" alt="Wordmark ANTO a 20px de altura" class="minsize-h20" width="324" height="73" loading="lazy" decoding="async">
+            <div class="minsize-spec">
+              <strong>20px alto</strong>
+              <span>Navbar sticky (<code>index</code> / <code>servicios</code>)</span>
+            </div>
+          </div>
+
+          <div class="minsize-card">
+            <img src="/Principal.png" alt="Logotipo ANTO a 36px de altura" class="minsize-h36" width="349" height="213" loading="lazy" decoding="async">
+            <div class="minsize-spec">
+              <strong>36px–38px alto</strong>
+              <span>Footer editorial principal</span>
+            </div>
+          </div>
+
+          <div class="minsize-card">
+            <img src="/Principal.png" alt="Logotipo ANTO para escultura 404" class="minsize-h84" width="349" height="213" loading="lazy" decoding="async">
+            <div class="minsize-spec">
+              <strong>84px–140px ancho</strong>
+              <span>Composición escultórica en <code>404.html</code></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Unidad de protección 1x = altura del trazo base de la letra A</span>
+        <span>Reproducción digital verificada en Retina 2x/3x</span>
+      </div>
+    </section>
+
+    <section id="lamina-04" class="slide slide--mono" aria-labelledby="l04Title">
+      <div class="slide-meta">
+        <span class="slide-num">Lámina 04 / 12 · Identidad del Logotipo</span>
+        <span>Usos Correctos e Incorrectos (Do / Don't)</span>
+      </div>
+
+      <header class="slide-header">
+        <span class="slide-kicker">Sección 02 · Integridad Visual</span>
+        <h2 id="l04Title" class="slide-title">Preservar el contraste monocromático y las proporciones originales.</h2>
+        <p class="slide-lead">
+          El signo nunca adopta colores de interfaz, deformaciones ni adornos artificiales. Cualquier intervención fuera del blanco y negro puro rompe el sistema.
+        </p>
+      </header>
+
+      <div class="dodont-grid">
+        <article class="dodont-card">
+          <div class="dodont-stage dodont-stage--ok-dark">
+            <img src="/Apoyowhite2.png" alt="Uso correcto: wordmark ANTO en blanco puro sobre fondo OLED #151515" width="324" height="73" loading="lazy" decoding="async">
+          </div>
+          <div class="dodont-meta">
+            <span class="dodont-badge dodont-badge--ok">✓ Correcto</span>
+            <p>Monocromático <code>#F5F5F5</code> sobre fondo OLED <code>#151515</code> con zona de respeto intacta.</p>
+          </div>
+        </article>
+
+        <article class="dodont-card">
+          <div class="dodont-stage dodont-stage--ok-light">
+            <img src="/Apoyowhite2.png" alt="Uso correcto: wordmark ANTO en negro #151515 sobre fondo Mineral #F5F5F5" width="324" height="73" loading="lazy" decoding="async">
+          </div>
+          <div class="dodont-meta">
+            <span class="dodont-badge dodont-badge--ok">✓ Correcto</span>
+            <p>Monocromático <code>#151515</code> sobre fondo Mineral <code>#F5F5F5</code> con contraste AAA.</p>
+          </div>
+        </article>
+
+        <article class="dodont-card">
+          <div class="dodont-stage dodont-stage--bad" aria-hidden="true">
+            <span class="dont-swatch-demo dont-swatch-demo--cobalt">ANTO</span>
+          </div>
+          <div class="dodont-meta">
+            <span class="dodont-badge dodont-badge--no">✗ Incorrecto</span>
+            <p>Aplicar Azul Cobalto (<code>#2563EB</code>) o degradados de UI sobre el logotipo.</p>
+          </div>
+        </article>
+
+        <article class="dodont-card">
+          <div class="dodont-stage dodont-stage--bad" aria-hidden="true">
+            <span class="dont-swatch-demo dont-swatch-demo--stretch">ANTO</span>
+          </div>
+          <div class="dodont-meta">
+            <span class="dodont-badge dodont-badge--no">✗ Incorrecto</span>
+            <p>Estirar o comprimir proporciones fuera de la relación de aspecto original.</p>
+          </div>
+        </article>
+
+        <article class="dodont-card">
+          <div class="dodont-stage dodont-stage--bad" aria-hidden="true">
+            <span class="dont-swatch-demo dont-swatch-demo--shadow">ANTO</span>
+          </div>
+          <div class="dodont-meta">
+            <span class="dodont-badge dodont-badge--no">✗ Incorrecto</span>
+            <p>Añadir sombras paralelas, brillos o contornos ajenos al trazo limpio.</p>
+          </div>
+        </article>
+
+        <article class="dodont-card">
+          <div class="dodont-stage dodont-stage--bad-lowcontrast" aria-hidden="true">
+            <span class="dont-swatch-demo dont-swatch-demo--lowcontrast">ANTO</span>
+          </div>
+          <div class="dodont-meta">
+            <span class="dodont-badge dodont-badge--no">✗ Incorrecto</span>
+            <p>Colocarlo sobre fondos grises intermedios sin contraste suficiente.</p>
+          </div>
+        </article>
+
+        <article class="dodont-card">
+          <div class="dodont-stage dodont-stage--bad" aria-hidden="true">
+            <span class="dont-swatch-demo dont-swatch-demo--cramped">ANTO</span>
+          </div>
+          <div class="dodont-meta">
+            <span class="dodont-badge dodont-badge--no">✗ Incorrecto</span>
+            <p>Encerrar la marca en cajas o bordes sin aire mínimo <code>1x</code>.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="slide-foot">
+        <span>Fin del Plano Gráfico del Logotipo</span>
+        <span>Siguiente: Sistema de Diseño Web (Tokens y Componentes)</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 3 · IDENTIDAD DEL SISTEMA WEB ANTO STUDIO (LÁMINAS 05–08)
+         ===================================================================== -->
+    <section id="lamina-05" class="slide" aria-labelledby="l05Title">
+      <div class="slide-meta">
+        <span class="slide-num">Lámina 05 / 12 · Sistema de Diseño Web</span>
+        <span>Paleta Dual 60 / 30 / 10 · WCAG 2.2 AAA</span>
+      </div>
+
+      <header class="slide-header">
+        <span class="slide-kicker">Sección 03 · Color y Contraste (&gt; 7:1)</span>
+        <h2 id="l05Title" class="slide-title">Paleta dual OLED y Mineral con un solo micro-acento cobalto.</h2>
+        <p class="slide-lead">
+          Haga clic en cualquier muestra para copiar su valor exacto. El 90 % de la interfaz es neutral; el 10 % restante guía la acción con Azul Cobalto <code>#2563EB</code>.
+        </p>
+      </header>
+
+      <div class="ratio-bar" aria-label="Proporción cromática 60 por ciento lienzo, 30 por ciento superficies, 10 por ciento micro-acento">
+        <span class="ratio-seg ratio-seg--60">60 % Lienzo</span>
+        <span class="ratio-seg ratio-seg--30">30 % Superficies</span>
+        <span class="ratio-seg ratio-seg--10">10 %</span>
+      </div>
+
+      <div class="palette-groups">
+        <div>
+          <h3 class="palette-group-title">Modo Oscuro OLED (Inicio por defecto)</h3>
+          <div class="swatch-grid">
+            <button type="button" class="swatch-btn" data-copy-value="#151515" data-copy-label="OLED Canvas">
+              <span class="swatch-chip sw-oled-canvas" aria-hidden="true"></span>
+              <span class="swatch-info"><span class="swatch-name">Canvas 60 %</span><span class="swatch-hex">#151515</span></span>
+            </button>
+            <button type="button" class="swatch-btn" data-copy-value="#1E1E1E" data-copy-label="OLED Surface">
+              <span class="swatch-chip sw-oled-surface" aria-hidden="true"></span>
+              <span class="swatch-info"><span class="swatch-name">Superficie 30 %</span><span class="swatch-hex">#1E1E1E</span></span>
+            </button>
+            <button type="button" class="swatch-btn" data-copy-value="#262626" data-copy-label="OLED Subtle">
+              <span class="swatch-chip sw-oled-subtle" aria-hidden="true"></span>
+              <span class="swatch-info"><span class="swatch-name">Superficie elevada</span><span class="swatch-hex">#262626</span></span>
+            </button>
+            <button type="button" class="swatch-btn" data-copy-value="#333333" data-copy-label="OLED Hairline">
+              <span class="swatch-chip sw-oled-border" aria-hidden="true"></span>
+              <span class="swatch-info"><span class="swatch-name">Borde hairline 1px</span><span class="swatch-hex">#333333</span></span>
+            </button>
+            <button type="button" class="swatch-btn" data-copy-value="#F5F5F5" data-copy-label="OLED Texto Primario">
+              <span class="swatch-chip sw-oled-ink" aria-hidden="true"></span>
+              <span class="swatch-info"><span class="swatch-name">Texto primario AAA</span><span class="swatch-hex">#F5F5F5 · 16.5:1</span></span>
+            </button>
+            <button type="button" class="swatch-btn" data-copy-value="#D4D4D4" data-copy-label="OLED Texto Secundario">
+              <span class="swatch-chip sw-oled-ink2" aria-hidden="true"></span>
+              <span class="swatch-info"><span class="swatch-name">Texto secundario</span><span class="swatch-hex">#D4D4D4 · 12.1:1</span></span>
+            </button>
+            <button type="button" class="swatch-btn" data-copy-value="#B0B0B0" data-copy-label="OLED Texto Muted">
+              <span class="swatch-chip sw-oled-muted" aria-hidden="true"></span>
+              <span class="swatch-info"><span class="swatch-name">Texto metadata</span><span class="swatch-hex">#B0B0B0 · 8.3:1</span></span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="palette-group-title">Modo Día Mineral</h3>
+          <div class="swatch-grid">
+            <button type="button" class="swatch-btn" data-copy-value="#F5F5F5" data-copy-label="Mineral Canvas">
+              <span class="swatch-chip sw-min-canvas" aria-hidden="true"></span>
+              <span class="swatch-info"><span class="swatch-name">Canvas 60 %</span><span class="swatch-hex">#F5F5F5</span></span>
+            </button>
+            <button type="button" class="swatch-btn" data-copy-value="#FFFFFF" data-copy-label="Mineral Surface">
+              <span class="swatch-chip sw-min-surface" aria-hidden="true"></span>
+              <span class="swatch-info"><span class="swatch-name">Superficie 30 %</span><span class="swatch-hex">#FFFFFF</span></span>
+            </button>
+            <button type="button" class="swatch-btn" data-copy-value="#EFEFEF" data-copy-label="Mineral Subtle">
+              <span class="swatch-chip sw-min-subtle" aria-hidden="true"></span>
+              <span class="swatch-info"><span class="swatch-name">Superficie sutil</span><span class="swatch-hex">#EFEFEF</span></span>
+            </button>
+            <button type="button" class="swatch-btn" data-copy-value="#E0E0E0" data-copy-label="Mineral Hairline">
+              <span class="swatch-chip sw-min-border" aria-hidden="true"></span>
+              <span class="swatch-info"><span class="swatch-name">Borde 1px</span><span class="swatch-hex">#E0E0E0</span></span>
+            </button>
+            <button type="button" class="swatch-btn" data-copy-value="#151515" data-copy-label="Mineral Texto Primario">
+              <span class="swatch-chip sw-min-ink" aria-hidden="true"></span>
+              <span class="swatch-info"><span class="swatch-name">Texto primario AAA</span><span class="swatch-hex">#151515 · 16.5:1</span></span>
+            </button>
+            <button type="button" class="swatch-btn" data-copy-value="#2E2E2E" data-copy-label="Mineral Texto Secundario">
+              <span class="swatch-chip sw-min-ink2" aria-hidden="true"></span>
+              <span class="swatch-info"><span class="swatch-name">Texto secundario</span><span class="swatch-hex">#2E2E2E · 12.4:1</span></span>
+            </button>
+            <button type="button" class="swatch-btn" data-copy-value="#4A4A4A" data-copy-label="Mineral Texto Muted">
+              <span class="swatch-chip sw-min-muted" aria-hidden="true"></span>
+              <span class="swatch-info"><span class="swatch-name">Texto metadata</span><span class="swatch-hex">#4A4A4A · 8.1:1</span></span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="palette-group-title">10 % Micro-Acento Cobalto y Semánticos</h3>
+          <div class="swatch-grid">
+            <button type="button" class="swatch-btn" data-copy-value="#2563EB" data-copy-label="Azul Cobalto">
+              <span class="swatch-chip sw-cobalt" aria-hidden="true"></span>
+              <span class="swatch-info"><span class="swatch-name">Acento primario</span><span class="swatch-hex">#2563EB</span></span>
+            </button>
+            <button type="button" class="swatch-btn" data-copy-value="#1D4ED8" data-copy-label="Cobalto Hover">
+              <span class="swatch-chip sw-cobalt-hover" aria-hidden="true"></span>
+              <span class="swatch-info"><span class="swatch-name">Hover CTA</span><span class="swatch-hex">#1D4ED8</span></span>
+            </button>
+            <button type="button" class="swatch-btn" data-copy-value="rgba(37, 99, 235, 0.20)" data-copy-label="Cobalto Glow">
+              <span class="swatch-chip sw-cobalt-glow" aria-hidden="true"></span>
+              <span class="swatch-info"><span class="swatch-name">Glow sutil</span><span class="swatch-hex">rgba(37,99,235,.20)</span></span>
+            </button>
+            <button type="button" class="swatch-btn" data-copy-value="#60A5FA" data-copy-label="OLED Focus / Accent Ink">
+              <span class="swatch-chip sw-oled-focus" aria-hidden="true"></span>
+              <span class="swatch-info"><span class="swatch-name">Focus / Ink OLED</span><span class="swatch-hex">#60A5FA / #93C5FD</span></span>
+            </button>
+            <button type="button" class="swatch-btn" data-copy-value="#1E40AF" data-copy-label="Mineral Accent Ink">
+              <span class="swatch-chip sw-min-accent-ink" aria-hidden="true"></span>
+              <span class="swatch-info"><span class="swatch-name">Accent Ink Mineral</span><span class="swatch-hex">#1E40AF</span></span>
+            </button>
+            <button type="button" class="swatch-btn" data-copy-value="#047857" data-copy-label="Verificado Mineral / OLED">
+              <span class="swatch-chip sw-ok-min" aria-hidden="true"></span>
+              <span class="swatch-info"><span class="swatch-name">Verificado</span><span class="swatch-hex">#047857 / #34D399</span></span>
+            </button>
+            <button type="button" class="swatch-btn" data-copy-value="#991B1B" data-copy-label="Error Mineral / OLED">
+              <span class="swatch-chip sw-err-min" aria-hidden="true"></span>
+              <span class="swatch-info"><span class="swatch-name">Error</span><span class="swatch-hex">#991B1B / #FCA5A5</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Tokens compartidos en index.html, servicios.html y 404.html</span>
+        <span>Contraste texto &gt; 7:1 (AAA) · Controles ≥ 3:1</span>
+      </div>
+    </section>
+
+    <section id="lamina-06" class="slide" aria-labelledby="l06Title">
+      <div class="slide-meta">
+        <span class="slide-num">Lámina 06 / 12 · Sistema de Diseño Web</span>
+        <span>Tipografía y Escala Fluida</span>
+      </div>
+
+      <header class="slide-header">
+        <span class="slide-kicker">Sección 03 · Sistema Tipográfico</span>
+        <h2 id="l06Title" class="slide-title">Dos familias complementarias: claridad editorial y datos tabulares.</h2>
+        <p class="slide-lead">
+          <code>Plus Jakarta Sans</code> conduce titulares e interfaz; <code>Lexend</code> con <code>tabular-nums</code> evita saltos horizontales en métricas, badges y precios del cotizador.
+        </p>
+      </header>
+
+      <div class="type-families">
+        <div class="type-card">
+          <span class="comp-label">Display &amp; Interfaz UI</span>
+          <p class="type-specimen-big">Plus Jakarta Sans</p>
+          <p class="spec-small">Pesos activos: <strong>400</strong> (cuerpo), <strong>600</strong> (controles), <strong>700</strong> (secciones) y <strong>800</strong> (Hero).</p>
+        </div>
+
+        <div class="type-card">
+          <span class="comp-label">Métricas, Badges y Datos Técnicos</span>
+          <p class="type-specimen-data">Lexend · $8,900 · -30 %</p>
+          <p class="spec-small">Obligatorio <code>font-variant-numeric: tabular-nums</code> para cifras estables en cotizador y KPIs.</p>
+        </div>
+      </div>
+
+      <div class="type-scale-list">
+        <div class="type-scale-row">
+          <div class="type-scale-meta">
+            <strong>Hero · Portafolio</strong>
+            <span>clamp(1.75rem, 4.2vw, 3.25rem)</span>
+          </div>
+          <div class="spec-hero-port">Diseño interfaces claras y rápidas.</div>
+        </div>
+
+        <div class="type-scale-row">
+          <div class="type-scale-meta">
+            <strong>Hero · Servicios</strong>
+            <span>clamp(1.85rem, 4.4vw, 3.25rem)</span>
+          </div>
+          <div class="spec-hero-serv">Citas directas a su WhatsApp.</div>
+        </div>
+
+        <div class="type-scale-row">
+          <div class="type-scale-meta">
+            <strong>H2 · Sección</strong>
+            <span>clamp(1.625rem, 3.2vw, 2.5rem)</span>
+          </div>
+          <div class="spec-h2">Decisiones de diseño y código limpio.</div>
+        </div>
+
+        <div class="type-scale-row">
+          <div class="type-scale-meta">
+            <strong>Body · Lectura</strong>
+            <span>16px–18px · line-height 1.6</span>
+          </div>
+          <div class="spec-body">Párrafos sobrios en lenguaje directo, optimizados para escaneo rápido en móvil y escritorio.</div>
+        </div>
+
+        <div class="type-scale-row">
+          <div class="type-scale-meta">
+            <strong>Small &amp; XS</strong>
+            <span>14px (UI) · 12px (badges/meta)</span>
+          </div>
+          <div>
+            <p class="spec-small">Etiquetas de formulario, navegación y notas aclaratorias (14px).</p>
+            <p class="spec-xs">BADGE TÉCNICO · WCAG 2.2 AAA · 12PX LEXEND</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>text-wrap: balance en titulares · H1 visible desde frame 0 (opacity: 1)</span>
+        <span>Cero fuentes externas innecesarias</span>
+      </div>
+    </section>
+
+    <section id="lamina-07" class="slide" aria-labelledby="l07Title">
+      <div class="slide-meta">
+        <span class="slide-num">Lámina 07 / 12 · Sistema de Diseño Web</span>
+        <span>Retícula 8pt / 4pt, Espaciado y Radios</span>
+      </div>
+
+      <header class="slide-header">
+        <span class="slide-kicker">Sección 03 · Estructura Espacial</span>
+        <h2 id="l07Title" class="slide-title">Ritmo estricto en múltiplos de 8pt y radios concéntricos.</h2>
+        <p class="slide-lead">
+          Todo padding, margen y brecha nace de la misma escala de 8 pasos, manteniendo coherencia visual entre <code>320px</code>, <code>375px</code> y <code>1440px</code>.
+        </p>
+      </header>
+
+      <div class="grid-two-col">
+        <div>
+          <h3 class="palette-group-title">Escala de Espaciado (4px → 96px)</h3>
+          <div class="space-list">
+            <div class="space-row"><span>--space-1</span><span>4px</span><div class="space-bar sp-4"></div></div>
+            <div class="space-row"><span>--space-2</span><span>8px</span><div class="space-bar sp-8"></div></div>
+            <div class="space-row"><span>--space-3</span><span>16px</span><div class="space-bar sp-16"></div></div>
+            <div class="space-row"><span>--space-4</span><span>24px</span><div class="space-bar sp-24"></div></div>
+            <div class="space-row"><span>--space-5</span><span>32px</span><div class="space-bar sp-32"></div></div>
+            <div class="space-row"><span>--space-6</span><span>48px</span><div class="space-bar sp-48"></div></div>
+            <div class="space-row"><span>--space-7</span><span>64px</span><div class="space-bar sp-64"></div></div>
+            <div class="space-row"><span>--space-8</span><span>96px</span><div class="space-bar sp-96"></div></div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="palette-group-title">Radios de Contenedor y Controles</h3>
+          <div class="radius-grid">
+            <div class="radius-card rad-sm"><strong>8px</strong><span class="spec-xs">--radius-sm</span></div>
+            <div class="radius-card rad-control"><strong>12px</strong><span class="spec-xs">--radius-control</span></div>
+            <div class="radius-card rad-md"><strong>16px</strong><span class="spec-xs">--radius-md</span></div>
+            <div class="radius-card rad-lg"><strong>24px</strong><span class="spec-xs">--radius-lg</span></div>
+            <div class="radius-card rad-pill"><strong>9999px</strong><span class="spec-xs">--radius-pill</span></div>
+          </div>
+
+          <div class="layout-specs">
+            <div class="spec-box">
+              <strong>1200px</strong>
+              <span>Contenedor máximo de lectura</span>
+            </div>
+            <div class="spec-box">
+              <strong>64px / 96px</strong>
+              <span>Ritmo vertical móvil / escritorio</span>
+            </div>
+            <div class="spec-box">
+              <strong>1px Hairline</strong>
+              <span>División limpia sin sombras pesadas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>scrollbar-gutter: stable · overflow-x: clip · cero saltos de layout</span>
+        <span>Retícula 8pt / 4pt verificada</span>
+      </div>
+    </section>
+
+    <section id="lamina-08" class="slide" aria-labelledby="l08Title">
+      <div class="slide-meta">
+        <span class="slide-num">Lámina 08 / 12 · Sistema de Diseño Web</span>
+        <span>Componentes UI y Ergonomía (Fitts ≥ 44px)</span>
+      </div>
+
+      <header class="slide-header">
+        <span class="slide-kicker">Sección 03 · Biblioteca Interactiva en Vivo</span>
+        <h2 id="l08Title" class="slide-title">Primitivas nativas accesibles con estados explícitos y objetivos ≥ 44px.</h2>
+        <p class="slide-lead">
+          Todos los elementos de esta lámina son interactivos: pruebe las pestañas en píldora, los filtros, el acordeón nativo <code>&lt;details&gt;</code> y el disparo de Toast.
+        </p>
+      </header>
+
+      <div class="comp-grid">
+        <div class="comp-box">
+          <span class="comp-label">1. Tres jerarquías de botones</span>
+          <div class="btn-row">
+            <button type="button" class="ui-btn-primary">Primario 48px</button>
+            <button type="button" class="ui-btn-secondary">Secundario 44px</button>
+          </div>
+          <div class="btn-row" role="group" aria-label="Ejemplo de filter pills">
+            <button type="button" class="ui-filter-pill" data-demo-filter aria-pressed="true">Todos</button>
+            <button type="button" class="ui-filter-pill" data-demo-filter aria-pressed="false">UX/UI</button>
+            <button type="button" class="ui-filter-pill" data-demo-filter aria-pressed="false">Frontend</button>
+          </div>
+        </div>
+
+        <div class="comp-box">
+          <span class="comp-label">2. Nav en píldora con indicador deslizante</span>
+          <div class="demo-pill-nav" id="demoPillNav" role="group" aria-label="Ejemplo de navegación en píldora">
+            <button type="button" class="demo-pill-tab" aria-pressed="true">Casos</button>
+            <button type="button" class="demo-pill-tab" aria-pressed="false">Formación</button>
+            <button type="button" class="demo-pill-tab" aria-pressed="false">Servicios</button>
+          </div>
+          <span class="spec-small">Cursor hardware Apple (<code>24×24</code> SVG doble capa) activo solo en puntero fino; nunca <code>cursor: none</code>.</span>
+        </div>
+
+        <div class="comp-box">
+          <span class="comp-label">3. Tarjeta KPI + Toast + Acordeón nativo</span>
+          <div class="mini-kpi">
+            <strong>-30 %</strong>
+            <span>Rondas de corrección · 5 marcas UVM</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="ui-btn-secondary" id="demoToastBtn">Probar Toast AAA</button>
+          </div>
+          <details class="ds-accordion">
+            <summary>
+              <span>Acordeón nativo &lt;details&gt;</span>
+              <span aria-hidden="true">+</span>
+            </summary>
+            <div class="ds-accordion-body">
+              Sin librerías externas, teclado completo y <code>outline-offset: -3px</code> en foco visible.
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="comp-box">
+        <span class="comp-label">4. Estados obligatorios documentados (focus-visible 3px #2563EB / #60A5FA OLED)</span>
+        <div class="state-row">
+          <span class="state-pill state-pill--default">default</span>
+          <span class="state-pill state-pill--hover">hover (pointer: fine)</span>
+          <span class="state-pill state-pill--focus">focus-visible (3px)</span>
+          <span class="state-pill state-pill--active">active / pressed</span>
+          <span class="state-pill state-pill--pressed">aria-pressed="true"</span>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Ley de Fitts: ≥ 44×44px controles · 48px CTAs principales</span>
+        <span>Respeto real a prefers-reduced-motion y prefers-color-scheme</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 4 · PROCESO UX/UI PARA BEHANCE, RECLUTADORES Y CLIENTES (09–12)
+         ===================================================================== -->
+    <section id="lamina-09" class="slide" aria-labelledby="l09Title">
+      <div class="slide-meta">
+        <span class="slide-num">Lámina 09 / 12 · Arquitectura Web</span>
+        <span>3 Rutas Conectadas bajo un Mismo Sistema</span>
+      </div>
+
+      <header class="slide-header">
+        <span class="slide-kicker">Sección 04 · Ecosistema antoniotoxqui.com</span>
+        <h2 id="l09Title" class="slide-title">Una sola arquitectura estática para tres objetivos distintos.</h2>
+        <p class="slide-lead">
+          Cada página responde a una intención concreta —reclutamiento, conversión comercial o recuperación de error— compartiendo tokens, tema dual y cero rastreo.
+        </p>
+      </header>
+
+      <div class="arch-grid">
+        <article class="arch-card">
+          <span class="arch-route">/ · index.html</span>
+          <h3>Portafolio UX/UI y Frontend</h3>
+          <p>Enfocado en reclutadores y equipos de producto: casos verificables, credenciales y contacto directo en un clic.</p>
+          <ul class="arch-list">
+            <li>• Lectura en menos de 5 segundos arriba del pliegue</li>
+            <li>• Casos de estudio con decisiones reales de diseño</li>
+            <li>• Cambio instantáneo OLED / Mineral sin parpadeo</li>
+          </ul>
+        </article>
+
+        <article class="arch-card">
+          <span class="arch-route">/servicios · servicios.html</span>
+          <h3>Conversión y Cotizador ANTO Studio</h3>
+          <p>Landing comercial en trato de «usted» con cotizador interactivo en JS Vanilla sin backend ni rentas mensuales.</p>
+          <ul class="arch-list">
+            <li>• Cálculo transparente de total y anticipo (50 %–60 %)</li>
+            <li>• Mensaje prellenado a WhatsApp con encodeURIComponent</li>
+            <li>• Barra inferior fija en móvil para cotizar sin fricción</li>
+          </ul>
+        </article>
+
+        <article class="arch-card">
+          <span class="arch-route">/404 · 404.html</span>
+          <h3>Continuidad de Experiencia</h3>
+          <p>Página de error conectada vía Cloudflare Workers Static Assets que evita callejones sin salida y devuelve al usuario al inicio.</p>
+          <ul class="arch-list">
+            <li>• Escultura tipográfica 4 [ANTO] 4 con logo monocromático</li>
+            <li>• Retorno inmediato al inicio o casos de estudio</li>
+            <li>• 100 % CSS + JS Vanilla (cero librerías pesadas)</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="arch-shared-bar">
+        <strong>Base compartida en las 3 rutas:</strong>
+        <span class="tabular">theme-init.js (Zero-FOUC) · CSP estricta (_headers) · Cero cookies de rastreo · $0/mes en Cloudflare</span>
+      </div>
+
+      <div class="slide-foot">
+        <span>Rutas limpias sin extensión .html · Caché inmutable en CSS/JS versionados</span>
+        <span>Privacidad por defecto</span>
+      </div>
+    </section>
+
+    <section id="lamina-10" class="slide" aria-labelledby="l10Title">
+      <div class="slide-meta">
+        <span class="slide-num">Lámina 10 / 12 · Metodología UX/UI</span>
+        <span>Proceso de Diseño e Ingeniería en 4 Fases</span>
+      </div>
+
+      <header class="slide-header">
+        <span class="slide-kicker">Sección 04 · Cómo Trabajo de Punta a Punta</span>
+        <h2 id="l10Title" class="slide-title">De diagnóstico claro a código limpio en producción.</h2>
+        <p class="slide-lead">
+          Un proceso directo y asíncrono que elimina juntas innecesarias y asegura coherencia entre el diseño en Figma y el navegador real.
+        </p>
+      </header>
+
+      <ol class="phase-grid">
+        <li class="phase-card">
+          <span class="phase-num">FASE 01</span>
+          <h3>Diagnóstico y objetivo</h3>
+          <p>Aplico la regla de los 3 a 5 segundos: qué se ofrece, para quién y cuál es la acción principal, sin jerga vacía ni adornos gratuitos.</p>
+        </li>
+
+        <li class="phase-card">
+          <span class="phase-num">FASE 02</span>
+          <h3>Arquitectura y Wireframes</h3>
+          <p>Diseño Mobile-First (<code>320px–375px</code>) priorizando jerarquía de lectura, reducción de pasos y eliminación de fricción en celular.</p>
+        </li>
+
+        <li class="phase-card">
+          <span class="phase-num">FASE 03</span>
+          <h3>Sistema UI y Prototipado</h3>
+          <p>Construcción en Figma con tokens de color, escala tipográfica, estados completos y validación real de contraste WCAG 2.2 AAA.</p>
+        </li>
+
+        <li class="phase-card">
+          <span class="phase-num">FASE 04</span>
+          <h3>Código Limpio, Seguridad y QA</h3>
+          <p>Maquetación en HTML5, CSS3 y JS Vanilla: cero <code>.innerHTML</code>, CSP estricta, imágenes WebP y verificación real en móvil y escritorio.</p>
+        </li>
+      </ol>
+
+      <div class="slide-foot">
+        <span>Honestidad · Claridad · Criterio en cada entrega</span>
+        <span>Entregas verificables en 7 a 14 días hábiles</span>
+      </div>
+    </section>
+
+    <section id="lamina-11" class="slide" aria-labelledby="l11Title">
+      <div class="slide-meta">
+        <span class="slide-num">Lámina 11 / 12 · Evidencia Verificable</span>
+        <span>Métricas Reales · Cero Datos Inventados</span>
+      </div>
+
+      <header class="slide-header">
+        <span class="slide-kicker">Sección 04 · Resultados y Rigor Técnico</span>
+        <h2 id="l11Title" class="slide-title">Hechos medibles en marca, flujo UX y rendimiento en producción.</h2>
+        <p class="slide-lead">
+          Cada cifra publicada corresponde a trabajo real verificable o a optimizaciones medidas directamente en producción, sin atribuir pruebas externas inexistentes.
+        </p>
+      </header>
+
+      <div class="metrics-grid">
+        <article class="metric-card">
+          <span class="metric-tag">Sistemas de Marca</span>
+          <div class="metric-big">-30 %</div>
+          <p><strong>Reducción en rondas de corrección:</strong> estandarización de identidad visual y manuales para 5 marcas en la Incubadora UVM Puebla.</p>
+        </article>
+
+        <article class="metric-card">
+          <span class="metric-tag">Dirección Visual</span>
+          <div class="metric-big">+150 · 3.er lugar</div>
+          <p><strong>Fotografías comerciales y reconocimiento:</strong> banco visual propio y 3.er lugar en convocatoria comercial y de financiamiento UVM.</p>
+        </article>
+
+        <article class="metric-card">
+          <span class="metric-tag">Arquitectura UX/UI</span>
+          <div class="metric-big">4 → 3 pasos</div>
+          <p><strong>Simplificación conceptual de flujo:</strong> rediseño responsivo en Figma llevado a código limpio en HTML5 y CSS3, eliminando fricción antes de confirmar.</p>
+        </article>
+
+        <article class="metric-card">
+          <span class="metric-tag">Producción</span>
+          <div class="metric-big">-91.9 % WebP</div>
+          <p><strong>Optimización real (-5.59 MB ahorrados):</strong> carga ligera en móvil con <code>0</code> errores de consola y <code>0</code> violaciones de política CSP.</p>
+        </article>
+      </div>
+
+      <div class="slide-foot">
+        <span>Honestidad radical: el alcance conceptual se declara de forma explícita</span>
+        <span>Verificado en Chrome DevTools y QA estático</span>
+      </div>
+    </section>
+
+    <section id="lamina-12" class="slide" aria-labelledby="l12Title">
+      <div class="slide-meta">
+        <span class="slide-num">Lámina 12 / 12 · Cierre Dual</span>
+        <span>Reclutadores y Clientes</span>
+      </div>
+
+      <header class="slide-header">
+        <span class="slide-kicker">Sección 04 · Oferta Transparente y Contacto</span>
+        <h2 id="l12Title" class="slide-title">¿Busca un diseñador UX/UI &amp; Frontend o una página web rápida para su negocio?</h2>
+        <p class="slide-lead">
+          Trabajo con trato directo, entregas puntuales y alcances claros desde el primer día. Todo publicado en Cloudflare Pages a <code>$0/mes</code> de alojamiento.
+        </p>
+      </header>
+
+      <div class="closing-grid">
+        <article class="offer-card">
+          <span class="comp-label">Paquete 01 · México</span>
+          <h3>Landing Esencial</h3>
+          <p class="offer-price">$5,500 MXN</p>
+          <p class="spec-small">Página responsiva rápida en celular, servicios claros, aviso de privacidad y botón directo a WhatsApp. Entrega en 7 a 10 días hábiles.</p>
+        </article>
+
+        <article class="offer-card offer-card--accent">
+          <span class="comp-label">Paquete 02 · Recomendado</span>
+          <h3>Landing Completa + Identidad</h3>
+          <p class="offer-price">$8,900 MXN</p>
+          <p class="spec-small">Todo lo de Esencial más ajuste de logotipo, preguntas frecuentes, reseñas y arquitectura a medida. Entrega en máximo 2 semanas.</p>
+        </article>
+
+        <article class="offer-card">
+          <span class="comp-label">Paquete 03 · Equipos Remotos</span>
+          <h3>Remoto / Bilingüe (ES / EN)</h3>
+          <p class="offer-price">$550–$850 USD</p>
+          <p class="spec-small">Diseño en Figma, sistemas UI y maquetación limpia en HTML5, CSS3 y JS Vanilla (UTC-6, inglés B2+, colaboración asíncrona).</p>
+        </article>
+      </div>
+
+      <div class="closing-cta-bar">
+        <a href="https://antoniotoxqui.com" target="_blank" rel="noopener noreferrer" class="ui-btn-primary">Visitar antoniotoxqui.com ↗</a>
+        <a href="mailto:hola@antoniotoxqui.com" class="ui-btn-secondary">hola@antoniotoxqui.com</a>
+        <button type="button" class="ui-btn-secondary" data-copy-value="hola@antoniotoxqui.com" data-copy-label="Correo">Copiar correo</button>
+      </div>
+
+      <div class="slide-foot">
+        <span>ANTO Studio · Jose Antonio Toxqui Oropeza · Puebla, México</span>
+        <span>$0/mes en Cloudflare Pages · Sin cookies de rastreo</span>
+      </div>
+    </section>
+
+  </main>
+
+  <button type="button" class="export-exit-pill" id="dsExitExport" aria-label="Salir del Modo Exportación Behance">
+    Salir de exportación (Esc)
+  </button>
+
+  <div class="ds-toaster" id="dsToaster" role="region" aria-label="Notificaciones del Design System" aria-live="polite"></div>
+
+  <script src="/assets/js/design-system-behance.js?v=20261229-1" defer></script>
+</body>
+</html>

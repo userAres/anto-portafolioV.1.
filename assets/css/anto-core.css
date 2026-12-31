@@ -1,40 +1,14 @@
 /* ==========================================================================
-   ANTO CORE — Base compartida y estilos de Case Studies (OLED / Mineral · AAA)
+   ANTO CORE — Base compartida y estilos de Case Studies (colores en tokens.css)
    ========================================================================== */
 :root {
   --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'Lexend', monospace;
-  --accent: #2563EB;
-  --accent-hover: #1D4ED8;
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-pill: 9999px;
   --cursor-apple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 2.5L16.4 13.4L11.3 13.4L13.8 19L11.6 20L9.1 14.4L5.5 17.7Z' fill='%23FFFFFF' stroke='%23FFFFFF' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M5.5 2.5L16.4 13.4L11.3 13.4L13.8 19L11.6 20L9.1 14.4L5.5 17.7Z' fill='%230B0B0D'/%3E%3C/svg%3E") 5 2, default;
-}
-
-[data-theme="dark"] {
-  --bg-canvas: #151515;
-  --bg-surface: #1E1E1E;
-  --bg-subtle: #262626;
-  --text-primary: #F5F5F5;
-  --text-secondary: #D4D4D4;
-  --text-muted: #B5B5B5;
-  --border: #333333;
-  --focus-ring: #60A5FA;
-  --logo-filter: none;
-}
-
-[data-theme="mineral"] {
-  --bg-canvas: #F5F5F5;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #EFEFEF;
-  --text-primary: #151515;
-  --text-secondary: #2E2E2E;
-  --text-muted: #4A4A4A;
-  --border: #E0E0E0;
-  --focus-ring: #2563EB;
-  --logo-filter: brightness(0) saturate(100%) invert(7%);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -75,12 +49,12 @@ button { font-family: inherit; color: inherit; background: none; border: 0; }
 }
 .lang-btn { padding: 0 14px; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; }
 @media (hover: hover) and (pointer: fine) {
-  .back-btn:hover, .lang-btn:hover { border-color: var(--accent); color: var(--focus-ring); }
+  .back-btn:hover, .lang-btn:hover { border-color: var(--accent); color: var(--ink-accent); }
 }
 main { padding: 48px 0 88px; }
 .kicker {
   font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--focus-ring); margin-bottom: 12px;
+  text-transform: uppercase; color: var(--ink-accent); margin-bottom: 12px;
 }
 h1 {
   font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.1rem);
@@ -141,7 +115,7 @@ footer { border-top: 1px solid var(--border); padding: 20px 0; color: var(--text
 .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .footer-row a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 4px; color: var(--text-primary); font-weight: 600; }
 @media (hover: hover) and (pointer: fine) {
-  .footer-row a:hover { color: var(--focus-ring); text-decoration: underline; text-underline-offset: 3px; }
+  .footer-row a:hover { color: var(--ink-accent); text-decoration: underline; text-underline-offset: 3px; }
 }
 .case-index-grid {
   display: grid;

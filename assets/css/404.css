@@ -23,28 +23,14 @@
       --radius-pill: 9999px;
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-      /* Único acento interactivo: Azul Cobalto */
-      --accent: #2563EB;
-      --accent-hover: #1D4ED8;
-      --on-accent: #FFFFFF;
-      --accent-glow: rgba(37, 99, 235, 0.22);
+      /* Único acento y colores base heredados de assets/css/tokens.css */
 
       --btn-transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
       --cursor-apple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 2.5L16.4 13.4L11.3 13.4L13.8 19L11.6 20L9.1 14.4L5.5 17.7Z' fill='%23FFFFFF' stroke='%23FFFFFF' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M5.5 2.5L16.4 13.4L11.3 13.4L13.8 19L11.6 20L9.1 14.4L5.5 17.7Z' fill='%230B0B0D'/%3E%3C/svg%3E") 5 2, default;
     }
 
-    /* MODO DÍA MINERAL - WCAG 2.2 AAA */
+    /* MODO DÍA MINERAL — variables de escena (paleta central en tokens.css) */
     [data-theme="mineral"] {
-      --bg-canvas: #F5F5F5;
-      --bg-surface: #FFFFFF;
-      --bg-surface-elevated: #EFEFEF;
-      --text-primary: #151515;
-      --text-secondary: #2E2E2E;
-      --text-muted: #4A4A4A;
-      --border-subtle: #E5E5E5;
-      --border-strong: #CFCFCF;
-      --accent-soft: #DBEAFE;
-      --accent-soft-ink: #1E40AF;
       --canvas-start: #F5F5F5;
       --canvas-end: #EAEAEA;
       --numeral-ink: #151515;
@@ -52,35 +38,17 @@
       --blob-secondary: rgba(29, 78, 216, 0.16);
       --blob-pointer: rgba(37, 99, 235, 0.22);
       --grid-line: rgba(21, 21, 21, 0.045);
-      --logo-filter: brightness(0) saturate(100%) invert(7%) sepia(6%) saturate(465%) hue-rotate(110deg) brightness(95%) contrast(95%);
-      --focus-ring: #2563EB;
-      --selection-bg: rgba(37, 99, 235, 0.20);
-      --selection-ink: #151515;
     }
 
-    /* MODO OSCURO OLED - WCAG 2.2 AAA */
+    /* MODO OSCURO OLED — variables de escena (paleta central en tokens.css) */
     [data-theme="dark"] {
-      --bg-canvas: #151515;
-      --bg-surface: #1E1E1E;
-      --bg-surface-elevated: #262626;
-      --text-primary: #F5F5F5;
-      --text-secondary: #D4D4D4;
-      --text-muted: #B5B5B5;
-      --border-subtle: #333333;
-      --border-strong: #404040;
-      --accent-soft: rgba(37, 99, 235, 0.20);
-      --accent-soft-ink: #93C5FD;
       --canvas-start: #151515;
       --canvas-end: #0D0D0D;
-      --focus-ring: #60A5FA;
-      --selection-bg: rgba(96, 165, 250, 0.34);
-      --selection-ink: #FFFFFF;
       --numeral-ink: #F5F5F5;
       --blob-primary: rgba(37, 99, 235, 0.42);
       --blob-secondary: rgba(29, 78, 216, 0.32);
       --blob-pointer: rgba(37, 99, 235, 0.36);
       --grid-line: rgba(245, 245, 245, 0.04);
-      --logo-filter: none;
     }
 
     /* ==========================================================================
@@ -97,7 +65,7 @@
       color-scheme: light;
       overflow-x: clip;
       overflow-y: auto;
-      scrollbar-gutter: stable;
+      scrollbar-gutter: auto;
     }
 
     html[data-theme="dark"] {
