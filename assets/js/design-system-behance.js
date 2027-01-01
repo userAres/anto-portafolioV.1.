@@ -157,6 +157,6 @@
 
   // 6. Disparo de Toast de prueba en Lámina 08
   document.getElementById('demoToastBtn')?.addEventListener('click', () => {
-    showToast('Toast accesible AAA', 'Notificación en región aria-live sin .innerHTML.');
+    showToast('Toast accesible AA/AAA', 'Notificación en región aria-live sin .innerHTML.');
   });
 })();

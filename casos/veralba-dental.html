@@ -25,7 +25,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/tokens.css?v=20261230-1">
-  <link rel="stylesheet" href="/assets/css/anto-core.css?v=20261230-1">
+  <link rel="stylesheet" href="/assets/css/anto-core.css?v=20270101-1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Clínica Dental Veralba: diseño sereno que reduce ansiedad antes de agendar",
+    "description": "Caso de estudio UX/UI y Frontend Vanilla: Clínica Dental Veralba. Diseño mineral-salvia, confianza clínica y reserva directa en móvil.",
+    "inLanguage": "es-MX",
+    "image": "https://antoniotoxqui.com/demos/assets/veralba-hero.webp",
+    "mainEntityOfPage": "https://antoniotoxqui.com/casos/veralba-dental",
+    "author": {
+      "@type": "Person",
+      "@id": "https://antoniotoxqui.com/#person",
+      "name": "Jose Antonio Toxqui Oropeza"
+    }
+  }
+  </script>
 </head>
 <body>
   <header class="top-nav">
@@ -47,6 +63,13 @@
       <p class="lead">
         Propuesta conceptual para una clínica dental en Puebla. El objetivo fue alejarse de los sitios médicos saturados y ofrecer calma visual, transparencia de tratamientos y cita directa a WhatsApp desde el primer vistazo.
       </p>
+
+      <dl class="case-meta-strip" aria-label="Ficha del proyecto">
+        <div><dt>Rol</dt><dd>UX/UI y Frontend Vanilla</dd></div>
+        <div><dt>Año</dt><dd>2026</dd></div>
+        <div><dt>Tipo</dt><dd>Demo conceptual funcional en producción</dd></div>
+        <div><dt>Rendimiento</dt><dd>Hero 44.6 KB WebP (-92.2 %) · 0 cookies</dd></div>
+      </dl>
 
       <figure class="hero-shot">
         <img
@@ -88,6 +111,65 @@
       <h2>Decisiones de diseño y producto</h2>
       <p class="section-text">
         En odontología privada la decisión es emocional y de confianza. Organicé la página para responder cuatro dudas en orden: qué especialidad atienden, quién es la doctora titular (perfil ficticio de demostración), cómo funciona la valoración inicial y cómo llegar o agendar en un toque.
+      </p>
+
+      <ol class="case-flow-steps">
+        <li class="case-flow-step">
+          <span class="case-flow-num">01</span>
+          <h3>Motivo de consulta</h3>
+          <p>Tarjetas directas de valoración, endodoncia y limpieza que actualizan el mensaje al instante.</p>
+        </li>
+        <li class="case-flow-step">
+          <span class="case-flow-num">02</span>
+          <h3>Respaldo clínico</h3>
+          <p>Doctora titular visible, cédula demo, ubicación y horarios claros antes del contacto.</p>
+        </li>
+        <li class="case-flow-step">
+          <span class="case-flow-num">03</span>
+          <h3>WhatsApp prellenado</h3>
+          <p>Un solo toque abre el mensaje listo con el motivo elegido, sin formularios de 8 campos.</p>
+        </li>
+      </ol>
+
+      <div class="case-gallery">
+        <figure class="case-shot-card">
+          <div class="case-shot-media">
+            <img src="/demos/assets/veralba-doctora.webp" alt="Retrato clínico en espacio dental luminoso de la demo Veralba" width="800" height="533" loading="lazy" decoding="async">
+          </div>
+          <span class="case-shot-kicker">Confianza humana</span>
+          <figcaption class="case-shot-title">Doctora titular y cédula visible</figcaption>
+          <p class="case-shot-desc">Fotografía limpia sin texto encima para sostener calma visual y credibilidad en odontología privada.</p>
+        </figure>
+
+        <figure class="case-shot-card">
+          <div class="case-shot-media">
+            <img src="/demos/assets/veralba-higiene.webp" alt="Protocolo de higiene dental en consultorio moderno de la demo Veralba" width="800" height="533" loading="lazy" decoding="async">
+          </div>
+          <span class="case-shot-kicker">Transparencia clínica</span>
+          <figcaption class="case-shot-title">Tratamientos explicados sin jerga</figcaption>
+          <p class="case-shot-desc">Acompaña las especialidades con contexto breve para reducir ansiedad antes de la primera cita.</p>
+        </figure>
+      </div>
+
+      <h2>Decisiones y alternativas descartadas</h2>
+      <div class="case-decision-grid">
+        <div class="case-decision-card">
+          <span class="case-decision-tag">Decisión tomada</span>
+          <h3>Verde salvia mineral (#0F6B5B) propio</h3>
+          <p>Identidad independiente combinada con <em>Manrope</em> e <em>IBM Plex Sans</em> para transmitir serenidad clínica.</p>
+          <p class="case-decision-discarded"><strong>Alternativa descartada:</strong> reutilizar el azul cobalto <code>#2563EB</code> del portafolio ANTO, que se siente más tecnológico que dental.</p>
+        </div>
+
+        <div class="case-decision-card">
+          <span class="case-decision-tag">Decisión tomada</span>
+          <h3>Selector interactivo → WhatsApp</h3>
+          <p>Cada botón de tratamiento prellena el motivo en el mensaje final mediante <code>encodeURIComponent</code>.</p>
+          <p class="case-decision-discarded"><strong>Alternativa descartada:</strong> formulario extenso en servidor con campos obligatorios que frena la reserva móvil.</p>
+        </div>
+      </div>
+
+      <p class="case-honesty-note">
+        <strong>Alcance verificado vs. métricas futuras:</strong> hoy están comprobados el peso WebP (-92.2 % en hero), la navegación por teclado y el aviso de privacidad en <code>&lt;dialog&gt;</code> nativo sin cookies. Al publicarse para una clínica real se mediría clic por especialidad y citas confirmadas vía WhatsApp.
       </p>
 
       <div class="deep-dive">

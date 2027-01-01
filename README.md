@@ -15,7 +15,7 @@ Portafolio personal de **UX/UI, Producto Digital y Frontend Vanilla** (ES / EN) 
 ## Estándares de Ingeniería
 - **Seguridad (`_headers`):** CSP `script-src 'self' https://static.cloudflareinsights.com`, cero `<script>` inline (excepto JSON-LD), cero `.innerHTML`, `target="_blank"` con `rel="noopener noreferrer"` y WhatsApp hidratado en runtime. *(Nota: `style-src` conserva `'unsafe-inline'` por compatibilidad con los `<style>` de las demos legacy).*
 - **Privacidad por defecto:** cero cookies de rastreo ni seguimiento de terceros; `.assetsignore` y `.gitignore` excluyen documentación interna y CVs privados.
-- **Accesibilidad (WCAG 2.2 AA/AAA):** contraste `> 7:1` en texto, objetivos táctiles `>= 44×44px`, controles nativos (`<dialog>`, `<details>`, `<button>`), `scrollbar-gutter: stable`, `prefers-reduced-motion`, `prefers-contrast: more` y `forced-colors: active`.
+- **Accesibilidad (WCAG 2.2 AA · lectura > 7:1):** botones primarios `#2563EB` (`5.17:1` AA), contraste `> 7:1` (AAA) en texto de lectura, objetivos táctiles `>= 44×44px`, controles nativos (`<dialog>`, `<details>`, `<button>`), `scrollbar-gutter: stable`, `prefers-reduced-motion`, `prefers-contrast: more` y `forced-colors: active`.
 - **Rendimiento y SEO:** imágenes WebP optimizadas (miniaturas `160×108` para el sandbox), CSS/JS externos cacheables en `assets/` (`max-age=31536000, immutable` con versionado `?v=`), rutas internas limpias sin `.html`, set completo de favicons (`favicon.ico`, `icon.svg`, `apple-touch-icon.png`, `site.webmanifest`) y grafos JSON-LD (`@graph`).
 
 ## Vista previa local

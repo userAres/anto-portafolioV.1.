@@ -26,7 +26,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/tokens.css?v=20261230-1">
-  <link rel="stylesheet" href="/assets/css/anto-core.css?v=20261230-1">
+  <link rel="stylesheet" href="/assets/css/anto-core.css?v=20270101-1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Veralba Dental Clinic: calm interface design that lowers friction before booking",
+    "description": "UI/UX & Frontend case study: Veralba Dental Clinic. Mineral-sage visual direction, clinical trust, and frictionless mobile booking.",
+    "inLanguage": "en",
+    "image": "https://antoniotoxqui.com/demos/assets/veralba-hero.webp",
+    "mainEntityOfPage": "https://antoniotoxqui.com/en/cases/veralba-dental",
+    "author": {
+      "@type": "Person",
+      "@id": "https://antoniotoxqui.com/#person",
+      "name": "Jose Antonio Toxqui Oropeza"
+    }
+  }
+  </script>
 </head>
 <body>
   <header class="top-nav">
@@ -48,6 +64,13 @@
       <p class="lead">
         Conceptual web architecture for a private dental clinic in Puebla. The goal was to move away from cluttered medical templates and provide visual calm, transparent treatment explanations, and direct WhatsApp booking from the first screen.
       </p>
+
+      <dl class="case-meta-strip" aria-label="Project metadata">
+        <div><dt>Role</dt><dd>UI/UX &amp; Vanilla Frontend</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Type</dt><dd>Live functional conceptual demo</dd></div>
+        <div><dt>Performance</dt><dd>44.6 KB WebP hero (-92.2%) · 0 cookies</dd></div>
+      </dl>
 
       <figure class="hero-shot">
         <img
@@ -89,6 +112,65 @@
       <h2>Product and UI decisions</h2>
       <p class="section-text">
         In private dental care, trust is decisive. I organized the layout to answer four patient questions in order: which specialties are covered, who leads the clinic (fictional demo profile), what happens in the initial check-up, and how to book in one tap.
+      </p>
+
+      <ol class="case-flow-steps">
+        <li class="case-flow-step">
+          <span class="case-flow-num">01</span>
+          <h3>Visit reason</h3>
+          <p>Clean cards for check-up, endodontics, and cleaning that update the booking message immediately.</p>
+        </li>
+        <li class="case-flow-step">
+          <span class="case-flow-num">02</span>
+          <h3>Clinical proof</h3>
+          <p>Lead dentist profile, demo license, location, and clear clinic hours before asking for contact.</p>
+        </li>
+        <li class="case-flow-step">
+          <span class="case-flow-num">03</span>
+          <h3>Prefilled WhatsApp</h3>
+          <p>One tap opens a prefilled chat with the selected service — no 8-field form blocking mobile users.</p>
+        </li>
+      </ol>
+
+      <div class="case-gallery">
+        <figure class="case-shot-card">
+          <div class="case-shot-media">
+            <img src="/demos/assets/veralba-doctora.webp" alt="Lead dentist portrait in a bright dental setting for the Veralba demo" width="800" height="533" loading="lazy" decoding="async">
+          </div>
+          <span class="case-shot-kicker">Human trust</span>
+          <figcaption class="case-shot-title">Lead dentist &amp; visible license</figcaption>
+          <p class="case-shot-desc">Uncluttered photography with zero text overlaid to preserve visual calm and clinical credibility.</p>
+        </figure>
+
+        <figure class="case-shot-card">
+          <div class="case-shot-media">
+            <img src="/demos/assets/veralba-higiene.webp" alt="Dental hygiene protocol in a modern clinic for the Veralba demo" width="800" height="533" loading="lazy" decoding="async">
+          </div>
+          <span class="case-shot-kicker">Clinical clarity</span>
+          <figcaption class="case-shot-title">Treatments explained plainly</figcaption>
+          <p class="case-shot-desc">Pairs specialty details with calm context to reduce anxiety before a patient's first visit.</p>
+        </figure>
+      </div>
+
+      <h2>Decisions &amp; discarded alternatives</h2>
+      <div class="case-decision-grid">
+        <div class="case-decision-card">
+          <span class="case-decision-tag">Chosen approach</span>
+          <h3>Dedicated mineral-sage palette (#0F6B5B)</h3>
+          <p>Independent identity paired with <em>Manrope</em> and <em>IBM Plex Sans</em> tailored to calm dental care.</p>
+          <p class="case-decision-discarded"><strong>Discarded:</strong> reusing ANTO's Cobalt Blue <code>#2563EB</code>, which feels more tech-focused than clinical.</p>
+        </div>
+
+        <div class="case-decision-card">
+          <span class="case-decision-tag">Chosen approach</span>
+          <h3>Interactive selector → WhatsApp</h3>
+          <p>Each specialty card populates the final booking link client-side via <code>encodeURIComponent</code>.</p>
+          <p class="case-decision-discarded"><strong>Discarded:</strong> a heavy multi-field backend form that slows down mobile patients.</p>
+        </div>
+      </div>
+
+      <p class="case-honesty-note">
+        <strong>Verified today vs. future live metrics:</strong> verified today are the WebP compression (-92.2% on hero), keyboard accessibility, and native <code>&lt;dialog&gt;</code> privacy notice with zero cookies. For a live clinic, next metrics would be clicks per specialty and confirmed WhatsApp bookings.
       </p>
 
       <div class="deep-dive">

@@ -14,14 +14,6 @@ wrangler.json
 .assetsignore
 .env
 .env.*
-assets/uvm_fotografias_producto.webp
-assets/uvm_fotografias_producto2.webp
-assets/fotografias_evento.webp
-assets/fotografias_evento2.webp
-assets/fotografias_estudio.webp
-assets/fotografias_estudio2.webp
-assets/js/gsap.min.js
-demos/assets/footer-arch-horizon.jpg
 anto-design-system-behance.html
 assets/css/design-system-behance.css
 assets/js/design-system-behance.js

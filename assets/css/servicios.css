@@ -1870,7 +1870,7 @@
         radial-gradient(38% 46% at 24% 82%, rgba(29, 78, 216, 0.18) 0%, transparent 74%),
         radial-gradient(40% 48% at 78% 78%, rgba(96, 165, 250, 0.16) 0%, transparent 74%);
       filter: blur(28px);
-      animation: st-field-breathe 20s ease-in-out infinite alternate;
+      animation: st-field-breathe 20s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
       will-change: transform, opacity;
     }
 
@@ -1897,7 +1897,7 @@
         transparent 80%
       );
       filter: blur(24px);
-      animation: st-glow-pulse 14s ease-in-out infinite alternate;
+      animation: st-glow-pulse 14s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
       will-change: transform, opacity;
     }
 
@@ -1952,20 +1952,42 @@
     }
 
     /* Sistema de notificaciones Toast (bajo header, superficie opaca AAA) */
-    /* Ritmo vertical móvil más ágil (evita páginas excesivamente largas en celular) */
+    /* Ritmo vertical móvil ágil (baja /servicios sustancialmente sin perder contenido) */
     @media (max-width: 767px) {
       .hero {
-        padding-top: var(--space-6);
-        padding-bottom: var(--space-6);
+        padding-top: 24px;
+        padding-bottom: 24px;
       }
       .section {
-        padding-block: var(--space-6);
+        padding-block: 28px;
       }
       .section-copy {
-        margin-bottom: var(--space-4);
+        margin-bottom: 14px;
+      }
+      .results-grid,
+      .scope-grid,
+      .demos-grid,
+      .process-list {
+        gap: 12px;
+      }
+      .result-item,
+      .scope-card,
+      .process-step,
+      .demo-figure {
+        padding: 16px;
+      }
+      .faq-item summary {
+        padding-block: 14px;
+      }
+      .closing-box {
+        padding: 20px;
+      }
+      .editorial-footer {
+        padding-top: 24px;
+        gap: 20px;
       }
       .editorial-horizon {
-        height: 200px;
+        height: 120px;
       }
     }
 

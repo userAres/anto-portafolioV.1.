@@ -15,7 +15,7 @@
     --profile-bg: linear-gradient(135deg, #FFFFFF 0%, #F1F5FF 100%);
     --profile-border: rgba(37,99,235,.28);
     --profile-shadow: 0 14px 32px -14px rgba(37,99,235,.24), 0 1px 0 rgba(255,255,255,.98) inset;
-    --backdrop-fallback: radial-gradient(rgba(38,42,51,.16) 1.5px, transparent 1.5px) 0 0 / 18px 18px #F1F3F7;
+    --backdrop-fallback: radial-gradient(rgba(38,42,51,.06) 1.5px, transparent 1.5px) 0 0 / 18px 18px #F4F6FA;
     --grain-op: .018;
     --brand-li: #0A66C2; --brand-li-bg: rgba(10,102,194,.12);
     --brand-gh: #181717; --brand-gh-bg: rgba(24,23,23,.08);
