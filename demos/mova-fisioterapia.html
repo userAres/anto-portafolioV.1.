@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0C161F">
+  <meta name="theme-color" content="#034D8C">
   <meta name="color-scheme" content="light">
   <title>MOVA · Fisioterapia Geriátrica y Cuidado en Casa — Demo conceptual · ANTO Studio</title>
   <meta name="description" content="Demo conceptual de ANTO Studio para fisioterapia geriátrica a domicilio y en consultorio en planta baja en Puebla. Reporte semanal claro para la familia.">
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700&family=Public+Sans:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/mova-demo.css?v=20261231-2">
+  <link rel="stylesheet" href="../assets/css/mova-demo.css?v=20270101-7">
 </head>
 <body>
   <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
@@ -32,8 +32,8 @@
     </div>
   </div>
 
-  <!-- BLOQUE 1: HEADER STICKY MÍNIMO -->
-  <header class="site-header">
+  <!-- BLOQUE 1: HEADER STICKY SUPERPUESTO (LINKS EN WEB · HAMBURGUESA EN MÓVIL) -->
+  <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="#contenido" class="brand" aria-label="MOVA Fisioterapia Geriátrica — Inicio">
         <span class="brand-mark" aria-hidden="true">
@@ -42,16 +42,62 @@
         <span>MOVA</span>
       </a>
 
-      <a href="#agenda" class="btn btn-primary header-cta">Agendar valoración</a>
+      <nav class="desktop-nav" aria-label="Navegación de la clínica">
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#agenda" class="btn btn-primary header-cta">Agendar valoración</a>
+        <button
+          type="button"
+          class="mobile-toggle"
+          id="mobileToggle"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+          aria-label="Abrir menú de navegación"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16"></path>
+            <path d="M4 12h16"></path>
+            <path d="M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
     </div>
+
+    <nav class="mobile-menu" id="mobileMenu" hidden aria-label="Menú móvil">
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+        <li><a href="#agenda" class="mobile-menu-cta">Agendar valoración</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main id="contenido">
-    <!-- BLOQUE 2: HERO (ABOVE THE FOLD — REGLA DE LOS 5 SEGUNDOS) -->
-    <section class="hero" aria-labelledby="heroHeading">
-      <div class="container hero-grid">
+    <!-- BLOQUE 2: HERO FOTOGRÁFICO INMERSIVO (ESTRUCTURA FIGMA · SISTEMA MOVA) -->
+    <section class="hero hero--photo" aria-labelledby="heroHeading">
+      <figure class="hero-backdrop" data-img-fallback="Fotografía clínica de MOVA Fisioterapia Geriátrica">
+        <!-- Reemplazar src por fotografía propia cuando esté lista -->
+        <img
+          src="assets/mova-sesion.webp"
+          alt="Fisioterapeuta acompañando con calma la movilidad de un paciente en espacio clínico luminoso"
+          width="1152"
+          height="864"
+          fetchpriority="high"
+          decoding="async"
+        >
+      </figure>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-content">
         <div class="hero-copy">
-          <p class="demo-kicker">
+          <p class="hero-kicker">
             Demo conceptual · ANTO Studio · Atención en casa y planta baja
           </p>
 
@@ -63,23 +109,9 @@
 
           <div class="hero-actions">
             <a href="#agenda" class="btn btn-primary">Agendar valoración inicial</a>
-            <a href="#proceso" class="btn btn-secondary">Ver cómo funciona</a>
+            <a href="#proceso" class="btn btn-ghost-light">Ver cómo funciona</a>
           </div>
         </div>
-
-        <figure class="hero-figure" data-img-fallback="Fotografía ilustrativa de cuidado y fisioterapia geriátrica en casa">
-          <img
-            src="assets/mova-hero.webp"
-            alt="Espacio cálido y luminoso preparado para sesiones de fisioterapia geriátrica segura sin escalones"
-            width="1344"
-            height="756"
-            fetchpriority="high"
-            decoding="async"
-          >
-          <figcaption class="hero-caption">
-            Atención tranquila, sin traslados desgastantes y adaptada al ritmo de su familiar.
-          </figcaption>
-        </figure>
       </div>
     </section>
 
@@ -135,6 +167,14 @@
             data-service-reason="Post-caída o cirugía"
             aria-pressed="false"
           >
+            <span class="service-card-top" aria-hidden="true">
+              <span class="service-card-icon">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="M12 8v6"></path><path d="M9 11h6"></path></svg>
+              </span>
+              <span class="service-card-arrow">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+              </span>
+            </span>
             <span class="service-card-body">
               <span class="service-card-title">Recuperación post-caída o cirugía</span>
               <span class="service-card-desc">
@@ -143,7 +183,6 @@
             </span>
             <span class="service-card-cta">
               <span class="service-card-status">Seleccionar este motivo</span>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
             </span>
           </button>
 
@@ -153,6 +192,14 @@
             data-service-reason="Movilidad y equilibrio"
             aria-pressed="false"
           >
+            <span class="service-card-top" aria-hidden="true">
+              <span class="service-card-icon">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"></circle><path d="m7 21 3-7 2 2 2 5"></path><path d="M10 14 8 9l4-1 4 3"></path></svg>
+              </span>
+              <span class="service-card-arrow">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+              </span>
+            </span>
             <span class="service-card-body">
               <span class="service-card-title">Movilidad y equilibrio diario</span>
               <span class="service-card-desc">
@@ -161,7 +208,6 @@
             </span>
             <span class="service-card-cta">
               <span class="service-card-status">Seleccionar este motivo</span>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
             </span>
           </button>
 
@@ -171,6 +217,14 @@
             data-service-reason="Cuidado en casa"
             aria-pressed="false"
           >
+            <span class="service-card-top" aria-hidden="true">
+              <span class="service-card-icon">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path><path d="M12 13v4"></path><path d="M10 15h4"></path></svg>
+              </span>
+              <span class="service-card-arrow">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+              </span>
+            </span>
             <span class="service-card-body">
               <span class="service-card-title">Cuidado en casa y adulto mayor frágil</span>
               <span class="service-card-desc">
@@ -179,7 +233,6 @@
             </span>
             <span class="service-card-cta">
               <span class="service-card-status">Seleccionar este motivo</span>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
             </span>
           </button>
         </div>
@@ -224,104 +277,50 @@
       </div>
     </section>
 
-    <!-- BLOQUE 6: UBICACIÓN DEL CONSULTORIO + FICHA DE ACCESIBILIDAD FÍSICA -->
+    <!-- BLOQUE 6: CONOZCA EL CONSULTORIO EN PLANTA BAJA (ESTRUCTURA EDITORIAL · SIN PLAY FALSO) -->
     <section id="ubicacion" class="section" aria-labelledby="locationHeading">
       <div class="container">
-        <header class="section-head">
-          <h2 id="locationHeading">Consultorio en planta baja y atención a domicilio en Puebla</h2>
+        <header class="clinic-head">
+          <h2 id="locationHeading">Conozca nuestro consultorio en planta baja</h2>
           <p class="section-lead">
-            Si prefiere asistir a consultorio, el acceso está pensado para evitar escalones y facilitar la llegada en vehículo.
+            Espacio diseñado para evitar escalones y traslados incómodos. Si lo prefiere, también llevamos la valoración y cada sesión directamente al domicilio de su familiar en Puebla.
           </p>
         </header>
 
-        <div class="location-grid">
-          <!-- Izquierda: Mapa esquemático SVG estático -->
-          <div class="map-card">
-            <svg
-              class="map-canvas"
-              viewBox="0 0 560 360"
-              role="img"
-              aria-labelledby="mapTitle mapDesc"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <title id="mapTitle">Mapa esquemático de ubicación ficticia de MOVA en Puebla</title>
-              <desc id="mapDesc">Cruce de Avenida Las Fuentes número 214 con Boulevard Los Álamos en Colonia Lomas del Valle Sur, Puebla, con pin del consultorio y referencia de estacionamiento en planta baja.</desc>
+        <figure class="clinic-showcase" data-img-fallback="Fotografía del consultorio en planta baja de MOVA">
+          <!-- Reemplazar src por fotografía propia del consultorio cuando esté lista -->
+          <img
+            src="assets/mova-hero.webp"
+            srcset="assets/mova-hero-480.webp 480w, assets/mova-hero-800.webp 800w, assets/mova-hero.webp 1280w"
+            sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1120px) calc(100vw - 48px), 1120px"
+            alt="Consultorio de fisioterapia en planta baja amplio, luminoso y sin escalones"
+            width="1344"
+            height="756"
+            loading="lazy"
+            decoding="async"
+          >
+        </figure>
 
-              <!-- Fondo y manzanas -->
-              <rect width="560" height="360" fill="#F6F9FB" />
-              <rect x="24" y="24" width="160" height="120" rx="8" fill="#EBF3F7" stroke="#D3E0E9" />
-              <rect x="236" y="24" width="144" height="120" rx="8" fill="#EBF3F7" stroke="#D3E0E9" />
-              <rect x="424" y="24" width="112" height="120" rx="8" fill="#EBF3F7" stroke="#D3E0E9" />
-              <rect x="24" y="204" width="160" height="132" rx="8" fill="#EBF3F7" stroke="#D3E0E9" />
-              <rect x="236" y="204" width="300" height="132" rx="8" fill="#EBF3F7" stroke="#D3E0E9" />
-
-              <!-- Vialidades principales -->
-              <rect x="0" y="156" width="560" height="36" fill="#FFFFFF" stroke="#D3E0E9" />
-              <rect x="196" y="0" width="28" height="360" fill="#FFFFFF" stroke="#D3E0E9" />
-              <line x1="0" y1="174" x2="560" y2="174" stroke="#B9CAD6" stroke-width="2" stroke-dasharray="10 8" />
-              <line x1="210" y1="0" x2="210" y2="360" stroke="#B9CAD6" stroke-width="2" stroke-dasharray="10 8" />
-
-              <!-- Etiquetas de vialidades (escala legible en móvil 375px, sin roce en cruce) -->
-              <text x="20" y="182" fill="#0C161F" font-family="Public Sans, sans-serif" font-size="19" font-weight="700">Av. Las Fuentes</text>
-              <text x="180" y="346" fill="#0C161F" font-family="Public Sans, sans-serif" font-size="18" font-weight="700" transform="rotate(-90 180 346)">Blvd. Los Álamos</text>
-
-              <!-- Referencia de estacionamiento -->
-              <rect x="278" y="216" width="234" height="54" rx="8" fill="#FFFFFF" stroke="#034D8C" stroke-width="2.5" />
-              <circle cx="308" cy="243" r="16" fill="#034D8C" />
-              <text x="302" y="250" fill="#FFFFFF" font-family="Public Sans, sans-serif" font-size="20" font-weight="700">E</text>
-              <text x="334" y="250" fill="#0C161F" font-family="Public Sans, sans-serif" font-size="20" font-weight="700">Estacionamiento</text>
-
-              <!-- Pin del consultorio MOVA -->
-              <circle cx="268" cy="134" r="30" fill="#35F1D0" opacity="0.45" />
-              <path d="M268 88c-16 0-28 12-28 28 0 21 28 46 28 46s28-25 28-46c0-16-12-28-28-28Z" fill="#034D8C" />
-              <circle cx="268" cy="116" r="10" fill="#FFFFFF" />
-
-              <!-- Etiqueta del consultorio -->
-              <rect x="302" y="66" width="238" height="72" rx="8" fill="#0C161F" />
-              <text x="318" y="96" fill="#FFFFFF" font-family="Public Sans, sans-serif" font-size="21" font-weight="700">Consultorio MOVA</text>
-              <text x="318" y="124" fill="#35F1D0" font-family="Public Sans, sans-serif" font-size="19" font-weight="700">Av. Las Fuentes #214</text>
-            </svg>
-
-            <div class="map-footer">
-              <span class="coverage-note">Cobertura a domicilio en zona metropolitana</span>
-              <span class="map-caption-note tabular">Dirección ilustrativa · Puebla</span>
-            </div>
-          </div>
-
-          <!-- Derecha: Ficha de accesibilidad física -->
-          <div class="access-card">
-            <div class="access-card-inner">
-              <h3>Accesibilidad física verificada</h3>
-
-              <div class="address-block">
-                <p class="address-line">Av. Las Fuentes #214, Col. Lomas del Valle Sur, Puebla</p>
-                <p class="schedule-line">Cruce con Blvd. Los Álamos (ubicación ficticia de demostración)</p>
-                <p class="schedule-line tabular"><strong>Horario:</strong> Lunes a Sábado, 08:00 a 19:00 h</p>
-              </div>
-
-              <ul class="access-list">
-                <li>
-                  <span class="access-check" aria-hidden="true">
-                    <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>
-                  </span>
-                  <span>Planta baja sin escalones</span>
-                </li>
-                <li>
-                  <span class="access-check" aria-hidden="true">
-                    <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>
-                  </span>
-                  <span>Acceso para silla de ruedas y andadera</span>
-                </li>
-                <li>
-                  <span class="access-check" aria-hidden="true">
-                    <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>
-                  </span>
-                  <span>Bahía de ascenso y descenso en puerta</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
+        <ul class="access-strip" aria-label="Accesibilidad física verificada">
+          <li>
+            <span class="access-check" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>
+            </span>
+            <span>Planta baja sin escalones</span>
+          </li>
+          <li>
+            <span class="access-check" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>
+            </span>
+            <span>Acceso para silla de ruedas y andadera</span>
+          </li>
+          <li>
+            <span class="access-check" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>
+            </span>
+            <span>Bahía de ascenso y descenso en puerta</span>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -395,122 +394,221 @@
       </div>
     </section>
 
-    <!-- BLOQUE 8: MÓDULO DE AGENDA EN 3 TOQUES -->
-    <section id="agenda" class="section section--warm" aria-labelledby="agendaHeading">
+    <!-- BLOQUE 8: AGENDA EN 3 TOQUES + MAPA SVG (TARJETA DIVIDIDA OSCURA) -->
+    <section id="agenda" class="section section--contact" aria-labelledby="agendaHeading">
       <div class="container">
-        <header class="section-head">
-          <h2 id="agendaHeading">Solicite una valoración en 3 toques</h2>
-          <p class="section-lead">
-            Elija modalidad, motivo y horario preferido. Esta demo genera una confirmación simulada sin enviar datos personales.
-          </p>
-        </header>
-
-        <form id="bookingForm" class="agenda-shell" novalidate>
-          <!-- Paso 1: Modalidad -->
-          <fieldset class="agenda-step">
-            <legend>1. ¿Dónde prefiere la valoración?</legend>
-            <div class="agenda-options agenda-options--2">
-              <div class="choice-option">
-                <input class="choice-input" type="radio" name="modalidad" id="modDomicilio" value="A domicilio">
-                <label class="choice-label" for="modDomicilio">
-                  <span>A domicilio</span>
-                  <span class="choice-sub">En casa de su familiar, sin traslados</span>
-                </label>
-              </div>
-              <div class="choice-option">
-                <input class="choice-input" type="radio" name="modalidad" id="modPlantaBaja" value="En planta baja">
-                <label class="choice-label" for="modPlantaBaja">
-                  <span>En planta baja</span>
-                  <span class="choice-sub">Consultorio sin escalones en Lomas del Valle Sur</span>
-                </label>
-              </div>
-            </div>
-          </fieldset>
-
-          <!-- Paso 2: Motivo -->
-          <fieldset class="agenda-step">
-            <legend>2. ¿Cuál es el motivo principal?</legend>
-            <div class="agenda-options agenda-options--3">
-              <div class="choice-option">
-                <input class="choice-input" type="radio" name="motivo" id="motPostCaida" value="Post-caída o cirugía">
-                <label class="choice-label" for="motPostCaida">
-                  <span>Post-caída o cirugía</span>
-                  <span class="choice-sub">Cadera, rodilla o pérdida de fuerza</span>
-                </label>
-              </div>
-              <div class="choice-option">
-                <input class="choice-input" type="radio" name="motivo" id="motMovilidad" value="Movilidad y equilibrio">
-                <label class="choice-label" for="motMovilidad">
-                  <span>Movilidad y equilibrio</span>
-                  <span class="choice-sub">Prevención de caídas e independencia</span>
-                </label>
-              </div>
-              <div class="choice-option">
-                <input class="choice-input" type="radio" name="motivo" id="motCuidado" value="Cuidado en casa">
-                <label class="choice-label" for="motCuidado">
-                  <span>Cuidado en casa</span>
-                  <span class="choice-sub">Adulto mayor frágil en cama o sala</span>
-                </label>
-              </div>
-            </div>
-          </fieldset>
-
-          <!-- Paso 3: Horario preferido -->
-          <fieldset class="agenda-step">
-            <legend>3. ¿Qué horario le resulta más cómodo?</legend>
-            <div class="agenda-options agenda-options--2">
-              <div class="choice-option">
-                <input class="choice-input" type="radio" name="horario" id="horManana" value="Mañana (09:00–13:00)">
-                <label class="choice-label" for="horManana">
-                  <span>Mañana</span>
-                  <span class="choice-sub tabular">09:00–13:00 h</span>
-                </label>
-              </div>
-              <div class="choice-option">
-                <input class="choice-input" type="radio" name="horario" id="horTarde" value="Tarde (15:00–19:00)">
-                <label class="choice-label" for="horTarde">
-                  <span>Tarde</span>
-                  <span class="choice-sub tabular">15:00–19:00 h</span>
-                </label>
-              </div>
-            </div>
-          </fieldset>
-
-          <div class="agenda-footer">
-            <p id="agendaFeedback" class="agenda-feedback" role="status" aria-live="polite">
-              Elija las 3 opciones para generar su confirmación simulada.
-            </p>
+        <div class="contact-card">
+          <div class="contact-form-col">
             <div>
-              <button type="submit" class="btn btn-primary" id="simulateBookingBtn">
-                Simular solicitud de valoración
-              </button>
+              <h2 id="agendaHeading">Solicite una valoración en 3 toques</h2>
+              <p class="contact-lead">
+                Elija modalidad, motivo y horario preferido. Esta demo genera una confirmación simulada sin enviar datos personales.
+              </p>
             </div>
-            <p class="agenda-note">
-              Simulación interactiva sin envío de datos reales · Demo conceptual · ANTO Studio.
-            </p>
+
+            <form id="bookingForm" class="agenda-form-dark" novalidate>
+              <!-- Paso 1: Modalidad -->
+              <fieldset class="agenda-step">
+                <legend>1. ¿Dónde prefiere la valoración?</legend>
+                <div class="agenda-options agenda-options--2">
+                  <div class="choice-option">
+                    <input class="choice-input" type="radio" name="modalidad" id="modDomicilio" value="A domicilio">
+                    <label class="choice-label" for="modDomicilio">
+                      <span>A domicilio</span>
+                      <span class="choice-sub">En casa, sin traslados</span>
+                    </label>
+                  </div>
+                  <div class="choice-option">
+                    <input class="choice-input" type="radio" name="modalidad" id="modPlantaBaja" value="En planta baja">
+                    <label class="choice-label" for="modPlantaBaja">
+                      <span>En planta baja</span>
+                      <span class="choice-sub">Sin escalones</span>
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Paso 2: Motivo -->
+              <fieldset class="agenda-step">
+                <legend>2. ¿Cuál es el motivo principal?</legend>
+                <div class="agenda-options agenda-options--stack">
+                  <div class="choice-option">
+                    <input class="choice-input" type="radio" name="motivo" id="motPostCaida" value="Post-caída o cirugía">
+                    <label class="choice-label" for="motPostCaida">
+                      <span>Post-caída o cirugía</span>
+                      <span class="choice-sub">Cadera, rodilla o pérdida de fuerza</span>
+                    </label>
+                  </div>
+                  <div class="choice-option">
+                    <input class="choice-input" type="radio" name="motivo" id="motMovilidad" value="Movilidad y equilibrio">
+                    <label class="choice-label" for="motMovilidad">
+                      <span>Movilidad y equilibrio</span>
+                      <span class="choice-sub">Prevención de caídas e independencia</span>
+                    </label>
+                  </div>
+                  <div class="choice-option">
+                    <input class="choice-input" type="radio" name="motivo" id="motCuidado" value="Cuidado en casa">
+                    <label class="choice-label" for="motCuidado">
+                      <span>Cuidado en casa</span>
+                      <span class="choice-sub">Adulto mayor frágil en cama o sala</span>
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Paso 3: Horario preferido -->
+              <fieldset class="agenda-step">
+                <legend>3. ¿Qué horario le resulta más cómodo?</legend>
+                <div class="agenda-options agenda-options--2">
+                  <div class="choice-option">
+                    <input class="choice-input" type="radio" name="horario" id="horManana" value="Mañana (09:00–13:00)">
+                    <label class="choice-label" for="horManana">
+                      <span>Mañana</span>
+                      <span class="choice-sub tabular">09:00–13:00 h</span>
+                    </label>
+                  </div>
+                  <div class="choice-option">
+                    <input class="choice-input" type="radio" name="horario" id="horTarde" value="Tarde (15:00–19:00)">
+                    <label class="choice-label" for="horTarde">
+                      <span>Tarde</span>
+                      <span class="choice-sub tabular">15:00–19:00 h</span>
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="agenda-footer">
+                <p id="agendaFeedback" class="agenda-feedback" role="status" aria-live="polite">
+                  Elija las 3 opciones para generar su confirmación simulada.
+                </p>
+                <div>
+                  <button type="submit" class="btn btn-on-dark" id="simulateBookingBtn">
+                    Simular solicitud de valoración
+                  </button>
+                </div>
+                <p class="agenda-note">
+                  Simulación interactiva sin envío de datos reales · Demo conceptual · ANTO Studio.
+                </p>
+              </div>
+            </form>
           </div>
-        </form>
+
+          <div class="contact-map-col">
+            <div class="contact-map-card">
+              <svg
+                class="map-canvas"
+                viewBox="0 0 560 620"
+                role="img"
+                aria-labelledby="mapTitle mapDesc"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <title id="mapTitle">Mapa esquemático de ubicación ficticia de MOVA en Puebla</title>
+                <desc id="mapDesc">Cruce de Avenida Las Fuentes número 214 con Boulevard Los Álamos en Colonia Lomas del Valle Sur, Puebla, con pin del consultorio y referencia de estacionamiento en planta baja.</desc>
+
+                <!-- Fondo y manzanas extendidas (proporción vertical equilibrada) -->
+                <rect width="560" height="620" fill="#F7FAFC" />
+
+                <!-- Fila superior de manzanas -->
+                <rect x="24" y="24" width="160" height="104" rx="8" fill="#EAF4F3" stroke="#C8DCD9" />
+                <rect x="236" y="24" width="144" height="104" rx="8" fill="#EAF4F3" stroke="#C8DCD9" />
+                <rect x="424" y="24" width="112" height="104" rx="8" fill="#EAF4F3" stroke="#C8DCD9" />
+
+                <!-- Fila media-superior -->
+                <rect x="24" y="152" width="160" height="120" rx="8" fill="#EAF4F3" stroke="#C8DCD9" />
+                <rect x="236" y="152" width="144" height="120" rx="8" fill="#EAF4F3" stroke="#C8DCD9" />
+                <rect x="424" y="152" width="112" height="120" rx="8" fill="#EAF4F3" stroke="#C8DCD9" />
+
+                <!-- Fila media-inferior -->
+                <rect x="24" y="332" width="160" height="128" rx="8" fill="#EAF4F3" stroke="#C8DCD9" />
+                <rect x="236" y="332" width="300" height="128" rx="8" fill="#EAF4F3" stroke="#C8DCD9" />
+
+                <!-- Fila inferior -->
+                <rect x="24" y="492" width="160" height="104" rx="8" fill="#EAF4F3" stroke="#C8DCD9" />
+                <rect x="236" y="492" width="192" height="104" rx="8" fill="#EAF4F3" stroke="#C8DCD9" />
+                <rect x="452" y="492" width="84" height="104" rx="8" fill="#EAF4F3" stroke="#C8DCD9" />
+
+                <!-- Vialidades secundarias -->
+                <rect x="0" y="128" width="560" height="24" fill="#FFFFFF" stroke="#C8DCD9" />
+                <rect x="0" y="460" width="560" height="24" fill="#FFFFFF" stroke="#C8DCD9" />
+                <rect x="380" y="0" width="22" height="284" fill="#FFFFFF" stroke="#C8DCD9" />
+
+                <!-- Vialidades principales -->
+                <rect x="0" y="284" width="560" height="36" fill="#FFFFFF" stroke="#C8DCD9" />
+                <rect x="196" y="0" width="28" height="620" fill="#FFFFFF" stroke="#C8DCD9" />
+                <line x1="0" y1="302" x2="560" y2="302" stroke="#5C7587" stroke-width="2" stroke-dasharray="10 8" />
+                <line x1="210" y1="0" x2="210" y2="620" stroke="#5C7587" stroke-width="2" stroke-dasharray="10 8" />
+
+                <!-- Etiquetas de vialidades (escala legible en móvil 375px, sin roce en cruce) -->
+                <text x="20" y="309" fill="#0D0D0D" font-family="Public Sans, sans-serif" font-size="19" font-weight="700">Av. Las Fuentes</text>
+                <text x="180" y="476" fill="#0D0D0D" font-family="Public Sans, sans-serif" font-size="18" font-weight="700" transform="rotate(-90 180 476)">Blvd. Los Álamos</text>
+
+                <!-- Referencia de parque cercano (sin nombre falso) -->
+                <rect x="44" y="352" width="120" height="88" rx="8" fill="#DDF3F0" stroke="#C8DCD9" />
+                <circle cx="80" cy="396" r="14" fill="#29A59A" opacity="0.34" />
+                <circle cx="118" cy="384" r="18" fill="#29A59A" opacity="0.26" />
+                <circle cx="122" cy="414" r="12" fill="#29A59A" opacity="0.38" />
+
+                <!-- Referencia de estacionamiento -->
+                <rect x="276" y="368" width="236" height="54" rx="8" fill="#FFFFFF" stroke="#034D8C" stroke-width="2.5" />
+                <circle cx="306" cy="395" r="16" fill="#034D8C" />
+                <text x="300" y="402" fill="#FFFFFF" font-family="Public Sans, sans-serif" font-size="20" font-weight="700">E</text>
+                <text x="332" y="402" fill="#0D0D0D" font-family="Public Sans, sans-serif" font-size="20" font-weight="700">Estacionamiento</text>
+
+                <!-- Pin del consultorio MOVA -->
+                <circle cx="268" cy="262" r="30" fill="#29A59A" opacity="0.26" />
+                <path d="M268 216c-16 0-28 12-28 28 0 21 28 46 28 46s28-25 28-46c0-16-12-28-28-28Z" fill="#034D8C" />
+                <circle cx="268" cy="244" r="10" fill="#FFFFFF" />
+
+                <!-- Etiqueta del consultorio -->
+                <rect x="302" y="194" width="238" height="72" rx="8" fill="#0D0D0D" />
+                <text x="318" y="224" fill="#FFFFFF" font-family="Public Sans, sans-serif" font-size="21" font-weight="700">Consultorio MOVA</text>
+                <text x="318" y="252" fill="#DDF3F0" font-family="Public Sans, sans-serif" font-size="19" font-weight="700">Av. Las Fuentes #214</text>
+              </svg>
+
+              <div class="map-info-card">
+                <p class="address-line">Av. Las Fuentes #214, Col. Lomas del Valle Sur, Puebla</p>
+                <p class="map-caption-note">Cruce con Blvd. Los Álamos (ubicación ficticia de demostración)</p>
+                <p class="map-caption-note tabular"><strong>Horario:</strong> Lunes a Sábado, 08:00 a 19:00 h</p>
+                <span class="coverage-note">Cobertura a domicilio en zona metropolitana</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- BLOQUE 9: FOOTER LIMPIO -->
+  <!-- BLOQUE 9: FOOTER EDITORIAL CLARO (SIN NEWSLETTER NI COOKIES FALSAS) -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <p class="footer-title">MOVA · Fisioterapia Geriátrica y Cuidado en Casa</p>
+          <p class="footer-headline">Cuidado cercano en casa y consultorio en planta baja.</p>
           <p class="footer-meta tabular">
             Horario: Lunes a Sábado, 08:00 a 19:00 h · Av. Las Fuentes #214, Col. Lomas del Valle Sur, Puebla (dirección ficticia).
           </p>
-          <p class="footer-meta">
-            Cobertura a domicilio en zona metropolitana de Puebla.
-          </p>
+          <div class="footer-cta-row">
+            <a href="#agenda" class="btn btn-primary">Agendar valoración</a>
+          </div>
         </div>
 
-        <div class="footer-actions">
-          <button type="button" class="footer-link" id="openPrivacyBtn">Aviso de Privacidad</button>
-          <a href="/servicios#demos" class="footer-link" id="footerBackLink">Volver a demos</a>
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h3>Clínica</h3>
+            <ul>
+              <li><a href="#servicios" class="footer-text-link">Servicios</a></li>
+              <li><a href="#proceso" class="footer-text-link">Proceso</a></li>
+              <li><a href="#ubicacion" class="footer-text-link">Ubicación</a></li>
+              <li><a href="#preguntas" class="footer-text-link">Preguntas frecuentes</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Demo y legal</h3>
+            <ul>
+              <li><button type="button" class="footer-text-link" id="openPrivacyBtn">Aviso de Privacidad</button></li>
+              <li><a href="/servicios#demos" class="footer-text-link" id="footerBackLink">Volver a demos</a></li>
+            </ul>
+          </div>
         </div>
       </div>
 
@@ -595,6 +693,6 @@
     </div>
   </dialog>
 
-  <script src="../assets/js/demo-mova.js?v=20261228-5" defer></script>
+  <script src="../assets/js/demo-mova.js?v=20270101" defer></script>
 </body>
 </html>
