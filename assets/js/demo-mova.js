@@ -53,6 +53,68 @@
     footerBackLink.textContent = backText;
   }
 
+  // 0.1 Header superpuesto: transición a sólido al hacer scroll y menú móvil accesible
+  const siteHeader = document.getElementById('siteHeader');
+  const mobileToggle = document.getElementById('mobileToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  function syncHeaderScroll() {
+    if (!siteHeader) return;
+    siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+  }
+  syncHeaderScroll();
+  window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+
+  function closeMobileMenu(restoreFocus) {
+    if (!mobileToggle || !mobileMenu) return;
+    mobileMenu.hidden = true;
+    mobileToggle.setAttribute('aria-expanded', 'false');
+    mobileToggle.setAttribute('aria-label', 'Abrir menú de navegación');
+    siteHeader?.classList.remove('is-menu-open');
+    if (restoreFocus) mobileToggle.focus();
+  }
+
+  mobileToggle?.addEventListener('click', () => {
+    if (!mobileMenu) return;
+    const willOpen = mobileMenu.hidden;
+    mobileMenu.hidden = !willOpen;
+    mobileToggle.setAttribute('aria-expanded', String(willOpen));
+    mobileToggle.setAttribute('aria-label', willOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+    siteHeader?.classList.toggle('is-menu-open', willOpen);
+    if (willOpen) {
+      const firstLink = mobileMenu.querySelector('a');
+      if (firstLink) firstLink.focus();
+    }
+  });
+
+  mobileMenu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => closeMobileMenu(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileMenu && !mobileMenu.hidden) {
+      closeMobileMenu(true);
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (
+      mobileMenu &&
+      !mobileMenu.hidden &&
+      !mobileMenu.contains(e.target) &&
+      mobileToggle &&
+      !mobileToggle.contains(e.target)
+    ) {
+      closeMobileMenu(false);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 900 && mobileMenu && !mobileMenu.hidden) {
+      closeMobileMenu(false);
+    }
+  });
+
   // 1. Fallback defensivo de imágenes rotas (sin dependencias externas)
   document.querySelectorAll('figure[data-img-fallback] img').forEach((img) => {
     const figure = img.closest('figure');
