@@ -186,8 +186,8 @@
 
       // Granulado mínimo tipo papel fino + opacidad muy sutil para no competir con las tarjetas
       float g = hash(floor(fragCoord) + fract(u_time * 0.02)) - 0.5;
-      float paperGrain = g * 0.018;
-      vec3 col = mix(paper, frontCol, ink * 0.16);
+      float paperGrain = g * 0.008;
+      vec3 col = mix(paper, frontCol, ink * 0.06);
       col += paperGrain;
       return clamp(col, 0.0, 1.0);
     }

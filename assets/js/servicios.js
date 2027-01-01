@@ -389,8 +389,8 @@
         `- Giro: ${giro}`,
         `- Paquete: ${pkg.label} (${formatMXN(pkg.basePrice)} MXN)`,
         `- Extras: ${extrasText}`,
-        `- Total estimado: ${totalText}`,
-        `- Anticipo estimado (50%-60%): ${depositText}`,
+        `- Precio del alcance seleccionado: ${totalText}`,
+        `- Anticipo (50%-60%): ${depositText}`,
         `- Plazo estimado: ${hasUrgencia ? '7 días hábiles (prioritaria)' : pkg.shortDays}`,
         '¿Podríamos revisar disponibilidad para mi proyecto?'
       ];

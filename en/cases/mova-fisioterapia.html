@@ -26,7 +26,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/tokens.css?v=20261230-1">
-  <link rel="stylesheet" href="/assets/css/anto-core.css?v=20261230-1">
+  <link rel="stylesheet" href="/assets/css/anto-core.css?v=20270101-1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Mova Physiotherapy: clinical web architecture built for fast mobile booking",
+    "description": "UI/UX & Frontend case study: Mova Clinical Physiotherapy. Visual evolution, verified WCAG 2.2 AAA contrast, and 3-step booking flow.",
+    "inLanguage": "en",
+    "image": "https://antoniotoxqui.com/demos/assets/mova-hero.webp",
+    "mainEntityOfPage": "https://antoniotoxqui.com/en/cases/mova-fisioterapia",
+    "author": {
+      "@type": "Person",
+      "@id": "https://antoniotoxqui.com/#person",
+      "name": "Jose Antonio Toxqui Oropeza"
+    }
+  }
+  </script>
 </head>
 <body>
   <header class="top-nav">
@@ -48,6 +64,13 @@
       <p class="lead">
         Conceptual web product for a rehabilitation clinic in Puebla. The goal was to remove friction for patients in acute pain or older adults looking for hours, ground-floor access, and an appointment in under a minute.
       </p>
+
+      <dl class="case-meta-strip" aria-label="Project metadata">
+        <div><dt>Role</dt><dd>UI/UX, Accessibility &amp; Vanilla Frontend</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Type</dt><dd>Live functional conceptual demo</dd></div>
+        <div><dt>Contrast</dt><dd>WCAG 2.2 AAA · #034D8C 8.59:1 · #0D0D0D 18.54:1</dd></div>
+      </dl>
 
       <figure class="hero-shot">
         <img
@@ -91,13 +114,62 @@
         Mobile visitors looking for physiotherapy are often in pain or short on time. Instead of opening with generic corporate copy, the primary CTA sits above the fold at 375×667 px, followed by injury-area tabs (back, post-op, sports) and practical essentials: ground-floor access, address, and professional license.
       </p>
 
+      <h2>Visual evolution &amp; discarded alternatives</h2>
+      <div class="case-decision-grid">
+        <div class="case-decision-card">
+          <span class="case-decision-tag">Final iteration (live)</span>
+          <h3>Clinical light AAA (#F7FAFC + #034D8C)</h3>
+          <p>Maximizes scanning comfort and clears AAA even on primary CTAs (<code>#034D8C</code> 8.59:1 on white) and body ink (<code>#0D0D0D</code> 18.54:1), paired with <em>Manrope</em> and <em>Public Sans</em>.</p>
+          <p class="case-decision-discarded"><strong>Iteration 1 discarded:</strong> dark petrol theme (<code>#164E63</code>), dropped because it lowered perceived clarity for older adults and fatigued readers.</p>
+        </div>
+
+        <div class="case-decision-card">
+          <span class="case-decision-tag">Palette refinement</span>
+          <h3>Sharper clinical authority over warm draft</h3>
+          <p>Clear split between soft bands (<code>#EAF4F3</code>), graphic accent (<code>#29A59A</code>), and accessible text ink (<code>#0F534D</code> ≥ 7.5:1 AAA).</p>
+          <p class="case-decision-discarded"><strong>Iteration 2 refined:</strong> the earlier warm light scheme (<code>#F9F8F6</code> / <code>#0E5A5E</code> / <em>Lora + Atkinson</em>) evolved to guarantee AAA contrast on primary actions too.</p>
+        </div>
+
+        <div class="case-decision-card">
+          <span class="case-decision-tag">Flow decision</span>
+          <h3>3 steps to prefilled WhatsApp</h3>
+          <p>Zero backend storage of patient details: selecting a reason builds a clean WhatsApp message client-side.</p>
+          <p class="case-decision-discarded"><strong>Discarded:</strong> multi-field web form requiring manual typing on small screens before speaking with the clinic.</p>
+        </div>
+      </div>
+
+      <h2>Visual storytelling &amp; clinical trust</h2>
+      <div class="case-gallery">
+        <figure class="case-shot-card">
+          <div class="case-shot-media">
+            <img src="/demos/assets/mova-sesion.webp" srcset="/demos/assets/mova-sesion-480.webp 480w, /demos/assets/mova-sesion-800.webp 800w, /demos/assets/mova-sesion.webp 1152w" sizes="(max-width: 640px) calc(100vw - 64px), 420px" alt="Guided geriatric physiotherapy session in a bright clinic space" width="1152" height="864" loading="lazy" decoding="async">
+          </div>
+          <span class="case-shot-kicker">Immersive hero</span>
+          <figcaption class="case-shot-title">Calm home &amp; ground-floor care</figcaption>
+          <p class="case-shot-desc">Backed by a dark readability scrim to maintain AAA contrast over crisp white typography.</p>
+        </figure>
+
+        <figure class="case-shot-card">
+          <div class="case-shot-media">
+            <img src="/demos/assets/mova-terapeuta.webp" alt="Physiotherapist during an individual mobility assessment" width="800" height="533" loading="lazy" decoding="async">
+          </div>
+          <span class="case-shot-kicker">Human reassurance</span>
+          <figcaption class="case-shot-title">Personal care outside a hospital</figcaption>
+          <p class="case-shot-desc">Designed to reassure family caregivers seeking in-home rehabilitation with clear weekly progress updates.</p>
+        </figure>
+      </div>
+
+      <p class="case-honesty-note">
+        <strong>Verified today vs. future live metrics:</strong> verified today are exact WCAG 2.2 AAA ratios, keyboard navigation, WebP compression (-90.7% on hero), and zero cookies. In a live clinic rollout, next metrics would be CTA click-through rate, inquiries by injury category, and drop-off before WhatsApp.
+      </p>
+
       <div class="deep-dive">
         <details open>
           <summary>1. Architecture and typography trade-offs <span aria-hidden="true">+</span></summary>
           <div class="details-body">
-            <p>I chose a warm light visual system (<code>#F9F8F6</code> canvas, <code>#FFFFFF</code> cards, and <code>#102A3A</code> ink at 13.99:1 AAA) with a clinical teal accent (<code>#0E5A5E</code>, 7.49:1 AAA), intentionally separate from ANTO's Cobalt Blue to maximize readability for older adults and patients in discomfort.</p>
+            <p>I chose a light clinical visual system (<code>#F7FAFC</code> canvas, <code>#FFFFFF</code> cards, <code>#EAF4F3</code> soft bands, and <code>#0D0D0D</code> ink at 18.54:1 AAA) with authority blue (<code>#034D8C</code>, 8.59:1 AAA on white) and clinical teal (<code>#29A59A</code>; text variant <code>#0F534D</code> ≥ 7.5:1 AAA), intentionally separate from ANTO's Cobalt Blue to maximize readability for older adults and patients in discomfort.</p>
             <ul>
-              <li><strong>High-legibility type pairing:</strong> <em>Lora</em> for display headings and <em>Atkinson Hyperlegible</em> for body copy (17 px mobile → 18 px desktop) to keep ambiguous characters distinct.</li>
+              <li><strong>High-legibility type pairing:</strong> <em>Manrope</em> (700) for display headings and <em>Public Sans</em> (400/700) for body copy (17 px mobile → 18 px desktop) for calm, effortless scanning.</li>
               <li><strong>One label per action:</strong> every booking CTA uses the same action label to reduce cognitive load.</li>
               <li><strong>Zero backend forms:</strong> booking links assemble a clean prefilled message in-browser with <code>encodeURIComponent</code> and runtime hydration to reduce scraping.</li>
             </ul>

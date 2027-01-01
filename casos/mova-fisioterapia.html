@@ -25,7 +25,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/tokens.css?v=20261230-1">
-  <link rel="stylesheet" href="/assets/css/anto-core.css?v=20261230-1">
+  <link rel="stylesheet" href="/assets/css/anto-core.css?v=20270101-1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Mova Fisioterapia: arquitectura clínica pensada para consulta rápida en móvil",
+    "description": "Caso de estudio UX/UI y Frontend Vanilla: Mova Fisioterapia Clínica. Evolución visual, contraste WCAG 2.2 AAA verificado y flujo en 3 pasos.",
+    "inLanguage": "es-MX",
+    "image": "https://antoniotoxqui.com/demos/assets/mova-hero.webp",
+    "mainEntityOfPage": "https://antoniotoxqui.com/casos/mova-fisioterapia",
+    "author": {
+      "@type": "Person",
+      "@id": "https://antoniotoxqui.com/#person",
+      "name": "Jose Antonio Toxqui Oropeza"
+    }
+  }
+  </script>
 </head>
 <body>
   <header class="top-nav">
@@ -47,6 +63,13 @@
       <p class="lead">
         Proyecto conceptual de producto web para un consultorio de rehabilitación en Puebla. El reto fue eliminar fricción para pacientes con dolor agudo o adultos mayores que buscan horarios, acceso en planta baja y cita en menos de un minuto.
       </p>
+
+      <dl class="case-meta-strip" aria-label="Ficha del proyecto">
+        <div><dt>Rol</dt><dd>UX/UI, Accesibilidad y Frontend Vanilla</dd></div>
+        <div><dt>Año</dt><dd>2026</dd></div>
+        <div><dt>Tipo</dt><dd>Demo conceptual funcional en producción</dd></div>
+        <div><dt>Contraste</dt><dd>WCAG 2.2 AAA · #034D8C 8.59:1 · #0D0D0D 18.54:1</dd></div>
+      </dl>
 
       <figure class="hero-shot">
         <img
@@ -91,14 +114,63 @@
         En salud privada, quien entra desde el celular suele tener prisa o molestia física. En lugar de abrir con texto institucional, diseñé una jerarquía donde el botón principal <strong>Agendar valoración</strong> queda arriba del pliegue en 375×667 px, seguido de pestañas por tipo de lesión (espalda, postoperatorio, deportiva) y datos prácticos: acceso en planta baja, dirección y cédula profesional.
       </p>
 
+      <h2>Evolución visual y alternativas descartadas</h2>
+      <div class="case-decision-grid">
+        <div class="case-decision-card">
+          <span class="case-decision-tag">Iteración final (actual)</span>
+          <h3>Claro clínico AAA (#F7FAFC + #034D8C)</h3>
+          <p>Prioriza nitidez en lectura prolongada y alcanza AAA incluso en botones primarios (<code>#034D8C</code> 8.59:1 sobre blanco) y texto base (<code>#0D0D0D</code> 18.54:1), con <em>Manrope</em> y <em>Public Sans</em>.</p>
+          <p class="case-decision-discarded"><strong>Iteración 1 descartada:</strong> tema oscuro petróleo (<code>#164E63</code>), descartado porque reduce legibilidad percibida en adultos mayores y pacientes con fatiga visual.</p>
+        </div>
+
+        <div class="case-decision-card">
+          <span class="case-decision-tag">Refinamiento cromático</span>
+          <h3>Jerarquía clínica sobre paleta cálida previa</h3>
+          <p>Separación clara entre superficies de soporte (<code>#EAF4F3</code>), acento gráfico (<code>#29A59A</code>) y tinta accesible de texto (<code>#0F534D</code> ≥ 7.5:1 AAA).</p>
+          <p class="case-decision-discarded"><strong>Iteración 2 refinada:</strong> el esquema cálido previo (<code>#F9F8F6</code> / <code>#0E5A5E</code> / <em>Lora + Atkinson</em>) evolucionó hacia mayor autoridad clínica y contraste AAA en CTA.</p>
+        </div>
+
+        <div class="case-decision-card">
+          <span class="case-decision-tag">Decisión de flujo</span>
+          <h3>3 pasos hacia WhatsApp prellenado</h3>
+          <p>Sin backend ni captura de datos personales en servidor: el paciente selecciona motivo y el navegador arma el mensaje listo para enviar.</p>
+          <p class="case-decision-discarded"><strong>Alternativa descartada:</strong> formulario tradicional de múltiples campos obligatorios que frena la consulta en celular.</p>
+        </div>
+      </div>
+
+      <h2>Fotografía y confianza clínica</h2>
+      <div class="case-gallery">
+        <figure class="case-shot-card">
+          <div class="case-shot-media">
+            <img src="/demos/assets/mova-sesion.webp" srcset="/demos/assets/mova-sesion-480.webp 480w, /demos/assets/mova-sesion-800.webp 800w, /demos/assets/mova-sesion.webp 1152w" sizes="(max-width: 640px) calc(100vw - 64px), 420px" alt="Sesión guiada de fisioterapia geriátrica en espacio clínico luminoso" width="1152" height="864" loading="lazy" decoding="async">
+          </div>
+          <span class="case-shot-kicker">Hero inmersivo</span>
+          <figcaption class="case-shot-title">Atención cercana y planta baja</figcaption>
+          <p class="case-shot-desc">Escena principal acompañada de scrim oscuro que asegura contraste AAA sobre la tipografía clara.</p>
+        </figure>
+
+        <figure class="case-shot-card">
+          <div class="case-shot-media">
+            <img src="/demos/assets/mova-terapeuta.webp" alt="Fisioterapeuta en consulta de valoración individual" width="800" height="533" loading="lazy" decoding="async">
+          </div>
+          <span class="case-shot-kicker">Respaldo profesional</span>
+          <figcaption class="case-shot-title">Trato humano sin ambiente hospitalario</figcaption>
+          <p class="case-shot-desc">Apoya la decisión de familiares que buscan rehabilitación a domicilio con seguimiento semanal claro.</p>
+        </figure>
+      </div>
+
+      <p class="case-honesty-note">
+        <strong>Alcance verificado vs. métricas futuras:</strong> hoy están comprobados el contraste matemático WCAG 2.2 AAA, la navegación por teclado, la compresión WebP (-90.7 % en hero) y cero cookies. Al lanzar con un consultorio real se mediría tasa de clic en <em>Agendar valoración</em>, consultas iniciadas por tipo de lesión y abandono antes de WhatsApp.
+      </p>
+
       <!-- Desglose técnico colapsable (doble lectura) -->
       <div class="deep-dive">
         <details open>
           <summary>1. Trade-offs de arquitectura y tipografía <span aria-hidden="true">+</span></summary>
           <div class="details-body">
-            <p>Elegí un sistema claro cálido (<code>#F9F8F6</code>, superficie blanca <code>#FFFFFF</code> y tinta <code>#102A3A</code> con 13.99:1 AAA) con acento petróleo (<code>#0E5A5E</code>, 7.49:1 AAA sobre el lienzo), completamente independiente del Azul Cobalto del portafolio ANTO para priorizar la legibilidad en adultos mayores y pacientes con dolor.</p>
+            <p>Elegí un sistema claro clínico (lienzo <code>#F7FAFC</code>, superficie <code>#FFFFFF</code>, bandas <code>#EAF4F3</code> y tinta <code>#0D0D0D</code> con 18.54:1 AAA) con azul clínico de autoridad (<code>#034D8C</code>, 8.59:1 AAA sobre blanco) y verde clínico (<code>#29A59A</code>; variante de texto <code>#0F534D</code> ≥ 7.5:1 AAA), completamente independiente del Azul Cobalto del portafolio ANTO para priorizar la legibilidad en adultos mayores y pacientes con dolor.</p>
             <ul>
-              <li><strong>Tipografía de alta legibilidad:</strong> <em>Lora</em> en titulares y <em>Atkinson Hyperlegible</em> en cuerpo (17 px en móvil → 18 px en escritorio) para evitar confusión entre caracteres similares.</li>
+              <li><strong>Tipografía de alta legibilidad:</strong> <em>Manrope</em> (700) en titulares y <em>Public Sans</em> (400/700) en cuerpo (17 px en móvil → 18 px en escritorio) para lectura clara y sin fatiga visual.</li>
               <li><strong>Un solo nombre por acción:</strong> todos los CTAs de WhatsApp usan <em>Agendar valoración</em> para evitar duda cognitiva.</li>
               <li><strong>Sin formularios en servidor:</strong> el flujo arma el mensaje prellenado en el navegador con <code>encodeURIComponent</code> y enlaces hidratados en runtime para evitar scraping.</li>
             </ul>
